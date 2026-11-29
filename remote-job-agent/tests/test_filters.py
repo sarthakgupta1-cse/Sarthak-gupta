@@ -120,3 +120,8 @@ def test_region_in_title():
     assert check_location(job(title="Content Writer (India)", locations=["India"], remote=True))[0] == OK
     assert check_location(job(title="Content Writer (Remote)", location_text="Worldwide"))[0] == OK
     assert not title_is_relevant("Marketing Designer")
+
+
+def test_creator_programs_excluded():
+    assert not title_is_relevant("HackerRank Creator Program")
+    assert not title_is_relevant("Brand Ambassador")

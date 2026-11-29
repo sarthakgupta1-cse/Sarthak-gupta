@@ -35,7 +35,9 @@ TZ=Asia/Kolkata date +%F     # today's date
 3. If an earlier row says `Email Status = Failed`, look in `BACKUP_FOLDER_ID` for that day's `report-<date>.html`, read it, and send it first with its original subject.
 
 ## 2. Load history from the sheet
-Save each result as JSON. If the app saved a large result to a file, use that path directly instead of retyping it.
+Read these ranges, then run `python -m jobagent history-from-transcript`. It copies the results straight from this
+session's transcript into `out/*.json`, so nothing gets retyped. Check that it printed a row count for each file. If it
+didn't, save the missing result as JSON yourself (or use the path, if the app saved a large result to a file).
 - `get_values` `'_Index'!A2:I` → `out/index.json`
 - `get_values` `'All Jobs'!A2:A` → `out/all_ids.json`
 - `get_values` `'Needs Verification'!A2:A` → `out/nv_ids.json`

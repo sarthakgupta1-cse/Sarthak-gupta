@@ -55,6 +55,8 @@ def main(argv=None) -> int:
     p = sub.add_parser("set-original")
     p.add_argument("job_id")
     p.add_argument("url")
+    p = sub.add_parser("history-from-transcript",
+                       help="save the session's get_values results for the history ranges into out/*.json")
     p = sub.add_parser("setup")
     p.add_argument("--sheet-ids", type=Path, help="JSON {tab title: sheetId} once the tabs exist")
     p = sub.add_parser("ops")
@@ -89,6 +91,41 @@ def main(argv=None) -> int:
     elif a.cmd == "set-original":
         from .pipeline import set_original
         print(set_original(a.job_id, a.url))
+    elif a.cmd == "history-from-transcript":
+        import glob
+        import os
+        files = glob.glob(os.path.expanduser("~/.claude/projects/*/*.jsonl"))
+        if not files:
+            print("no session transcript found")
+            return 1
+        latest = max(files, key=os.path.getmtime)
+        found: dict[str, list] = {}
+        for line in open(latest, encoding="utf-8"):
+            try:
+                msg = json.loads(line).get("message", {})
+            except ValueError:
+                continue
+            for b in msg.get("content", []) if isinstance(msg, dict) and isinstance(msg.get("content"), list) else []:
+                if isinstance(b, dict) and b.get("type") == "tool_result":
+                    c = b.get("content")
+                    txt = c if isinstance(c, str) else "".join(x.get("text", "") for x in c or [] if isinstance(x, dict))
+                    if txt.startswith('{"range"'):
+                        try:
+                            r = json.loads(txt)
+                            found[r["range"]] = r.get("values", [])
+                        except ValueError:
+                            pass
+        import re as _re
+        targets = {("'_Index'!A2", "I"): "index", ("'All Jobs'!A2", "A"): "all_ids",
+                   ("'Needs Verification'!A2", "A"): "nv_ids", ("'Applications Tracker'!A2", "A"): "tracker_ids",
+                   ("'All Jobs'!Z2", "Z"): "cv_status"}
+        out = ROOT / "out"
+        out.mkdir(exist_ok=True)
+        for rng, vals in found.items():
+            for (prefix, end_col), name in targets.items():
+                if _re.fullmatch(_re.escape(prefix) + ":" + end_col + r"\d*", rng):
+                    (out / f"{name}.json").write_text(json.dumps({"values": vals}), encoding="utf-8")
+                    print(f"{name}: {len(vals)} rows")
     elif a.cmd == "setup":
         from . import sheets as S
         if a.sheet_ids:

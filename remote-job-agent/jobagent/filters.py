@@ -213,6 +213,8 @@ def check_experience(job: RawJob, cfg: dict) -> tuple[str, str, str]:
             return REJECT, f"{yrs}+ years", f"asks {yrs}+ years and does not mention freshers"
         return REJECT, f"{yrs}+ years", f"asks {yrs}+ years"
     if "mid-level" in levels and not fresher:
+        if max_any >= 3:      # mid-level ≈ 2–4 years: fits when up to 3 years is accepted
+            return OK, "Mid-level (board tag; years not stated)", ""
         return UNCLEAR, "Mid-level (years not stated)", "board marks mid-level; years not stated"
     if fresher:
         return OK, "Entry-level / junior", ""
@@ -233,14 +235,10 @@ _INDIA_PHRASES = re.compile(r"\bindian (?:startup|company|brand|agency|d2c)|\bon
 
 def is_indian_employer(job: RawJob) -> str:
     """Return the evidence if the employer itself is Indian ('' if not, or unknown)."""
-    if (job.salary_currency or "").upper() == "INR":
-        return "pays in INR"
     if _INDIAN_ENTITY.search(job.company or ""):
         return "Indian company name (Pvt Ltd / LLP)"
     head = (job.description or "")[:1500]
     m = _INDIA_HQ.search(head) or _INDIA_PHRASES.search(head)
     if m:
         return f"posting says “{m.group(0).strip()}”"
-    if re.search(r"₹|\binr\b|\blpa\b|lakhs?", f"{job.salary_text} {head}", re.I):
-        return "salary quoted in INR"
-    return ""
+    return ""      # INR pay alone is not proof: foreign companies pay India staff in INR too

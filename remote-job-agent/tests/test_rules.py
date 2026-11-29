@@ -24,10 +24,19 @@ def test_disclosed_low_salary_still_rejected():
 
 def test_indian_employers_excluded():
     assert ev(company="Cloud Counselage Pvt Ltd").reject_bucket == "indian_employer"
-    assert ev(description="Salary: 6 LPA").reject_bucket == "indian_employer"
+    assert ev(description="Salary: ₹30,000 per month").reject_bucket == "salary"      # INR pay judged on ₹50k
     assert ev(description="We are a startup headquartered in Bengaluru.").reject_bucket == "indian_employer"
 
 
 def test_foreign_company_hiring_in_india_kept():
     e = ev(locations=["India"], location_text="India", description="US-based SaaS company hiring remotely in India.")
     assert e.decision == QUALIFIED
+
+
+def test_published_but_unreadable_salary_needs_checking():
+    from jobagent.models import NEEDS_VERIFICATION
+    assert ev(description="Salary: INR 10,000").decision == NEEDS_VERIFICATION
+
+
+def test_foreign_company_paying_inr_kept():
+    assert ev(description="US company. Salary: ₹80,000 per month").decision == QUALIFIED

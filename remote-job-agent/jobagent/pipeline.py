@@ -75,7 +75,8 @@ def evaluate(raw: RawJob, settings: dict, fx: FX) -> Evaluation:
     ev.fixed_salary_verified, ev.commission = sal["verified"], sal["commission"]
     ev.notes += [n for n in sal["notes"] if n]
     sv = sal["verdict"]
-    if sv == UNCLEAR and settings["salary"].get("allow_undisclosed") and "OTE" not in sal["verified"]:
+    # only a salary that is truly not published is let through; a published figure we can't read gets checked
+    if sv == UNCLEAR and settings["salary"].get("allow_undisclosed") and sal["verified"].startswith("No – not disclosed"):
         sv = OK                                        # unpublished pay is not a reason to hold a job back
         if not ev.original_salary:
             ev.original_salary = "Not disclosed"
@@ -198,6 +199,7 @@ def discover(index_file=None, all_ids_file=None, nv_ids_file=None, settings_path
 
     # ---- compare with history
     new_jobs, seen_existing, promoted, existing_nv, existing_all = [], {}, [], [], []
+    seen_meta: dict[str, tuple[str, str]] = {}
     requalified: dict[str, str] = {}
     for job in best:
         if job.ev.decision == REJECTED:
@@ -210,6 +212,8 @@ def discover(index_file=None, all_ids_file=None, nv_ids_file=None, settings_path
         if hit:
             counts["duplicates"] += 1
             seen_existing[hit] = job
+            seen_meta[hit] = ((job.original_url or job.raw.apply_url or job.raw.source_url).split("?utm")[0],
+                              f"{job.raw.company} — {job.raw.title}"[:90])
             entry = idx.by_id.get(hit)
             if entry and entry.tab == "N" and job.ev.decision == QUALIFIED:   # "NR" = reviewer kept it in NV
                 job.job_id = hit
@@ -285,6 +289,7 @@ def discover(index_file=None, all_ids_file=None, nv_ids_file=None, settings_path
         "existing_nv": [j.to_dict() | {"title_key": j.title_key, "scope": j.scope} for j in existing_nv],  # type: ignore[attr-defined]
         "existing_all": [j.to_dict() | {"title_key": j.title_key, "scope": j.scope} for j in existing_all],  # type: ignore[attr-defined]
         "status_changes": status_changes,
+        "seen_meta": seen_meta,
         "history": {"all_ids": all_ids, "nv_ids": nv_ids, "index_rows": index_rows,
                     "tracker_ids": [str((r or [""])[0]) for r in _values(tracker_ids_file)],
                     "index": {k: vars(v) for k, v in idx.by_id.items()}},
@@ -354,6 +359,11 @@ def plan(settings_path=None, sheet_url: str = "") -> dict:
 
     # 2. Last Verified Date + Job Status on existing rows (by live row order)
     closed_labels, changes_all, changes_nv, idx_changes, idx_dates, dropped_labels = [], {}, {}, {}, {}, []
+    seen_today = {k: tuple(v) for k, v in state.get("seen_meta", {}).items()}
+    for d in state.get("existing_nv", []) + state.get("existing_all", []):
+        r = d["raw"]
+        seen_today[d["job_id"]] = ((d.get("original_url") or r["apply_url"] or r["source_url"]).split("?utm")[0],
+                                   f"{r['company']} — {r['title']}"[:90])
     for jid, (st, note) in state["status_changes"].items():
         e = index.get(jid)
         if st == "Closed":
@@ -371,12 +381,17 @@ def plan(settings_path=None, sheet_url: str = "") -> dict:
         target[jid] = [verified, status]
         if e:
             new_status = {"Unverified": "Unverified", "Rejected": "Rejected"}.get(st, status)
-            if new_status == e.status:              # unchanged: only the date moves (small write)
-                if e.last_verified != verified:
+            if new_status == e.status and (e.check_url or new_status != "Open" or jid not in seen_today):
+                if e.last_verified != verified:      # unchanged: only the date moves (small write)
                     idx_dates[jid] = [verified]
+            elif new_status == e.status:              # open but URL/label missing: refill from today's listing
+                idx_changes[jid] = [new_status, seen_today[jid][0], verified, seen_today[jid][1]]
             else:
                 gone = st in ("Closed", "Rejected")
-                idx_changes[jid] = [new_status, "" if gone else e.check_url, verified, "" if gone else e.label]
+                url, label = e.check_url, e.label
+                if not gone and (not url or not label) and jid in seen_today:      # revived lead: restore from today's listing
+                    url, label = seen_today[jid]
+                idx_changes[jid] = [new_status, "" if gone else url, verified, "" if gone else label]
         if e and e.last_verified == verified and target.get(jid) and e.status.startswith(status.split(" ")[0]):
             target.pop(jid)                          # same-day retry: nothing to write
     new_index_rows = []

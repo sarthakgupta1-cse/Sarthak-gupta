@@ -61,7 +61,10 @@ def cover_letter_text(profile: dict, job: dict, t: dict, custom: str | None = No
     raw, cat = job["raw"], job["ev"]["category"]
     cl = profile.get("cover_letter") or {}
     intro = ((cl.get("by_category") or {}).get(cat) or cl.get("intro") or profile.get("summary", "")).strip()
-    matched = t["matched"][:3]
+    generic = {"fluent english", "editing", "proofreading", "research", "fact-checking"}
+    matched = [m for m in t["matched"] if m.lower() not in generic][:3]
+    if len(matched) < 2:          # one weak keyword reads oddly; use a neutral lead-in instead
+        matched = []
     top = t.get("best_bullets", [])[:2] or [b for r in t["experience"] for b in r["bullets"][:1]][:2]
     p1 = f"I'm applying for the {raw['title']} role at {raw['company']}. {intro}"
     p2 = ""

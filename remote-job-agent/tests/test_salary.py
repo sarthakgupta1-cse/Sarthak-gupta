@@ -66,3 +66,8 @@ def test_structured_annual_eur():
 def test_remoteok_structured_ignored_without_text():
     r = evaluate_salary(job(source="Remote OK", salary_min=60000, salary_currency="USD", salary_period="annual"), FXR, CFG, True)
     assert r["verdict"] == "unclear"
+
+
+def test_benefit_amounts_are_not_salary():
+    assert extract_from_text("OPD benefit covered up to INR 10,000") == []
+    assert extract_from_text("$1,000 home office stipend") == []

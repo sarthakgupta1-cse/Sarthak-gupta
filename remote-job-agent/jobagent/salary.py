@@ -64,7 +64,9 @@ _MONEY = re.compile(
 _LPA = re.compile(r"(?P<a>\d+(?:\.\d+)?)\s*(?:-|–|to)?\s*(?P<b>\d+(?:\.\d+)?)?\s*(?:lpa|lakhs?\s*(?:per annum|p\.?a\.?|/\s*annum|ctc|per year)?)\b", re.I)
 _NOT_PAY = re.compile(r"bonus|equity|stipend|budget|allowance|reimburs|revenue|raised|funding|\barr\b|valuation|"
                       r"million|billion|customers|users|grant|credit|learning|wellness|home office|per (?:article|word|post)|"
-                      r"\bmrr\b|gmv|spend|ad spend|sales of|in sales|managing|manage(?:d)? (?:a )?budget|signing|referral", re.I)
+                      r"\bmrr\b|gmv|spend|ad spend|sales of|in sales|managing|manage(?:d)? (?:a )?budget|signing|referral|"
+                      r"benefit|covered|coverage|insurance|\bopd\b|medical|leave|reimburse|voucher|gift|per diem|"
+                      r"hardware|laptop|coworking|internet|phone", re.I)
 _PER_BEFORE = re.compile(r"(hourly|monthly|annual|yearly|per annum|per month|per hour)", re.I)
 _OTE = re.compile(r"\bOTE\b|on[- ]target earnings|including commission|incl\.? commission|with commission", re.I)
 _BASE = re.compile(r"base (?:salary|pay|compensation)|fixed (?:salary|pay|compensation)", re.I)

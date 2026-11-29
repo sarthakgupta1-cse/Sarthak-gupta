@@ -45,7 +45,7 @@ _EXCLUDE = re.compile(
     r"recruit|talent acquisition|\bhr\b|teacher|tutor|\besl\b|nurse|driver|"
     r"content (?:moderator|moderation|reviewer|review)|annotat|ai (?:trainer|tutor|writing evaluator)|"
     r"data label|rater|transcri|translator|interpreter|"
-    r"designer|ui/ux|video editor|"
+    r"designer|ui/ux|video editor|\bprogram\b|ambassador|"
     r"paralegal|attorney|lawyer|accountant|bookkeep|actuar|underwrit|"
     r"legal writer|grant writer|medical writer|medical copy|clinical|pharma",
     re.I)
