@@ -24,7 +24,7 @@ All paths below are relative to `remote-job-agent/`. Today's date means the IST 
 ## 0. Prepare
 ```bash
 git clone --depth 1 --branch claude/vigilant-darwin-3ayl1g https://github.com/sarthakgupta1-cse/Sarthak-gupta.git 2>/dev/null || true
-cd Sarthak-gupta/remote-job-agent && pip install -q -r requirements.txt && mkdir -p out
+cd Sarthak-gupta/remote-job-agent && python -m pip install -q -r requirements.txt && mkdir -p out   # python -m pip: same Python that runs jobagent
 TZ=Asia/Kolkata date +%F     # today's date
 ```
 (If the branch has been merged, clone the default branch instead.)

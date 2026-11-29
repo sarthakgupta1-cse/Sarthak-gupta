@@ -49,3 +49,10 @@ def test_updates_as_requests():
     assert r["start"] == {"sheetId": 7, "rowIndex": 4, "columnIndex": 20}
     assert r["rows"][0]["values"][0] == {"userEnteredValue": {"stringValue": "2026-11-25"}}
     assert S.updates_as_requests([{"op": "update", "range": "'_Index'!AB3", "values": [[1]]}])[0]["updateCells"]["start"]["columnIndex"] == 27
+
+
+def test_company_site_never_from_job_boards():
+    from jobagent.verify import company_site_from
+    assert company_site_from("https://join.com/companies/togetherlight/123") == ""
+    assert company_site_from("https://careers.acme.io/jobs/1") == "https://acme.io"
+    assert company_site_from("https://job-boards.greenhouse.io/x/jobs/1") == ""

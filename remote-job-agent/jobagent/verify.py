@@ -79,7 +79,9 @@ def company_site_from(url: str) -> str:
     host = urlparse(url).netloc.lower()
     if not host or AGGREGATORS.search(host) or re.search(
             r"greenhouse|lever\.co|ashbyhq|workable|bamboohr|recruitee|smartrecruiters|breezy|jobvite|teamtailor|"
-            r"personio|workday|icims|rippling|pinpoint|dover|wellfound|keka|zoho|freshteam|linkedin|indeed", host):
+            r"personio|workday|icims|rippling|pinpoint|dover|wellfound|keka|zoho|freshteam|linkedin|indeed|join\.com|"
+            r"recruitcrm|jobs\.gusto|breezy|homerun|manatal|zohorecruit", host):
         return ""
-    host = re.sub(r"^(careers|jobs|apply|work|join)\.", "", host)
+    stripped = re.sub(r"^(careers|jobs|apply|work|join)\.", "", host)
+    host = stripped if "." in stripped else host      # never turn "join.com" into "com"
     return f"https://{host}"
