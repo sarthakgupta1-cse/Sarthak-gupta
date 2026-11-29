@@ -23,7 +23,7 @@ MEDIUM = {
     "Company Name", "Newly Discovered Company", "Matched Existing Company", "Official Domain", "Website",
     "Industry", "Product Category", "Decision-Maker Names", "Decision-Maker Designations", "LinkedIn URLs",
     "Public Business Email", "Relevant Subreddits", "Founders", "Founder Names", "Lead Investors",
-    "Headquarters", "Contact Verification Status", "Reddit Suitability", "Opportunity Tier", "Run ID",
+    "Headquarters", "Contact Verification Status", "Top Competitors", "Reddit Suitability", "Opportunity Tier", "Run ID",
     "Email Delivery Status", "Google Sheets Update Status",
 }
 NARROW = {"Revenue Score", "Reddit Opportunity Score", "Product-Market Fit Score", "Marketing Growth Score",

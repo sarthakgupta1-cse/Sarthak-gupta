@@ -114,8 +114,22 @@ def common_fields(p: CompanyProfile, run_date: str) -> dict:
         "Sources Accessed Date": p.sources[0].accessed_at if p.sources else run_date,
         "Research Notes": "\n".join(filter(None, [ex.research_notes, *revenue_notes, *p.validation_notes[:8],
                                                   "Reddit fit assessed from public info; no Reddit listening performed."])),
+        "Top Competitors": competitors_text(p),
         "Lead Status": "New",
     }
+
+
+def competitors_text(p: CompanyProfile) -> str:
+    """Up to 5 competitor names, deduplicated, excluding the company itself."""
+    own = normalize_name(p.extraction.company_name)
+    seen, names = set(), []
+    for n in p.extraction.competitors:
+        n = " ".join(str(n).split())[:60]
+        key = normalize_name(n)
+        if n and key and key != own and key not in seen:
+            seen.add(key)
+            names.append(n)
+    return ", ".join(names[:5]) or NA
 
 
 def daily_row(p: CompanyProfile, run_date: str) -> dict:

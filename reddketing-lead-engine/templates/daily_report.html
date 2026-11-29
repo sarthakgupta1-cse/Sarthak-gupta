@@ -18,7 +18,7 @@
     {% for r in d.revenue_rows %}{% set c = r | contact_summary %}{% set subs = r | subreddits_short %}
     <tr style="border-bottom:1px solid #dddddd;{% if loop.index is even %}background:#f7f9fc;{% endif %}vertical-align:top;">
       <td><b>{{ r["Company Name"] }}</b><br><a href="{{ r['Website'] }}" style="color:#2563eb;">{{ r["Official Domain"] or r["Website"] }}</a></td>
-      <td>{{ r["Product Description"] }}</td>
+      <td>{{ r["Product Description"] }}{% if r["Top Competitors"] and r["Top Competitors"] != "Not publicly available" %}<br><span style="color:#52525b;font-size:12px;"><b>Competitors:</b> {{ r["Top Competitors"] }}</span>{% endif %}</td>
       <td>{{ r | mrr_short }}</td>
       <td>{{ r["Total Opportunity Score"] }}</td>
       <td>{% if subs %}{{ subs }}<br>{% endif %}
@@ -35,7 +35,7 @@
     {% for r in d.funded_rows %}
     <tr style="border-bottom:1px solid #dddddd;vertical-align:top;">
       <td><b>{{ r["Company Name"] }}</b><br><a href="{{ r['Website'] }}" style="color:#2563eb;">{{ r["Official Domain"] or r["Website"] }}</a></td>
-      <td>{{ r["Product Description"] }}</td>
+      <td>{{ r["Product Description"] }}{% if r["Top Competitors"] and r["Top Competitors"] != "Not publicly available" %}<br><span style="color:#52525b;font-size:12px;"><b>Competitors:</b> {{ r["Top Competitors"] }}</span>{% endif %}</td>
       <td>{{ r["Amount Raised (USD)"] | money }} {{ r["Funding Round"] }}, announced {{ r["Announcement Date"] }}</td>
     </tr>
     {% endfor %}
@@ -72,6 +72,7 @@
   </td></tr>
   <tr><td style="padding:10px 14px;font-size:13px;line-height:1.5;">
     <b>What it sells:</b> {{ r["Product Description"] }}<br>
+    <b>Top competitors:</b> {{ r["Top Competitors"] or "Not publicly available" }}<br>
     <b>Estimated monthly revenue:</b> {{ r | mrr_range }} <span style="color:#71717a;">(confidence: <b>{{ r["Revenue Confidence"] }}</b>)</span><br>
     <b>How it was estimated:</b> {{ r["Revenue Calculation"] }}<br>
     {% if r["Revenue Assumptions"] and r["Revenue Assumptions"] != "None" %}<b>Assumptions:</b> {{ r["Revenue Assumptions"] | lines | join("; ") }}<br>{% endif %}
@@ -110,6 +111,7 @@
   </td></tr>
   <tr><td style="padding:10px 14px;font-size:13px;line-height:1.5;">
     <b>Product:</b> {{ r["Product Description"] }}<br>
+    <b>Top competitors:</b> {{ r["Top Competitors"] or "Not publicly available" }}<br>
     <b>Funding:</b> {{ r["Amount Raised (USD)"] | money }} · {{ r["Funding Round"] }} · announced {{ r["Announcement Date"] }}<br>
     <b>Investors:</b> {{ r["Lead Investors"] }}<br>
     <b>Founders:</b> {{ r["Founders"] }}<br>

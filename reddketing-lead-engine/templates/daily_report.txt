@@ -5,11 +5,13 @@ NEW LEADS AT A GLANCE
 {% for r in d.revenue_rows %}{% set c = r | contact_summary %}
 {{ loop.index }}. {{ r["Company Name"] }} ({{ r["Official Domain"] or r["Website"] }}) - {{ r | mrr_short }} - score {{ r["Total Opportunity Score"] }}
    {{ r["Product Description"] }}
+   Competitors: {{ r["Top Competitors"] or "Not publicly available" }}
    {{ r | subreddits_short }}{% if c.person %} | {{ c.person }}{% endif %}{% if c.email %} | {{ c.email }}{% endif %}
 
 {% endfor %}
 {% for r in d.funded_rows %}
 Funded: {{ r["Company Name"] }} ({{ r["Official Domain"] or r["Website"] }}) - {{ r["Amount Raised (USD)"] | money }} {{ r["Funding Round"] }}, {{ r["Announcement Date"] }}
+   Competitors: {{ r["Top Competitors"] or "Not publicly available" }}
 {% endfor %}
 
 1. DAILY SUMMARY
@@ -28,6 +30,7 @@ Note: fewer than 15 new leads today (after excluding duplicates, agencies and co
 {{ loop.index }}. {{ r["Company Name"] }} — {{ r["Total Opportunity Score"] }}/100 ({{ r["Opportunity Tier"] }})
    Website: {{ r["Website"] }}
    Sells: {{ r["Product Description"] }}
+   Top competitors: {{ r["Top Competitors"] or "Not publicly available" }}
    Industry: {{ r["Industry"] }} | HQ: {{ r["Headquarters"] }}
    Est. monthly revenue: {{ r | mrr_range }} (confidence {{ r["Revenue Confidence"] }})
    Method: {{ r["Revenue Calculation"] }}

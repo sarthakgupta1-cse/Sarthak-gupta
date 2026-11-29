@@ -318,3 +318,12 @@ def test_enterprise_and_deep_tech_candidates_dropped_before_research(settings):
              for n in ("Brightloop", "Kalepa", "Hypersonica")]
     out = extract_candidates(LLM(), items, set())
     assert [c.name for c in out] == ["Brightloop"] and out[0].audience == "consumer"
+
+
+def test_top_competitors_in_sheet_and_email(settings, tmp_path):
+    svc, _, sender = build_world(settings, tmp_path, make_companies(2))
+    run_pipeline(svc, run_date=D1)
+    row = svc.sheets.read_records(schema.DAILY)[0]
+    # Deduplicated, and the company itself removed.
+    assert row["Top Competitors"] == "Habitica, Streaks, Loop Habit Tracker"
+    assert "Competitors:" in sender.sent[0]["html"] and "Loop Habit Tracker" in sender.sent[0]["text"]

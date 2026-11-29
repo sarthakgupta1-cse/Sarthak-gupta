@@ -176,6 +176,7 @@ class ResearchExtraction(BaseModel):
     hiring_evidence_source_id: Optional[str] = None
     exclusion: Exclusion
     discrepancies: list[str] = Field(default_factory=list)
+    competitors: list[str] = Field(default_factory=list)
     research_notes: str = ""
 
 
