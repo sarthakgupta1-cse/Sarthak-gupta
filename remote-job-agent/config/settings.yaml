@@ -33,7 +33,7 @@ http:
   backoff: 2.0
   user_agent: "remote-job-agent/1.0 (+personal job search; respects robots and rate limits)"
   min_interval_seconds:        # polite per-host spacing
-    himalayas.app: 3.0
+    himalayas.app: 1.0          # API key (saved as a network secret) raises the limit
     remotive.com: 2.0
     remoteok.com: 2.0
     default: 0.6
@@ -47,7 +47,7 @@ sources:
   himalayas:
     enabled: true
     country: IN               # Himalayas returns India-eligible + worldwide roles for this
-    max_pages_per_query: 3
+    max_pages_per_query: 6
     queries:
       - content writer
       - seo content writer
