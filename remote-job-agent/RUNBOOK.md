@@ -124,6 +124,10 @@ file reference (`sha256:<hex>:<absolute path>`, from `sha256sum`):
 ## 9. Email
 Send unless step 1 found today's report already sent:
 `send_message(to=[REPORT_RECIPIENT], subject=<out/subject.txt>, htmlBody=<out/report.html>, body=<out/report.txt>)`.
+If step 7 made documents, attach each job's `Customized_CV.pdf` and `Cover_Letter.pdf` from `out/docs_manifest.json`,
+renamed `<Company>_CV.pdf` / `<Company>_Cover_Letter.pdf`, as `{"content": "sha256:<hex>:<path>", "filename": …,
+"mimeType": "application/pdf"}`. Gmail takes at most 10 attachments per message, so send the rest as follow-up emails
+titled "<subject> – documents (part N)", each listing its jobs.
 Retry once if it fails. If it still fails, EMAIL_STATUS = `Failed – report saved to Drive`. Otherwise EMAIL_STATUS = `Sent`.
 
 ## 10. Record the run
