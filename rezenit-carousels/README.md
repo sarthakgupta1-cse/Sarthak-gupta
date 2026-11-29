@@ -196,6 +196,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 28-11-26 Shalini: 5 things to tell your partner when NNN ends (NNN) · 5 relationship habits (Ipsos 2025 62% of men 18–34) · 5 things to say instead of "I'm fine" · 4 signs NNN changed your phone use (NNN) · 6 harmless-looking habits that keep p*rn close (harsh)
 - 28-11-26 Tanmay: 7 things December-you will thank you for (NNN) · 5 steps to recruit an accountability ally (Barna 84%) · 6 small daily choices · 4 lies behind "I'll quit when I'm in a relationship" (harsh) · 7 moves before Monday (NNN)
 - 28-11-26 Yash: 6 things on the morning of Day 30 (NNN) · 4 facts that make it a real health issue (ICD-11) · 5 obstacles introverts face · 4 types of guys at the end of NNN (NNN, harsh) · 6 signs your evenings are built for p*rn
+- 29-11-26 Shalini: 7 honest answers to "was it worth it?" (NNN) · 4 lessons for couples (meta-analysis 138,192) · 4 steps for the partner when he slips · 4 mistakes the day after a challenge ends (NNN) · 5 things you'd never accept from a friend (harsh)
+- 29-11-26 Tanmay: 7 questions before your next goal (NNN) · 5 ways your search bar leads back (Ogas 13%) · 6 rules for gaming at night · 6 cheap date ideas for couples rebuilding · 3 things NNN can't do for you (NNN, harsh)
+- 29-11-26 Yash: keep your NNN group chat going (NNN) · 4 reasons p*rn use keeps rising (Barna 55%→61%, harsh) · 6 signs you're recovering, not just abstaining · 4 truthful replies to "how was your month?" (NNN) · 5 layers of friction
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
