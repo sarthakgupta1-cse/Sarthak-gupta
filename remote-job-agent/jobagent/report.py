@@ -44,11 +44,11 @@ def build(date_label: str, subject: str, new_q: list, new_nv: list, closed: list
     else:
         t.append("No new verified opportunities were found today.")
         if new_nv:
-            t.append("Most matching listings don't publish a fixed salary or don't say whether India is eligible. "
-                     "Under your rules they stay in Needs Verification instead of being counted as verified.")
+            t.append("The other matching listings leave India eligibility, full-time hours or experience level unclear, "
+                     "so they are in Needs Verification.")
     t.append("")
     if new_nv:
-        t.append(f"Needs Verification (salary or India eligibility unclear): {len(new_nv)} new. See the 'Needs Verification' tab.")
+        t.append(f"Needs Verification (India eligibility, hours or experience unclear): {len(new_nv)} new. See the 'Needs Verification' tab.")
         t += [f"  • {j.raw.company} — {j.raw.title} ({'; '.join(j.ev.reasons)[:90]})" for j in new_nv[:15]]
         if len(new_nv) > 15:
             t.append(f"  … and {len(new_nv) - 15} more in the sheet")
@@ -63,7 +63,7 @@ def build(date_label: str, subject: str, new_q: list, new_nv: list, closed: list
           f"  Listings discovered: {stats['listings']} | relevant to your categories: {stats['relevant']}",
           f"  Duplicates removed: {stats['duplicates']}",
           f"  Rejected: salary {stats['rej_salary']}, location {stats['rej_location']}, experience {stats['rej_experience']}, "
-          f"employment type {stats['rej_type']}",
+          f"employment type {stats['rej_type']}, Indian employer {stats.get('rej_indian_employer', 0)}",
           f"  Previously discovered vacancies now closed: {stats['closed']}",
           f"  Exchange rates: {stats['fx']}", ""]
     if sheet_url:
@@ -88,11 +88,11 @@ def build(date_label: str, subject: str, new_q: list, new_nv: list, closed: list
                 h.append("</ul>")
     else:
         h.append("<p style=\"margin:16px 0;padding:12px;background:#F6F6F6\">No new verified opportunities were found today."
-                 + (" Most matching listings don't publish a fixed salary or don't say whether India is eligible. Under your rules "
-                    "they stay in Needs Verification instead of being counted as verified." if new_nv else "") + "</p>")
+                 + (" The other matching listings leave India eligibility, full-time hours or experience level unclear, "
+                    "so they are in Needs Verification." if new_nv else "") + "</p>")
     if new_nv:
         h.append(f"<h3 style=\"margin:18px 0 6px;color:#B45F06\">Needs Verification ({len(new_nv)} new)</h3>"
-                 "<p style=\"margin:0 0 6px;color:#555\">Salary or India eligibility isn't stated. These are kept apart in the 'Needs Verification' tab.</p><ul style=\"margin:0;padding-left:20px\">")
+                 "<p style=\"margin:0 0 6px;color:#555\">India eligibility, hours or experience isn't clear. These are kept apart in the 'Needs Verification' tab.</p><ul style=\"margin:0;padding-left:20px\">")
         h += [f"<li>{e(j.raw.company)} — {e(j.raw.title)} <span style=\"color:#888\">({e('; '.join(j.ev.reasons)[:90])})</span></li>" for j in new_nv[:15]]
         if len(new_nv) > 15:
             h.append(f"<li style=\"color:#888\">… and {len(new_nv) - 15} more in the sheet</li>")

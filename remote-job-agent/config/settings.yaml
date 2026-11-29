@@ -8,8 +8,13 @@ report:
   subject_template: "Daily Remote Job Opportunities - {date}"
   date_format: "%d %B %Y"                  # 25 November 2026
 
+employers:
+  exclude_indian: true        # only companies based outside India (they must still hire remotely from India)
+
 salary:
   # Fixed base pay must clear these on its own. Commission/bonus/equity never count.
+  # An unpublished salary is NOT a reason to hold a job back: it goes to All Jobs marked "Not disclosed".
+  allow_undisclosed: true
   min_monthly_inr: 50000                   # India-based / INR-paid roles
   min_monthly_usd: 500                     # everything else (USD equivalent)
   priority_band_usd: [500, 1000]           # highlighted green in the sheet

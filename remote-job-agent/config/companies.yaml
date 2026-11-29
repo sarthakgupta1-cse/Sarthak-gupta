@@ -21,7 +21,6 @@ greenhouse:   # boards-api.greenhouse.io/v1/boards/<slug>/jobs
   - {slug: figma, industry: SaaS}
   - {slug: gitlab, industry: SaaS}
   - {slug: grafanalabs, name: Grafana Labs, industry: SaaS}
-  - {slug: groww, industry: Fintech (India)}
   - {slug: gusto, industry: SaaS}
   - {slug: hackerrank, industry: EdTech}
   - {slug: mongodb, industry: SaaS}
@@ -44,7 +43,6 @@ lever:        # api.lever.co/v0/postings/<slug>?mode=json
   - {slug: matchgroup, name: Match Group, industry: Consumer internet}
   - {slug: outreach, industry: SaaS}
   - {slug: spotify, industry: Media/Publishing}
-  - {slug: zeta, industry: Fintech (India)}
 
 ashby:        # api.ashbyhq.com/posting-api/job-board/<slug>?includeCompensation=true
   - {slug: airbyte, industry: SaaS}

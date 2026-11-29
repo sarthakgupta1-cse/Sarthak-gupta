@@ -197,3 +197,28 @@ def check_experience(job: RawJob, cfg: dict) -> tuple[str, str, str]:
     if MANAGER_TITLE.search(title):
         return UNCLEAR, "Not stated (manager/strategist title)", "manager-level title with no experience stated"
     return OK, "Not stated (no senior requirement found)", ""
+
+
+# --------------------------------------------------------------------------- employer origin
+
+_INDIAN_ENTITY = re.compile(r"\b(?:pvt\.?\s*ltd|private\s+limited|\(opc\)|llp)\b", re.I)
+_INDIA_HQ = re.compile(
+    r"(?:headquartered|headquarters|hq|based|located|offices?)\s*(?:is|are)?\s*(?:in|:)\s*(?:new\s+)?"
+    r"(?:delhi|bengaluru|bangalore|mumbai|gurgaon|gurugram|noida|hyderabad|pune|chennai|kolkata|ahmedabad|"
+    r"jaipur|kochi|indore|chandigarh|india)\b", re.I)
+_INDIA_PHRASES = re.compile(r"\bindian (?:startup|company|brand|agency|d2c)|\bone of india'?s\b|\bmade in india\b", re.I)
+
+
+def is_indian_employer(job: RawJob) -> str:
+    """Return the evidence if the employer itself is Indian ('' if not, or unknown)."""
+    if (job.salary_currency or "").upper() == "INR":
+        return "pays in INR"
+    if _INDIAN_ENTITY.search(job.company or ""):
+        return "Indian company name (Pvt Ltd / LLP)"
+    head = (job.description or "")[:1500]
+    m = _INDIA_HQ.search(head) or _INDIA_PHRASES.search(head)
+    if m:
+        return f"posting says “{m.group(0).strip()}”"
+    if re.search(r"₹|\binr\b|\blpa\b|lakhs?", f"{job.salary_text} {head}", re.I):
+        return "salary quoted in INR"
+    return ""

@@ -22,7 +22,7 @@ from .classify import category_for, is_excluded_title
 from .config import ROOT, load_companies, load_settings
 from .db import Store
 from .dedup import DedupIndex, IndexEntry, keys_for, scope_of, source_rank
-from .filters import OK, REJECT, UNCLEAR, check_employment, check_experience, check_location
+from .filters import OK, REJECT, UNCLEAR, check_employment, check_experience, check_location, is_indian_employer
 from .http import Http
 from .models import NEEDS_VERIFICATION, QUALIFIED, REJECTED, Evaluation, Job, RawJob
 from .report import build as build_report
@@ -53,6 +53,12 @@ def evaluate(raw: RawJob, settings: dict, fx: FX) -> Evaluation:
 
     verdicts: list[tuple[str, str, str]] = []           # (verdict, bucket, reason)
 
+    if settings.get("employers", {}).get("exclude_indian"):
+        why = is_indian_employer(raw)
+        if why:
+            ev.decision, ev.reject_bucket, ev.reasons = REJECTED, "indian_employer", [f"Indian employer ({why})"]
+            return ev
+
     v, label, reason = check_employment(raw)
     ev.employment_type = label
     verdicts.append((v, "type", reason))
@@ -68,7 +74,13 @@ def evaluate(raw: RawJob, settings: dict, fx: FX) -> Evaluation:
     ev.monthly_usd, ev.monthly_inr = sal["monthly_usd"], sal["monthly_inr"]
     ev.fixed_salary_verified, ev.commission = sal["verified"], sal["commission"]
     ev.notes += [n for n in sal["notes"] if n]
-    verdicts.append((sal["verdict"], "salary", sal["reason"]))
+    sv = sal["verdict"]
+    if sv == UNCLEAR and settings["salary"].get("allow_undisclosed") and "OTE" not in sal["verified"]:
+        sv = OK                                        # unpublished pay is not a reason to hold a job back
+        if not ev.original_salary:
+            ev.original_salary = "Not disclosed"
+        ev.notes.append(f"salary: {sal['reason']}")
+    verdicts.append((sv, "salary", sal["reason"]))
 
     rejects = [(b, r) for v, b, r in verdicts if v == REJECT]
     unclear = [r for v, b, r in verdicts if v == UNCLEAR and r]
@@ -191,7 +203,7 @@ def discover(index_file=None, all_ids_file=None, nv_ids_file=None, settings_path
         if job.ev.decision == REJECTED:
             counts["rej_" + (job.ev.reject_bucket or "type")] = counts.get("rej_" + (job.ev.reject_bucket or "type"), 0) + 1
             hit = idx.match(job.job_id, job.title_key, job.url_key.split(","), job.scope)  # type: ignore[attr-defined]
-            if hit and idx.by_id[hit].tab in ("N", "NR") and idx.by_id[hit].status.startswith("Open"):
+            if hit and idx.by_id[hit].tab in ("A", "N", "NR") and idx.by_id[hit].status.startswith("Open"):
                 requalified[hit] = "; ".join(job.ev.reasons)[:100]     # an earlier lead now fails a rule
             continue
         hit = idx.match(job.job_id, job.title_key, job.url_key.split(","), job.scope)  # type: ignore[attr-defined]
@@ -400,6 +412,7 @@ def plan(settings_path=None, sheet_url: str = "") -> dict:
         "rej_salary": c.get("rej_salary", 0), "rej_location": c.get("rej_location", 0),
         "rej_experience": c.get("rej_experience", 0), "rej_type": c.get("rej_type", 0),
         "rej_relevance": c.get("rej_relevance", 0), "rej_closed": c.get("rej_closed", 0),
+        "rej_indian_employer": c.get("rej_indian_employer", 0),
         "new_qualified": len(new_q), "new_nv": len(new_nv), "promoted": len(promoted),
         "closed": len(closed_labels),
         "high_paying": sum(1 for j in new_q + promoted if (j.ev.monthly_usd or 0) > settings["salary"]["high_pay_usd"]),
