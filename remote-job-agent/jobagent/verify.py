@@ -80,7 +80,7 @@ def company_site_from(url: str) -> str:
     if not host or AGGREGATORS.search(host) or re.search(
             r"greenhouse|lever\.co|ashbyhq|workable|bamboohr|recruitee|smartrecruiters|breezy|jobvite|teamtailor|"
             r"personio|workday|icims|rippling|pinpoint|dover|wellfound|keka|zoho|freshteam|linkedin|indeed|join\.com|"
-            r"recruitcrm|jobs\.gusto|breezy|homerun|manatal|zohorecruit", host):
+            r"recruitcrm|jobs\.gusto|breezy|homerun|manatal|zohorecruit|talentpipe|jobscore|applytojob|hirehive|workable", host):
         return ""
     stripped = re.sub(r"^(careers|jobs|apply|work|join)\.", "", host)
     host = stripped if "." in stripped else host      # never turn "join.com" into "com"

@@ -3,7 +3,8 @@ from jobagent.filters import OK, REJECT, UNCLEAR, check_employment, check_experi
 from jobagent.models import RawJob
 from jobagent.classify import category_for, title_is_relevant
 
-EXP = load_settings()["experience"]
+EXP = {"max_years_any": 1, "max_years_if_fresher_ok": 2}   # logic tests use the original strict rule
+LIVE = load_settings()["experience"]
 
 
 def job(**kw):
@@ -98,3 +99,24 @@ def test_optional_and_salary_band_years_ignored():
     assert check_experience(job(description=d), EXP)[0] == OK
     d2 = "1 year of experience required. Salary: Entry Level (1-3 years of experience) up to INR 40,000; Intermediate Level (3-5 years of experience)"
     assert check_experience(job(description=d2), EXP)[0] == OK
+
+
+def test_live_rule_accepts_up_to_three_years():
+    assert check_experience(job(description="3+ years of experience in content marketing"), LIVE)[0] == OK
+    assert check_experience(job(description="4+ years of experience in content marketing"), LIVE)[0] == REJECT
+    assert check_experience(job(title="Senior Content Writer"), LIVE)[0] == REJECT
+
+
+def test_more_restriction_phrasings():
+    assert check_location(job(location_text="Anywhere in the World",
+                              description="Headquarters: San Francisco, CA, or Remote within Canada or United States"))[0] == REJECT
+    assert check_location(job(location_text="Anywhere in the World",
+                              description="This role will be fully remote and based in the United States."))[0] == REJECT
+
+
+def test_region_in_title():
+    assert check_location(job(title="Growth Manager (Taiwan)", location_text="Worldwide"))[0] == REJECT
+    assert check_location(job(title="Affiliate Manager, Southeast Asia", location_text="Worldwide"))[0] == REJECT
+    assert check_location(job(title="Content Writer (India)", locations=["India"], remote=True))[0] == OK
+    assert check_location(job(title="Content Writer (Remote)", location_text="Worldwide"))[0] == OK
+    assert not title_is_relevant("Marketing Designer")

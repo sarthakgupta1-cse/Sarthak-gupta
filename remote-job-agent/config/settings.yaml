@@ -24,8 +24,8 @@ salary:
   fx_url: "https://open.er-api.com/v6/latest/USD"
 
 experience:
-  max_years_any: 1            # 0–1 years always OK
-  max_years_if_fresher_ok: 2  # 1–2 years only when the posting welcomes freshers/juniors
+  max_years_any: 3            # up to 3 years is OK (Shalini has ~2 years and a portfolio to show)
+  max_years_if_fresher_ok: 3
 
 http:
   timeout: 25

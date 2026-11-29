@@ -40,6 +40,7 @@ Save each result as JSON. If the app saved a large result to a file, use that pa
 - `get_values` `'All Jobs'!A2:A` → `out/all_ids.json`
 - `get_values` `'Needs Verification'!A2:A` → `out/nv_ids.json`
 - `get_values` `'Applications Tracker'!A2:A` → `out/tracker_ids.json`
+- `get_values` `'All Jobs'!Z2:Z` → `out/cv_status.json` (which jobs already have a CV)
 
 If any read fails, retry once. If it still fails, set SHEETS_STATUS to `Failed – could not read history` and skip steps 6–7, but still run discovery, back up the results to Drive and send the email.
 
@@ -99,11 +100,18 @@ Retry a failed call once. If it fails again, stop syncing, set SHEETS_STATUS = `
 `out/sync.xlsx` (step 8), and carry on. Nothing is lost: tomorrow's run reads the sheet, and anything that didn't get in is discovered again.
 If everything succeeds, SHEETS_STATUS = `Done`.
 
-## 7. Application documents
-If `profile.yaml` exists in `PROFILE_FOLDER_ID`, download it to `profile/profile.yaml` and run `python -m jobagent docs`.
-Upload each generated folder's files to `APPS_FOLDER_ID/<Company>/<Job_Title>/`.
-Then set `CV Prepared` and `Cover Letter Prepared` to `Yes – <date>` on those rows, using the Job ID to find the row.
-If there is no profile yet, skip this step. The sheet already says "No – awaiting updated resume".
+## 7. Application documents (Shalini's CV + cover letter)
+1. Find `profile.yaml` in `PROFILE_FOLDER_ID` (Drive search `title = 'profile.yaml'`), read it with `read_file_content`,
+   and save it as `profile/profile.yaml` exactly as read. Every fact in her CVs comes from this file. Never add to it.
+2. `python -m jobagent docs` → makes Customized_CV.docx/.pdf, Cover_Letter.docx/.pdf and Job_Description.txt for up
+   to 8 verified jobs that don't have documents yet, highest pay first, and writes `out/docs_manifest.json`.
+3. Read each cover letter. If one reads awkwardly or makes a claim the profile doesn't support, fix it in the .docx
+   with python-docx and regenerate its PDF. Keep every fact to `profile.yaml`.
+4. For each manifest entry: Drive `create_file` a folder named `folder` inside `APPS_FOLDER_ID`, then upload each file
+   into it with `base64Content: "sha256:<sha256>:<path>"`, `contentMimeType: <mime>` and `disableConversionToGoogleType: true`.
+5. `python -m jobagent docs-requests` → apply the printed list with one `update_spreadsheet(SHEET_ID, requests)` call.
+   It sets CV Prepared / Cover Letter Prepared to "Yes – <date> (Drive: …)" and fills the tracker's CV/Cover Letter Version.
+If uploading fails, skip step 5 for that job. The job is picked up again tomorrow, because its row still says "No".
 
 ## 8. Back up to Drive (no data loss)
 Upload to `BACKUP_FOLDER_ID` with `create_file`, `disableConversionToGoogleType: true`, and `base64Content` set to a

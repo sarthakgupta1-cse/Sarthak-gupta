@@ -46,22 +46,31 @@ def tailor(profile: dict, job: dict) -> dict:
         exp.append({**role, "bullets": [b["text"] for b in bullets]})
     projects = sorted(profile.get("projects", []), key=lambda p: -_score(p.get("description", ""), p.get("tags", []), kws))
     matched = [s for s in skills if s.lower() in kws or any(s.lower() in k for k in kws)]
-    return {"summary": summary, "skills": skills, "experience": exp, "projects": projects[:3], "matched": matched}
+    # the most job-relevant lines across all roles, for the cover letter (stable order on ties)
+    flat = [(b["text"], _score(b["text"], b.get("tags", []), kws), i)
+            for i, b in enumerate(x for role in profile.get("experience", []) for x in role.get("bullets", []))]
+    best = [t for t, sc, i in sorted(flat, key=lambda x: (-x[1], x[2]))]
+    return {"summary": summary, "skills": skills[:12], "experience": exp, "projects": projects[:3],
+            "matched": matched, "best_bullets": best}
 
 
 def cover_letter_text(profile: dict, job: dict, t: dict, custom: str | None = None) -> str:
+    """Short, specific letter built only from profile facts plus the job's own wording."""
     if custom:
         return custom
-    raw = job["raw"]
-    top = [b for r in t["experience"] for b in r["bullets"][:1]][:2]
-    matched = ", ".join(t["matched"][:4]) or ", ".join(t["skills"][:3])
-    recent = t["experience"][0] if t["experience"] else None
-    p1 = (f"I'm applying for the {raw['title']} role at {raw['company']}. ")
-    p1 += (f"I work as {recent['title']} at {recent['company']}, and the role asks for {matched}, which is the work I do day to day."
-           if recent else f"The role asks for {matched}, which matches the work I've been doing.")
-    p2 = ("A few things from my work that relate to this role:\n" + "\n".join(f"• {b}" for b in top)) if top else ""
-    p3 = (f"I'd welcome the chance to talk about how I could contribute to {raw['company']}'s marketing. "
-          "I'm based in India and available to work remotely full-time.")
+    raw, cat = job["raw"], job["ev"]["category"]
+    cl = profile.get("cover_letter") or {}
+    intro = ((cl.get("by_category") or {}).get(cat) or cl.get("intro") or profile.get("summary", "")).strip()
+    matched = t["matched"][:3]
+    top = t.get("best_bullets", [])[:2] or [b for r in t["experience"] for b in r["bullets"][:1]][:2]
+    p1 = f"I'm applying for the {raw['title']} role at {raw['company']}. {intro}"
+    p2 = ""
+    if matched:
+        p2 = (f"Your posting asks for {', '.join(matched[:-1]) + ' and ' + matched[-1] if len(matched) > 1 else matched[0]}"
+              ". Some of my recent work that fits:\n" + "\n".join(f"• {b}" for b in top))
+    elif top:
+        p2 = "A few things from my recent work that relate to this role:\n" + "\n".join(f"• {b}" for b in top)
+    p3 = (cl.get("closing") or "I'd be glad to talk about how I could help your team.").strip()
     return "\n\n".join(x for x in ["Dear Hiring Team,", p1, p2, p3, f"Kind regards,\n{profile['name']}"] if x)
 
 
@@ -158,13 +167,74 @@ def generate_one(profile: dict, job: dict, base: Path, custom_letter: str | None
     return d
 
 
-def generate_all(limit: int = 0, profile_path: Path = PROFILE, state_path: Path | None = None) -> dict:
+def _sha(path: Path) -> str:
+    import hashlib
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+_MIME = {".pdf": "application/pdf", ".txt": "text/plain",
+         ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"}
+
+
+def generate_all(limit: int = 8, profile_path: Path = PROFILE, state_path: Path | None = None,
+                 cv_status_path: Path | None = None) -> dict:
+    """Documents for verified jobs that don't have them yet (new, promoted, or already in All Jobs).
+
+    Highest-paying first, capped per day so the run stays quick; the rest follow on later days.
+    Writes out/docs_manifest.json for the Drive upload and the sheet update.
+    """
     if not profile_path.exists():
         return {"status": "skipped", "reason": "profile/profile.yaml not found: waiting for the updated resume"}
     profile = yaml.safe_load(profile_path.read_text(encoding="utf-8"))
     state = json.loads((state_path or OUT / "state.json").read_text(encoding="utf-8"))
-    jobs = [j for j in state["new_jobs"] + state.get("promoted", []) if j["ev"]["decision"] == "qualified"]
+    done: set[str] = set()
+    cv_path = cv_status_path or OUT / "cv_status.json"
+    if cv_path.exists():   # 'All Jobs'!Z2:Z aligned with all_ids: rows already marked "Yes"
+        d = json.loads(cv_path.read_text(encoding="utf-8") or "[]")
+        vals = d.get("values", []) if isinstance(d, dict) else d
+        ids = state["history"]["all_ids"]
+        done = {ids[i] for i, r in enumerate(vals) if i < len(ids) and r and str(r[0]).startswith("Yes")}
+    pool = state["new_jobs"] + state.get("promoted", []) + state.get("existing_all", [])
+    seen, jobs = set(), []
+    for j in pool:
+        if j["ev"]["decision"] == "qualified" and j["job_id"] not in done and j["job_id"] not in seen:
+            seen.add(j["job_id"])
+            jobs.append(j)
+    jobs.sort(key=lambda j: -(j["ev"].get("monthly_usd") or 0))
+    pending = len(jobs) - min(len(jobs), limit) if limit else 0
     if limit:
         jobs = jobs[:limit]
-    made = [str(generate_one(profile, j, OUT / "Job_Applications").relative_to(OUT)) for j in jobs]
-    return {"status": "ok", "generated": len(made), "folders": made, "job_ids": [j["job_id"] for j in jobs]}
+    manifest = []
+    for j in jobs:
+        d = generate_one(profile, j, OUT / "Job_Applications")
+        folder = f"{j['raw']['company']} – {j['raw']['title']}"[:120]
+        files = [{"name": f.name, "path": str(f.resolve()), "sha256": _sha(f), "mime": _MIME[f.suffix]}
+                 for f in sorted(d.iterdir()) if f.suffix in _MIME]
+        manifest.append({"job_id": j["job_id"], "folder": folder, "files": files})
+    (OUT / "docs_manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False), encoding="utf-8")
+    return {"status": "ok", "generated": len(manifest), "still_pending": pending,
+            "jobs": [m["folder"] for m in manifest]}
+
+
+def sheet_requests(run_date: str) -> list[dict]:
+    """updateCells requests marking CV / cover letter as prepared, located by Job ID."""
+    from .. import sheets as S
+    manifest = json.loads((OUT / "docs_manifest.json").read_text(encoding="utf-8"))
+    rows = json.loads((OUT / "row_ids_after.json").read_text(encoding="utf-8"))
+    reqs = []
+    cv_col = S.JOB_COLUMNS.index("CV Prepared")
+    trk_cv = S.TRACKER_COLUMNS.index("CV Version")
+    for m in manifest:
+        jid, val = m["job_id"], f"Yes – {run_date} (Drive: Job_Applications/{m['folder']})"
+        if jid in rows[S.ALL_JOBS]:
+            r = rows[S.ALL_JOBS].index(jid) + 1
+            reqs.append({"updateCells": {"start": {"sheetId": S.SHEET_IDS[S.ALL_JOBS], "rowIndex": r, "columnIndex": cv_col},
+                                         "rows": [{"values": [{"userEnteredValue": {"stringValue": val}}] * 2}],
+                                         "fields": "userEnteredValue"}})
+        if jid in rows[S.TRACKER]:
+            r = rows[S.TRACKER].index(jid) + 1
+            reqs.append({"updateCells": {"start": {"sheetId": S.SHEET_IDS[S.TRACKER], "rowIndex": r, "columnIndex": trk_cv},
+                                         "rows": [{"values": [{"userEnteredValue": {"stringValue": f"Customized_CV {run_date}"}},
+                                                              {"userEnteredValue": {"stringValue": f"Cover_Letter {run_date}"}}]}],
+                                         "fields": "userEnteredValue"}})
+    return reqs

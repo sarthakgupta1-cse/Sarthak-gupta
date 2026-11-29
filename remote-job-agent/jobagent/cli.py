@@ -64,7 +64,8 @@ def main(argv=None) -> int:
     p = sub.add_parser("bulk-requests", help="batch requests that paste the uploaded temp tabs into place")
     p.add_argument("temp_ids", help='JSON map of copied temp tab sheetIds, e.g. {"NV": 123, "IDX": 456}')
     p = sub.add_parser("docs")
-    p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--limit", type=int, default=8, help="max jobs per run (highest pay first); 0 = all")
+    p = sub.add_parser("docs-requests", help="sheet updates marking CV/cover letter prepared (after the Drive upload)")
 
     a = ap.parse_args(argv)
     _logging(a.verbose)
@@ -118,6 +119,11 @@ def main(argv=None) -> int:
     elif a.cmd == "docs":
         from .applications.generate import generate_all
         print(json.dumps(generate_all(limit=a.limit), indent=1, ensure_ascii=False))
+    elif a.cmd == "docs-requests":
+        from datetime import datetime as _dt
+        from zoneinfo import ZoneInfo
+        from .applications.generate import sheet_requests
+        print(json.dumps(sheet_requests(_dt.now(ZoneInfo("Asia/Kolkata")).date().isoformat()), ensure_ascii=False))
     return 0
 
 

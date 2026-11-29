@@ -35,8 +35,9 @@ _RESTRICTION_PATTERNS = [
     re.compile(r"\b(?:us|u\.s\.|usa|uk|canada|eu|europe|latam|emea|north america|americas)[- ](?:only|based only)\b", re.I),
     re.compile(r"\b(?:legally\s+)?(?:authori[sz]ed|eligible|permitted)\s+to\s+work\s+in\s+"
                r"(?:the\s+)?(?:us|u\.s\.?|usa|united states|uk|united kingdom|canada|eu|europe|australia)\b", re.I),
-    re.compile(r"\bremote\s*(?:[-–(,:/]|\bin\b)\s*(?:us|u\.s\.?|usa|united states|uk|canada|europe|eu|latam|emea|"
+    re.compile(r"\bremote\s*(?:[-–(,:/]|\bin\b|\bwithin\b|\bonly in\b|\bacross\b)\s*(?:the\s+)?(?:us|u\.s\.?|usa|united states|uk|canada|europe|eu|latam|emea|"
                r"americas|north america|australia|germany|spain|brazil|mexico)\b", re.I),
+    re.compile(r"\b(?:role|position|job|you|candidates?|hires?)\b[^.]{0,40}?\bbased in\s+" + _NON_INDIA_REGION + r"\b", re.I),
     re.compile(r"\bresidents?\s+of\s+(?:the\s+)?(?:us|u\.s\.?|usa|united states|uk|canada|eu|europe)\s+only\b", re.I),
 ]
 _ONSITE = re.compile(r"\bhybrid\b|\bon[- ]?site\b|\bin[- ]office\b|\bin-person\b|relocat(?:e|ion) (?:to|required)", re.I)
@@ -51,8 +52,29 @@ def _restriction(text: str) -> str:
     return ""
 
 
+_TITLE_REGION = re.compile(
+    r"\b(?:us|usa|u\.s\.|uk|united states|united kingdom|canada|emea|latam|apac only|europe|eu|dach|nordics|"
+    r"germany|france|spain|italy|poland|netherlands|benelux|brazil|mexico|argentina|australia|anz|new zealand|"
+    r"japan|korea|taiwan|china|hong kong|singapore|vietnam|indonesia|thailand|malaysia|philippines|"
+    r"southeast asia|south east asia|sea|northeast asia|middle east|mena|gcc|uae|dubai|saudi|ksa|turkey|"
+    r"africa|nigeria|kenya|israel|gsa|americas|north america|nyc|new york|san francisco|london|berlin|paris)\b", re.I)
+
+
+def title_region(title: str) -> str:
+    """A country/region named in the job title (in brackets or after a dash/comma) means a local role."""
+    m = re.search(r"[(\[]([^)\]]{2,40})[)\]]|[-–—|,]\s*([^-–—|,]{2,40})$", title or "")
+    for part in filter(None, (m.groups() if m else ())):
+        hit = _TITLE_REGION.search(part)
+        if hit and not _INDIA.search(part):
+            return hit.group(0)
+    return ""
+
+
 def check_location(job: RawJob) -> tuple[str, str, str, str]:
     """Return (verdict, remote_label, india_label, reason)."""
+    region = title_region(job.title)
+    if region:
+        return REJECT, f"Local role ({region})", "No", f"title names a region outside India: {region}"
     locs = [l for l in job.locations if l and l.strip()]
     loc_blob = " | ".join(locs + [job.location_text])
     head = f"{job.title} | {loc_blob}"

@@ -197,7 +197,7 @@ def discover(index_file=None, all_ids_file=None, nv_ids_file=None, settings_path
         best.append(top)
 
     # ---- compare with history
-    new_jobs, seen_existing, promoted, existing_nv = [], {}, [], []
+    new_jobs, seen_existing, promoted, existing_nv, existing_all = [], {}, [], [], []
     requalified: dict[str, str] = {}
     for job in best:
         if job.ev.decision == REJECTED:
@@ -217,6 +217,9 @@ def discover(index_file=None, all_ids_file=None, nv_ids_file=None, settings_path
             elif entry and entry.tab in ("N", "NR"):
                 job.job_id = hit
                 existing_nv.append(job)          # reviewable: `override <id> qualified` can promote it
+            elif entry and entry.tab == "A" and job.ev.decision == QUALIFIED:
+                job.job_id = hit
+                existing_all.append(job)         # still listed today: eligible for CV/cover letter if not done yet
             continue
         new_jobs.append(job)
 
@@ -280,6 +283,7 @@ def discover(index_file=None, all_ids_file=None, nv_ids_file=None, settings_path
         "new_jobs": [j.to_dict() | {"title_key": j.title_key, "scope": j.scope} for j in new_jobs],  # type: ignore[attr-defined]
         "promoted": [j.to_dict() | {"title_key": j.title_key, "scope": j.scope} for j in promoted],  # type: ignore[attr-defined]
         "existing_nv": [j.to_dict() | {"title_key": j.title_key, "scope": j.scope} for j in existing_nv],  # type: ignore[attr-defined]
+        "existing_all": [j.to_dict() | {"title_key": j.title_key, "scope": j.scope} for j in existing_all],  # type: ignore[attr-defined]
         "status_changes": status_changes,
         "history": {"all_ids": all_ids, "nv_ids": nv_ids, "index_rows": index_rows,
                     "tracker_ids": [str((r or [""])[0]) for r in _values(tracker_ids_file)],
@@ -399,6 +403,10 @@ def plan(settings_path=None, sheet_url: str = "") -> dict:
     existing = {S.ALL_JOBS: len(hist["all_ids"]), S.NEEDS: len(hist["nv_ids"]),
                 S.TRACKER: len(hist.get("tracker_ids", [])), S.INDEX: len(hist["index_rows"])}
     manifest = S.write_bulk_xlsx(OUT / "sync.xlsx", new_rows, existing)
+    # row order after today's appends, so later steps (documents) can find rows by Job ID
+    (OUT / "row_ids_after.json").write_text(json.dumps({
+        S.ALL_JOBS: hist["all_ids"] + [r[0] for r in new_rows[S.ALL_JOBS]],
+        S.TRACKER: hist.get("tracker_ids", []) + [r[0] for r in new_rows[S.TRACKER]]}), encoding="utf-8")
     (OUT / "bulk.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
 
     # 4. stats + report
