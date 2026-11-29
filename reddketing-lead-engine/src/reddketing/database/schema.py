@@ -24,6 +24,7 @@ COLUMNS: dict[str, list[str]] = {
         "Total Funding", "Latest Funding Round", "Latest Funding Date", *CONTACT_COLS,
         "Reddit Suitability", "Relevant Subreddits", "Relevant Audience", "Reddketing Opportunity Explanation",
         *SCORE_COLS, "Primary Sources", "Sources Accessed Date", "Research Notes", "Lead Status",
+        "Top Competitors",
     ],
     MASTER: [
         "Company Key", "Company Name", "Normalized Company Name", "Core Name", "Official Domain", "All Domains",
@@ -41,6 +42,7 @@ COLUMNS: dict[str, list[str]] = {
         "Reddit Marketing Opportunity", "Relevant Subreddits", "Decision-Maker Names",
         "Decision-Maker Designations", "LinkedIn URLs", "Public Business Email", "Contact Verification Status",
         *SCORE_COLS, "Sources", "Sources Accessed Date", "Research Notes", "Lead Status",
+        "Top Competitors",
     ],
     REJECTED: [
         "Record ID", "Company Name", "Website", "Official Domain", "Rejection Date", "Reason for Rejection",

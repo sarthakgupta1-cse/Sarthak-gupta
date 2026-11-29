@@ -67,6 +67,8 @@ Guidance:
   Supabase, Hostinger, Notion, Canva), a public company, valued at $1B or more, or likely to have
   100,000+ users or $5M+ monthly revenue. Reddketing targets small and mid-sized companies.
 - discrepancies: list conflicting numbers between sources instead of picking the attractive one.
+- competitors: the names of the company's 5 biggest direct competitors (products a buyer would
+  compare it with). Names only. Your general knowledge may be used here; do not list the company itself.
 Return JSON only, matching the schema."""
 
 

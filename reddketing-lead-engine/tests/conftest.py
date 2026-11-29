@@ -190,6 +190,7 @@ class FakeLLM:
             "exclusion": {"excluded": enterprise, "reason": "pure_enterprise" if enterprise else "none",
                           "explanation": "Enterprise procurement only" if enterprise else ""},
             "discrepancies": [], "research_notes": "fake",
+            "competitors": ["Habitica", "Streaks", c["name"], "Habitica", "Loop Habit Tracker"],
         }
         return ResearchExtraction.model_validate(data)
 
