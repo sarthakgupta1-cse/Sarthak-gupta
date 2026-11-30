@@ -1,0 +1,37 @@
+# Creator identities. Visual systems live in design/<creator>.json (permanent).
+creators:
+  tanmay:
+    display_name: Tanmay
+    design_file: design/tanmay.json
+    voice: >
+      The blunt older brother. Short, punchy sentences. Calls out excuses and
+      self-deception directly, but aims the heat at the habit and the excuse —
+      never at the person's worth. Dry, dark humour is welcome. Ends with
+      something to do tonight.
+    audience_angle: Men in their late teens to 30s who are tired of the loop and of empty motivation.
+    # Relative preference for design styles (all styles stay possible).
+    style_weights: {cinematic: 3, minimal: 3, meme: 2.5, experimental: 1.5, comic: 1, editorial: 1, science: 1}
+    category_bias: [contrarian, harsh-truth, memes, mistakes, challenges, shocking-but-true]
+
+  yash:
+    display_name: Yash
+    design_file: design/yash.json
+    voice: >
+      The curious analyst. Explains the mechanism behind behaviour with clear
+      analogies, frameworks and small experiments. Calm and precise; separates
+      what research shows from what is still a hypothesis. Nerdy humour.
+    audience_angle: Self-improvement and productivity people who like to understand how things work.
+    style_weights: {science: 3, editorial: 2.5, minimal: 2, experimental: 1.5, comic: 1.5, meme: 1.5, cinematic: 1}
+    category_bias: [science, frameworks, analogies, myth-vs-reality, unexpected-facts, experiments]
+
+  shalini:
+    display_name: Shalini
+    design_file: design/shalini.json
+    voice: >
+      Warm, emotionally intelligent, steady. Talks about shame, loneliness,
+      relationships, partners and self-compassion without being soft on
+      avoidance. Uses gentle short scenarios and reflection prompts. Never
+      preachy; never shaming.
+    audience_angle: People who feel isolated or ashamed, partners of people who struggle, and anyone rebuilding trust.
+    style_weights: {editorial: 3, comic: 2.5, experimental: 2, minimal: 2, cinematic: 1, meme: 1, science: 1}
+    category_bias: [emotional-storytelling, relationships, reflection-prompts, self-compassion, fictional-scenarios, relatable]

@@ -1,0 +1,158 @@
+# Emergency reserve carousels — used ONLY when the LLM is unavailable after all retries.
+# Same schema as the writer's output; they pass the same quality gates. Each is used at
+# most once per 60 days (tracked in content memory). Add more over time.
+carousels:
+  - key: R01
+    category: myth-vs-reality
+    topic: The 21-day habit myth and what the research actually found
+    concept: Debunks the 21-day rule with Lally's data so slow progress stops feeling like failure.
+    metaphor: a path through grass that gets clearer with every walk
+    visual_concept: a big 66 with a range bar from 18 to 254
+    feature: combined_streak
+    secondary_cta: "Save this for the day you think you're 'behind'."
+    slides:
+      - {headline: "Day 21 and it still feels hard? [[Nothing is wrong with you.]]", body: "The '21 days to a new habit' rule was never a research finding.", visual: {type: icon, name: clock}, citations: [E05]}
+      - {kicker: "What researchers measured", headline: "A new daily habit took a median of [[66 days]] to feel automatic.", body: "And the range ran from 18 to 254 days.", visual: {type: big_number, value: "66", label: "median days to automaticity (96 people)"}, citations: [E05]}
+      - {headline: "Missing one day [[didn't reset]] the process.", body: "In the same study, a single missed day did not meaningfully derail habit formation. One slip is not a reset button.", visual: {type: none}, citations: [E05]}
+      - {headline: "So stop grading yourself on the [[wrong clock]].", bullets: ["Count repetitions, not perfect days", "Expect it to feel effortful for weeks", "Treat a slip as data, then repeat the plan"], visual: {type: checklist}, citations: []}
+    final: {headline: "Build it with someone in your corner.", subline: "Share a combined streak with a matched accountability partner."}
+    caption: "The 21-day rule isn't science. In one study it took a median of 66 days for a new habit to feel automatic — and one missed day didn't derail it. Save this for the day you feel behind. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#habits", "#recovery", "#selfimprovement", "#nofap", "#rezenit"]
+
+  - key: R02
+    category: frameworks
+    topic: Urge surfing in four steps for the next late-night craving
+    concept: Turns the urge-surfing study into a 4-step practice with a wave diagram.
+    metaphor: an urge as a wave you can ride instead of fight
+    visual_concept: a wave rising, cresting and falling
+    feature: panic_button
+    secondary_cta: "Save this for the next time the wave hits."
+    slides:
+      - {headline: "You don't have to [[win against the urge]]. You just have to outlast it.", visual: {type: wave, start: "notice", peak: "it peaks", end: "it passes"}, citations: []}
+      - {kicker: "Why this works", headline: "In one study, people taught to [[notice urges]] acted on them less.", body: "Smokers who learned 'urge surfing' smoked fewer cigarettes over 7 days — even though the urges weren't weaker.", visual: {type: none}, citations: [E08]}
+      - {headline: "Step 1–2: [[Name it.]] Then find it in your body.", bullets: ["Say it: 'This is an urge, not an order.'", "Where is it? Chest, stomach, hands?", "Rate it from 1 to 10"], visual: {type: checklist}, citations: []}
+      - {headline: "Step 3–4: [[Breathe]] and watch it change.", bullets: ["Slow breaths while you watch the number", "Change rooms if you're in bed", "Re-rate it every few minutes"], visual: {type: checklist}, citations: [P02]}
+      - {headline: "Every urge you surf is [[proof]] the next one is survivable.", visual: {type: quote, text: "Urges are loud. They are not in charge."}, citations: []}
+    final: {headline: "For the moment it hits:", subline: "A panic button with tools to help you ride the urge out."}
+    caption: "You don't have to win against an urge — just outlast it. Urge surfing in 4 steps. Save this for the next time the wave hits. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#urgesurfing", "#mindfulness", "#recovery", "#nofap", "#rezenit"]
+
+  - key: R03
+    category: self-compassion
+    topic: Why being kind to yourself after a slip makes the next week stronger
+    concept: Uses the abstinence violation effect and self-compassion research to stop slip-to-binge spirals.
+    metaphor: a slip as a missed step, not a fall down the stairs
+    visual_concept: a chain from slip to shame to binge, then a broken chain
+    feature: journal
+    secondary_cta: "Send this to someone who thinks one slip ruined everything."
+    slides:
+      - {headline: "The slip isn't what [[ruins the week]]. The story you tell after it is.", visual: {type: none}, citations: []}
+      - {kicker: "The spiral", headline: "Slip → 'I have no willpower' → [[why bother]] → binge.", visual: {type: chain, nodes: ["Slip", "'I've blown it'", "Why bother?", "Binge"]}, citations: []}
+      - {headline: "Researchers have a name for it: the [[abstinence violation effect]].", body: "Treating one slip as proof of personal failure is linked to the slip becoming a full relapse.", visual: {type: none}, citations: [E16]}
+      - {headline: "Kindness isn't letting yourself off the hook. It [[fuels]] the comeback.", body: "After a failure, people encouraged to be self-compassionate were more motivated to improve.", visual: {type: none}, citations: [E17]}
+      - {headline: "Next time, say this [[out loud]]:", bullets: ["That was a slip, not who I am.", "What happened in the hour before?", "What's one thing I'll change tonight?"], visual: {type: checklist}, citations: []}
+    final: {headline: "Turn the slip into information.", subline: "A private journal to spot the patterns behind your urges."}
+    caption: "One slip doesn't ruin a week — the 'I've blown it' story does. Here's how to stop the spiral. Send this to someone who needs it. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#selfcompassion", "#relapse", "#recovery", "#mentalhealth", "#rezenit"]
+
+  - key: R04
+    category: psychology
+    topic: Why fighting temptation every night is the hardest possible strategy
+    concept: Shows that people with 'good self-control' mostly avoid temptations instead of resisting them.
+    metaphor: moving the cookie jar instead of staring at it
+    visual_concept: comparison of 'resist' vs 'redesign'
+    feature: blocker
+    secondary_cta: "Share this with someone who thinks he just needs more willpower."
+    slides:
+      - {headline: "The people who look disciplined [[aren't resisting more]]. They're tempted less.", visual: {type: none}, citations: []}
+      - {kicker: "What tracking 205 adults showed", headline: "People with higher self-control reported [[fewer temptations]] to fight in the first place.", visual: {type: big_number, value: "205", label: "adults tracked through their day"}, citations: [E09]}
+      - {headline: "Changing the [[situation]] beats white-knuckling the moment.", visual: {type: comparison, left_title: "Resist", left: ["Phone in bed", "Willpower at 1 AM", "Same trigger daily"], right_title: "Redesign", right: ["Phone charges outside", "Plan before night", "Trigger removed"]}, citations: [E10]}
+      - {headline: "Three changes to make [[before tonight]]:", bullets: ["Charge your phone outside the bedroom", "Put a blocker on every device", "Decide your 10 PM plan now"], visual: {type: checklist}, citations: []}
+    final: {headline: "Make the easy tap harder.", subline: "A device-wide blocker. Turning it off takes a 30-minute cooldown."}
+    caption: "Discipline isn't resisting more — it's being tempted less. Redesign your night before it starts. Share this with someone who keeps relying on willpower. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#selfcontrol", "#discipline", "#habits", "#nofap", "#rezenit"]
+
+  - key: R05
+    category: relationships
+    topic: Why hiding the struggle can hurt more than the habit itself
+    concept: Connects secrecy and partner differences in p*rn use to communication, with a hypothetical scene.
+    metaphor: a locked drawer that both people can feel
+    visual_concept: comic of two people, one holding back
+    feature: accountability
+    secondary_cta: "Save this for the conversation you've been putting off."
+    slides:
+      - {headline: "Picture this: [[the habit stays hidden]], but the distance doesn't.", visual: {type: comic, panels: [{who: A, expression: tired, bubble: "You've been quiet lately."}, {who: B, expression: sad, bubble: "Just tired. It's nothing."}]}, citations: []}
+      - {headline: "Secrecy turns one problem into [[two]].", body: "The habit, and the growing gap between what you live and what you say."}
+      - {kicker: "What 1,755 couples showed", headline: "Bigger gaps in partners' p*rn use were [[linked to]] lower satisfaction and stability.", body: "It's an association, not proof of cause — but communication mattered.", visual: {type: none}, citations: [E24]}
+      - {headline: "Start smaller than a confession: [[tell one person]].", bullets: ["A friend you trust", "A counsellor", "An accountability partner"], visual: {type: checklist}, citations: []}
+    final: {headline: "You don't have to carry it alone.", subline: "Get matched with an accountability partner for 1-on-1 chat."}
+    caption: "Secrecy turns one problem into two. Start smaller than a confession — tell one person. Save this for the conversation you've been putting off. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#relationships", "#honesty", "#recovery", "#accountability", "#rezenit"]
+
+  - key: R06
+    category: science
+    topic: Wanting versus liking and why the urge outlasts the pleasure
+    concept: Explains incentive sensitisation carefully, separating theory from early p*rn studies.
+    metaphor: a vending machine you keep feeding even though the snack got boring
+    visual_concept: two dials, wanting rising, liking flat
+    feature: daily_guides
+    secondary_cta: "Share this with someone who says 'I don't even enjoy it anymore.'"
+    slides:
+      - {headline: "Ever felt pulled toward p*rn you [[don't even enjoy]] anymore?", visual: {type: icon, name: brain}, citations: []}
+      - {kicker: "Addiction science", headline: "'Wanting' and 'liking' are [[different brain processes]].", body: "Wanting can grow even when liking doesn't.", visual: {type: none}, citations: [E11]}
+      - {headline: "Early studies suggest this may apply to [[compulsive p*rn use]] too.", body: "Men with problematic use reacted more to cues that predicted explicit content — not to the content itself.", visual: {type: habit_loop, cue: "Cue (alone, phone)", routine: "Pull to watch", reward: "Brief relief"}, citations: [E12, E13]}
+      - {headline: "So target the [[cues]], not just the content.", bullets: ["Notice your top 3 cues", "Change the place, not just the app", "Expect the pull to fade slowly"], visual: {type: checklist}, citations: []}
+    final: {headline: "Understand what's driving the pull.", subline: "Daily guides that explain what's happening and what to do next."}
+    caption: "Wanting and liking aren't the same — which is why the pull can outlast the pleasure. Share this with someone who needs it. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#neuroscience", "#habits", "#psychology", "#nofap", "#rezenit"]
+
+  - key: R07
+    category: relatable
+    topic: The loneliness behind late-night scrolling and what to do instead
+    concept: Reframes late-night urges as a connection need, with a small action plan.
+    metaphor: hunger for people mistaken for hunger for a screen
+    visual_concept: meme of a character in bed at 1 AM
+    feature: community
+    secondary_cta: "Send this to the friend who goes quiet at night."
+    slides:
+      - {headline: "1 AM, phone in hand, '[[just checking]] something.'", visual: {type: meme, top: "Me at 1 AM:", bottom: "'I'm not lonely, I'm just scrolling.'", expression: tired, scene: bed}, citations: []}
+      - {headline: "A lot of late-night urges are [[loneliness]] in disguise.", body: "P*rn offers the feeling of closeness with none of the risk — and none of the connection."}
+      - {kicker: "Connection matters", headline: "Across 148 studies, stronger relationships were linked to a [[50%]] greater likelihood of survival.", visual: {type: big_number, value: "50%", label: "greater likelihood of survival with stronger social ties"}, citations: [E22]}
+      - {headline: "Tonight, feed the [[real hunger]]:", bullets: ["Text one person before 10 PM", "Join a group activity this week", "Name the feeling: 'I feel lonely'"], visual: {type: checklist}, citations: [E18]}
+    final: {headline: "Rebuilding is easier together.", subline: "An anonymous community of people rebuilding too."}
+    caption: "A lot of late-night urges are loneliness in disguise. Feed the real hunger. Send this to the friend who goes quiet at night. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#loneliness", "#mentalhealth", "#connection", "#recovery", "#rezenit"]
+
+  - key: R08
+    category: unexpected-facts
+    topic: Why quitting week one is often calmer than people fear
+    concept: Uses the 7-day abstinence RCT to defuse 'withdrawal' fear, with careful caveats.
+    metaphor: a storm forecast that never arrived
+    visual_concept: timeline day 1 to day 7
+    feature: audio_program
+    secondary_cta: "Save this for your day one."
+    slides:
+      - {headline: "Scared week one will feel like [[withdrawal hell]]?", visual: {type: icon, name: shield}, citations: []}
+      - {kicker: "A randomized study", headline: "176 students who stopped for [[7 days]] didn't report more craving than those who didn't.", body: "Very heavy users may experience it differently — but the horror stories aren't the rule.", visual: {type: none}, citations: [E25]}
+      - {headline: "What usually makes week one hard is [[routine]], not chemistry.", visual: {type: timeline, steps: [{label: "Day 1", text: "Motivation is high"}, {label: "Day 3", text: "Old routines show up"}, {label: "Day 5", text: "Boredom tests you"}, {label: "Day 7", text: "First proof you can"}]}, citations: []}
+      - {headline: "Plan for the [[boring evenings]], not a monster.", bullets: ["Schedule your evenings for 7 days", "Move your body daily", "Have one person you can text"], visual: {type: checklist}, citations: []}
+    final: {headline: "Start day one with a plan.", subline: "A guided audio recovery program, one step at a time."}
+    caption: "Week one is often calmer than people fear — in one study a 7-day break didn't raise cravings. Plan for the boring evenings instead. Save this for your day one. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#dayone", "#recovery", "#habits", "#nofap", "#rezenit"]
+
+  - key: R09
+    category: challenges
+    topic: An if-then plan challenge for your three riskiest moments
+    concept: Implementation-intention challenge with fill-in prompts.
+    metaphor: pre-written instructions for a tired brain
+    visual_concept: fill-in-the-blank cards
+    feature: ai_coach
+    secondary_cta: "Save this and fill it in tonight."
+    slides:
+      - {headline: "Your tired 11 PM self [[shouldn't be making decisions]]. Make them now.", visual: {type: icon, name: pen}, citations: []}
+      - {kicker: "94 studies", headline: "Specific '[[if X, then I will Y]]' plans helped people reach goals.", body: "They worked better than simply setting the goal.", visual: {type: big_number, value: "94", label: "studies in the meta-analysis"}, citations: [E07]}
+      - {headline: "Write three. [[Be specific.]]", bullets: ["If I'm in bed with my phone, then I put it outside.", "If I feel lonely, then I text someone.", "If I'm bored after 10 PM, then I read."], visual: {type: checklist}, citations: []}
+      - {headline: "The challenge: use [[one plan]] every night this week.", bullets: ["Write them on paper", "Read them at dinner", "Tick each night you used one"], visual: {type: checklist}, citations: []}
+    final: {headline: "Stuck on your if-then plan?", subline: "Talk it through with Rizz, the in-app AI coach."}
+    caption: "Don't let your tired 11 PM self decide. Write three if-then plans now. Save this and fill it in tonight. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#habits", "#selfimprovement", "#psychology", "#challenge", "#rezenit"]

@@ -1,0 +1,169 @@
+"""Render carousels to 1080×1350 PNGs with Playwright/Chromium and validate every slide.
+
+All typography is rendered by the browser from licensed font files (OFL); no image
+model ever draws text. After each screenshot the page is inspected (DOM checks) and
+the PNG is inspected (pixel checks)."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from ..config import FONTS_DIR, chromium_executable
+from ..util.log import get_logger
+from . import layouts
+from .validation import validate_png
+
+log = get_logger("render")
+CSS = (Path(__file__).parent / "templates" / "base.css").read_text()
+
+FONT_FILES = {
+    "Inter": ("Inter-Variable.ttf", "100 900"), "Anton": ("Anton-Regular.ttf", "400 900"),
+    "Bebas Neue": ("BebasNeue-Regular.ttf", "400 900"), "Space Grotesk": ("SpaceGrotesk-Variable.ttf", "300 700"),
+    "JetBrains Mono": ("JetBrainsMono-Variable.ttf", "100 800"), "Fraunces": ("Fraunces-Variable.ttf", "100 900"),
+    "DM Serif Display": ("DMSerifDisplay-Regular.ttf", "400 900"), "Bangers": ("Bangers-Regular.ttf", "400 900"),
+    "Caveat": ("Caveat-Variable.ttf", "400 700"), "Archivo Black": ("ArchivoBlack-Regular.ttf", "400 900"),
+}
+FONT_FACES = "\n".join(
+    f'@font-face {{ font-family: "{fam}"; src: url("{(FONTS_DIR / f).as_uri()}") format("truetype"); font-weight: {w}; font-display: block; }}'
+    for fam, (f, w) in FONT_FILES.items())
+
+SCRIBBLE = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E"
+            "%3Cpath d='M2 14 C40 4 80 18 120 9 S180 6 198 12' fill='none' stroke='%23FF8FA3' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E\")")
+
+FIT_AND_VALIDATE_JS = r"""
+async ({promoRegex, isPromo, expectedCounter, families}) => {
+  await document.fonts.ready;
+  const box = document.querySelector('[data-fit-box]');
+  const els = [...document.querySelectorAll('[data-fs]')];
+  els.forEach(e => e.style.fontSize = e.dataset.fs + 'px');
+  const lis = [...document.querySelectorAll('.checklist li, .cmp-item, .tl-text, .chain-node')];
+  const base = new Map(lis.map(e => [e, parseFloat(getComputedStyle(e).fontSize)]));
+  let scale = 1;
+  const over = () => box.scrollHeight > box.clientHeight + 1 || els.some(e => e.scrollWidth > e.clientWidth + 2);
+  while (over() && scale > 0.5) {
+    scale -= 0.03;
+    els.forEach(e => e.style.fontSize = (e.dataset.fs * scale) + 'px');
+    lis.forEach(e => e.style.fontSize = (base.get(e) * Math.max(scale, 0.75)) + 'px');
+  }
+  const issues = [];
+  const W = 1080, H = 1350, M = 18;
+  const boxR = box.getBoundingClientRect();
+  if (box.scrollHeight > box.clientHeight + 2) issues.push({code: 'content_overflow', detail: `${box.scrollHeight}>${box.clientHeight}`});
+  const texts = [...document.querySelectorAll('[data-check="text"]')].filter(e => e.getClientRects().length && e.innerText.trim());
+  const chan = c => { const m = c.match(/[\d.]+/g); if (!m) return null; const unit = c.startsWith('color(') ? 1 : 255;
+      return m.slice(0, 3).map(v => parseFloat(v) / unit); };
+  const lum = c => { const m = chan(c); if (!m) return null; const [r,g,b] = m.map(v => { return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }); return 0.2126*r + 0.7152*g + 0.0722*b; };
+  const alpha = c => { if (c.startsWith('color(')) { const a = c.match(/\/\s*([\d.]+)/); return a ? parseFloat(a[1]) : 1; }
+      const m = c.match(/[\d.]+/g); return m && m.length > 3 ? parseFloat(m[3]) : 1; };
+  const bgOf = el => { for (let n = el; n; n = n.parentElement) { const s = getComputedStyle(n); const bc = s.backgroundColor;
+      if (bc && alpha(bc) > 0.6 && !bc.startsWith('rgba(0, 0, 0, 0)')) return bc; } return getComputedStyle(document.body).backgroundColor; };
+  for (const e of texts) {
+    const r = e.getBoundingClientRect();
+    const label = e.innerText.trim().slice(0, 50);
+    if (r.left < M || r.top < M || r.right > W - M || r.bottom > H - M) issues.push({code: 'out_of_bounds', detail: label});
+    if (e.closest('[data-fit-box]') && (r.bottom > boxR.bottom + 2 || r.top < boxR.top - 2)) issues.push({code: 'clipped_by_box', detail: label});
+    if (e.scrollWidth > e.clientWidth + 2) issues.push({code: 'text_clipped_horizontally', detail: label});
+    const fs = parseFloat(getComputedStyle(e).fontSize);
+    const min = (e.classList.contains('sources') || e.classList.contains('safety')) ? 21 : (e.dataset.min ? +e.dataset.min * 0.999 : 22);
+    if (fs < min) issues.push({code: 'text_too_small', detail: `${fs.toFixed(1)}px < ${min}px: ${label}`});
+    const fg = getComputedStyle(e).color; const bg = bgOf(e);
+    const l1 = lum(fg), l2 = lum(bg);
+    if (l1 !== null && l2 !== null) {
+      const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      const large = fs >= 40 || (fs >= 30 && parseInt(getComputedStyle(e).fontWeight) >= 700);
+      if (ratio < (large ? 3 : 4.5)) issues.push({code: 'low_contrast', detail: `${ratio.toFixed(2)}: ${label}`});
+    }
+  }
+  for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
+    const a = texts[i], b = texts[j];
+    if (a.contains(b) || b.contains(a)) continue;
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
+    const oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+    if (ox > 6 && oy > 6) issues.push({code: 'overlap', detail: `${a.innerText.slice(0, 25)} ⟷ ${b.innerText.slice(0, 25)}`});
+  }
+  for (const img of document.images) if (!img.complete || img.naturalWidth === 0) issues.push({code: 'missing_image', detail: img.src.slice(-40)});
+  for (const f of families) if (!document.fonts.check(`40px "${f}"`)) issues.push({code: 'font_not_loaded', detail: f});
+  const counter = document.querySelector('.counter');
+  if (!counter || counter.innerText.replace(/\s/g, '') !== expectedCounter) issues.push({code: 'bad_numbering', detail: counter ? counter.innerText : 'missing'});
+  const promo = new RegExp(promoRegex, 'i');
+  if (!isPromo && promo.test(document.body.innerText)) issues.push({code: 'promo_before_final', detail: document.body.innerText.match(promo)[0]});
+  if (isPromo && !/download|app store|google play/i.test(document.body.innerText)) issues.push({code: 'missing_download_cta', detail: ''});
+  return {scale, issues};
+}
+"""
+
+
+def theme_css(design: dict) -> str:
+    p, t = design["palette"], design["typography"]
+    text_on_surface = p.get("text_on_surface", p["bg"])
+    light_surface = design["signature"] == "paper-card"
+    vars_ = {
+        "--bg": p["bg"], "--bg2": p["bg2"], "--surface": p["surface"], "--text": p["text"],
+        "--text-2": f"color-mix(in srgb, {p['text']} 86%, {p['bg']})", "--muted": p["muted"], "--accent": p["accent"],
+        "--highlight": p["highlight"], "--on-accent": p.get("on_accent", p["bg"]), "--text-on-surface": text_on_surface,
+        "--display": f'"{t["display"]}"', "--body": f'"{t["body"]}"', "--mono": f'"{t["mono"]}"', "--comic": f'"{t["comic"]}"',
+        "--display-case": t.get("display_case", "none"), "--display-tracking": t.get("display_tracking", "0"),
+        "--meme-cap-bg": p["surface"] if light_surface else p["text"], "--meme-cap-fg": text_on_surface if light_surface else p["bg"],
+        "--comic-ink": "#15121A", "--panel-bg": p["surface"] if light_surface else p["bg2"],
+        "--note-bg": p["surface"] if light_surface else p["text"], "--note-fg": text_on_surface if light_surface else p["bg"],
+        "--tape": f"color-mix(in srgb, {p['highlight']} 70%, transparent)", "--scribble": SCRIBBLE,
+        "--brand-text": p["text"],
+    }
+    return ":root{" + ";".join(f"{k}:{v}" for k, v in vars_.items()) + "}"
+
+
+def page_html(body: str, design: dict) -> str:
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{FONT_FACES}\n{theme_css(design)}\n{CSS}</style></head>'
+            f'<body>{body}</body></html>')
+
+
+class Renderer:
+    def __init__(self):
+        self._pw = None
+        self._browser = None
+
+    def __enter__(self):
+        from playwright.sync_api import sync_playwright
+        self._pw = sync_playwright().start()
+        exe = chromium_executable()
+        self._browser = self._pw.chromium.launch(executable_path=exe) if exe else self._pw.chromium.launch()
+        return self
+
+    def __exit__(self, *exc):
+        if self._browser:
+            self._browser.close()
+        if self._pw:
+            self._pw.stop()
+
+    def render_carousel(self, car: dict, design: dict, out_dir: Path, promo_layout: str | None = None) -> list[dict]:
+        """Render all slides; returns [{index, path, scale, issues}]. Issues include DOM + PNG checks."""
+        out_dir.mkdir(parents=True, exist_ok=True)
+        html_dir = out_dir / "_html"
+        html_dir.mkdir(exist_ok=True)
+        slides = car["content"]["slides"]
+        layout = promo_layout or layouts.promo_layout_for(car)
+        fams = sorted({design["typography"][k] for k in ("display", "body", "mono")} | {"Inter", "JetBrains Mono"})
+        results = []
+        ctx = self._browser.new_context(viewport={"width": 1080, "height": 1350}, device_scale_factor=1)
+        page = ctx.new_page()
+        try:
+            for s in slides:
+                body = (layouts.promo_slide(s, car, design, layout) if s["role"] == "cta"
+                        else layouts.value_slide(s, car, design, car["design_style"]))
+                hp = html_dir / f"slide-{s['index']:02d}.html"
+                hp.write_text(page_html(body, design), encoding="utf-8")
+                page.goto(hp.as_uri(), wait_until="load")
+                from ..content.quality import PROMO_RE
+                res = page.evaluate(FIT_AND_VALIDATE_JS, {
+                    "promoRegex": PROMO_RE.pattern, "isPromo": s["role"] == "cta",
+                    "expectedCounter": f"{s['index']:02d}/{s['total']:02d}" if design["signature"] != "paper-card" or s["role"] == "cta"
+                    else f"{s['index']}/{s['total']}", "families": fams})
+                png = out_dir / f"slide-{s['index']:02d}.png"
+                page.screenshot(path=str(png), clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
+                issues = res["issues"] + validate_png(png, design)
+                results.append({"index": s["index"], "path": str(png), "scale": res["scale"], "issues": issues})
+        finally:
+            ctx.close()
+        (out_dir / "_html" / "render_report.json").write_text(json.dumps(results, indent=1))
+        return results

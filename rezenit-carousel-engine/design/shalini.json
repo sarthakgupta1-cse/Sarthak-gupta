@@ -1,0 +1,38 @@
+{
+  "creator": "shalini",
+  "identity": "Dusk Journal",
+  "mood": "A warm journal at dusk. Deep plum-navy night with cream paper cards, coral ink and soft lilac light.",
+  "palette": {
+    "bg": "#1A1036",
+    "bg2": "#2A1546",
+    "surface": "#F5EDE3",
+    "text": "#FBF4EC",
+    "text_on_surface": "#2A1433",
+    "muted": "#C9B8D8",
+    "accent": "#FF8FA3",
+    "highlight": "#C8B6FF",
+    "support": ["#8FA98A", "#3B1F4A", "#E2725B"],
+    "on_accent": "#1A1036"
+  },
+  "allowed_backgrounds": ["#1A1036", "#2A1546", "#22102E", "#0C1633", "#F5EDE3"],
+  "typography": {
+    "display": "Fraunces",
+    "display_alt": "DM Serif Display",
+    "body": "Inter",
+    "mono": "JetBrains Mono",
+    "handwritten": "Caveat",
+    "comic": "Bangers",
+    "display_case": "none",
+    "display_tracking": "-0.01em",
+    "body_size": 38,
+    "min_body_size": 30
+  },
+  "contrast": {"min_ratio": 7.0, "style": "soft but legible: cream on plum, plum on cream"},
+  "background_treatments": ["paper-card", "soft-blobs", "dusk-gradient", "torn-edge"],
+  "image_grading": {"css_filter": "saturate(0.8) sepia(0.2) hue-rotate(-15deg)", "overlay": "linear-gradient(180deg, rgba(26,16,54,0.25), rgba(26,16,54,0.85))"},
+  "illustration_style": "Soft rounded shapes, hand-drawn underlines in coral, gentle characters with simple faces.",
+  "layout_patterns": ["cream paper card on plum", "journal entry", "centered serif quote", "speech-bubble scenes"],
+  "decorative": ["handwritten coral underline", "soft lilac blob", "paper tape", "small star doodles"],
+  "signature": "paper-card",
+  "ai_background_prompt": "soft dusk sky gradient, plum and lilac, gentle clouds, painterly, calm, no people, no text"
+}

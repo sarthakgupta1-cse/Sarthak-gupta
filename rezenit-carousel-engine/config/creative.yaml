@@ -1,0 +1,75 @@
+# Creative taxonomy used by the planner. Research can add new formats at runtime
+# (stored in the trends DB as discovered formats) — this file is the seed.
+
+design_styles: [minimal, cinematic, meme, science, comic, editorial, experimental]
+
+categories:
+  memes:                  {label: "Meme", prior: 1.0, styles: [meme, comic]}
+  dark-humor:             {label: "Dark humour (never at the strugglers' expense)", prior: 0.8, styles: [meme, cinematic, minimal]}
+  shocking-but-true:      {label: "Shocking but accurate", prior: 1.0, styles: [cinematic, minimal, science]}
+  science:                {label: "Science / neuroscience", prior: 1.0, styles: [science, editorial]}
+  psychology:             {label: "Psychology explained", prior: 1.0, styles: [science, editorial, minimal]}
+  emotional-storytelling: {label: "Emotional storytelling", prior: 1.0, styles: [cinematic, editorial, comic]}
+  relatable:              {label: "Relatable situations", prior: 1.1, styles: [meme, comic, minimal]}
+  comic-story:            {label: "Comic-style story", prior: 0.9, styles: [comic]}
+  minimal-truths:         {label: "Minimalist truths", prior: 1.0, styles: [minimal, cinematic]}
+  infographic:            {label: "Educational infographic", prior: 1.0, styles: [science, editorial]}
+  myth-vs-reality:        {label: "Myth vs reality", prior: 1.1, styles: [science, editorial, experimental]}
+  mistakes:               {label: "Mistakes in recovery", prior: 1.1, styles: [minimal, editorial, cinematic]}
+  checklist:              {label: "Lists & checklists (signs/steps)", prior: 1.3, styles: [minimal, editorial, science]}
+  challenges:             {label: "Practical challenge", prior: 1.0, styles: [minimal, experimental, science]}
+  before-after:           {label: "Before/after concept", prior: 1.0, styles: [experimental, comic, editorial]}
+  questions:              {label: "Thought-provoking questions", prior: 0.9, styles: [minimal, cinematic, editorial]}
+  contrarian:             {label: "Controversial but defensible", prior: 1.0, styles: [minimal, cinematic, experimental]}
+  relationships:          {label: "Relationships & intimacy", prior: 1.0, styles: [editorial, comic, cinematic]}
+  unexpected-facts:       {label: "Unexpected facts", prior: 1.0, styles: [science, experimental, minimal]}
+  analogies:              {label: "Analogy explanation", prior: 1.0, styles: [experimental, science, editorial]}
+  fictional-scenarios:    {label: "Short fictional scenario (clearly fictional)", prior: 0.9, styles: [comic, cinematic, editorial]}
+  frameworks:             {label: "Recovery framework", prior: 1.0, styles: [science, editorial, minimal]}
+  reflection-prompts:     {label: "Interactive reflection prompts", prior: 0.9, styles: [editorial, minimal, experimental]}
+  timeline:               {label: "Timeline (day 1 → day N)", prior: 1.3, styles: [science, editorial, minimal]}
+  harsh-truth:            {label: "Harsh truth (aimed at excuses, not people)", prior: 1.0, styles: [cinematic, minimal]}
+  self-compassion:        {label: "Self-compassion after a slip", prior: 0.9, styles: [editorial, minimal, comic]}
+  experiments:            {label: "Try-this experiment", prior: 0.9, styles: [science, experimental]}
+
+hook_styles:
+  curiosity:            "Opens a loop the reader needs closed."
+  unexpected-truth:     "States something true that sounds wrong."
+  contrarian:           "Pushes back on common advice, defensibly."
+  relatable-pain:       "Names a specific private moment people recognise."
+  misconception:        "Calls out a belief most people hold."
+  comparison:           "A surprising comparison or analogy."
+  realization:          "An emotional 'oh — that's what's happening' moment."
+  challenge-question:   "A question that is uncomfortable to answer honestly."
+  repeated-mistake:     "A mistake people keep making without noticing."
+  uncomfortable-truth:  "A simple truth people avoid."
+  number-list:          "A specific number + list word (signs, mistakes, rules…). Proven performer in past posts."
+
+# Topic families stop the day collapsing onto one theme (e.g. all dopamine).
+topic_families:
+  urges-cravings:      [urge, craving, trigger, impulse, panic]
+  relapse-slips:       [relapse, slip, lapse, streak, restart]
+  environment-tech:    [phone, blocker, bed, night, scroll, feed, incognito, environment]
+  science-brain:       [dopamine, brain, wanting, liking, cue, neuro, reward]
+  emotions-stress:     [stress, anxiety, bored, boredom, numb, emotion, angry, tired]
+  loneliness-connection: [lonely, loneliness, alone, isolat, friend, community, belong]
+  relationships-intimacy: [partner, girlfriend, boyfriend, wife, husband, relationship, intimacy, dating, trust]
+  shame-self-compassion: [shame, guilt, compassion, forgive, worth, kind]
+  habits-routines:     [habit, routine, morning, sleep, exercise, gym, discipline]
+  identity-purpose:    [identity, purpose, meaning, ambition, confidence, man]
+  accountability-honesty: [accountab, honest, secret, hide, tell, confess]
+  myths-facts:         [myth, fact, truth, lie, study, research]
+
+secondary_ctas:
+  save:
+    - "Save this for the next difficult night."
+    - "Save this. You might need it later."
+    - "Save this for when the urge gets loud."
+    - "Keep this one. Read it again on day 3."
+    - "Save it now — future you will thank you."
+  share:
+    - "Share this with someone who needs to hear it."
+    - "Send this to a friend who's working on himself."
+    - "Someone you know might need this reminder."
+    - "Share this with someone trying to break the cycle."
+    - "Send this to the friend who never talks about it."

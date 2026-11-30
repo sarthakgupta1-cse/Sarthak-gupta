@@ -1,0 +1,37 @@
+{
+  "creator": "tanmay",
+  "identity": "Obsidian & Ember",
+  "mood": "Cinematic, high-contrast, late-night film still. Warm ember light cutting through near-black.",
+  "palette": {
+    "bg": "#0A0A0D",
+    "bg2": "#17151C",
+    "surface": "#1F1C24",
+    "text": "#F4EFE6",
+    "muted": "#A29C93",
+    "accent": "#FF6B2C",
+    "highlight": "#FFC24B",
+    "support": ["#7A2E12", "#3A3440", "#C9472B"],
+    "on_accent": "#0A0A0D"
+  },
+  "allowed_backgrounds": ["#0A0A0D", "#17151C", "#110F14", "#1F1C24", "#140C0A"],
+  "typography": {
+    "display": "Anton",
+    "display_alt": "Bebas Neue",
+    "body": "Inter",
+    "mono": "JetBrains Mono",
+    "handwritten": "Caveat",
+    "comic": "Bangers",
+    "display_case": "uppercase",
+    "display_tracking": "0.01em",
+    "body_size": 40,
+    "min_body_size": 30
+  },
+  "contrast": {"min_ratio": 7.0, "style": "hard light on black"},
+  "background_treatments": ["film-grain", "ember-glow", "vignette", "light-streak", "letterbox"],
+  "image_grading": {"css_filter": "contrast(1.15) saturate(0.85) sepia(0.15)", "overlay": "linear-gradient(180deg, rgba(10,10,13,0.2), rgba(10,10,13,0.85))"},
+  "illustration_style": "Bold flat silhouettes with a single ember rim-light; thick 6px strokes.",
+  "layout_patterns": ["left-aligned headline block", "full-bleed number", "letterbox film frame", "bottom-third caption"],
+  "decorative": ["ember underline bar", "film frame counter 01/06", "thin rule with tick marks"],
+  "signature": "ember-bar",
+  "ai_background_prompt": "dark cinematic abstract background, warm orange rim light, smoke, deep black, film grain, no people, no text"
+}

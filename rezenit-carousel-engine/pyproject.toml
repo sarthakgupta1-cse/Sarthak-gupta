@@ -1,0 +1,8 @@
+[project]
+name = "rezenit-carousel-engine"
+version = "1.0.0"
+description = "Researches what resonates, then writes, designs, validates and delivers 15 original Rezenit carousels a day."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

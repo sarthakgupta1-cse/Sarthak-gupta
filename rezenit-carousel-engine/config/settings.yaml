@@ -1,0 +1,71 @@
+# Rezenit Carousel Intelligence Engine — main settings.
+# Secrets never live here: see .env.example / GitHub Actions secrets.
+
+timezone: Asia/Kolkata
+
+batch:
+  creators: [tanmay, yash, shalini]      # order also sets processing order
+  carousels_per_creator: 5
+  min_slides: 5
+  max_slides: 7
+  slide_width: 1080
+  slide_height: 1350
+  # Spread of slide counts across the 15 carousels (5, 6 and 7 slides).
+  slide_count_mix: [5, 6, 7]
+  max_write_attempts: 3                   # LLM attempts per carousel before reserve fallback
+  allow_reserve_fallback: true            # use the hand-written reserve library if the LLM is down
+
+publishing:
+  enabled: false                          # HARD OFF. The engine never posts anywhere.
+
+copy:
+  censor_word: true                       # write "p*rn" instead of the full word (platform-safety rule from earlier feedback)
+  language: en
+
+llm:
+  provider: gemini                        # Gemini API via its OpenAI-compatible endpoint
+  # Tried in order; 429/503/404 falls through to the next one.
+  models: [gemini-3.8-flash, gemini-flash-latest, gemini-3.5-flash, gemini-3.5-flash-lite]
+  temperature: 0.9
+  review_temperature: 0.2
+  timeout_seconds: 180
+  max_retries_per_model: 2
+  daily_call_budget: 150                  # processed requests/day; hard stop to stay inside free-tier limits
+
+grammar:
+  languagetool_url: https://api.languagetool.org/v2/check   # free public API (20 req/min)
+  enabled: true
+
+drive:
+  root_folder_name: REZENIT DAILY CAROUSELS
+  sandbox_root_folder_name: REZENIT TEST SANDBOX
+  state_folder_name: _ENGINE_STATE
+  staging_folder_name: _STAGING
+  creator_folder_names: {tanmay: TANMAY, yash: YASH, shalini: SHALINI}
+  # trash = recoverable for 30 days in Drive Trash; delete = permanent.
+  cleanup_mode: trash
+  cleanup_earliest_hour_ist: 11            # scheduled cleanup refuses to run before 11:00 IST
+
+sheets:
+  spreadsheet_title: Rezenit Carousel Dashboard
+  history_days: 60
+
+email:
+  subject_template: "Rezenit Daily Carousel Report – {date}"
+  max_attachment_mb: 18
+
+memory:
+  lookback_days: 60                        # topics/hooks used in this window are blocked
+  hook_similarity_threshold: 0.55
+  topic_similarity_threshold: 0.6
+
+diversity:
+  max_topic_family_per_day: 2
+  max_feature_per_day: 2
+  max_hook_style_per_day: 2
+  require_all_styles_daily: true
+
+state:
+  # Where the SQLite state files live between runs: drive (private, default when
+  # Google is configured) or local (./data only — used for development/tests).
+  backend: auto

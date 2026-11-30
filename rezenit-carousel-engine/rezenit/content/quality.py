@@ -1,0 +1,346 @@
+"""Normalisation and deterministic text quality control for a carousel.
+
+Issues are {"severity": "block"|"warn", "code", "slide", "msg"}. Any block issue
+sends the carousel back to the writer with the messages as feedback.
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+from typing import Any
+
+from ..util.http import request
+from ..util.log import get_logger
+from ..util.text import (censor, english_ratio, extract_numbers, flesch_reading_ease, normalize_number, sentences,
+                         similarity, slugify, strip_markup)
+from ..research.clustering import topic_family
+
+log = get_logger("quality")
+
+PROMO_RE = re.compile(r"rezen\s*it|\bdownload|app\s*store|google\s*play|\bour app\b|link in (?:my |the )?bio|\bin-app\b",
+                      re.I)
+CLAIM_WORDS_RE = re.compile(r"\b(stud(y|ies)|research(ers)?|scientists?|data shows?|survey|meta-analysis|trial|"
+                            r"experiment(s)? (show|found)|found that|according to)\b|%|\bpercent\b", re.I)
+BANNED_CLAIMS = [
+    (r"dopamine (detox|reset|fast)", "unsupported 'dopamine detox/reset' framing"),
+    (r"fried (your |his |her )?brain|brain damage|damag\w* (your |the )?brain|shrinks? (your |the )?brain", "brain-damage claim"),
+    (r"permanent(ly)? (damage|change|rewire)", "permanence claim"),
+    (r"rewire (your |the )?brain in \d+", "time-boxed rewiring claim"),
+    (r"\bcur(e|es|ed|ing) (your |the |p\*rn |addiction|compulsive)|guaranteed? (recovery|results|to (quit|recover|heal))",
+     "cure/guarantee promise"),
+    (r"(causes?|caused) (erectile|ed\b|impotence|depression|anxiety)", "causal medical claim"),
+    (r"(will|always|inevitably) (destroy|ruin)s? (your |every )?relationship", "inevitable-harm claim"),
+    (r"replace(s)? (therapy|a therapist|treatment|your doctor)", "replaces-treatment claim"),
+]
+SHAME_RE = re.compile(r"\b(disgusting|pathetic|loser|worthless|degenerate|pervert|weak man|you're broken|you are broken|"
+                      r"subhuman|filthy|sick person|freak)\b", re.I)
+GENERIC_HOOK_RE = re.compile(r"^(\d+ )?(ways|tips) to (quit|stop) p\*rn\.?$|^how to (become|be) disciplined|"
+                             r"^you need to stop watching p\*rn", re.I)
+TIME_UNIT_RE = r"\s*(-\s*)?(minutes?|mins?|seconds?|secs?|hours?|hrs?|days?|weeks?|months?|years?|am|pm|a\.m\.|p\.m\.|nights?)\b"
+_WORD_NUMS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                          "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
+_WORD_NUMS.update({"thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90,
+                   "hundred": 100, "thousand": 1000, "million": 10**6, "billion": 10**9})
+WORD_NUM_RE = re.compile(r"\b(" + "|".join(sorted(_WORD_NUMS, key=len, reverse=True)) + r")(?:[- ](one|two|three|four|five|"
+                         r"six|seven|eight|nine))?\s+(percent|per cent|times (?:more|less|higher|lower|as)|"
+                         r"(?:hours?|days?|minutes?|weeks?|months?|years?)\b|out of)", re.I)
+
+DOWNLOAD_LINES = [
+    "Download {brand} on the App Store or Google Play.",
+    "Get {brand} — iPhone & Android.",
+    "Search “{brand}” on the App Store or Google Play.",
+    "Download {brand} today. App Store · Google Play.",
+    "{brand} is on the App Store and Google Play.",
+]
+
+
+def _walk_text(obj: Any, fn):
+    if isinstance(obj, str):
+        return fn(obj)
+    if isinstance(obj, list):
+        return [_walk_text(x, fn) for x in obj]
+    if isinstance(obj, dict):
+        return {k: (_walk_text(v, fn) if k not in ("type", "who", "expression", "scene", "name", "role", "citations")
+                    else v) for k, v in obj.items()}
+    return obj
+
+
+def slide_text(slide: dict) -> str:
+    parts = [slide.get("kicker", ""), slide.get("headline", ""), slide.get("body", ""), *slide.get("bullets", [])]
+    v = slide.get("visual") or {}
+    for key in ("label", "text", "top", "bottom", "cue", "routine", "reward", "start", "peak", "end", "left_title",
+                "right_title"):
+        if isinstance(v.get(key), str):
+            parts.append(v[key])
+    for key in ("items", "left", "right", "nodes"):
+        parts.extend(x for x in v.get(key, []) if isinstance(x, str))
+    for st in v.get("steps", []) or []:
+        parts.extend([str(st.get("label", "")), str(st.get("text", ""))] if isinstance(st, dict) else [str(st)])
+    for p in v.get("panels", []) or []:
+        parts.append(str(p.get("bubble", "")) if isinstance(p, dict) else str(p))
+    for b in v.get("bars", []) or []:
+        if isinstance(b, dict):
+            parts.append(f"{b.get('label', '')} {b.get('value', '')}{v.get('unit', '')}")
+    if v.get("type") == "big_number":
+        parts.append(str(v.get("value", "")))
+    if v.get("type") == "donut":
+        parts.append(f"{v.get('percent', '')}%")
+    return "\n".join(p for p in parts if p)
+
+
+def normalize(raw: dict, plan: dict, settings, batch_id: str, batch_date: str) -> dict:
+    """Canonical carousel dict (DB row shape) from the writer's raw JSON."""
+    brand = settings.brand["name"]
+    raw = _walk_text(raw, lambda s: censor(re.sub(r"[ \t]+", " ", s).strip())) if settings.section("copy").get("censor_word", True) else raw
+    creator, seq = plan["creator"], plan["sequence_number"]
+    cid = f"{batch_date}-{creator}-{seq:02d}"
+    ev = settings.evidence_by_id()
+    slides = []
+    for i, s in enumerate(raw.get("slides") or [], 1):
+        visual = s.get("visual") if isinstance(s.get("visual"), dict) else {"type": "none"}
+        visual.setdefault("type", "none")
+        slides.append({
+            "index": i, "role": "hook" if i == 1 else "value", "kicker": str(s.get("kicker") or "")[:40],
+            "headline": str(s.get("headline") or ""), "body": str(s.get("body") or ""),
+            "bullets": [str(b) for b in (s.get("bullets") or []) if str(b).strip()][:6],
+            "visual": visual,
+            # Only evidence-bank ids count as citations (the model sometimes lists research-trend ids here).
+            "citations": [c for c in (s.get("citations") or []) if isinstance(c, str) and re.fullmatch(r"[EP]\d{2}", c)],
+        })
+    feature = raw.get("feature") if raw.get("feature") in settings.brand["features"] else plan["preferred_feature"]
+    secondary = str(raw.get("secondary_cta") or plan["secondary_cta_hint"]).strip()
+    if slides:
+        slides[-1]["cta_note"] = secondary
+    for s in slides:
+        s["sources_line"] = " · ".join(ev[c]["short"] for c in s["citations"] if c in ev and ev[c]["level"] != "practice")
+    final = raw.get("final") or {}
+    h = int(hashlib.sha1(cid.encode()).hexdigest(), 16)
+    download_line = DOWNLOAD_LINES[h % len(DOWNLOAD_LINES)].format(brand=brand)
+    feat = settings.brand["features"][feature]
+    final_slide = {
+        "index": len(slides) + 1, "role": "cta", "headline": str(final.get("headline") or feat["promise"])[:80],
+        "subline": str(final.get("subline") or feat["promise"])[:140], "feature": feature,
+        "feature_name": feat["name"], "download_line": download_line, "brand": brand,
+        "safety_line": settings.brand.get("safety_line", ""),
+    }
+    all_slides = slides + [final_slide]
+    for s in all_slides:
+        s["total"] = len(all_slides)
+    hook = strip_markup(slides[0]["headline"]) if slides else ""
+    topic = str(raw.get("topic") or hook)[:120]
+    used_ids = sorted({c for s in slides for c in s["citations"] if c in ev})
+    fam, _ = topic_family(f"{topic} {hook}", settings.creative["topic_families"])
+    seeds = {t["id"]: t for t in plan.get("trend_seeds", [])}
+    inspired = [i for i in (raw.get("inspired_by") or []) if i in seeds]
+    hashtags = []
+    for t in raw.get("hashtags") or []:
+        t = "#" + re.sub(r"[^a-z0-9_]", "", str(t).lower().replace("porn", "p0rn"))
+        if len(t) > 2 and t not in hashtags:
+            hashtags.append(t)
+    links = settings.brand["links"]
+    return {
+        "id": cid, "batch_id": batch_id, "batch_date": batch_date, "creator": creator, "sequence_number": seq,
+        "topic": topic, "topic_slug": slugify(topic), "hook": hook, "category": plan["category"],
+        "design_style": plan["design_style"], "hook_style": plan["hook_style"], "topic_family": fam,
+        "feature": feature, "primary_cta": download_line, "secondary_cta": secondary,
+        "secondary_cta_type": plan["secondary_cta_type"], "slide_count": len(all_slides),
+        "content": {"concept": raw.get("concept", ""), "metaphor": raw.get("metaphor", ""),
+                    "visual_concept": raw.get("visual_concept", ""), "inspiration_mode": raw.get("inspiration_mode", "evergreen"),
+                    "inspired_by": inspired, "slides": all_slides, "final": final_slide},
+        "caption": str(raw.get("caption") or "").strip(),
+        "hashtags": hashtags[:10],
+        "research_sources": [{"id": i, "short": ev[i]["short"], "citation": ev[i]["citation"], "url": ev[i].get("url", ""),
+                              "level": ev[i]["level"]} for i in used_ids],
+        "trend_refs": [{"id": i, "url": seeds[i]["url"], "platform": seeds[i]["platform"],
+                        "access_method": seeds[i]["access_method"], "title": seeds[i]["title"]} for i in inspired],
+        "links": {"app_store": links["app_store"], "google_play": links["google_play"]},
+    }
+
+
+def check(car: dict, plan: dict, settings, memory=None, trend_texts: list[str] | None = None) -> list[dict]:
+    issues: list[dict] = []
+
+    def add(sev, code, msg, slide=None):
+        issues.append({"severity": sev, "code": code, "slide": slide, "msg": msg})
+
+    ev = settings.evidence_by_id()
+    slides = car["content"]["slides"]
+    value = [s for s in slides if s["role"] != "cta"]
+    bmin, bmax = settings.batch["min_slides"], settings.batch["max_slides"]
+
+    # Structure
+    if not (bmin <= len(slides) <= bmax):
+        add("block", "slide_count", f"carousel has {len(slides)} slides; must be {bmin}-{bmax}")
+    if len(slides) != plan["slide_count"]:
+        add("block", "slide_count_plan", f"expected exactly {plan['slide_count'] - 1} value slides, got {len(value)}")
+    if slides[-1]["role"] != "cta":
+        add("block", "final_slide", "final slide must be the promo slide")
+    if car["feature"] not in settings.brand["features"]:
+        add("block", "feature", "unknown feature")
+
+    # Hook
+    hook = car["hook"]
+    if len(hook) < 12:
+        add("block", "hook_short", "hook headline is too short to work")
+    if GENERIC_HOOK_RE.search(hook):
+        add("block", "hook_generic", f"hook is generic: '{hook}'")
+
+    seen_sentences: dict[str, int] = {}
+    for s in value:
+        n = s["index"]
+        text = slide_text(s)
+        plain = strip_markup(text)
+        if not s["headline"].strip():
+            add("block", "empty_headline", "slide has no headline", n)
+        if len(strip_markup(s["headline"])) > 110:
+            add("block", "headline_long", "headline over 110 characters", n)
+        if len(strip_markup(s["body"])) > 260:
+            add("block", "body_long", "body over 260 characters", n)
+        if len(plain.split()) > 70:
+            add("block", "too_many_words", f"{len(plain.split())} words on one slide (max ~60)", n)
+        if PROMO_RE.search(plain):
+            add("block", "promo_leak", f"promotional wording before the final slide: '{PROMO_RE.search(plain).group(0)}'", n)
+        if re.search(r"\bporn", plain, re.I):
+            add("block", "uncensored", "uncensored word", n)
+        if english_ratio(plain) < 0.97:
+            add("block", "language", "non-English text detected", n)
+        if SHAME_RE.search(plain):
+            add("block", "shaming", f"shaming language: '{SHAME_RE.search(plain).group(0)}'", n)
+        for pat, why in BANNED_CLAIMS:
+            if re.search(pat, plain, re.I):
+                add("block", "unsupported_claim", f"{why}: '{re.search(pat, plain, re.I).group(0)}'", n)
+        bad_cites = [c for c in s["citations"] if c not in ev]
+        if bad_cites:
+            add("block", "bad_citation", f"unknown evidence ids {bad_cites}", n)
+        cited = [ev[c] for c in s["citations"] if c in ev]
+        research_cited = [e for e in cited if e["level"] != "practice"]
+        if CLAIM_WORDS_RE.search(plain) and not research_cited:
+            add("block", "uncited_claim", f"research/statistic wording without a citation: '{CLAIM_WORDS_RE.search(plain).group(0)}'", n)
+        if re.search(r"dopamine|neuro|brain", plain, re.I) and not research_cited:
+            add("block", "uncited_brain_claim", "brain/dopamine statement without a cited source", n)
+        allowed = {normalize_number(x) for e in cited for x in e.get("numbers", []) if re.match(r"^[\d.,]+$", x)}
+        for num, is_pct in extract_numbers(plain):
+            val = normalize_number(num)
+            if val in allowed:
+                continue
+            fnum = float(val)
+            after = plain[plain.find(num) + len(num):][:14]
+            if not is_pct and "." not in val and fnum <= 12:
+                continue                                     # list counts, "3 AM", "2 weeks"
+            if not is_pct and re.match(TIME_UNIT_RE, after, re.I) and fnum <= 365:
+                continue                                     # "30 minutes", "90 days"
+            add("block", "unsourced_number", f"number '{num}{'%' if is_pct else ''}' is not backed by a cited source", n)
+        # Spelled-out quantities stated as facts ("forty percent", "ten times more likely", "sixteen hours").
+        for m in WORD_NUM_RE.finditer(plain):
+            val = _WORD_NUMS[m.group(1).lower()] + (_WORD_NUMS[m.group(2).lower()] if m.group(2) else 0)
+            unit = m.group(3).lower()
+            if str(val) in allowed:
+                continue
+            is_time = re.match(r"(hours?|days?|minutes?|weeks?|months?|years?)", unit)
+            if is_time and val <= 12:
+                continue
+            add("block" if not is_time else "warn", "unsourced_word_number",
+                f"'{m.group(0)}' reads as a factual quantity; cite a source or rephrase", n)
+        for sent in sentences(plain):
+            key = sent.lower()
+            if key in seen_sentences:
+                add("block", "duplicate_sentence", f"sentence repeated from slide {seen_sentences[key]}", n)
+            seen_sentences[key] = n
+
+    for a, b in zip(value, value[1:]):
+        if similarity(slide_text(a), slide_text(b)) > 0.7:
+            add("block", "duplicate_slide", f"slides {a['index']} and {b['index']} say nearly the same thing", b["index"])
+
+    # Readability (value slides)
+    joined = " ".join(strip_markup(slide_text(s)) for s in value)
+    fre = flesch_reading_ease(joined)
+    if fre < 25:
+        add("block", "readability", f"too hard to read on mobile (Flesch {fre:.0f})")
+    elif fre < 45:
+        add("warn", "readability", f"dense copy (Flesch {fre:.0f})")
+
+    # CTAs
+    if not car["secondary_cta"] or not re.search(r"\b(save|share|send|keep|screenshot|forward|tag|bookmark|pass)\w*\b",
+                                                  car["secondary_cta"], re.I):
+        add("block", "secondary_cta", "missing a save/share call to action")
+    final = slides[-1]
+    if "download" not in final["download_line"].lower() and "get" not in final["download_line"].lower() and \
+            "search" not in final["download_line"].lower() and "app store" not in final["download_line"].lower():
+        add("block", "download_cta", "final slide lacks a download CTA")
+    ftext = f"{final['headline']} {final['subline']}"
+    feat_nums = {normalize_number(x) for x in settings.brand["features"][car["feature"]].get("numbers", [])}
+    for num in {n for n, _ in extract_numbers(ftext)}:
+        if normalize_number(num) not in feat_nums:
+            add("block", "final_claim", f"final slide number '{num}' is not a verified fact for feature '{car['feature']}' "
+                                        f"(allowed: {sorted(feat_nums) or 'none'})")
+    for pat, why in BANNED_CLAIMS:
+        if re.search(pat, ftext, re.I):
+            add("block", "final_claim", why)
+    if re.search(r"\btherap(y|ist)\b", ftext, re.I):
+        add("block", "final_claim", "final slide must not imply therapy (the site says 'AI coach')")
+
+    # Caption & hashtags
+    cap = car["caption"]
+    if not (60 <= len(cap) <= 1500):
+        add("block", "caption_length", f"caption length {len(cap)} outside 60-1500")
+    if re.search(r"\bporn", cap, re.I):
+        add("block", "caption_uncensored", "caption contains the uncensored word")
+    if not re.search(r"\b(save|share|send)\b", cap, re.I):
+        add("warn", "caption_cta", "caption lacks a save/share ask")
+    if not (4 <= len(car["hashtags"]) <= 10):
+        add("block", "hashtags", f"{len(car['hashtags'])} hashtags (need 4-10)")
+
+    # Memory (no reworded repeats)
+    if memory is not None:
+        mcfg = settings.section("memory")
+        sim, match = memory.most_similar(car["hook"], "hook", mcfg.get("lookback_days", 60), before=car["batch_date"])
+        if sim >= mcfg.get("hook_similarity_threshold", 0.55):
+            add("block", "repeat_hook", f"hook too similar to a past hook: '{match[:90]}' ({sim:.2f})")
+        sim, match = memory.most_similar(car["topic"], "topic", mcfg.get("lookback_days", 60), before=car["batch_date"])
+        if sim >= mcfg.get("topic_similarity_threshold", 0.6):
+            add("block", "repeat_topic", f"topic too similar to a past topic: '{match[:90]}' ({sim:.2f})")
+
+    # Originality vs research sources: no 6-word sequence copied.
+    if trend_texts:
+        from .originality import copied_sequences
+        hits = copied_sequences(joined, trend_texts, n=6)
+        if hits:
+            add("block", "copied_text", f"copies source wording: '{hits[0]}'")
+    return issues
+
+
+def grammar_check(car: dict, settings) -> list[dict]:
+    """LanguageTool public API (free). Network failure → a warning, never a silent pass."""
+    cfg = settings.section("grammar")
+    if not cfg.get("enabled", True):
+        return []
+    slides = [s for s in car["content"]["slides"] if s["role"] != "cta"]
+    text = "\n\n".join(strip_markup(slide_text(s)).replace("p*rn", "porn") for s in slides)
+    try:
+        resp = request("POST", cfg["languagetool_url"], data={"text": text, "language": "en-US",
+                                                               "disabledCategories": "STYLE,TYPOGRAPHY,REDUNDANCY,CASING"},
+                       retries=2, timeout=40)
+    except Exception as exc:  # noqa: BLE001
+        return [{"severity": "warn", "code": "grammar_unavailable", "slide": None, "msg": f"LanguageTool unavailable: {exc}"}]
+    issues = []
+    ignore = {"rezenit", "nofap", "rizz", "doomscroll", "doomscrolling", "p0rn"}
+    for m in resp.json().get("matches", []):
+        word = text[m["offset"]:m["offset"] + m["length"]]
+        if word.lower() in ignore:
+            continue
+        cat = m.get("rule", {}).get("category", {}).get("id", "")
+        sev = "block" if cat in ("TYPOS", "GRAMMAR") and m.get("replacements") else "warn"
+        issues.append({"severity": sev, "code": f"grammar_{cat.lower()}", "slide": None,
+                       "msg": f"{m.get('message', '')[:100]} → '{word}'"
+                              + (f" (suggest '{m['replacements'][0]['value']}')" if m.get("replacements") else "")})
+    # Spelling slips are blocking only if there are several; one is reported as a warning.
+    blocks = [i for i in issues if i["severity"] == "block"]
+    if len(blocks) <= 1:
+        for i in blocks:
+            i["severity"] = "warn"
+    return issues
+
+
+def blocking(issues: list[dict]) -> list[str]:
+    return [f"{'slide ' + str(i['slide']) + ': ' if i.get('slide') else ''}{i['msg']}" for i in issues
+            if i["severity"] == "block"]

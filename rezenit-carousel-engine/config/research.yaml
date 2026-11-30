@@ -1,0 +1,66 @@
+# Research engine configuration. Each platform adapter states HOW it gets data;
+# the access method is stored on every trend record.
+
+reddit:
+  # Arctic Shift (https://arctic-shift.photon-reddit.com) — free public archive API.
+  # Scores are refreshed by Arctic Shift after ingestion, so we analyse posts that
+  # are 1–7 days old (fresh posts still show score ≈ 1).
+  arctic_shift_base: https://arctic-shift.photon-reddit.com/api
+  window_days: 7
+  min_age_hours: 24
+  per_subreddit_limit: 100
+  request_pause_seconds: 2.0
+  # Broad communities where only strong topical matches are kept.
+  strict_subreddits: [relationship_advice, AskMen, socialskills, GetMotivated, mentalhealth, sleep, productivity]
+  subreddits:
+    core: [pornfree, NoFap, PornAddiction, pornaddictionhelp, NoFapChristians, NoFapTeens, semenretention]
+    adjacent: [selfimprovement, getdisciplined, DecidingToBeBetter, productivity, nosurf, digitalminimalism,
+               dopamine, loneliness, relationship_advice, AskMen, socialskills, GetMotivated, mentalhealth, sleep]
+
+youtube:
+  # YouTube Data API v3 (free 10,000 units/day). search = 100 units, videos = 1 unit.
+  queries: ["quit porn", "porn addiction recovery", "dopamine habits", "how to break a habit", "nofap", "phone addiction"]
+  max_queries_per_run: 2
+  published_within_days: 14
+
+web_search:
+  provider: brave            # Brave Search API (free monthly credit — check your dashboard)
+  monthly_query_budget: 900
+  queries_per_run: 7          # 7 × 4 runs/day ≈ 840 queries/month
+  freshness: pm              # past month (social pages index slowly; recency is still scored)
+  # Rotated across runs. {platform_site} becomes site:<domain>.
+  platform_sites:
+    instagram: instagram.com
+    tiktok: tiktok.com
+    x: x.com
+    facebook: facebook.com
+    pinterest: pinterest.com
+    threads: threads.com
+    youtube: youtube.com
+  topics:
+    - quit porn
+    - porn addiction recovery
+    - nofap
+    - dopamine habits
+    - urge surfing
+    - relapse recovery
+    - loneliness young men
+    - phone addiction
+    - discipline habits
+    - self control psychology
+    - doomscrolling
+    - emotional regulation tips
+
+optional_apis:
+  # Only used when credentials exist. None of these are free for search today
+  # (see FREE_RESOURCES.md) — the adapters are ready if you get access.
+  reddit_official: [REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET]
+  x_api: [X_BEARER_TOKEN]
+  threads_api: [THREADS_ACCESS_TOKEN]
+  youtube_api: [YOUTUBE_API_KEY]
+
+relevance_keywords:
+  core:      [porn, p*rn, nofap, pornfree, "no fap", relapse, urge, craving, addiction, compulsive, "semen retention", streak, abstinence, "sex addiction", masturbat]
+  strong:    [dopamine, habit, trigger, recovery, accountability, shame, willpower, impulse, discipline, "self control", "self-control", withdrawal, sober, blocker]
+  adjacent:  [lonely, loneliness, scroll, doomscroll, "phone addiction", "screen time", procrastinat, motivation, sleep, anxiety, stress, relationship, intimacy, girlfriend, boyfriend, escape, numb, focus, "attention span", "social media"]
+  exclude:   [onlyfans, nsfw, "leaked", "nude"]
