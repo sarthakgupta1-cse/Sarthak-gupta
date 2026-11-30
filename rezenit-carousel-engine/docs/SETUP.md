@@ -31,7 +31,8 @@ Repository → **Settings → Secrets and variables → Actions → New reposito
 
 | Secret | Value | Required |
 |---|---|---|
-| `GEMINI_API_KEY` | Google AI Studio key (<https://aistudio.google.com/app/apikey>) | yes (may already exist) |
+| `REZENIT_GEMINI_API_KEY` | **Recommended:** a Gemini key created in a *separate* Google Cloud project (<https://aistudio.google.com/app/apikey> → Create API key → new project). Free-tier quotas are per project, and the Reddketing engine already uses `GEMINI_API_KEY` at almost the same time each morning. If this secret is missing, the workflows fall back to `GEMINI_API_KEY`. | recommended |
+| `GEMINI_API_KEY` | Existing shared key (fallback) | already exists |
 | `REZENIT_GOOGLE_CLIENT_ID` | from step 1.4 | yes |
 | `REZENIT_GOOGLE_CLIENT_SECRET` | from step 1.4 | yes |
 | `REZENIT_GOOGLE_REFRESH_TOKEN` | from step 1.5 | yes |

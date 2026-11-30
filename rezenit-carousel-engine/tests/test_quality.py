@@ -98,3 +98,32 @@ def test_reserve_library_passes_quality(isolated_env):
                                 "B", "2026-12-01")
         blocks = quality.blocking(quality.check(car, p, isolated_env))
         assert not blocks, (r["key"], blocks)
+
+
+# --- Regression cases from the first live run (2026-12-01) -------------------------------------------------------
+def _codes(settings, body, citations=None):
+    _, codes = issues_for(settings, simple_slides(5, **{"2": {"body": body, "citations": citations or []}}))
+    return codes
+
+
+def test_day_labels_and_clock_times_are_not_statistics(isolated_env):
+    assert "unsourced_number" not in _codes(isolated_env, "Day 14 feels flat. By Day 30 it is quieter.")
+    assert "unsourced_number" not in _codes(isolated_env, "It's 11:45 PM and the room is dark.")
+    assert "unsourced_number" in _codes(isolated_env, "About 46 people out of every group relapse.")
+
+
+def test_figurative_brain_is_fine_but_mechanisms_need_citations(isolated_env):
+    assert "uncited_brain_claim" not in _codes(isolated_env, "Your tired brain wants the easy option.")
+    assert "uncited_brain_claim" in _codes(isolated_env, "Every relapse rewires your brain's reward system.")
+    assert "uncited_brain_claim" not in _codes(isolated_env, "Wanting can grow even when liking doesn't, in the brain's reward system.",
+                                               ["E11"])
+
+
+def test_describing_feelings_is_not_shaming(isolated_env):
+    assert "shaming" not in _codes(isolated_env, "You feel worthless the morning after. That feeling lies.")
+    assert "shaming" in _codes(isolated_env, "Stop being such a loser about it.")
+
+
+def test_authority_appeals_need_citations(isolated_env):
+    assert "uncited_claim" in _codes(isolated_env, "Scholars often find the rules came much later.")
+    assert "uncited_claim" in _codes(isolated_env, "Experts agree this is the hardest week.")
