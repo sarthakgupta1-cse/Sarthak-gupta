@@ -28,8 +28,9 @@ gh workflow run rezenit-daily-generation.yml -f date=2026-12-02
 | Situation | What happens automatically | What you do |
 |---|---|---|
 | Run failed halfway (API outage, timeout) | Backup runs at 09:17 and 09:49 IST resume from the last checkpoint | Nothing, or *Run workflow* to resume now |
-| Some carousels failed QC repeatedly | Reserve library fills the slot if possible; report subject says `[PARTIAL]` | Re-run the workflow later (only missing slots are regenerated) |
-| Gemini down all day | Reserve carousels are used (each once per 60 days) | Check the Gemini key/quota in AI Studio |
+| Some carousels failed QC repeatedly | Single-carousel rewrites, then the reserve library fill the slot; the email shows how many came from the reserve | Nothing. If the subject ever says `[PARTIAL]`, the run itself was cut short — re-run (only missing slots are regenerated) |
+| Gemini down all day | All 15 slots are filled from the 18-carousel reserve library (unused first, then least-recently-used repeats, flagged in the email) | Check the Gemini key/quota in AI Studio |
+| Why was a draft rejected? | The last 4 rejected drafts per slot are kept in the carousel's QC report (`qc_report.rejected_drafts` in `engine.sqlite`) with the exact problems | Use them to tune rules or the prompt |
 | Upload failed | Carousel stays `validated` locally; next run re-uploads; staging copies are replaced, never duplicated | Re-run |
 | Email says `invalid_grant` | Refresh token revoked/expired | Repeat SETUP step 1.5 and update `REZENIT_GOOGLE_REFRESH_TOKEN` |
 | Cleanup "stopped without deleting anything" | Nothing was deleted; email explains why (e.g. unknown file inside a date folder) | Remove/move the unexpected item, then *Run workflow* on cleanup (tick *manual*) |

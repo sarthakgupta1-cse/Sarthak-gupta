@@ -26,6 +26,7 @@ ICONS = {
     "leaf": '<path d="M5 19c0-8 5.5-13.5 15-14-0.5 9.5-6 15-14 15"/><path d="M5 19l7.5-7.5"/>',
     "check": '<path d="M4.5 12.5l4.5 4.5 10-10"/>',
     "arrow": '<path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/>',
+    "arrow_down": '<path d="M12 4v15M6.5 13.5L12 19l5.5-5.5"/>',
 }
 
 
@@ -108,30 +109,29 @@ def scene(name: str, palette: dict) -> str:
 # ----------------------------------------------------------------------------- diagrams
 def habit_loop(cue: str, routine: str, reward: str, p: dict) -> str:
     def node(x, y, label, title, color):
-        return (f'<g><circle cx="{x}" cy="{y}" r="118" fill="{p["bg2"]}" stroke="{color}" stroke-width="6"/>'
+        return (f'<g><circle cx="{x}" cy="{y}" r="118" style="fill:var(--bg);stroke:{color}" stroke-width="6"/>'
                 f'<foreignObject x="{x - 100}" y="{y - 78}" width="200" height="160"><div class="node-text">'
                 f'<b style="color:{color}">{title}</b><span>{html.escape(label)}</span></div></foreignObject></g>')
-    arrow = p["muted"]
     return f'''<svg class="diagram habit-loop" viewBox="0 0 860 640">
-  <defs><marker id="ah" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto"><path d="M0 0L12 6L0 12z" fill="{arrow}"/></marker></defs>
-  <path d="M520 150 Q690 200 690 360" fill="none" stroke="{arrow}" stroke-width="5" marker-end="url(#ah)"/>
-  <path d="M560 520 Q430 610 300 520" fill="none" stroke="{arrow}" stroke-width="5" marker-end="url(#ah)"/>
-  <path d="M170 360 Q170 200 340 150" fill="none" stroke="{arrow}" stroke-width="5" marker-end="url(#ah)"/>
-  {node(430, 130, cue, "CUE", p["accent"])}
-  {node(690, 470, routine, "ROUTINE", p["highlight"])}
-  {node(170, 470, reward, "REWARD", p["support"][0])}
+  <defs><marker id="ah" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto"><path d="M0 0L12 6L0 12z" style="fill:var(--muted)"/></marker></defs>
+  <path d="M520 150 Q690 200 690 360" fill="none" style="stroke:var(--muted)" stroke-width="5" marker-end="url(#ah)"/>
+  <path d="M560 520 Q430 610 300 520" fill="none" style="stroke:var(--muted)" stroke-width="5" marker-end="url(#ah)"/>
+  <path d="M170 360 Q170 200 340 150" fill="none" style="stroke:var(--muted)" stroke-width="5" marker-end="url(#ah)"/>
+  {node(430, 130, cue, "CUE", "var(--accent)")}
+  {node(690, 470, routine, "ROUTINE", "var(--highlight)")}
+  {node(170, 470, reward, "REWARD", "var(--text)")}
 </svg>'''
 
 
 def wave(start: str, peak: str, end: str, p: dict) -> str:
     return f'''<svg class="diagram wave" viewBox="0 0 900 420">
-  <defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="{p["highlight"]}"/><stop offset=".5" stop-color="{p["accent"]}"/><stop offset="1" stop-color="{p["highlight"]}"/></linearGradient></defs>
+  <defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--highlight)"/><stop offset=".5" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--highlight)"/></linearGradient></defs>
   <path d="M20 340 C220 340 300 60 450 60 C600 60 680 340 880 340" fill="none" stroke="url(#wg)" stroke-width="12" stroke-linecap="round"/>
-  <path d="M20 370 H880" stroke="{p["muted"]}" stroke-width="2" stroke-dasharray="6 10"/>
-  <circle cx="450" cy="60" r="14" fill="{p["accent"]}"/>
-  <text x="40" y="410" class="dlabel" fill="{p["muted"]}">{html.escape(start)}</text>
-  <text x="450" y="36" class="dlabel" text-anchor="middle" fill="{p["text"]}" dy="-6">{html.escape(peak)}</text>
-  <text x="860" y="410" class="dlabel" text-anchor="end" fill="{p["muted"]}">{html.escape(end)}</text>
+  <path d="M20 370 H880" style="stroke:var(--muted)" stroke-width="2" stroke-dasharray="6 10"/>
+  <circle cx="450" cy="60" r="14" style="fill:var(--accent)"/>
+  <text x="40" y="410" class="dlabel" style="fill:var(--text)">{html.escape(start)}</text>
+  <text x="450" y="36" class="dlabel" text-anchor="middle" style="fill:var(--text)" dy="-6">{html.escape(peak)}</text>
+  <text x="860" y="410" class="dlabel" text-anchor="end" style="fill:var(--text)">{html.escape(end)}</text>
 </svg>'''
 
 
@@ -140,10 +140,10 @@ def donut(percent: float, p: dict) -> str:
     r, c = 150, 2 * math.pi * 150
     dash = c * pct / 100
     return f'''<svg class="diagram donut" viewBox="0 0 400 400">
-  <circle cx="200" cy="200" r="{r}" fill="none" stroke="{p["bg2"]}" stroke-width="44"/>
-  <circle cx="200" cy="200" r="{r}" fill="none" stroke="{p["accent"]}" stroke-width="44" stroke-dasharray="{dash:.1f} {c:.1f}"
+  <circle cx="200" cy="200" r="{r}" fill="none" style="stroke:color-mix(in srgb, var(--text) 14%, transparent)" stroke-width="44"/>
+  <circle cx="200" cy="200" r="{r}" fill="none" style="stroke:var(--accent)" stroke-width="44" stroke-dasharray="{dash:.1f} {c:.1f}"
           transform="rotate(-90 200 200)" stroke-linecap="round"/>
-  <text x="200" y="228" text-anchor="middle" class="donut-value" fill="{p["text"]}">{pct:g}%</text>
+  <text x="200" y="228" text-anchor="middle" class="donut-value" style="fill:var(--text)">{pct:g}%</text>
 </svg>'''
 
 

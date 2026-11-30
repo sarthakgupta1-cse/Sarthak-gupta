@@ -14,7 +14,7 @@ import shutil
 import traceback
 from pathlib import Path
 
-from ..content.engine import day_level_problems, produce
+from ..content.engine import day_level_problems, produce, reserve_carousel
 from ..content.memory import ContentMemory
 from ..content.planner import plan_batch
 from ..integrations.drive_layout import ensure_date_folder
@@ -113,7 +113,7 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
 
         # ---------------------------------------------------------------- 2. write
         llm = llm or GeminiClient(s, eng)
-        reserve_used = {r["value"] for r in memory.recent("topic", 60, before=date)}
+        reserve_used: set[str] = set()      # reserve keys used in this run
         rows = _carousel_rows(eng, bid)
         for creator in s.creator_ids:
             todo = [plans[k] for k in sorted(plans) if k[0] == creator and
@@ -141,8 +141,9 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
             row = next(r for r in written if r["id"] == cid)
             plan = plans[(row["creator"], row["sequence_number"])]
             taken = [r["topic"] for r in written if r["id"] != cid]
+            # allow_reserve=False: if the rewrite fails we keep the (good) original, never swap in a reserve.
             res = produce(s, llm, memory, row["creator"], [plan], bid, date, taken, reserve_used,
-                          initial_feedback={row["sequence_number"]: msgs})
+                          initial_feedback={row["sequence_number"]: msgs}, allow_reserve=False)
             car = res.get(row["sequence_number"])
             if car and car.get("status") == "written":
                 _save_carousel(eng, car)
@@ -165,10 +166,13 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
                 if row["upload_status"] == "uploaded":
                     continue
                 car = row
-                out_dir = out_root / creator / f"{date}_{seq:02d}_{car['topic_slug']}"
                 design = s.designs[creator]
                 ok, render_issues = False, []
-                for attempt in range(3):
+                taken_today = {r["topic"] for r in _carousel_rows(eng, bid).values() if r.get("topic")}
+                # Render ladder: 2 layouts → shorter rewrite → up to 3 reserve carousels. The folder name is
+                # recomputed every time because a replacement carousel has a different topic slug.
+                for attempt in range(6):
+                    out_dir = out_root / creator / f"{date}_{seq:02d}_{car['topic_slug']}"
                     if out_dir.exists():
                         shutil.rmtree(out_dir)
                     promo = promo_layout_for(car, layout_offset[creator] + attempt)
@@ -178,14 +182,22 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
                         ok = True
                         break
                     log.warning("%s render attempt %d failed: %s", car["id"], attempt + 1, render_issues[:4])
-                    if attempt == 1:  # second failure: rewrite the copy shorter, then render again
-                        res = produce(s, llm, memory, creator, [plans[key]], bid, date, [], reserve_used,
+                    shutil.rmtree(out_dir, ignore_errors=True)
+                    new = None
+                    if attempt == 1 and car.get("source_kind") == "llm":   # shorter rewrite of the same idea
+                        res = produce(s, llm, memory, creator, [plans[key]], bid, date, sorted(taken_today),
+                                      reserve_used, allow_reserve=False,
                                       initial_feedback={seq: [f"Layout check failed ({'; '.join(render_issues[:3])}). "
                                                               "Shorten every slide's text by about 30%."]})
-                        new = res.get(seq)
-                        if new and new.get("status") == "written":
-                            _save_carousel(eng, new)
-                            car = _carousel_rows(eng, bid)[key]
+                        new = res.get(seq) if res.get(seq, {}).get("status") == "written" else None
+                    elif attempt >= 2:                                      # fall back to the reserve library
+                        new = reserve_carousel(s, memory, plans[key], bid, date, reserve_used, taken_today)
+                    if new:
+                        new["qc_report"].setdefault("issues", []).append(
+                            {"severity": "warn", "code": "render_replaced", "slide": None,
+                             "msg": f"replaced after layout failure: {'; '.join(render_issues[:2])}"})
+                        _save_carousel(eng, new)
+                        car = _carousel_rows(eng, bid)[key]
                 if not ok:
                     _save_carousel(eng, {**car, "status": "failed", "last_error": "render validation: " + "; ".join(render_issues[:6])})
                     summary["errors"].append(f"{car['id']}: failed visual validation — {render_issues[:3]}")
@@ -230,7 +242,11 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
         eng.update("carousel_batches", {"id": bid}, {"status": status, "total_completed": len(done_ok),
                                                      "total_uploaded": len(uploaded), "completed_at": iso()})
         summary.update(status=status, completed=len(done_ok), uploaded=len(uploaded), expected=expected,
-                       llm_calls=llm.calls)
+                       llm_calls=llm.calls, llm_models=getattr(llm, "model_counts", {}),
+                       llm_failures=getattr(llm, "failures", {}),
+                       from_reserve=sum(1 for r in rows if r["source_kind"] == "reserve" and r in done_ok),
+                       reserve_repeats=sum(1 for r in rows if any(i.get("code") == "reserve_repeat" for i in
+                                                                  (r["qc_report"] or {}).get("issues", []))))
         ctx.save()
 
         # ---------------------------------------------------------------- 5. dashboard + email

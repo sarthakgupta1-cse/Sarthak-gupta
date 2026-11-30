@@ -74,6 +74,10 @@ def render_html(ctx, date_str: str, summary: dict, sheets: dict[str, str]) -> tu
     for k, v in [("Carousels expected", batch.get("total_expected", 15)), ("Generated & validated", len(ok)),
                  ("Uploaded to Drive", batch.get("total_uploaded", 0)), ("Total slides", slides),
                  ("Failed carousels", len({r['id'] for r in failed})),
+                 ("Written by Gemini / from reserve library",
+                  f"{len(ok) - summary.get('from_reserve', 0)} / {summary.get('from_reserve', 0)}"
+                  + (f" ({summary['reserve_repeats']} repeated)" if summary.get("reserve_repeats") else "")),
+                 ("Gemini models used", ", ".join(f"{m} ×{n}" for m, n in (summary.get("llm_models") or {}).items()) or "—"),
                  ("Yesterday's cleanup", prev.get("cleanup_status") or "scheduled for 11:00 IST today"),
                  ("Publishing", "OFF — manual review and posting only")]:
         p.append(f'<tr><td style="border-bottom:1px solid #ddd">{esc(k)}</td><td style="border-bottom:1px solid #ddd"><b>{esc(str(v))}</b></td></tr>')

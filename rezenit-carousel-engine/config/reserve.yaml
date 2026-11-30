@@ -156,3 +156,156 @@ carousels:
     final: {headline: "Stuck on your if-then plan?", subline: "Talk it through with Rizz, the in-app AI coach."}
     caption: "Don't let your tired 11 PM self decide. Write three if-then plans now. Save this and fill it in tonight. Download RezenIt on the App Store or Google Play."
     hashtags: ["#quitp0rn", "#habits", "#selfimprovement", "#psychology", "#challenge", "#rezenit"]
+
+  - key: R10
+    category: memes
+    topic: The just-checking-one-thing lie we tell ourselves at night
+    concept: Names the tiny opening move of a relapse with a meme and gives three friction tricks.
+    metaphor: the first domino in a row
+    visual_concept: meme of a tired character in bed with a phone
+    feature: blocker
+    secondary_cta: "Send this to the friend who's always 'just checking one thing'."
+    slides:
+      - {headline: "'I'm just checking [[one thing]].'", body: "Famous last words before a lost night.", visual: {type: meme, top: "Me at midnight:", bottom: "'Five minutes, then sleep.'", expression: tired, scene: bed}, citations: []}
+      - {headline: "The relapse rarely starts with p*rn. It starts with [[one harmless tap]].", body: "A feed, a search bar, a 'random' video. Each step feels too small to matter."}
+      - {headline: "Your plan has to beat the [[first tap]], not the last one.", visual: {type: chain, nodes: ["Phone in bed", "'Just checking'", "Endless scroll", "Old habit"]}, citations: []}
+      - {headline: "Add [[friction]] where the chain starts:", bullets: ["Phone charges outside the bedroom", "Log out of the apps you drift into", "Turn on a content blocker before 10 PM"], visual: {type: checklist}, citations: []}
+    final: {headline: "Make the first tap harder.", subline: "A device-wide blocker. Turning it off takes a 30-minute cooldown."}
+    caption: "It never starts with p*rn. It starts with 'just checking one thing'. Beat the first tap, not the last. Send this to the friend who needs it. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#nofap", "#habits", "#selfcontrol", "#recovery", "#rezenit"]
+
+  - key: R11
+    category: timeline
+    topic: What the first month of quitting often feels like day by day
+    concept: A lived-experience timeline framed as common patterns, not promises.
+    metaphor: a road that gets quieter the further you walk
+    visual_concept: timeline Day 1 to Day 30
+    feature: combined_streak
+    secondary_cta: "Save this and check where you are next week."
+    slides:
+      - {headline: "Quitting doesn't feel like a straight line. It feels like [[weather]].", body: "Here's what many people describe in their first month. Yours may look different — that's normal.", visual: {type: icon, name: wave}, citations: []}
+      - {headline: "The first month, as many people describe it:", visual: {type: timeline, steps: [{label: "Day 1", text: "Motivation is loud"}, {label: "Day 4", text: "Old routines tug hard"}, {label: "Day 10", text: "Boredom becomes the trigger"}, {label: "Day 30", text: "Quieter, but not finished"}]}, citations: []}
+      - {headline: "The hard days are [[information]], not failure.", body: "Notice which days and times are hardest. That's where your plan needs support."}
+      - {headline: "Make the month [[easier to repeat]]:", bullets: ["Plan your evenings, not just your mornings", "Tell one person how it's going weekly", "Expect a rough day — and have a script ready"], visual: {type: checklist}, citations: []}
+    final: {headline: "Walk the month with someone.", subline: "A combined streak you share with a matched partner."}
+    caption: "The first month of quitting isn't a straight line — it's weather. Here's how many people describe it, and how to make it easier. Save this and check where you are next week. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#nofap", "#recovery", "#30days", "#habits", "#rezenit"]
+
+  - key: R12
+    category: shocking-but-true
+    topic: How many people quietly struggle to control sexual urges
+    concept: Uses the JAMA prevalence figures to break the 'only me' feeling.
+    metaphor: a crowded room where everyone thinks they're alone
+    visual_concept: bar chart of men vs women
+    feature: community
+    secondary_cta: "Share this with someone who thinks they're the only one."
+    slides:
+      - {headline: "You think you're the only one. [[You're not.]]", visual: {type: icon, name: users}, citations: []}
+      - {kicker: "A national U.S. survey", headline: "About [[1 in 10]] men reported distress from trouble controlling sexual urges.", visual: {type: bar_chart, bars: [{label: "Men", value: 10.3}, {label: "Women", value: 7.0}], unit: "%"}, citations: [E02]}
+      - {headline: "That's across 2,325 adults — a [[screening]] result, not a diagnosis.", body: "But it shows how common the struggle is, and how rarely anyone talks about it.", citations: [E02]}
+      - {headline: "Silence makes it feel [[rarer]] than it is.", bullets: ["Say it to one person you trust", "Find a space where others get it", "Remember: struggle isn't a character verdict"], visual: {type: checklist}, citations: []}
+    final: {headline: "There are more of us than you think.", subline: "An anonymous community of people rebuilding too."}
+    caption: "About 1 in 10 men in a national U.S. survey reported distress from trouble controlling sexual urges. You're not the only one. Share this with someone who needs to hear it. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#youarenotalone", "#mentalhealth", "#recovery", "#nofap", "#rezenit"]
+
+  - key: R13
+    category: psychology
+    topic: Why so few men who want help ever ask for it
+    concept: Uses Kraus 2016 to name the help gap and lower the bar for asking.
+    metaphor: a door you keep walking past
+    visual_concept: bar chart interested vs sought help
+    feature: accountability
+    secondary_cta: "Save this for the day you're ready to ask."
+    slides:
+      - {headline: "Wanting help and [[asking for it]] are two very different steps.", visual: {type: icon, name: door}, citations: []}
+      - {kicker: "1,298 men who used p*rn", headline: "About 14% wanted help with their use. Only [[6.4%]] had ever sought it.", visual: {type: bar_chart, bars: [{label: "Interested in help", value: 14}, {label: "Ever sought help", value: 6.4}], unit: "%"}, citations: [E04]}
+      - {headline: "The gap isn't laziness. It's [[shame, cost and not knowing where to start]].", body: "Those are solvable problems."}
+      - {headline: "Make asking [[smaller]]:", bullets: ["Text one trusted friend first", "Look up one counsellor, just to read", "Try an accountability partner"], visual: {type: checklist}, citations: []}
+    final: {headline: "Start with one person.", subline: "Get matched with an accountability partner for 1-on-1 chat."}
+    caption: "Many men want help with p*rn but never ask. The first step can be much smaller than you think. Save this for the day you're ready. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#menshealth", "#gettinghelp", "#recovery", "#accountability", "#rezenit"]
+
+  - key: R14
+    category: myth-vs-reality
+    topic: Shame versus guilt and why the difference changes recovery
+    concept: Separates shame from guilt, using moral-incongruence research to show shame inflates distress.
+    metaphor: a smoke alarm versus a house fire
+    visual_concept: comparison shame vs guilt
+    feature: journal
+    secondary_cta: "Save this for the morning after a hard night."
+    slides:
+      - {headline: "'I did something bad' and 'I [[am]] bad' are not the same sentence.", visual: {type: none}, citations: []}
+      - {headline: "Guilt points at the [[behaviour]]. Shame points at [[you]].", visual: {type: comparison, left_title: "Shame", left: ["I'm the problem", "Hide it", "Why even try"], right_title: "Guilt", right: ["That wasn't me at my best", "Look at it", "Next time I'll…"]}, citations: []}
+      - {kicker: "What research suggests", headline: "Feeling 'addicted' is strongly linked to [[moral self-disapproval]], not just how much you watch.", citations: [E15]}
+      - {headline: "Turn shame into [[a next step]]:", bullets: ["Name what happened, without labels", "Write what led up to it", "Pick one change for tonight"], visual: {type: checklist}, citations: []}
+    final: {headline: "Write it down. Don't hide it.", subline: "A private journal to spot your patterns."}
+    caption: "Guilt says 'I did something bad'. Shame says 'I am bad'. Only one of them helps you change. Save this for the morning after a hard night. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#shame", "#selfcompassion", "#recovery", "#mentalhealth", "#rezenit"]
+
+  - key: R15
+    category: frameworks
+    topic: Map your own habit loop before you try to break it
+    concept: A practical cue-routine-reward exercise to find the real need behind the urge.
+    metaphor: a loop you can cut at any point
+    visual_concept: habit loop diagram
+    feature: ai_coach
+    secondary_cta: "Save this and map your loop tonight."
+    slides:
+      - {headline: "You can't break a loop you've [[never drawn]].", visual: {type: habit_loop, cue: "Alone, late, phone", routine: "Scroll → p*rn", reward: "Brief relief"}, citations: []}
+      - {headline: "Step 1: find the [[cue]].", body: "Time, place, mood, people. What was true right before the last urge?"}
+      - {headline: "Step 2: name the [[reward]] you actually wanted.", body: "Relief? Sleep? Distraction? Company? The habit is a shortcut to something real."}
+      - {headline: "Step 3: give the reward a [[new route]].", bullets: ["Bored → a 10-minute walk", "Lonely → text someone", "Stressed → shower and music"], visual: {type: checklist}, citations: [P02]}
+    final: {headline: "Map your loop with help.", subline: "Talk it through with Rizz, the in-app AI coach."}
+    caption: "You can't break a loop you've never drawn. Find the cue, name the real reward, give it a new route. Save this and map your loop tonight. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#habitloop", "#habits", "#selfimprovement", "#nofap", "#rezenit"]
+
+  - key: R16
+    category: experiments
+    topic: Move your body when the urge hits and see what happens
+    concept: Uses exercise-and-craving research (smoking) and the depression meta-analysis carefully.
+    metaphor: changing the channel with your feet
+    visual_concept: big number 218 trials
+    feature: panic_button
+    secondary_cta: "Save this for the next restless night."
+    slides:
+      - {headline: "Next urge: [[stand up]] before you decide anything.", visual: {type: icon, name: flame}, citations: []}
+      - {kicker: "From smoking research", headline: "Short bouts of exercise [[reduced cravings]] compared with staying still.", body: "That research was on cigarettes, not p*rn — but it's a cheap experiment to try.", citations: [E20]}
+      - {kicker: "A review of 218 trials", headline: "Walking, yoga and strength training helped with [[low mood]].", visual: {type: big_number, value: "218", label: "randomised trials in the review"}, citations: [E21]}
+      - {headline: "Try it for a week:", bullets: ["Squats until the urge drops a notch", "A walk outside instead of the bedroom", "Note the urge before and after"], visual: {type: checklist}, citations: []}
+    final: {headline: "For the moment it hits:", subline: "A panic button with tools to help you ride the urge out."}
+    caption: "Next urge: stand up before you decide anything. Movement is a cheap experiment worth running. Save this for the next restless night. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#fitness", "#mentalhealth", "#habits", "#nofap", "#rezenit"]
+
+  - key: R17
+    category: unexpected-facts
+    topic: If you first saw p*rn as a kid you are far from alone
+    concept: Normalises early exposure with Common Sense Media data and shifts from blame to action.
+    metaphor: a door someone else opened
+    visual_concept: donut 54% by age 13
+    feature: daily_guides
+    secondary_cta: "Share this with someone who carries this quietly."
+    slides:
+      - {headline: "Saw p*rn before you were old enough to understand it? [[You're far from alone.]]", visual: {type: icon, name: eye}, citations: []}
+      - {kicker: "A 2023 U.S. survey of teens", headline: "Over half had seen p*rn by [[age 13]].", visual: {type: donut, percent: 54, label: "of teens first saw p*rn by age 13"}, citations: [E26]}
+      - {headline: "You didn't choose when that door opened. You [[can]] choose what happens now.", body: "Early exposure isn't a life sentence — it's context."}
+      - {headline: "What helps [[now]]:", bullets: ["Drop the 'something's wrong with me' story", "Learn what drives your urges today", "Talk to a professional if it still hurts"], visual: {type: checklist}, citations: []}
+    final: {headline: "Understand where the pull comes from.", subline: "Daily guides that explain what's happening and what to do next."}
+    caption: "Over half of U.S. teens in a 2023 survey had seen p*rn by 13. You didn't choose when that door opened, but you can choose what happens now. Share this with someone who carries this quietly. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#healing", "#mentalhealth", "#recovery", "#selfcompassion", "#rezenit"]
+
+  - key: R18
+    category: reflection-prompts
+    topic: Five questions for a Sunday-night recovery check-in
+    concept: A weekly reflection ritual with prompts people can screenshot.
+    metaphor: a weekly reset button
+    visual_concept: numbered prompts on a quiet page
+    feature: audio_program
+    secondary_cta: "Save this for Sunday night."
+    slides:
+      - {headline: "Sunday night is where next week's [[relapses]] are decided.", visual: {type: icon, name: moon}, citations: []}
+      - {headline: "Ask yourself, honestly:", bullets: ["When was I closest to slipping?", "What was I feeling right before?", "What helped, even a little?"], visual: {type: checklist}, citations: []}
+      - {headline: "Then plan the [[week]]:", bullets: ["Which night will be hardest?", "Who can I message that night?"], visual: {type: checklist}, citations: []}
+      - {headline: "Ten minutes now beats [[ten hours]] of regret later.", visual: {type: quote, text: "Plan the hard night while it's still Sunday."}, citations: []}
+    final: {headline: "Make Sunday a ritual.", subline: "A guided audio recovery program, one step at a time."}
+    caption: "Five questions for a Sunday-night check-in. Ten minutes now beats a week of autopilot. Save this for Sunday night. Download RezenIt on the App Store or Google Play."
+    hashtags: ["#quitp0rn", "#sundayreset", "#journaling", "#recovery", "#habits", "#rezenit"]

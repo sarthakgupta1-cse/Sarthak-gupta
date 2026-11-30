@@ -12,7 +12,8 @@ batch:
   slide_height: 1350
   # Spread of slide counts across the 15 carousels (5, 6 and 7 slides).
   slide_count_mix: [5, 6, 7]
-  max_write_attempts: 3                   # LLM attempts per carousel before reserve fallback
+  max_write_attempts: 3                   # rounds writing a creator's slots together
+  single_slot_attempts: 2                 # then rounds rewriting each failing slot on its own
   allow_reserve_fallback: true            # use the hand-written reserve library if the LLM is down
 
 publishing:

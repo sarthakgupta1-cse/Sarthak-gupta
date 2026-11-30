@@ -45,6 +45,8 @@ class GeminiClient:
         self.key = env("GEMINI_API_KEY")
         self.calls = 0
         self.model_used: str | None = None
+        self.model_counts: dict[str, int] = {}      # model → successful responses (reported per batch)
+        self.failures: dict[str, int] = {}          # "model: HTTP 503" → count
 
     def available(self) -> bool:
         return bool(self.key)
@@ -83,10 +85,17 @@ class GeminiClient:
                     if choice.get("finish_reason") == "length":
                         raise LLMError("response truncated (max_tokens)")
                     self.model_used = model
+                    self.model_counts[model] = self.model_counts.get(model, 0) + 1
+                    if errors:
+                        log.info("Gemini answered with %s after fallbacks: %s", model, "; ".join(errors[-4:]))
+                    else:
+                        log.info("Gemini answered with %s", model)
                     self._bump_store()
                     return parse_json(content)
                 except HttpError as exc:
                     errors.append(f"{model}: HTTP {exc.status}")
+                    self.failures[f"{model}: HTTP {exc.status}"] = self.failures.get(f"{model}: HTTP {exc.status}", 0) + 1
+                    log.warning("Gemini %s returned HTTP %s (attempt %d)", model, exc.status, attempt + 1)
                     if exc.status == 429:
                         self._bump_store()   # rate-limited requests still count toward quota
                     if exc.status in (400, 401, 403):
@@ -98,5 +107,6 @@ class GeminiClient:
                     time.sleep(backoff_delay(attempt, base=4))
                 except (LLMError, json.JSONDecodeError, KeyError, IndexError) as exc:
                     errors.append(f"{model}: {exc.__class__.__name__}: {str(exc)[:120]}")
+                    log.warning("Gemini %s gave an unusable response: %s", model, str(exc)[:120])
                     time.sleep(2)
         raise LLMError("all Gemini models failed: " + " | ".join(errors[-8:]))

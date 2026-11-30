@@ -65,6 +65,20 @@ CRAFT
 - If a value slide states anything about the brain, dopamine, studies or numbers, it needs a citation — otherwise
   rephrase it as lived experience or a tip ("For many people…", "Try…").
 
+COMMON FAILURES — these got drafts rejected before. Check every slide against this list before answering:
+- "Research shows / studies / scholars / experts say…" with no citation → cite an evidence id or remove the appeal.
+- Brain mechanisms ("dopamine spikes", "rewires your brain", "brain activity") with no citation → cite E11/E12/E13
+  (wanting vs liking) or E18 (labelling feelings), or drop the mechanism.
+- Invented quantities, even spelled out or casual: "a four-hour binge", "twice as loud", "lasts sixteen hours",
+  "most relapses happen at 1 AM". Scene-setting ("It's 11:45 PM") and advice ("wait 10 minutes") are fine.
+- A cited source stretched: smoking/general habit research presented as p*rn research; a correlation stated as a
+  cause; a prevalence number without its caveat (e.g. E03 is an online convenience sample).
+- Name-calling, even as tough love: "loser", "pathetic", "disgusting". Describing a feeling is fine ("you feel
+  worthless the morning after").
+- Slang or texting spellings ("rn", "u", "tbh"), and run-on slides over ~45 words.
+- Missing save/share line: "secondary_cta" must contain the word save, share or send.
+- Off-brand topics: no religion or theology debates, politics, or claims about what religious texts say.
+
 {visual_types}
 
 EVIDENCE BANK (id | level | claim | allowed numbers | caveat)

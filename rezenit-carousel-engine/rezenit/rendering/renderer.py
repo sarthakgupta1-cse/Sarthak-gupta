@@ -40,11 +40,22 @@ async ({promoRegex, isPromo, expectedCounter, families}) => {
   const base = new Map(lis.map(e => [e, parseFloat(getComputedStyle(e).fontSize)]));
   let scale = 1;
   const over = () => box.scrollHeight > box.clientHeight + 1 || els.some(e => e.scrollWidth > e.clientWidth + 2);
-  while (over() && scale > 0.5) {
-    scale -= 0.03;
+  const shrinkText = (floor) => { while (over() && scale > floor) { scale -= 0.03;
     els.forEach(e => e.style.fontSize = (e.dataset.fs * scale) + 'px');
-    lis.forEach(e => e.style.fontSize = (base.get(e) * Math.max(scale, 0.75)) + 'px');
+    lis.forEach(e => e.style.fontSize = (base.get(e) * Math.max(scale, 0.75)) + 'px'); } };
+  // 1) gentle text shrink, 2) shrink diagrams/illustrations, 3) more text shrink (validator enforces minimums).
+  shrinkText(0.85);
+  // Diagrams shrink by real size (not CSS zoom, which breaks scrollHeight measurements):
+  // list-style diagrams via their item font size, SVG diagrams via max-height.
+  const visuals = [...document.querySelectorAll('.visual')];
+  const vh = new Map(visuals.map(v => [v, v.getBoundingClientRect().height]));
+  let vs = 1;
+  while (over() && vs > 0.55 && (visuals.length || lis.length)) {
+    vs -= 0.05;
+    lis.forEach(e => e.style.fontSize = (base.get(e) * Math.min(vs, Math.max(scale, 0.75))) + 'px');
+    visuals.forEach(v => { v.style.maxHeight = (vh.get(v) * vs) + 'px'; v.style.minHeight = '0px'; });
   }
+  shrinkText(0.5);
   const issues = [];
   const W = 1080, H = 1350, M = 18;
   const boxR = box.getBoundingClientRect();
@@ -74,6 +85,18 @@ async ({promoRegex, isPromo, expectedCounter, families}) => {
       if (ratio < (large ? 3 : 4.5)) issues.push({code: 'low_contrast', detail: `${ratio.toFixed(2)}: ${label}`});
     }
   }
+  // Highlighted words, collage tiles and diagram text get their own contrast check.
+  for (const e of document.querySelectorAll('mark, .tile.hl, svg text')) {
+    if (!e.getClientRects().length || !(e.textContent || '').trim()) continue;
+    const st = getComputedStyle(e);
+    const fg = e instanceof SVGElement ? st.fill : st.color;
+    const own = st.backgroundColor;
+    const bg = (own && alpha(own) > 0.6 && !own.startsWith('rgba(0, 0, 0, 0)')) ? own : bgOf(e.parentElement || e);
+    const l1 = lum(fg), l2 = lum(bg);
+    if (l1 === null || l2 === null) continue;
+    const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    if (ratio < 3) issues.push({code: 'low_contrast', detail: `${ratio.toFixed(2)} highlight: ${e.textContent.trim().slice(0, 40)}`});
+  }
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
     const a = texts[i], b = texts[j];
     if (a.contains(b) || b.contains(a)) continue;
@@ -83,7 +106,12 @@ async ({promoRegex, isPromo, expectedCounter, families}) => {
     if (ox > 6 && oy > 6) issues.push({code: 'overlap', detail: `${a.innerText.slice(0, 25)} ⟷ ${b.innerText.slice(0, 25)}`});
   }
   for (const img of document.images) if (!img.complete || img.naturalWidth === 0) issues.push({code: 'missing_image', detail: img.src.slice(-40)});
-  for (const f of families) if (!document.fonts.check(`40px "${f}"`)) issues.push({code: 'font_not_loaded', detail: f});
+  // Fonts: every family the visible text actually uses must be loaded; no font file may have failed.
+  for (const ff of document.fonts) if (ff.status === 'error') issues.push({code: 'font_not_loaded', detail: ff.family});
+  const usedFams = new Set(texts.map(e => getComputedStyle(e).fontFamily.split(',')[0].trim().replace(/["']/g, '')));
+  for (const f of usedFams) if (f) {
+    if (!document.fonts.check(`40px "${f}"`)) issues.push({code: 'font_not_loaded', detail: f});
+  }
   const counter = document.querySelector('.counter');
   if (!counter || counter.innerText.replace(/\s/g, '') !== expectedCounter) issues.push({code: 'bad_numbering', detail: counter ? counter.innerText : 'missing'});
   const promo = new RegExp(promoRegex, 'i');
@@ -143,7 +171,7 @@ class Renderer:
         html_dir.mkdir(exist_ok=True)
         slides = car["content"]["slides"]
         layout = promo_layout or layouts.promo_layout_for(car)
-        fams = sorted({design["typography"][k] for k in ("display", "body", "mono")} | {"Inter", "JetBrains Mono"})
+        fams = sorted(FONT_FILES)
         results = []
         ctx = self._browser.new_context(viewport={"width": 1080, "height": 1350}, device_scale_factor=1)
         page = ctx.new_page()

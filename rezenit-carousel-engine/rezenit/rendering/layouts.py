@@ -70,7 +70,7 @@ def visual_html(v: dict, p: dict, style: str, slide: dict) -> str:
         for i, n in enumerate(nodes):
             parts.append(f'<div class="chain-node" data-check="text">{rich(n)}</div>')
             if i < len(nodes) - 1:
-                parts.append(f'<div class="chain-arrow">{ill.icon("arrow", 44, p["muted"], 2.2)}</div>')
+                parts.append(f'<div class="chain-arrow">{ill.icon("arrow_down", 40, "currentColor", 2.2)}</div>')
         return f'<div class="chain">{"".join(parts)}</div>'
     if t == "quote":
         return f'<blockquote class="quote" data-check="text">“{rich(v.get("text", ""))}”</blockquote>'
@@ -155,7 +155,8 @@ def value_slide(slide: dict, car: dict, design: dict, style: str) -> str:
     if style == "experimental":
         words = re.split(r"(\s+)", slide["headline"])
         tiles = []
-        colors = [p["accent"], p["highlight"], p.get("surface", p["bg2"]), p["support"][0]]
+        # Highlight tiles always use accent/highlight with on-accent text (both tuned for contrast per creator).
+        colors = ["var(--accent)", "var(--highlight)"]
         for w in words:
             if not w.strip():
                 continue

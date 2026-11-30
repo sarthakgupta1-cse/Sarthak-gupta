@@ -19,8 +19,20 @@ log = get_logger("quality")
 
 PROMO_RE = re.compile(r"rezen\s*it|\bdownload|app\s*store|google\s*play|\bour app\b|link in (?:my |the )?bio|\bin-app\b",
                       re.I)
-CLAIM_WORDS_RE = re.compile(r"\b(stud(y|ies)|research(ers)?|scientists?|data shows?|survey|meta-analysis|trial|"
+CLAIM_WORDS_RE = re.compile(r"\b(stud(y|ies)|research(ers)?|scientists?|scholars?|historians?|experts?|psychologists?|"
+                            r"neuroscientists?|doctors say|data shows?|evidence (shows|suggests)|survey|meta-analysis|trial|"
                             r"experiment(s)? (show|found)|found that|according to)\b|%|\bpercent\b", re.I)
+# Brain/dopamine words count as a factual claim only next to mechanism language
+# ("dopamine spikes", "rewires your brain", "brain activity") — not figures of speech ("your brain on autopilot").
+BRAIN_WORD_RE = re.compile(r"\b(brain|dopamine|neuro\w*|amygdala|prefrontal|cortex|receptors?|neurons?)\b", re.I)
+BRAIN_MECHANISM_RE = re.compile(
+    r"\b(release[sd]?|rewir\w*|wired|spikes?|flood\w*|desensiti\w*|shrink\w*|chemi\w*|circuit\w*|activity|regions?|"
+    r"scans?|imaging|lights? up|receptors?|pathways?|grey matter|gray matter|hormones?|levels?|baseline|reward system|"
+    r"physically|literally changes?|changes? (your|the) brain|heal\w*)\b", re.I)
+# Numbers that are labels, not quantities: "Day 14", "Week 3", "Step 2", "#4", "No. 5".
+LABEL_NUM_RE = r"(day|week|month|year|step|phase|stage|rule|no\.|#|chapter|part|level|round|trigger|tip|sign)\s*$"
+SAFE_SHAME_CONTEXT_RE = re.compile(r"\b(feel|feels|felt|feeling|like|call(ed)? (you|yourself|myself)|told (you|yourself))\b"
+                                   r"[^.!?]{0,30}$", re.I)
 BANNED_CLAIMS = [
     (r"dopamine (detox|reset|fast)", "unsupported 'dopamine detox/reset' framing"),
     (r"fried (your |his |her )?brain|brain damage|damag\w* (your |the )?brain|shrinks? (your |the )?brain", "brain-damage claim"),
@@ -204,8 +216,12 @@ def check(car: dict, plan: dict, settings, memory=None, trend_texts: list[str] |
             add("block", "uncensored", "uncensored word", n)
         if english_ratio(plain) < 0.97:
             add("block", "language", "non-English text detected", n)
-        if SHAME_RE.search(plain):
-            add("block", "shaming", f"shaming language: '{SHAME_RE.search(plain).group(0)}'", n)
+        for sm in SHAME_RE.finditer(plain):
+            # Describing how someone FEELS ("you feel worthless after") is empathy, not shaming.
+            if SAFE_SHAME_CONTEXT_RE.search(plain[:sm.start()]):
+                continue
+            add("block", "shaming", f"shaming language: '{sm.group(0)}' (fine only when describing a feeling)", n)
+            break
         for pat, why in BANNED_CLAIMS:
             if re.search(pat, plain, re.I):
                 add("block", "unsupported_claim", f"{why}: '{re.search(pat, plain, re.I).group(0)}'", n)
@@ -216,15 +232,24 @@ def check(car: dict, plan: dict, settings, memory=None, trend_texts: list[str] |
         research_cited = [e for e in cited if e["level"] != "practice"]
         if CLAIM_WORDS_RE.search(plain) and not research_cited:
             add("block", "uncited_claim", f"research/statistic wording without a citation: '{CLAIM_WORDS_RE.search(plain).group(0)}'", n)
-        if re.search(r"dopamine|neuro|brain", plain, re.I) and not research_cited:
-            add("block", "uncited_brain_claim", "brain/dopamine statement without a cited source", n)
+        if not research_cited:
+            for sent in re.split(r"(?<=[.!?])\s+|\n+", plain):
+                if BRAIN_WORD_RE.search(sent) and BRAIN_MECHANISM_RE.search(sent):
+                    add("block", "uncited_brain_claim",
+                        f"brain/dopamine mechanism stated without a citation: '{sent.strip()[:80]}'", n)
+                    break
         allowed = {normalize_number(x) for e in cited for x in e.get("numbers", []) if re.match(r"^[\d.,]+$", x)}
         for num, is_pct in extract_numbers(plain):
             val = normalize_number(num)
             if val in allowed:
                 continue
             fnum = float(val)
-            after = plain[plain.find(num) + len(num):][:14]
+            pos = plain.find(num)
+            after = plain[pos + len(num):][:14]
+            if not is_pct and re.search(LABEL_NUM_RE, plain[max(0, pos - 12):pos], re.I) and fnum <= 365:
+                continue                                     # "Day 14", "Week 3", "Step 2"
+            if not is_pct and re.match(r"\s*:\s*\d{2}\s*(am|pm)", after, re.I) and fnum <= 12:
+                continue                                     # clock times like "11:45 PM"
             if not is_pct and "." not in val and fnum <= 12:
                 continue                                     # list counts, "3 AM", "2 weeks"
             if not is_pct and re.match(TIME_UNIT_RE, after, re.I) and fnum <= 365:
@@ -324,9 +349,16 @@ def grammar_check(car: dict, settings) -> list[dict]:
         return [{"severity": "warn", "code": "grammar_unavailable", "slide": None, "msg": f"LanguageTool unavailable: {exc}"}]
     issues = []
     ignore = {"rezenit", "nofap", "rizz", "doomscroll", "doomscrolling", "p0rn"}
+    # Cited author surnames (e.g. "Gola") are not typos.
+    for e in settings.evidence:
+        ignore |= {w.lower().strip(",.&") for w in re.findall(r"[A-ZÀ-Ž][\w'’-]+", e.get("short", ""))}
     for m in resp.json().get("matches", []):
         word = text[m["offset"]:m["offset"] + m["length"]]
         if word.lower() in ignore:
+            continue
+        # Accept both British and American spelling.
+        if "british" in m.get("message", "").lower() or m.get("rule", {}).get("id", "").startswith(("EN_GB", "MORFOLOGIK_RULE_EN_US")) \
+                and re.search(r"(our|ise|yse|tre|ence|ogue|lled|lling)\b", word.lower()):
             continue
         cat = m.get("rule", {}).get("category", {}).get("id", "")
         sev = "block" if cat in ("TYPOS", "GRAMMAR") and m.get("replacements") else "warn"

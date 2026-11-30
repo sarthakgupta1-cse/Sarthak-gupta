@@ -64,7 +64,7 @@ strong { color: var(--highlight); font-weight: 700; }
 .chain { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; }
 .chain-node { font-size: 36px; line-height: 1.25; padding: 20px 28px; border-radius: 18px; border: 2px solid var(--accent);
   background: color-mix(in srgb, var(--accent) 10%, transparent); }
-.chain-arrow { display: flex; justify-content: center; transform: rotate(90deg); height: 44px; }
+.chain-arrow { display: flex; justify-content: center; height: 40px; color: var(--muted); }
 .quote { font-family: var(--display), serif; font-style: italic; font-size: 56px; line-height: 1.2; color: var(--highlight); }
 .icon-wrap { display: flex; justify-content: flex-start; filter: drop-shadow(0 0 40px color-mix(in srgb, var(--accent) 45%, transparent)); }
 
@@ -91,7 +91,7 @@ strong { color: var(--highlight); font-weight: 700; }
 .panel.solo .panel-char { flex: 0 0 34%; height: 100%; }
 .narration .headline { background: var(--accent); color: var(--on-accent); padding: 22px 30px; border: 5px solid var(--comic-ink);
   border-radius: 6px; box-shadow: 10px 10px 0 var(--comic-ink); font-family: var(--comic), var(--display), sans-serif; letter-spacing: .01em; }
-.narration mark { color: var(--bg); text-decoration: underline 5px; }
+.slide .narration .headline mark { color: var(--on-accent); background: none; box-shadow: none; text-decoration: underline 5px; }
 
 /* style: minimal */
 .style-minimal .content { justify-content: center; gap: 40px; }
