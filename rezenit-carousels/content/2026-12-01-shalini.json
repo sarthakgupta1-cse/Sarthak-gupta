@@ -1,0 +1,322 @@
+{
+  "date": "01-12-26",
+  "owner": "Shalini",
+  "carousels": [
+    {
+      "name": "Party season survival: 5 moves",
+      "seed": 9701,
+      "theme": {
+        "bg": "#0C1633",
+        "a1": "#6FE3F0",
+        "a2": "#9B87FF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "December",
+          "title": "5 party-season moves [[that keep p*rn out of your night.]]",
+          "sub": "Late nights, drinks and an empty flat afterwards."
+        },
+        {
+          "type": "list",
+          "title": "Moves [[1–2]]",
+          "items": [
+            "<b>Plan your exit</b> — know when and how you're getting home.",
+            "<b>Pace the drinks</b> — water between every one."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Moves [[3–4]]",
+          "items": [
+            "<b>Stay with people</b> — don't end the night alone, scrolling toward p*rn.",
+            "<b>Skip the after-party</b> if your guard's already down."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Plan the [[after]]",
+          "body": "The party isn't the danger. The empty room at 2 AM is.\n\n<b>Phone charging outside the bedroom before you leave — so p*rn isn't waiting.</b>",
+          "num": "05"
+        },
+        {
+          "type": "list",
+          "title": "Before you [[go]]",
+          "items": [
+            "<b>Text one person</b> you'll check in when you're home.",
+            "<b>Set blockers</b> to strict for the night.",
+            "<b>Leave a glass of water</b> and a book by the bed.",
+            "<b>Know your line:</b> \"I'm heading off.\""
+          ],
+          "note": "Party season? Save this 🔖"
+        },
+        {
+          "type": "cta",
+          "title": "Celebrate safely.\n[[RezenIt has your back.]]",
+          "lead": "A p*rn blocker, a panic button for late nights and check-ins with people who get it.",
+          "features": [
+            "P*rn blocker",
+            "Panic button",
+            "Check-ins"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 ways p*rn may be lowering your life satisfaction (ESRI 64%)",
+      "seed": 9703,
+      "theme": {
+        "bg": "#1A1036",
+        "a1": "#C4B5FF",
+        "a2": "#7DE3F5"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "ESRI · Growing Up in Ireland, 2024",
+          "title": "4 ways p*rn may be quietly [[lowering your life satisfaction.]]",
+          "sub": "Young men who used it reported lower life satisfaction."
+        },
+        {
+          "type": "point",
+          "title": "Of young [[men]]",
+          "body": "In an Irish study of about 4,500 20-year-olds (ESRI, 2024), <b>64% of young men</b> used online p*rn — and those who did reported <b>lower life satisfaction</b> and more depressive symptoms.\n\nA link, not proof of cause.",
+          "num": "64%"
+        },
+        {
+          "type": "list",
+          "title": "Ways [[1–2]]",
+          "items": [
+            "<b>Time</b> — hours that could go to things that fill you up.",
+            "<b>Comparison</b> — real life starts to feel dull next to a screen."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Ways [[3–4]]",
+          "items": [
+            "<b>Secrecy</b> — carrying something you can't talk about.",
+            "<b>Isolation</b> — p*rn is something you do alone."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Raise it [[back]]",
+          "items": [
+            "<b>Swap one evening</b> of p*rn for something real.",
+            "<b>Talk to one person</b> about how you're really doing.",
+            "<b>Notice</b> how you feel after a week without it.",
+            "<b>Get help</b> if you feel low most days."
+          ],
+          "note": "Send this to a friend who's been feeling flat ↗"
+        },
+        {
+          "type": "cta",
+          "title": "More life, less p*rn.\n[[Start with RezenIt.]]",
+          "lead": "Daily actions, an anonymous community and a guided p*rn recovery program.",
+          "features": [
+            "Daily actions",
+            "Community",
+            "Recovery program"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gift guide for a friend in recovery",
+      "seed": 9707,
+      "theme": {
+        "bg": "#0B1A3A",
+        "a1": "#7FE7FF",
+        "a2": "#A98BFF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Gift guide",
+          "title": "5 gifts for a friend giving up p*rn [[— no awkward hints.]]",
+          "sub": "Thoughtful, normal, and quietly useful."
+        },
+        {
+          "type": "list",
+          "title": "Gifts [[1–2]]",
+          "items": [
+            "<b>A class together</b> — climbing, cooking, boxing.",
+            "<b>A good journal</b> and a nice pen."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Gifts [[3–4]]",
+          "items": [
+            "<b>A gym or sports pass</b> for January.",
+            "<b>A real alarm clock</b> — so the phone can sleep elsewhere."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "[[Your time]]",
+          "body": "A weekly walk, a standing game night, a monthly dinner.\n\n<b>Connection is the gift that helps most with quitting p*rn.</b>",
+          "num": "05"
+        },
+        {
+          "type": "list",
+          "title": "Give it [[well]]",
+          "items": [
+            "<b>Don't make it a lecture</b> — it's a gift, not a hint.",
+            "<b>Join in</b> where you can.",
+            "<b>Follow up</b> — \"Want to go again?\"",
+            "<b>Let them</b> bring up p*rn if they want to."
+          ],
+          "note": "Send this to someone shopping for a friend who's quitting ↗"
+        },
+        {
+          "type": "cta",
+          "title": "The best gift is support.\n[[RezenIt helps too.]]",
+          "lead": "An anonymous community, 1-on-1 accountability and a guided p*rn recovery program.",
+          "features": [
+            "Community",
+            "Accountability",
+            "Recovery program"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Keeping your word again: 4 steps",
+      "seed": 9709,
+      "theme": {
+        "bg": "#22102E",
+        "a1": "#FF9EDB",
+        "a2": "#9B8CFF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Trust yourself again",
+          "title": "4 steps to keeping your word to yourself [[after years of p*rn.]]",
+          "sub": "Every broken \"last time\" chipped away at it. You can build it back."
+        },
+        {
+          "type": "point",
+          "title": "Make [[tiny]] promises",
+          "body": "\"I'll be in bed by 11.\" Then do it.\n\n<b>Small kept promises rebuild trust faster than big broken ones about p*rn.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "Keep a [[record]]",
+          "body": "Write down every promise you keep — including every day without p*rn.\n\n<b>Evidence beats feelings when doubt creeps in.</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Steps [[3–4]]",
+          "items": [
+            "<b>Be honest about slips</b> — lying to yourself breaks trust most.",
+            "<b>Forgive and restart fast</b> — same day, not next month."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Start [[today]]",
+          "items": [
+            "<b>Make one promise</b> you're sure you can keep.",
+            "<b>Keep it.</b>",
+            "<b>Write it down.</b>",
+            "<b>Repeat tomorrow</b> — then make it a bit bigger."
+          ],
+          "note": "What's your one promise today? Comment it 👇"
+        },
+        {
+          "type": "cta",
+          "title": "Trust yourself again.\n[[Build it with RezenIt.]]",
+          "lead": "Daily actions, streaks and journaling that turn small promises into proof.",
+          "features": [
+            "Daily actions",
+            "Streaks",
+            "Journaling"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 reasons 'New Year, new me' won't fix p*rn (harsh)",
+      "seed": 9711,
+      "theme": {
+        "bg": "#0A1A30",
+        "a1": "#5EE7E0",
+        "a2": "#8B7BFF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Harsh truth · December 1",
+          "title": "4 reasons \"New Year, new me\" [[won't get you off p*rn.]]",
+          "sub": "31 days early is still on time."
+        },
+        {
+          "type": "point",
+          "title": "It's a [[delay]]",
+          "body": "Waiting for January means a month of \"last times.\"\n\n<b>December p*rn binges don't prepare you for anything.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "Resolutions [[fade]]",
+          "body": "Many resolutions — quitting p*rn included — are dropped within weeks.\n\n<b>A date isn't a plan.</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Reasons [[3–4]]",
+          "items": [
+            "<b>Nothing changes</b> about your setup on January 1.",
+            "<b>The holidays</b> are exactly when you need tools — not in January."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Start [[today]]",
+          "items": [
+            "<b>Today is December 1</b> — use it.",
+            "<b>Set up your blockers</b> tonight.",
+            "<b>Tell one person</b> you've started.",
+            "<b>By January 1</b>, you'll already have 31 days."
+          ],
+          "note": "Starting today instead of January? Comment \"DEC 1\" 👇"
+        },
+        {
+          "type": "cta",
+          "title": "Start before New Year.\n[[Start with RezenIt.]]",
+          "lead": "A step-by-step p*rn recovery program, a blocker and streaks — 31 days ahead of everyone else.",
+          "features": [
+            "Recovery program",
+            "P*rn blocker",
+            "Streaks"
+          ]
+        }
+      ]
+    }
+  ]
+}

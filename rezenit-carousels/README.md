@@ -202,6 +202,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 30-11-26 Shalini: 5 ways partners help him after NNN (NNN) · 6 gentle moves to nudge someone toward help (Kraus 6.4%) · 4 things if you didn't finish NNN (NNN) · 5 clues you're ready to mentor someone · 5 reasons you keep "starting Monday" (harsh)
 - 30-11-26 Tanmay: Day 1 vs Day 30, 5 differences (NNN) · 5 things that help when urges feel out of control (JAMA 10.3%) · 6 tells you've settled for comfortable (harsh) · 4 ways to use your commute · 6 commitments for Day 31–60 (NNN)
 - 30-11-26 Yash: 4 benefits of staying off p*rn quietly (NNN) · 3 reasons "how often" is the wrong question (JMIR 3,419) · 5 boundaries for dating apps · 3 things to stop saying now NNN is over (NNN, harsh) · 6 values to build your life around
+- 01-12-26 Shalini: 5 party-season moves · 4 ways p*rn lowers life satisfaction (ESRI 64%) · 5 gifts for a friend giving up p*rn · 4 steps to keeping your word to yourself · "New Year, new me" won't work (harsh)
+- 01-12-26 Tanmay: 5 rules for holiday drinking · 5 trade-offs of staying up scrolling (Frontiers 59%) · 6 things you'd stop if you took it seriously (harsh) · 5 ways to deal with family stress in December · 5 signs quitting is becoming your lifestyle
+- 01-12-26 Yash: 5 things if you might be the 1 in 13 (Rhode Island) · 5 ways to stay accountable over the holidays · 6 times you chose p*rn over something better this year (harsh) · 7 things for your year-end review · 4 morning habits
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a

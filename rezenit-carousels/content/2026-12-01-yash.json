@@ -1,0 +1,324 @@
+{
+  "date": "01-12-26",
+  "owner": "Yash",
+  "carousels": [
+    {
+      "name": "5 things to do if you might be the 1 in 13 (Rhode Island)",
+      "seed": 9901,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#6FF0C4",
+        "a2": "#7DB8FF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "2024 survey · 1,008 young adults",
+          "title": "5 things to do if you might be the 1 in 13 [[with a p*rn addiction.]]",
+          "sub": "About 1 in 13 young adults screened positive."
+        },
+        {
+          "type": "point",
+          "title": "Screened [[positive]]",
+          "body": "In a survey of 1,008 young adults in Rhode Island (2024 data, published 2025), <b>7.9% — about 1 in 13 —</b> screened positive for p*rn addiction.",
+          "num": "1 in 13"
+        },
+        {
+          "type": "list",
+          "title": "Do [[1–2]]",
+          "items": [
+            "<b>Be honest</b> about how often and how much.",
+            "<b>Notice the cost</b> — sleep, mood, money, people."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Do [[3–4]]",
+          "items": [
+            "<b>Tell one person</b> this week.",
+            "<b>Block it</b> on every device."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Get a [[proper]] assessment",
+          "body": "Only a professional can diagnose p*rn addiction.\n\n<b>A GP or therapist is a good first step — and it's a normal question.</b>",
+          "num": "05",
+          "note": "Send this to someone who might need it ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Take the first step.\n[[RezenIt helps.]]",
+          "lead": "A science-informed p*rn recovery program, an AI coach and 1-on-1 accountability.",
+          "features": [
+            "Recovery program",
+            "AI coach",
+            "Accountability"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 ways to stay accountable over the holidays when everyone's away",
+      "seed": 9903,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#7FE7FF",
+        "a2": "#A98BFF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Holidays",
+          "title": "5 ways to stay accountable over the holidays [[when your p*rn support is away.]]",
+          "sub": "Friends travel. Routines break. Plan for it."
+        },
+        {
+          "type": "list",
+          "title": "Ways [[1–2]]",
+          "items": [
+            "<b>Agree on a text time</b> — even across time zones.",
+            "<b>Use a backup person</b> for p*rn check-ins while yours is away."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Ways [[3–4]]",
+          "items": [
+            "<b>Join an online group</b> for the season.",
+            "<b>Journal daily</b> — be your own check-in."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Send a [[weekly]] report",
+          "body": "Days clean, risky moments, what worked.\n\n<b>Honest reports keep p*rn from sneaking back over the holidays.</b>",
+          "num": "05"
+        },
+        {
+          "type": "list",
+          "title": "Set it up [[now]]",
+          "items": [
+            "<b>Ask your person</b> for their holiday schedule.",
+            "<b>Pick a backup.</b>",
+            "<b>Set a daily reminder</b> to check in.",
+            "<b>Plan for gaps</b> — no signal, busy days."
+          ],
+          "note": "Send this to your accountability partner ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Accountability anywhere.\n[[That's RezenIt.]]",
+          "lead": "1-on-1 accountability, check-ins and an anonymous community — wherever you are.",
+          "features": [
+            "Accountability",
+            "Check-ins",
+            "Community"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 times you chose p*rn over something better this year (harsh)",
+      "seed": 9907,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#9EF0C8",
+        "a2": "#7BA7FF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Year-end · Brutal honesty",
+          "title": "6 times you chose p*rn [[over something better this year.]]",
+          "sub": "Count them. Then decide about next year."
+        },
+        {
+          "type": "list",
+          "title": "Times [[1–3]]",
+          "items": [
+            "<b>The early night</b> you turned into a 2 AM one.",
+            "<b>The plan</b> you cancelled to stay in.",
+            "<b>The workout</b> you skipped."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Times [[4–6]]",
+          "items": [
+            "<b>The person</b> you didn't call back.",
+            "<b>The project</b> you never started.",
+            "<b>The Sunday</b> you lost completely."
+          ],
+          "marks": [
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Not to [[punish]] — to see",
+          "body": "This isn't about guilt. It's about seeing the trade clearly.\n\n<b>Every hour p*rn took, something better was waiting.</b>"
+        },
+        {
+          "type": "list",
+          "title": "Next year, [[choose]]",
+          "items": [
+            "<b>Write down</b> 3 things you want more of.",
+            "<b>Plan them</b> into your weeks.",
+            "<b>Lock down every device</b> with a p*rn blocker.",
+            "<b>Start now</b> — don't wait for January."
+          ],
+          "note": "Which one hit hardest? Comment 1–6 👇"
+        },
+        {
+          "type": "cta",
+          "title": "Choose better.\n[[Start with RezenIt.]]",
+          "lead": "Daily actions, a p*rn blocker and streaks for every better choice.",
+          "features": [
+            "Daily actions",
+            "P*rn blocker",
+            "Streaks"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7 things to write in your year-end review about p*rn",
+      "seed": 9909,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#5EE7E0",
+        "a2": "#B79BFF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Year-end review",
+          "title": "7 things to write in your year-end review [[about p*rn.]]",
+          "sub": "Honest, private, and useful for next year."
+        },
+        {
+          "type": "list",
+          "title": "Write [[1–3]]",
+          "items": [
+            "<b>Your best streak</b> this year.",
+            "<b>Your biggest trigger.</b>",
+            "<b>The month that went best</b> — and why."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Write [[4–5]]",
+          "items": [
+            "<b>What p*rn cost you</b> — time, sleep, people.",
+            "<b>What helped most.</b>"
+          ],
+          "marks": [
+            "4",
+            "5"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Write [[6–7]]",
+          "items": [
+            "<b>Who you want</b> on your team next year.",
+            "<b>Your one goal</b> for the year ahead."
+          ],
+          "marks": [
+            "6",
+            "7"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Why [[write it]]",
+          "body": "A year in your head is a blur. On paper, it's a map.\n\n<b>Use it to plan a year with less p*rn — or none.</b>",
+          "note": "Save this for your year-end review 🔖"
+        },
+        {
+          "type": "cta",
+          "title": "Plan next year.\n[[With RezenIt.]]",
+          "lead": "Journaling, habit tracking and a guided p*rn recovery program for the year ahead.",
+          "features": [
+            "Journaling",
+            "Habit tracking",
+            "Recovery program"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 morning habits that set up a day without p*rn",
+      "seed": 9911,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#7DE3F5",
+        "a2": "#8B7BFF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Start strong",
+          "title": "4 morning habits that set up a day [[without p*rn.]]",
+          "sub": "Most good days are decided before 9 AM."
+        },
+        {
+          "type": "point",
+          "title": "Phone [[later]]",
+          "body": "First 30 minutes: no phone.\n\n<b>Starting with a scroll can pull you toward p*rn before breakfast.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "[[Move]]",
+          "body": "Even 10 minutes — push-ups, a walk, stretching.\n\n<b>Energy up, restlessness down.</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Habits [[3–4]]",
+          "items": [
+            "<b>Daylight</b> — open the curtains or step outside.",
+            "<b>Plan your evening</b> — where p*rn usually wins."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Try it [[tomorrow]]",
+          "items": [
+            "<b>Alarm across the room.</b>",
+            "<b>Clothes</b> laid out tonight.",
+            "<b>Write tonight's plan</b> at breakfast.",
+            "<b>Do it for 7 days</b> and notice the difference."
+          ],
+          "note": "Trying this tomorrow? Comment \"AM\" 👇"
+        },
+        {
+          "type": "cta",
+          "title": "Better mornings.\n[[Better days with RezenIt.]]",
+          "lead": "Daily actions, streaks and guided audio to start each day strong.",
+          "features": [
+            "Daily actions",
+            "Streaks",
+            "Guided audio"
+          ]
+        }
+      ]
+    }
+  ]
+}
