@@ -93,6 +93,7 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - 23.3% of 614 Egyptian medical students had problematic p*rn use; they reported fewer study hours, lower test scores and more depression, anxiety and stress (International Journal of Psychiatry in Medicine, 2025). Correlational.
 - About 10% of U.S. adults under 40 watch p*rn at least daily; men are about twice as likely as women to be daily users (Institute for Family Studies / YouGov, 2,000 adults 18–39, Sept 2024).
 - 54% of Britons say p*rn's impact on real-life relationships between men and women is a problem, rising to 62% of men aged 18–34 (Ipsos UK for JOE, 2025).
+- A 2025 meta-analysis of problematic p*rn use prevalence found about 4.0% of Australian men vs 1.0% of women, with big differences by region, sample and screening tool (Chew et al., Sexual Health, 2025).
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -205,6 +206,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 01-12-26 Shalini: 5 party-season moves · 4 ways p*rn lowers life satisfaction (ESRI 64%) · 5 gifts for a friend giving up p*rn · 4 steps to keeping your word to yourself · "New Year, new me" won't work (harsh)
 - 01-12-26 Tanmay: 5 rules for holiday drinking · 5 trade-offs of staying up scrolling (Frontiers 59%) · 6 things you'd stop if you took it seriously (harsh) · 5 ways to deal with family stress in December · 5 signs quitting is becoming your lifestyle
 - 01-12-26 Yash: 5 things if you might be the 1 in 13 (Rhode Island) · 5 ways to stay accountable over the holidays · 6 times you chose p*rn over something better this year (harsh) · 7 things for your year-end review · 4 morning habits
+- 02-12-26 Shalini: 4 things a 2025 meta-analysis says (Chew 4.0% vs 1.0%) · 5 signs downtime became p*rn time · 6 ways to make your bedroom p*rn-free · 3 conversations before December gets busy · 5 excuses that only sound smart (harsh)
+- 02-12-26 Tanmay: 4 ways endless searching keeps it alive (39B) · 5 lessons from relapses past day 60 · 6 things with an extra hour a day · 4 blind spots about your own use (harsh) · 5 small weekly rewards
+- 02-12-26 Yash: 4 stages of the 10 minutes after saying no (10:28) · 5 signs p*rn leaks into your workday · waiting for January is a trap (harsh) · 7 quick wins for week 1 · 4 kinds of loneliness p*rn pretends to fix
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
