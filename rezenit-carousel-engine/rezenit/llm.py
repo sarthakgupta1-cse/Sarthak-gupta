@@ -99,6 +99,7 @@ class LLMClient:
         if not self.key:
             raise LLMError("OPENROUTER_API_KEY not set")
         errors: list[str] = []
+        out_of_credit: list[str] = []
         for model in self.models_for(task):
             use_json_mode = True
             for attempt in range(int(self.cfg.get("max_retries_per_model", 2))):
@@ -136,8 +137,9 @@ class LLMClient:
                     if exc.status == 401:
                         raise LLMError("OpenRouter rejected the API key (401): check OPENROUTER_API_KEY") from exc
                     if exc.status == 402:
-                        raise LLMBudgetExceeded("OpenRouter account is out of credits (402): add credits at "
-                                                "https://openrouter.ai/settings/credits") from exc
+                        # The balance can't cover this model's maximum possible cost; a cheaper model may still fit.
+                        out_of_credit.append(model)
+                        break
                     if exc.status == 400 and use_json_mode and "response_format" in (exc.body or ""):
                         use_json_mode = False       # model doesn't support JSON mode: retry without it
                         continue
@@ -152,7 +154,20 @@ class LLMClient:
                     self.failures[label] = self.failures.get(label, 0) + 1
                     log.warning("OpenRouter %s gave an unusable response: %s", model, str(exc)[:120])
                     time.sleep(2)
+        if out_of_credit and len(out_of_credit) == len(self.models_for(task)):
+            raise LLMBudgetExceeded("OpenRouter account is out of credits (402) for every configured model: add credits "
+                                    "at https://openrouter.ai/settings/credits")
         raise LLMError("all OpenRouter models failed: " + " | ".join(errors[-8:]))
+
+    def account_credits(self) -> dict:
+        """Account balance (all keys share it): total purchased and total used, in USD. Free call."""
+        if not self.key:
+            raise LLMError("OPENROUTER_API_KEY not set")
+        try:
+            return request("GET", "https://openrouter.ai/api/v1/credits", headers={"Authorization": f"Bearer {self.key}"},
+                           retries=2).json().get("data", {})
+        except HttpError as exc:
+            raise LLMError(f"OpenRouter credits check failed: HTTP {exc.status}") from exc
 
     def key_info(self) -> dict:
         """Free call: credit limit/usage for the key (no tokens spent)."""

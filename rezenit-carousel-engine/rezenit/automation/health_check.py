@@ -31,13 +31,22 @@ def run(ctx: Context, notify: bool = False) -> dict:
     add("REPORT_RECIPIENT set", bool(s.report_recipient()))
     llm = LLMClient(s)
     if llm.available():
-        try:   # free endpoint: no tokens spent
+        # Two different numbers: the ACCOUNT balance (what you can actually spend) and the KEY's own spending limit.
+        try:   # free endpoints: no tokens spent
+            cred = llm.account_credits()
+            balance = float(cred.get("total_credits", 0)) - float(cred.get("total_usage", 0))
+            need = float(s.section("llm").get("daily_spend_cap_usd", 2.0))
+            add("OpenRouter account balance", balance >= need,
+                f"${balance:.2f} available" + ("" if balance >= need else
+                                               f" — below one day's cap (${need:.2f}); add credits at openrouter.ai/settings/credits"))
+        except LLMError as exc:
+            add("OpenRouter account balance", False, str(exc)[:300], warn=True)
+        try:
             info = llm.key_info()
             limit, usage = info.get("limit"), info.get("usage")
-            left = f"${limit - usage:.2f} left of ${limit:.2f} limit" if limit is not None and usage is not None \
-                else f"${usage or 0:.2f} used so far (no spending limit set on this key)"
-            low = limit is not None and usage is not None and (limit - usage) < 5
-            add("OpenRouter key", not low, left + (" — top up soon" if low else ""), warn=low)
+            if limit is not None and usage is not None:
+                add("OpenRouter key limit", (limit - usage) >= 5, f"${limit - usage:.2f} left of this key's ${limit:.2f} spending limit",
+                    warn=True)
         except LLMError as exc:
             add("OpenRouter key", False, str(exc)[:300])
     else:

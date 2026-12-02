@@ -127,3 +127,11 @@ def test_describing_feelings_is_not_shaming(isolated_env):
 def test_authority_appeals_need_citations(isolated_env):
     assert "uncited_claim" in _codes(isolated_env, "Scholars often find the rules came much later.")
     assert "uncited_claim" in _codes(isolated_env, "Experts agree this is the hardest week.")
+
+
+def test_checklist_items_listed_twice_on_one_slide_are_not_duplicates(isolated_env):
+    slides = simple_slides(5, **{"3": {"bullets": ["Charge the phone outside", "Text one friend tonight"],
+                                       "visual": {"type": "checklist", "items": ["Charge the phone outside",
+                                                                                 "Text one friend tonight"]}}})
+    _, codes = issues_for(isolated_env, slides)
+    assert "duplicate_sentence" not in codes

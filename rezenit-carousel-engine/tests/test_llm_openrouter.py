@@ -70,11 +70,22 @@ def test_overload_falls_back_to_next_model(client, monkeypatch):
                                                   "openai/gpt-6.1-terra"]
 
 
-def test_out_of_credits_stops_immediately(client, monkeypatch):
-    sent = script(monkeypatch, [HttpError("x", 402, "insufficient credits")])
+def test_out_of_credits_tries_cheaper_models_then_stops(client, monkeypatch):
+    # Sonnet and Terra can't be afforded, Haiku can.
+    sent = script(monkeypatch, [HttpError("x", 402), HttpError("x", 402), ok('{"cheap": true}')])
+    assert client.complete_json("s", "u") == {"cheap": True}
+    assert [r["body"]["model"] for r in sent] == ["anthropic/claude-sonnet-5.5", "openai/gpt-6.1-terra",
+                                                  "anthropic/claude-haiku-5.5"]
+    sent = script(monkeypatch, [HttpError("x", 402)] * 3)
     with pytest.raises(LLMBudgetExceeded, match="out of credits"):
         client.complete_json("s", "u")
-    assert len(sent) == 1
+    assert len(sent) == 3
+
+
+def test_account_credits_parsed(client, monkeypatch):
+    sent = script(monkeypatch, [Resp({"data": {"total_credits": 20.0, "total_usage": 19.6}})])
+    c = client.account_credits()
+    assert c["total_credits"] - c["total_usage"] < 1 and sent[0]["url"].endswith("/api/v1/credits")
 
 
 def test_bad_key_is_reported_clearly(client, monkeypatch):
