@@ -31,17 +31,17 @@ def run(ctx: Context, notify: bool = False) -> dict:
     add("REPORT_RECIPIENT set", bool(s.report_recipient()))
     llm = LLMClient(s)
     if llm.available():
-        try:   # free endpoint: no tokens spent
-            info = llm.key_info()
-            limit, usage = info.get("limit"), info.get("usage")
-            left = f"${limit - usage:.2f} left of ${limit:.2f} limit" if limit is not None and usage is not None \
-                else f"${usage or 0:.2f} used so far (no spending limit set on this key)"
-            low = limit is not None and usage is not None and (limit - usage) < 5
-            add("OpenRouter key", not low, left + (" — top up soon" if low else ""), warn=low)
+        try:   # free call: listing models uses no generation quota
+            models = set(llm.list_models())
+            wanted = llm.models_for("write")
+            present = [m for m in wanted if m in models]
+            add("Gemini key", bool(present), f"{len(present)}/{len(wanted)} configured writing models available"
+                + ("" if len(present) == len(wanted) else f" (missing: {', '.join(m for m in wanted if m not in models)})"),
+                warn=bool(present))
         except LLMError as exc:
-            add("OpenRouter key", False, str(exc)[:300])
+            add("Gemini key", False, str(exc)[:300])
     else:
-        add("OpenRouter key", False, "OPENROUTER_API_KEY missing — the reserve library will be used for every slot")
+        add("Gemini key", False, "GEMINI_API_KEY missing — the reserve library will be used for every slot")
     add("Brave Search key", bool(env("BRAVE_SEARCH_API_KEY")), "6 platforms fall back to 'unavailable' without it", warn=True)
     add("YouTube Data API key", bool(env("YOUTUBE_API_KEY")), "optional — YouTube then uses the search index", warn=True)
     try:

@@ -97,7 +97,13 @@ def slide_text(slide: dict) -> str:
         parts.append(str(v.get("value", "")))
     if v.get("type") == "donut":
         parts.append(f"{v.get('percent', '')}%")
-    return "\n".join(p for p in parts if p)
+    seen, unique = set(), []
+    for p in parts:   # the same checklist item can appear in both bullets and visual.items
+        key = str(p).strip().lower()
+        if key and key not in seen:
+            seen.add(key)
+            unique.append(str(p))
+    return "\n".join(unique)
 
 
 def normalize(raw: dict, plan: dict, settings, batch_id: str, batch_date: str) -> dict:

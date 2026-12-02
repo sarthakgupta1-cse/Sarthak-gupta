@@ -29,7 +29,7 @@ gh workflow run rezenit-daily-generation.yml -f date=2026-12-02
 |---|---|---|
 | Run failed halfway (API outage, timeout) | Backup runs at 09:17 and 09:49 IST resume from the last checkpoint | Nothing, or *Run workflow* to resume now |
 | Some carousels failed QC repeatedly | Single-carousel rewrites, then the reserve library fill the slot; the email shows how many came from the reserve | Nothing. If the subject ever says `[PARTIAL]`, the run itself was cut short — re-run (only missing slots are regenerated) |
-| AI down all day, out of credits, or daily spend cap hit | All 15 slots are filled from the 18-carousel reserve library (unused first, then least-recently-used repeats, flagged in the email) | Check credits at openrouter.ai/settings/credits; the health check shows the balance |
+| Gemini down all day, over quota, or the daily request cap hit | All 15 slots are filled from the 18-carousel reserve library (unused first, then least-recently-used repeats, flagged in the email) | Check quota at https://aistudio.google.com/ — consider a separate key in its own project |
 | Why was a draft rejected? | The last 4 rejected drafts per slot are kept in the carousel's QC report (`qc_report.rejected_drafts` in `engine.sqlite`) with the exact problems | Use them to tune rules or the prompt |
 | Upload failed | Carousel stays `validated` locally; next run re-uploads; staging copies are replaced, never duplicated | Re-run |
 | Email says `invalid_grant` | Refresh token revoked/expired | Repeat SETUP step 1.5 and update `REZENIT_GOOGLE_REFRESH_TOKEN` |
@@ -40,8 +40,8 @@ gh workflow run rezenit-daily-generation.yml -f date=2026-12-02
 
 ## Changing things
 
-* **AI models / spend**: `config/settings.yaml` → `llm.models` (per task: write, review, annotate) and
-  `llm.daily_spend_cap_usd`. Any model ID from <https://openrouter.ai/models> works.
+* **AI models / quota**: `config/settings.yaml` → `llm.models` (per task: write, review, annotate) and
+  `llm.daily_call_budget`. `python -m rezenit.cli health` lists which configured models your key can see.
 * **Schedules**: `.github/workflows/rezenit-*.yml` (cron is UTC; IST = UTC + 5:30).
 * **Creators' looks**: `design/<creator>.json` (palette/fonts) — the validator checks slides against it.
 * **Evidence**: add entries to `config/evidence.yaml` with a DOI or URL, then `python -m rezenit.cli verify-sources`.
