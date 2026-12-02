@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      GEMINI_API_KEY: ${{ secrets.REZENIT_GEMINI_API_KEY || secrets.GEMINI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
       GOOGLE_CLIENT_ID: ${{ secrets.REZENIT_GOOGLE_CLIENT_ID }}
       GOOGLE_CLIENT_SECRET: ${{ secrets.REZENIT_GOOGLE_CLIENT_SECRET }}

@@ -6,7 +6,7 @@ import uuid
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
-from ..llm import GeminiClient, LLMError
+from ..llm import LLMClient, LLMError
 from ..util.log import get_logger
 from ..util.timeutil import iso
 from . import clustering, trend_scorer
@@ -117,7 +117,7 @@ You will receive public post titles/snippets. For each, return a JSON object wit
 Return {"items": [...]}. Never include usernames or identifying details."""
 
 
-def annotate(store, llm: GeminiClient, limit: int = 25) -> int:
+def annotate(store, llm: LLMClient, limit: int = 25) -> int:
     rows = store.q("SELECT id, platform, community, title, snippet, engagement_metrics FROM trends "
                    "WHERE annotated=0 ORDER BY trend_score DESC LIMIT ?", (limit,))
     if not rows or not llm.available():
@@ -126,7 +126,8 @@ def annotate(store, llm: GeminiClient, limit: int = 25) -> int:
                 "snippet": (r["snippet"] or "")[:240], "metrics": r["engagement_metrics"]} for r in rows]
     import json
     try:
-        data = llm.complete_json(ANNOTATE_SYSTEM, json.dumps(payload, ensure_ascii=False), temperature=0.3)
+        data = llm.complete_json(ANNOTATE_SYSTEM, json.dumps(payload, ensure_ascii=False), temperature=0.3,
+                                 task="annotate")
     except LLMError as exc:
         log.warning("annotation skipped: %s", exc)
         return 0
@@ -174,7 +175,7 @@ def run_refresh(settings, store, use_llm: bool = True) -> dict:
         log.info("%-9s %-28s %-11s found=%d stored=%d %s", result.platform, result.access_method, result.status,
                  len(result.items), stored, (result.error or "")[:120])
     summary["rescored"] = rescore(store)
-    summary["annotated"] = annotate(store, GeminiClient(settings, store)) if use_llm else 0
+    summary["annotated"] = annotate(store, LLMClient(settings, store)) if use_llm else 0
     summary["brave_remaining_this_month"] = search.remaining()
     for p in PLATFORMS:
         summary["platforms"].setdefault(p, {"status": "unavailable", "method": "none", "found": 0, "stored": 0})

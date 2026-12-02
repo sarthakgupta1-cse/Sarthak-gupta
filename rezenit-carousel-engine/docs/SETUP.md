@@ -31,8 +31,7 @@ Repository → **Settings → Secrets and variables → Actions → New reposito
 
 | Secret | Value | Required |
 |---|---|---|
-| `REZENIT_GEMINI_API_KEY` | **Recommended:** a Gemini key created in a *separate* Google Cloud project (<https://aistudio.google.com/app/apikey> → Create API key → new project). Free-tier quotas are per project, and the Reddketing engine already uses `GEMINI_API_KEY` at almost the same time each morning. If this secret is missing, the workflows fall back to `GEMINI_API_KEY`. | recommended |
-| `GEMINI_API_KEY` | Existing shared key (fallback) | already exists |
+| `OPENROUTER_API_KEY` | An OpenRouter key from <https://openrouter.ai/settings/keys>. Tip: create a key just for this engine and give it a **credit limit** (e.g. $50) in the key settings, as a second safety net on top of the engine's own $2/day cap. | yes |
 | `REZENIT_GOOGLE_CLIENT_ID` | from step 1.4 | yes |
 | `REZENIT_GOOGLE_CLIENT_SECRET` | from step 1.4 | yes |
 | `REZENIT_GOOGLE_REFRESH_TOKEN` | from step 1.5 | yes |

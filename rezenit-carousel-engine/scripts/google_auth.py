@@ -28,6 +28,12 @@ def main() -> None:
     ap.add_argument("--client-secret", required=True)
     ap.add_argument("--port", type=int, default=8765)
     a = ap.parse_args()
+    a.client_id, a.client_secret = a.client_id.strip(), a.client_secret.strip()
+    if "PASTE" in a.client_id.upper() or not a.client_id.endswith(".apps.googleusercontent.com"):
+        raise SystemExit("That doesn't look like a Client ID. Copy it from Google Cloud → Clients (or Credentials): "
+                         "it ends in .apps.googleusercontent.com")
+    if "PASTE" in a.client_secret.upper() or len(a.client_secret) < 10:
+        raise SystemExit("That doesn't look like a Client secret. Copy it from the same OAuth client in Google Cloud.")
     redirect = f"http://127.0.0.1:{a.port}/"
     state = secrets.token_urlsafe(16)
     result: dict = {}
@@ -54,9 +60,15 @@ def main() -> None:
         "client_id": a.client_id, "redirect_uri": redirect, "response_type": "code", "scope": SCOPES,
         "access_type": "offline", "prompt": "consent", "state": state})
     print("Opening your browser. If it doesn't open, visit:\n", url)
+    print("\nWaiting for you to approve in the browser (gives up after 5 minutes; Ctrl+C to cancel)...")
     webbrowser.open(url)
-    while "code" not in result:
+    for _ in range(600):
+        if "code" in result:
+            break
         threading.Event().wait(0.5)
+    else:
+        server.server_close()
+        raise SystemExit("No answer from the browser after 5 minutes. Run the command again.")
     server.server_close()
     if result.get("error") or not result.get("code"):
         raise SystemExit(f"Authorisation failed: {result.get('error')}")

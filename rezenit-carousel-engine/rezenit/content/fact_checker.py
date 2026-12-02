@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 
-from ..llm import GeminiClient, LLMError
+from ..llm import LLMClient, LLMError
 from ..util.log import get_logger
 from ..util.text import censor
 from .quality import slide_text
@@ -33,7 +33,7 @@ Return {"reviews": [{"id": "<carousel id>", "issues": [{"severity": "block|warn"
 Be precise: do not flag accurate, well-hedged statements."""
 
 
-def review(llm: GeminiClient, settings, carousels: list[dict]) -> dict[str, list[dict]]:
+def review(llm: LLMClient, settings, carousels: list[dict]) -> dict[str, list[dict]]:
     ev = settings.evidence_by_id()
     payload = []
     for c in carousels:
@@ -47,7 +47,8 @@ def review(llm: GeminiClient, settings, carousels: list[dict]) -> dict[str, list
                                          "numbers": ev[i].get("numbers", []), "level": ev[i]["level"]} for i in cited}})
     try:
         data = llm.complete_json(SYSTEM, json.dumps(payload, ensure_ascii=False),
-                                 temperature=settings.section("llm").get("review_temperature", 0.2), max_tokens=12000)
+                                 temperature=settings.section("llm").get("review_temperature", 0.2), max_tokens=12000,
+                                 task="review")
     except LLMError as exc:
         log.warning("LLM review unavailable: %s", exc)
         return {c["id"]: [{"severity": "warn", "code": "review_unavailable", "slide": None,

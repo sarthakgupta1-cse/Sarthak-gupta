@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 def isolated_env(tmp_path, monkeypatch):
     monkeypatch.setenv("REZENIT_DATA_DIR", str(tmp_path / "data"))
     monkeypatch.setenv("REZENIT_OUTPUT_DIR", str(tmp_path / "output"))
-    for k in ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN", "GEMINI_API_KEY",
+    for k in ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN", "OPENROUTER_API_KEY",
               "BRAVE_SEARCH_API_KEY", "SUPABASE_URL"):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("REPORT_RECIPIENT", "reports@example.com")
@@ -30,7 +30,7 @@ WORDS = ("amber basalt cedar delta ember fjord granite harbor indigo juniper kel
 
 
 class FakeLLM:
-    """Deterministic stand-in for Gemini: writes unique, rule-abiding carousels for any requested slots."""
+    """Deterministic stand-in for the LLM: writes unique, rule-abiding carousels for any requested slots."""
 
     def __init__(self, seed=0):
         self.calls = 0
@@ -43,7 +43,7 @@ class FakeLLM:
     def _w(self, n):
         return " ".join(self.rng.sample(WORDS, n))
 
-    def complete_json(self, system, user, temperature=None, max_tokens=None):
+    def complete_json(self, system, user, temperature=None, max_tokens=None, task="write"):
         import json
         self.calls += 1
         if "strict editor" in system:

@@ -4,7 +4,7 @@ Every day, in the cloud, with no laptop involved:
 
 1. **Researches** what resonates across 8 platforms (every 6 h), scores and clusters trends.
 2. **Plans** a balanced portfolio of 15 carousels — 5 each for **Tanmay**, **Yash** and **Shalini**.
-3. **Writes** original copy with Gemini, grounded in a verified evidence bank, then **fact-checks** it twice
+3. **Writes** original copy with an LLM via OpenRouter (Claude Sonnet by default), grounded in a verified evidence bank, then **fact-checks** it twice
    (deterministic rules + an LLM editor) and rewrites anything that fails.
 4. **Renders** 5–7 PNG slides per carousel at 1080×1350 in three permanent visual identities, and
    **validates** every slide (bounds, clipping, text size, overlap, contrast, fonts, numbering, palette, promo placement).
@@ -26,10 +26,10 @@ every 6 h  research  ──▶ trend database
 ```bash
 cd rezenit-carousel-engine
 pip install -r requirements.txt && python -m playwright install chromium
-cp .env.example .env                       # add GEMINI_API_KEY at minimum
+cp .env.example .env                       # add OPENROUTER_API_KEY at minimum
 python -m rezenit.cli research --local     # build a trend DB
 python -m rezenit.cli generate --local     # full batch into ./output (no Google calls)
-python -m pytest -q tests                  # 28 tests incl. full fake batches and Gemini-outage scenarios
+python -m pytest -q tests                  # 42 tests incl. full fake batches and AI-outage scenarios
 ```
 
 Cloud setup (Google authorisation + GitHub secrets): **[docs/SETUP.md](docs/SETUP.md)**.

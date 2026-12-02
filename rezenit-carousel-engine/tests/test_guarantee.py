@@ -13,7 +13,7 @@ render = pytest.mark.skipif(os.environ.get("REZENIT_SKIP_RENDER") == "1", reason
 
 
 class DeadLLM(FakeLLM):
-    """Gemini completely down all day."""
+    """The LLM provider is completely down all day."""
     def complete_json(self, *a, **k):
         from rezenit.llm import LLMError
         self.calls += 1
@@ -21,7 +21,7 @@ class DeadLLM(FakeLLM):
 
 
 class RuleBreakingLLM(FakeLLM):
-    """Gemini up, but every draft breaks the rules (uncited statistic)."""
+    """The LLM is up, but every draft breaks the rules (uncited statistic)."""
     def complete_json(self, system, user, **k):
         out = super().complete_json(system, user, **k)
         for c in out.get("carousels", []):
@@ -61,7 +61,7 @@ def test_every_reserve_renders_in_every_identity(isolated_env, tmp_path):
 
 @render
 @pytest.mark.parametrize("llm_cls", [DeadLLM, RuleBreakingLLM])
-def test_fifteen_carousels_even_when_gemini_fails(isolated_env, llm_cls):
+def test_fifteen_carousels_even_when_llm_fails(isolated_env, llm_cls):
     ctx = open_context(fake=True)
     out = generate_batch.run(ctx, "2026-12-01", llm=llm_cls())
     assert out["status"] == "completed" and out["uploaded"] == 15, out
