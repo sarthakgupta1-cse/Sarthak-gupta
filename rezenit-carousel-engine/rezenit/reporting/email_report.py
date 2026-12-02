@@ -78,7 +78,7 @@ def render_html(ctx, date_str: str, summary: dict, sheets: dict[str, str]) -> tu
                   f"{len(ok) - summary.get('from_reserve', 0)} / {summary.get('from_reserve', 0)}"
                   + (f" ({summary['reserve_repeats']} repeated)" if summary.get("reserve_repeats") else "")),
                  ("AI models used", ", ".join(f"{m} ×{n}" for m, n in (summary.get("llm_models") or {}).items()) or "—"),
-                 ("OpenRouter spend for this batch", f"${summary.get('llm_spend_usd', 0):.2f}"),
+                 ("Gemini requests this batch", summary.get("llm_calls", 0)),
                  ("Yesterday's cleanup", prev.get("cleanup_status") or "scheduled for 11:00 IST today"),
                  ("Publishing", "OFF — manual review and posting only")]:
         p.append(f'<tr><td style="border-bottom:1px solid #ddd">{esc(k)}</td><td style="border-bottom:1px solid #ddd"><b>{esc(str(v))}</b></td></tr>')

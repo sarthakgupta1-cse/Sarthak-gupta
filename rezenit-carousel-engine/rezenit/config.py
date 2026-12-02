@@ -78,7 +78,7 @@ class Settings:
 
     @staticmethod
     def llm_configured() -> bool:
-        return bool(env("OPENROUTER_API_KEY"))
+        return bool(env("GEMINI_API_KEY"))
 
     @staticmethod
     def report_recipient() -> str | None:

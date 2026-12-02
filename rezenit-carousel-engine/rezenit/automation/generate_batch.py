@@ -243,7 +243,6 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
                                                      "total_uploaded": len(uploaded), "completed_at": iso()})
         summary.update(status=status, completed=len(done_ok), uploaded=len(uploaded), expected=expected,
                        llm_calls=llm.calls, llm_models=getattr(llm, "model_counts", {}),
-                       llm_spend_usd=round(getattr(llm, "spent_usd", 0.0), 4),
                        llm_failures=getattr(llm, "failures", {}),
                        from_reserve=sum(1 for r in rows if r["source_kind"] == "reserve" and r in done_ok),
                        reserve_repeats=sum(1 for r in rows if any(i.get("code") == "reserve_repeat" for i in

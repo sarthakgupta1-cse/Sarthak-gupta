@@ -52,7 +52,7 @@
 |---|---|
 | `trends` | one row per discovered source post: platform, access method, URL, metrics actually returned, trend/relevance score, confidence, hook type, format, emotional angle, takeaway, suggested angles, cluster |
 | `research_jobs` | every adapter run: platform, method, status (ok/limited/unavailable/error/skipped), counts, errors |
-| `api_usage` | per-provider counters (Brave monthly budget, OpenRouter daily spend and requests) |
+| `api_usage` | per-provider counters (Brave monthly budget, Gemini requests per day) |
 | `carousel_batches` | one per day: status, counts, attempts, email/sheets/cleanup status, Drive date-folder IDs |
 | `carousel_ideas` | the day's plan per slot (category, style, hook style, feature, slide count, trend seeds) |
 | `carousels` | full carousel: content JSON, caption, hashtags, evidence, trend refs, QC report, Drive folder, upload/deletion status |
