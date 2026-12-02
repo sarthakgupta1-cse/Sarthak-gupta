@@ -1,0 +1,74 @@
+# Rezenit Carousel Intelligence Engine
+
+Every day, in the cloud, with no laptop involved:
+
+1. **Researches** what resonates across 8 platforms (every 6 h), scores and clusters trends.
+2. **Plans** a balanced portfolio of 15 carousels — 5 each for **Tanmay**, **Yash** and **Shalini**.
+3. **Writes** original copy with Gemini, grounded in a verified evidence bank, then **fact-checks** it twice
+   (deterministic rules + an LLM editor) and rewrites anything that fails.
+4. **Renders** 5–7 PNG slides per carousel at 1080×1350 in three permanent visual identities, and
+   **validates** every slide (bounds, clipping, text size, overlap, contrast, fonts, numbering, palette, promo placement).
+5. **Uploads** to Google Drive (`REZENIT DAILY CAROUSELS/<CREATOR>/<YYYY-MM-DD>/<YYYY-MM-DD_NN_TOPIC>/`),
+   **updates** a Google Sheets dashboard and **emails** a report with contact sheets.
+6. **Deletes** the previous day's carousels at 11:00 IST — only those, verified by Drive IDs + metadata.
+
+**It never publishes anything.** Output is for manual review and posting.
+
+```
+08:00 IST  generate  ──▶ Drive + Sheets + email
+11:00 IST  cleanup   ──▶ yesterday's folders → Drive Trash
+every 6 h  research  ──▶ trend database
+18:37 IST  health    ──▶ email only if something is wrong
+```
+
+## Quick start
+
+```bash
+cd rezenit-carousel-engine
+pip install -r requirements.txt && python -m playwright install chromium
+cp .env.example .env                       # add GEMINI_API_KEY at minimum
+python -m rezenit.cli research --local     # build a trend DB
+python -m rezenit.cli generate --local     # full batch into ./output (no Google calls)
+python -m pytest -q tests                  # 28 tests incl. full fake batches and Gemini-outage scenarios
+```
+
+Cloud setup (Google authorisation + GitHub secrets): **[docs/SETUP.md](docs/SETUP.md)**.
+Operating, logs and recovery: **[docs/RUNBOOK.md](docs/RUNBOOK.md)**.
+How it works and the DB schema: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
+Costs and limits: **[FREE_RESOURCES.md](FREE_RESOURCES.md)**.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `python -m rezenit.cli generate [--date D] [--force] [--local]` | Build (or resume) a day's batch |
+| `python -m rezenit.cli cleanup [--date D] [--manual]` | Delete a past day's batch from Drive |
+| `python -m rezenit.cli research [--local] [--no-llm]` | Refresh trends |
+| `python -m rezenit.cli health [--notify]` | Check credentials, APIs and last runs |
+| `python -m rezenit.cli sandbox-test [--fake]` | Rehearse cleanup in an isolated Drive sandbox |
+| `python -m rezenit.cli verify-sources` | Re-check every evidence DOI/URL |
+| `python -m rezenit.cli verify-brand` | Re-check store links and features on rezenit.com |
+| `python -m rezenit.cli status` | Latest batches and job runs |
+
+## Where things live
+
+```
+config/      settings, brand facts (verified), evidence bank, creators, creative taxonomy, research, reserve library
+design/      tanmay.json · yash.json · shalini.json (permanent identities), fonts (OFL), brand assets
+rezenit/     research/ (8 adapters, scoring, clustering) · content/ (planner, writer, QC, fact-check, memory)
+             rendering/ (layouts, SVG illustrations, renderer, validation) · integrations/ (Drive, Sheets, Gmail)
+             automation/ (generate, cleanup, research, health, sandbox) · reporting/ (email, dashboard, contact sheets)
+migrations/  sqlite + postgres (Supabase) schema
+tests/       unit + end-to-end tests
+```
+
+## Content rules the engine enforces
+
+* Slides 1…N-1 are pure value; only the final slide promotes RezenIt (download CTA + a verified feature).
+* Every carousel has a download CTA and a save/share CTA; wording varies across the day.
+* Every statistic or research/brain claim must cite an evidence-bank entry, and only that entry's numbers may appear.
+* No shame, no cure promises, no "dopamine detox", no brain-damage claims, no fake testimonials, "p*rn" always censored.
+* No repeats: hooks/topics are compared with 60 days of history (including the earlier hand-made carousels).
+* **15 every day.** Each slot falls back step by step: the creator's batch (3 rounds) → a focused single-carousel
+  rewrite (2 rounds) → an unused reserve carousel → the least-recently-used reserve carousel. A slide that fails
+  layout validation gets a different layout, then a shorter rewrite, then a reserve carousel.

@@ -1,0 +1,7 @@
+output/
+data/
+.env
+*.sqlite
+__pycache__/
+.pytest_cache/
+preview/

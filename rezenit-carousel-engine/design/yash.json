@@ -1,0 +1,37 @@
+{
+  "creator": "yash",
+  "identity": "Forest Lab",
+  "mood": "A calm research notebook in a dark green lab. Grids, figure labels, precise diagrams, mint signal lines.",
+  "palette": {
+    "bg": "#062A20",
+    "bg2": "#0C3B2E",
+    "surface": "#0F4636",
+    "text": "#EAFBF3",
+    "muted": "#9CC8B6",
+    "accent": "#5CF2B0",
+    "highlight": "#7FE7FF",
+    "support": ["#B9A6FF", "#2E6B55", "#F2E86D"],
+    "on_accent": "#062A20"
+  },
+  "allowed_backgrounds": ["#062A20", "#0C3B2E", "#08241C", "#0F4636", "#05201A"],
+  "typography": {
+    "display": "Space Grotesk",
+    "display_alt": "Archivo Black",
+    "body": "Space Grotesk",
+    "mono": "JetBrains Mono",
+    "handwritten": "Caveat",
+    "comic": "Bangers",
+    "display_case": "none",
+    "display_tracking": "-0.02em",
+    "body_size": 38,
+    "min_body_size": 30
+  },
+  "contrast": {"min_ratio": 7.0, "style": "luminous lines on deep green"},
+  "background_treatments": ["graph-grid", "dot-matrix", "signal-lines", "scan-glow"],
+  "image_grading": {"css_filter": "hue-rotate(-10deg) saturate(0.7) brightness(0.8)", "overlay": "linear-gradient(180deg, rgba(6,42,32,0.3), rgba(6,42,32,0.9))"},
+  "illustration_style": "Technical line diagrams, 3px strokes, mono labels (FIG. 2), arrows and nodes.",
+  "layout_patterns": ["figure + caption", "two-column comparison", "numbered framework", "annotated diagram"],
+  "decorative": ["mono figure labels", "corner crop marks", "grid paper", "mint signal dot"],
+  "signature": "lab-grid",
+  "ai_background_prompt": "abstract dark green laboratory light, soft bokeh, glass, mint glow, minimal, no people, no text"
+}

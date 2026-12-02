@@ -1,0 +1,321 @@
+# Evidence bank — the ONLY place factual claims and statistics may come from.
+#
+# Every entry was resolved against doi.org / Crossref (or the institution's page)
+# on 2026-11-30. Run `python -m rezenit.cli verify-sources` to re-check.
+#
+# level:
+#   guideline     – official classification / health-body position
+#   meta-analysis – systematic review or meta-analysis
+#   established   – replicated finding or well-supported theory
+#   emerging      – early or small studies; must be worded "early research suggests"
+#   correlational – association only; must NOT be worded as cause
+#   survey        – survey/self-report figures
+#   practice      – clinical/self-help tool; present as a tip, never as a finding
+#
+# numbers: every figure a slide may print when citing this entry.
+# The quality checker rejects any statistic on a slide that is not listed here.
+
+sources:
+  - id: E01
+    short: "WHO ICD-11"
+    citation: "World Health Organization. ICD-11, code 6C72: Compulsive sexual behaviour disorder."
+    url: https://icd.who.int/browse/2024-01/mms/en#1630268048
+    level: guideline
+    claim: "The WHO's ICD-11 lists compulsive sexual behaviour disorder (6C72) under impulse-control disorders: a persistent failure to control intense, repetitive sexual urges, causing marked distress or impairment."
+    caveat: "Classified as an impulse-control disorder, not formally as an 'addiction'. Moral disapproval alone is not enough for the diagnosis."
+    numbers: ["11", "6C72"]
+    topics: [is-it-real, science, getting-help]
+
+  - id: E02
+    short: "Dickenson et al., JAMA Network Open, 2018"
+    citation: "Dickenson JA, Gleason N, Coleman E, Miner MH. Prevalence of distress associated with difficulty controlling sexual urges, feelings, and behaviors in the United States. JAMA Netw Open. 2018."
+    doi: 10.1001/jamanetworkopen.2018.4468
+    url: https://doi.org/10.1001/jamanetworkopen.2018.4468
+    level: survey
+    claim: "In a national U.S. sample of 2,325 adults, 8.6% screened positive for clinically relevant distress and impairment linked to difficulty controlling sexual urges and behaviour — 10.3% of men and 7.0% of women."
+    caveat: "Screening tool, not a diagnosis. Covers sexual behaviour broadly, not only p*rn."
+    numbers: ["2,325", "8.6", "10.3", "7.0", "7", "1 in 10", "1 in 12", "2018"]
+    topics: [you-are-not-alone, statistics, women]
+
+  - id: E03
+    short: "Bőthe et al., Addiction, 2024"
+    citation: "Bőthe B, et al. Problematic pornography use across countries, genders, and sexual orientations: Insights from the International Sex Survey. Addiction. 2024."
+    doi: 10.1111/add.16431
+    url: https://doi.org/10.1111/add.16431
+    level: survey
+    claim: "Across 82,243 people in 42 countries, about 3.2% were at risk of problematic p*rn use on a conservative measure; few of those at risk had ever sought treatment."
+    caveat: "Online convenience sample; prevalence varies with the measure used."
+    numbers: ["82,243", "42", "3.2", "2024"]
+    topics: [you-are-not-alone, statistics, getting-help]
+
+  - id: E04
+    short: "Kraus et al., Journal of Behavioral Addictions, 2016"
+    citation: "Kraus SW, Martino S, Potenza MN. Clinical characteristics of men interested in seeking treatment for use of pornography. J Behav Addict. 2016."
+    doi: 10.1556/2006.5.2016.036
+    url: https://doi.org/10.1556/2006.5.2016.036
+    level: survey
+    claim: "Of 1,298 men who used p*rn, about 14% said they were interested in getting help for their use, but only 6.4% had ever sought it."
+    caveat: "Online sample of U.S. men."
+    numbers: ["1,298", "14", "6.4", "2016"]
+    topics: [getting-help, silence, men]
+
+  - id: E05
+    short: "Lally et al., European Journal of Social Psychology, 2010"
+    citation: "Lally P, van Jaarsveld CHM, Potts HWW, Wardle J. How are habits formed: Modelling habit formation in the real world. Eur J Soc Psychol. 2010."
+    doi: 10.1002/ejsp.674
+    url: https://doi.org/10.1002/ejsp.674
+    level: established
+    claim: "In a study of 96 people building a new daily habit, it took a median of 66 days for the behaviour to feel automatic, with a range of 18 to 254 days. Missing a single day did not meaningfully derail the process."
+    caveat: "Studied building new habits (eating, drinking, exercise), not breaking old ones."
+    numbers: ["96", "66", "18", "254", "21", "2010"]
+    topics: [habits, timelines, streaks, myths]
+
+  - id: E06
+    short: "Wood, Quinn & Kashy, Journal of Personality and Social Psychology, 2002"
+    citation: "Wood W, Quinn JM, Kashy DA. Habits in everyday life: Thought, emotion, and action. J Pers Soc Psychol. 2002."
+    doi: 10.1037/0022-3514.83.6.1281
+    url: https://doi.org/10.1037/0022-3514.83.6.1281
+    level: established
+    claim: "In diary studies, roughly 43% of everyday behaviours were done almost daily in the same context — often while people were thinking about something else."
+    caveat: "Everyday behaviour in general, not p*rn specifically."
+    numbers: ["43", "2002"]
+    topics: [habits, autopilot, environment]
+
+  - id: E07
+    short: "Gollwitzer & Sheeran, meta-analysis, 2006"
+    citation: "Gollwitzer PM, Sheeran P. Implementation intentions and goal achievement: A meta-analysis of effects and processes. Adv Exp Soc Psychol. 2006."
+    doi: 10.1016/S0065-2601(06)38002-1
+    url: https://doi.org/10.1016/S0065-2601(06)38002-1
+    level: meta-analysis
+    claim: "Across 94 studies, making specific 'if X happens, then I will do Y' plans had a medium-to-large effect on reaching goals compared with goal-setting alone."
+    caveat: "Goals in general; not tested specifically on p*rn use."
+    numbers: ["94", "2006"]
+    topics: [planning, if-then, urges, tools]
+
+  - id: E08
+    short: "Bowen & Marlatt, Psychology of Addictive Behaviors, 2009"
+    citation: "Bowen S, Marlatt A. Surfing the urge: Brief mindfulness-based intervention for college student smokers. Psychol Addict Behav. 2009."
+    doi: 10.1037/a0017127
+    url: https://doi.org/10.1037/a0017127
+    level: emerging
+    claim: "Smokers given brief 'urge surfing' instructions — noticing an urge without acting on it — smoked fewer cigarettes over the following 7 days than a control group, even though their urges were not weaker."
+    caveat: "Small study on smoking, not p*rn. The point: you don't need the urge to vanish to not act on it."
+    numbers: ["7", "2009"]
+    topics: [urges, mindfulness, tools]
+
+  - id: E09
+    short: "Hofmann et al., Journal of Personality and Social Psychology, 2012"
+    citation: "Hofmann W, Baumeister RF, Förster G, Vohs KD. Everyday temptations: An experience sampling study of desire, conflict, and self-control. J Pers Soc Psychol. 2012."
+    doi: 10.1037/a0026545
+    url: https://doi.org/10.1037/a0026545
+    level: established
+    claim: "Tracking 205 adults through their day showed desires are frequent and ordinary; people with higher self-control reported fewer conflicting desires to fight in the first place."
+    caveat: "General everyday desires (food, sleep, media, sex), not p*rn specifically."
+    numbers: ["205", "2012"]
+    topics: [willpower, environment, myths]
+
+  - id: E10
+    short: "Duckworth et al., Perspectives on Psychological Science, 2016"
+    citation: "Duckworth AL, Gendler TS, Gross JJ. Situational strategies for self-control. Perspect Psychol Sci. 2016."
+    doi: 10.1177/1745691615623247
+    url: https://doi.org/10.1177/1745691615623247
+    level: established
+    claim: "Researchers argue that changing your situation before temptation shows up is often more effective than trying to resist in the moment."
+    caveat: "A review and framework paper, not a single trial."
+    numbers: ["2016"]
+    topics: [environment, willpower, blocking]
+
+  - id: E11
+    short: "Berridge & Robinson, American Psychologist, 2016"
+    citation: "Berridge KC, Robinson TE. Liking, wanting, and the incentive-sensitization theory of addiction. Am Psychol. 2016."
+    doi: 10.1037/amp0000059
+    url: https://doi.org/10.1037/amp0000059
+    level: established
+    claim: "In addiction research, 'wanting' (the pull toward a reward) and 'liking' (the pleasure it gives) are separate brain processes — wanting can grow even when liking doesn't."
+    caveat: "Theory built mainly on drug-addiction research; its application to p*rn is still being studied."
+    numbers: ["2016"]
+    topics: [science, wanting-vs-liking, cravings]
+
+  - id: E12
+    short: "Gola et al., Neuropsychopharmacology, 2017"
+    citation: "Gola M, Wordecha M, Sescousse G, et al. Can pornography be addictive? An fMRI study of men seeking treatment for problematic pornography use. Neuropsychopharmacology. 2017."
+    doi: 10.1038/npp.2017.78
+    url: https://doi.org/10.1038/npp.2017.78
+    level: emerging
+    claim: "In a small brain-imaging study, men seeking help for problematic p*rn use reacted more strongly to cues that predicted erotic images — not to the images themselves — and the reaction tracked how much they wanted to watch."
+    caveat: "Small sample of men; early evidence. Word it as 'one study suggests'."
+    numbers: ["2017"]
+    topics: [science, cues, triggers, wanting-vs-liking]
+
+  - id: E13
+    short: "Voon et al., PLoS ONE, 2014"
+    citation: "Voon V, Mole TB, Banca P, et al. Neural correlates of sexual cue reactivity in individuals with and without compulsive sexual behaviours. PLoS ONE. 2014."
+    doi: 10.1371/journal.pone.0102419
+    url: https://doi.org/10.1371/journal.pone.0102419
+    level: emerging
+    claim: "Men with compulsive sexual behaviour showed greater 'wanting' for explicit cues, but not greater 'liking', compared with healthy volunteers."
+    caveat: "Small study; early evidence."
+    numbers: ["2014"]
+    topics: [science, wanting-vs-liking]
+
+  - id: E14
+    short: "Kraus, Voon & Potenza, Addiction, 2016"
+    citation: "Kraus SW, Voon V, Potenza MN. Should compulsive sexual behavior be considered an addiction? Addiction. 2016."
+    doi: 10.1111/add.13297
+    url: https://doi.org/10.1111/add.13297
+    level: established
+    claim: "Scientists still debate whether compulsive sexual behaviour is best classed as an addiction; the struggle and distress are real either way."
+    caveat: "Open scientific debate — never present 'p*rn addiction' as settled neuroscience."
+    numbers: ["2016"]
+    topics: [is-it-real, science, myths]
+
+  - id: E15
+    short: "Grubbs et al., Archives of Sexual Behavior, 2019"
+    citation: "Grubbs JB, Perry SL, Wilt JA, Reid RC. Pornography problems due to moral incongruence: An integrative model with a systematic review and meta-analysis. Arch Sex Behav. 2019."
+    doi: 10.1007/s10508-018-1248-x
+    url: https://doi.org/10.1007/s10508-018-1248-x
+    level: meta-analysis
+    claim: "Feeling that you are 'addicted' is strongly linked to moral disapproval of your own use — not only to how much you actually watch."
+    caveat: "Use to show shame amplifies distress, never to dismiss someone's struggle."
+    numbers: ["2019"]
+    topics: [shame, myths, self-compassion]
+
+  - id: E16
+    short: "Curry, Marlatt & Gordon, J Consult Clin Psychol, 1987"
+    citation: "Curry S, Marlatt GA, Gordon JR. Abstinence violation effect: Validation of an attributional construct with smoking cessation. J Consult Clin Psychol. 1987."
+    doi: 10.1037/0022-006X.55.2.145
+    url: https://doi.org/10.1037/0022-006X.55.2.145
+    level: established
+    claim: "The 'abstinence violation effect': treating a single slip as proof of personal failure ('I have no willpower, I've blown it') is linked to the slip turning into a full relapse."
+    caveat: "Original research on smoking cessation; widely used in relapse-prevention therapy."
+    numbers: ["1987"]
+    topics: [relapse, shame, self-compassion]
+
+  - id: E17
+    short: "Breines & Chen, Personality and Social Psychology Bulletin, 2012"
+    citation: "Breines JG, Chen S. Self-compassion increases self-improvement motivation. Pers Soc Psychol Bull. 2012."
+    doi: 10.1177/0146167212445599
+    url: https://doi.org/10.1177/0146167212445599
+    level: established
+    claim: "After a failure, people encouraged to be self-compassionate were more motivated to improve — for example, they studied longer for a retest — than people who just boosted their self-esteem."
+    caveat: "Lab experiments with students."
+    numbers: ["2012"]
+    topics: [self-compassion, relapse, shame]
+
+  - id: E18
+    short: "Lieberman et al., Psychological Science, 2007"
+    citation: "Lieberman MD, Eisenberger NI, Crockett MJ, et al. Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli. Psychol Sci. 2007."
+    doi: 10.1111/j.1467-9280.2007.01916.x
+    url: https://doi.org/10.1111/j.1467-9280.2007.01916.x
+    level: established
+    claim: "Putting a feeling into words ('I feel lonely') reduced activity in the amygdala, a brain region involved in emotional reactions."
+    caveat: "Lab study with emotional images."
+    numbers: ["2007"]
+    topics: [emotions, journaling, urges, tools]
+
+  - id: E19
+    short: "Frattaroli, Psychological Bulletin, 2006"
+    citation: "Frattaroli J. Experimental disclosure and its moderators: A meta-analysis. Psychol Bull. 2006."
+    doi: 10.1037/0033-2909.132.6.823
+    url: https://doi.org/10.1037/0033-2909.132.6.823
+    level: meta-analysis
+    claim: "A meta-analysis of 146 studies found that writing about thoughts and feelings has a small but real positive effect on wellbeing."
+    caveat: "Small average effect; it's a support tool, not a cure."
+    numbers: ["146", "2006"]
+    topics: [journaling, emotions]
+
+  - id: E20
+    short: "Taylor, Ussher & Faulkner, Addiction, 2007"
+    citation: "Taylor AH, Ussher MH, Faulkner G. The acute effects of exercise on cigarette cravings, withdrawal symptoms, affect and smoking behaviour: a systematic review. Addiction. 2007."
+    doi: 10.1111/j.1360-0443.2006.01739.x
+    url: https://doi.org/10.1111/j.1360-0443.2006.01739.x
+    level: meta-analysis
+    claim: "A systematic review found that short bouts of exercise reduced cigarette cravings compared with staying passive."
+    caveat: "Research on smoking cravings, not p*rn. Present as 'movement helps cravings pass in other habits too'."
+    numbers: ["2007"]
+    topics: [urges, exercise, tools]
+
+  - id: E21
+    short: "Noetel et al., BMJ, 2024"
+    citation: "Noetel M, et al. Effect of exercise for depression: systematic review and network meta-analysis of randomised controlled trials. BMJ. 2024."
+    doi: 10.1136/bmj-2023-075847
+    url: https://doi.org/10.1136/bmj-2023-075847
+    level: meta-analysis
+    claim: "A review of 218 trials (14,170 participants) found walking or jogging, yoga and strength training were effective treatments for depression."
+    caveat: "Exercise complements professional treatment; it doesn't replace it."
+    numbers: ["218", "14,170", "2024"]
+    topics: [mood, exercise, low-mood]
+
+  - id: E22
+    short: "Holt-Lunstad et al., PLoS Medicine, 2010"
+    citation: "Holt-Lunstad J, Smith TB, Layton JB. Social relationships and mortality risk: A meta-analytic review. PLoS Med. 2010."
+    doi: 10.1371/journal.pmed.1000316
+    url: https://doi.org/10.1371/journal.pmed.1000316
+    level: meta-analysis
+    claim: "Across 148 studies and 308,849 people, those with stronger social relationships had a 50% greater likelihood of survival over the study periods."
+    caveat: "Associational; about health broadly."
+    numbers: ["148", "308,849", "50", "2010"]
+    topics: [loneliness, connection]
+
+  - id: E23
+    short: "U.S. Surgeon General Advisory, 2023"
+    citation: "Office of the U.S. Surgeon General. Our Epidemic of Loneliness and Isolation. 2023."
+    url: https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf
+    level: guideline
+    claim: "The U.S. Surgeon General's 2023 advisory reported that about half of U.S. adults experience measurable loneliness."
+    caveat: "U.S. figures."
+    numbers: ["2023", "half", "1 in 2"]
+    topics: [loneliness, connection]
+
+  - id: E24
+    short: "Willoughby et al., Archives of Sexual Behavior, 2016"
+    citation: "Willoughby BJ, Carroll JS, Busby DM, Brown CC. Differences in pornography use among couples: Associations with satisfaction, stability, and relationship processes. Arch Sex Behav. 2016."
+    doi: 10.1007/s10508-015-0562-9
+    url: https://doi.org/10.1007/s10508-015-0562-9
+    level: correlational
+    claim: "In 1,755 couples, bigger differences between partners' p*rn use were linked to lower relationship satisfaction and stability and less positive communication."
+    caveat: "Association, not proof that p*rn causes relationship problems."
+    numbers: ["1,755", "2016"]
+    topics: [relationships, partners, honesty]
+
+  - id: E25
+    short: "Fernandez et al., Archives of Sexual Behavior, 2023"
+    citation: "Fernandez DP, Kuss DJ, Justice LV, Fernandez EF, Griffiths MD. Effects of a 7-day pornography abstinence period on withdrawal-related symptoms in regular pornography users: A randomized controlled study. Arch Sex Behav. 2023."
+    doi: 10.1007/s10508-022-02519-w
+    url: https://doi.org/10.1007/s10508-022-02519-w
+    level: emerging
+    claim: "In a randomized study of 176 university students who regularly used p*rn, a 7-day abstinence period did not cause more craving or withdrawal-type symptoms than continuing as usual."
+    caveat: "Student sample; very heavy users may experience it differently."
+    numbers: ["176", "7", "2023"]
+    topics: [myths, withdrawal, first-week]
+
+  - id: E26
+    short: "Common Sense Media, 2023"
+    citation: "Common Sense Media. Teens and Pornography. 2023."
+    url: https://www.commonsensemedia.org/research/teens-and-pornography
+    level: survey
+    claim: "In a 2023 U.S. survey of teens, 73% of 13- to 17-year-olds had seen p*rn online; 54% first saw it by age 13, and 15% at age 10 or younger."
+    caveat: "U.S. survey of teens aged 13–17."
+    numbers: ["73", "54", "15", "13", "17", "10", "2023"]
+    topics: [early-exposure, parents, statistics]
+
+  # ---- Practice tools: present as tips, not as research findings ----
+  - id: P01
+    short: "HALT check (relapse-prevention practice)"
+    citation: "HALT (Hungry, Angry, Lonely, Tired) — a self-check widely used in addiction recovery programs."
+    url: ""
+    level: practice
+    claim: "Checking whether you're Hungry, Angry, Lonely or Tired is a common recovery self-check before acting on an urge."
+    caveat: "Practitioner heuristic, not a research finding."
+    numbers: []
+    topics: [urges, self-awareness, tools]
+
+  - id: P02
+    short: "Delay-and-distract (practice)"
+    citation: "Delay, distract and change location — standard coping steps taught in relapse-prevention and CBT programs."
+    url: ""
+    level: practice
+    claim: "Delaying, changing rooms and doing something with your hands are common coping steps for riding out an urge."
+    caveat: "Self-help tip."
+    numbers: []
+    topics: [urges, tools]

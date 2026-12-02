@@ -1,0 +1,54 @@
+# Rezenit Carousel Engine — daily health check + schedule keepalive.
+# Emails only when something needs attention. Also re-enables the scheduled workflows,
+# because GitHub disables cron workflows in repositories with no commits for 60 days.
+name: Rezenit health check
+
+on:
+  schedule:
+    - cron: "7 13 * * *"     # 18:37 IST
+  workflow_dispatch:
+    inputs:
+      notify:
+        description: "Email the result even if everything is OK"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write
+
+defaults:
+  run:
+    working-directory: rezenit-carousel-engine
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GEMINI_API_KEY: ${{ secrets.REZENIT_GEMINI_API_KEY || secrets.GEMINI_API_KEY }}
+      BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      GOOGLE_CLIENT_ID: ${{ secrets.REZENIT_GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.REZENIT_GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.REZENIT_GOOGLE_REFRESH_TOKEN }}
+      REPORT_RECIPIENT: ${{ secrets.REZENIT_REPORT_RECIPIENT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: rezenit-carousel-engine/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Health check
+        run: |
+          if [ "${{ inputs.notify }}" = "true" ]; then python -m rezenit.cli health --notify; else python -m rezenit.cli health; fi
+      - name: Keep scheduled workflows enabled
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in rezenit-daily-generation.yml rezenit-daily-cleanup.yml rezenit-trend-research.yml rezenit-health-check.yml; do
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$wf/enable" || echo "could not enable $wf"
+          done

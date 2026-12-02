@@ -1,0 +1,95 @@
+# Brand facts VERIFIED against https://www.rezenit.com/ on 2026-11-30.
+# Re-verify with:  python -m rezenit.cli verify-brand
+# Do not add features or links here that are not on the official site.
+
+name: RezenIt                 # official stylisation on site and logo
+website: https://www.rezenit.com/
+verified_on: "2026-11-30"
+
+links:
+  app_store: https://apps.apple.com/us/app/rezenit-quit-porn/id6748439045
+  google_play: https://play.google.com/store/apps/details?id=com.rezenit.app
+  chrome_extension: https://chromewebstore.google.com/detail/rezenit-adult-content-blo/efiljckiffbnaalggfibeocmbpnmhkdg
+
+positioning:
+  - "Break the loop."
+  - "Block the easy tap, then tell one person."
+  - Shame-free, private, practical recovery support.
+  - A self-help tool, not a substitute for professional care.
+
+safety_line: "RezenIt is a self-help tool, not a substitute for professional care."
+
+# Each feature: what the site actually says, and the topics it fits.
+features:
+  blocker:
+    name: Device-wide blocker
+    site_text: "Filters adult content across your iPhone or Android phone. Turning the blocker off is gated by a 30-minute impulse cooldown."
+    promise: "A device-wide blocker with a 30-minute cooldown, so an urge has to wait."
+    numbers: ["30"]
+    topics: [blocking, environment, late-night, impulse, phone, digital-habits]
+  cooldown:
+    name: 30-minute impulse cooldown
+    site_text: "Turning the blocker off is gated by a 30-minute impulse cooldown, so you cannot undo it in the moment."
+    promise: "Turning the blocker off takes 30 minutes — long enough for most urges to pass."
+    numbers: ["30"]
+    topics: [urges, impulse, delay, self-control]
+  accountability:
+    name: Matched accountability partner
+    site_text: "Get matched for 1-on-1 chat. The combined streak resets if either of you slips."
+    promise: "Get matched with an accountability partner for 1-on-1 chat."
+    numbers: ["1"]
+    topics: [accountability, secrecy, isolation, friendship, honesty]
+  combined_streak:
+    name: Combined streak
+    site_text: "A matched accountability partner shares a combined streak that resets if either of you slips."
+    promise: "A streak you share with a partner, so the attempt is no longer only yours."
+    numbers: []
+    topics: [streaks, progress, motivation, teamwork]
+  panic_button:
+    name: Panic button
+    site_text: "Panic button (listed under 'Also in the app')."
+    promise: "A panic button for the moment an urge hits."
+    numbers: []
+    topics: [urges, cravings, emergencies, late-night]
+  ai_coach:
+    name: AI coach (Rizz)
+    site_text: "AI coach (Rizz) (listed under 'Also in the app')."
+    promise: "Talk it through with Rizz, the in-app AI coach."
+    numbers: []
+    topics: [understanding-triggers, reflection, questions, habits]
+  journal:
+    name: Journal
+    site_text: "Journal (listed under 'Also in the app')."
+    promise: "A private journal to spot your patterns."
+    numbers: []
+    topics: [journaling, emotions, triggers, self-awareness]
+  audio_program:
+    name: Audio recovery program
+    site_text: "Audio recovery program (listed under 'Also in the app')."
+    promise: "A guided audio recovery program, one step at a time."
+    numbers: []
+    topics: [structure, routine, education, recovery-plan]
+  daily_guides:
+    name: Daily guides
+    site_text: "Daily guides (listed under 'Also in the app')."
+    promise: "Daily guides that explain what's happening and what to do next."
+    numbers: []
+    topics: [education, science, myths, learning]
+  community:
+    name: Anonymous community
+    site_text: "Anonymous community (listed under 'Also in the app')."
+    promise: "An anonymous community of people rebuilding too."
+    numbers: []
+    topics: [loneliness, shame, isolation, belonging]
+  discreet:
+    name: Widgets & discreet icons
+    site_text: "Widgets; Discreet icons (listed under 'Also in the app')."
+    promise: "Discreet icons and widgets, so your recovery stays private."
+    numbers: []
+    topics: [privacy, shame, secrecy, daily-reminders]
+
+# Features the original brief mentioned that the site does NOT currently list.
+# The engine must never promote these until they appear on the site again.
+not_listed_on_site:
+  - habit tracking (separate from streaks)
+  - "\"AI therapist\" wording (the site says \"AI coach\")"
