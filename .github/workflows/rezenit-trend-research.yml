@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       no_llm:
-        description: "Skip Gemini annotation of new trends"
+        description: "Skip AI annotation of new trends"
         type: boolean
         default: false
 
@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      GEMINI_API_KEY: ${{ secrets.REZENIT_GEMINI_API_KEY || secrets.GEMINI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
       YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}

@@ -19,7 +19,7 @@ from ..content.memory import ContentMemory
 from ..content.planner import plan_batch
 from ..integrations.drive_layout import ensure_date_folder
 from ..integrations.uploader import upload_carousel
-from ..llm import GeminiClient
+from ..llm import LLMClient
 from ..rendering.layouts import promo_layout_for
 from ..rendering.renderer import Renderer
 from ..rendering.validation import blocking_render_issues
@@ -76,7 +76,7 @@ def write_files(car: dict, out_dir: Path, settings) -> list[Path]:
 
 
 def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_email: bool = False,
-        llm: GeminiClient | None = None) -> dict:
+        llm: LLMClient | None = None) -> dict:
     s = ctx.settings
     eng = ctx.engine
     date = batch_date or today_ist().isoformat()
@@ -112,7 +112,7 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
         plans = {(i["creator"], i["sequence_number"]): i["plan"] for i in ideas}
 
         # ---------------------------------------------------------------- 2. write
-        llm = llm or GeminiClient(s, eng)
+        llm = llm or LLMClient(s, eng)
         reserve_used: set[str] = set()      # reserve keys used in this run
         rows = _carousel_rows(eng, bid)
         for creator in s.creator_ids:
@@ -243,6 +243,7 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
                                                      "total_uploaded": len(uploaded), "completed_at": iso()})
         summary.update(status=status, completed=len(done_ok), uploaded=len(uploaded), expected=expected,
                        llm_calls=llm.calls, llm_models=getattr(llm, "model_counts", {}),
+                       llm_spend_usd=round(getattr(llm, "spent_usd", 0.0), 4),
                        llm_failures=getattr(llm, "failures", {}),
                        from_reserve=sum(1 for r in rows if r["source_kind"] == "reserve" and r in done_ok),
                        reserve_repeats=sum(1 for r in rows if any(i.get("code") == "reserve_repeat" for i in

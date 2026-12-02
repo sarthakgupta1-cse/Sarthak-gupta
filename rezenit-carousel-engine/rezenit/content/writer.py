@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 
-from ..llm import GeminiClient
+from ..llm import LLMClient
 from ..util.text import censor
 from .memory import ContentMemory
 
@@ -169,10 +169,11 @@ def user_prompt(settings, creator: str, plans: list[dict], memory: ContentMemory
             "do_not_repeat (no reworded repeats).\n" + json.dumps(parts, ensure_ascii=False, indent=1))
 
 
-def write_carousels(llm: GeminiClient, settings, creator: str, plans: list[dict], memory: ContentMemory,
+def write_carousels(llm: LLMClient, settings, creator: str, plans: list[dict], memory: ContentMemory,
                     batch_date: str, feedback=None, taken_today=None) -> dict[int, dict]:
     data = llm.complete_json(system_prompt(settings), user_prompt(settings, creator, plans, memory, batch_date,
-                                                                  feedback, taken_today), max_tokens=32000)
+                                                                  feedback, taken_today), max_tokens=32000,
+                             task="write")
     out = {}
     wanted = {p["sequence_number"] for p in plans}
     for car in data.get("carousels", []) if isinstance(data, dict) else []:

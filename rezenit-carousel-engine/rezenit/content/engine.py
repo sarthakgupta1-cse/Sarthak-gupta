@@ -6,7 +6,7 @@ from collections import Counter
 import yaml
 
 from ..config import CONFIG_DIR
-from ..llm import GeminiClient, LLMBudgetExceeded, LLMError
+from ..llm import LLMClient, LLMBudgetExceeded, LLMError
 from ..util.log import get_logger
 from . import fact_checker, quality
 from .memory import ContentMemory
@@ -69,7 +69,7 @@ def _draft_summary(car: dict, attempt: int, model: str | None, blocks: list[str]
                        for s in car["content"]["slides"] if s["role"] != "cta"]}
 
 
-def produce(settings, llm: GeminiClient, memory: ContentMemory, creator: str, plans: list[dict], batch_id: str,
+def produce(settings, llm: LLMClient, memory: ContentMemory, creator: str, plans: list[dict], batch_id: str,
             batch_date: str, taken_today: list[str], reserve_used: set[str],
             initial_feedback: dict[int, list[str]] | None = None, allow_reserve: bool = True) -> dict[int, dict]:
     """Fallback ladder per slot:

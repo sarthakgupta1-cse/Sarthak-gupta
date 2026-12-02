@@ -24,14 +24,19 @@ copy:
   language: en
 
 llm:
-  provider: gemini                        # Gemini API via its OpenAI-compatible endpoint
-  # Tried in order; 429/503/404 falls through to the next one.
-  models: [gemini-3.8-flash, gemini-flash-latest, gemini-3.5-flash, gemini-3.5-flash-lite]
+  provider: openrouter                    # https://openrouter.ai — key in OPENROUTER_API_KEY (paid credits)
+  # Model chains per task, tried in order (overload/rate limit/bad response → next model).
+  # Prices checked 2026-12-02 (USD per million tokens, input/output). Change freely; see openrouter.ai/models.
+  models:
+    write:    [anthropic/claude-sonnet-5.5, openai/gpt-6.1-terra, anthropic/claude-haiku-5.5]   # $2/$10, $1/$5, $0.10/$0.50
+    review:   [anthropic/claude-sonnet-5.5, openai/gpt-6.1-terra]                                # editor / fact-check pass
+    annotate: [anthropic/claude-haiku-5.5, openai/gpt-6-luna]                                   # trend labelling: cheap is fine
   temperature: 0.9
   review_temperature: 0.2
-  timeout_seconds: 180
+  timeout_seconds: 240
   max_retries_per_model: 2
-  daily_call_budget: 80                   # processed requests/day; hard stop to stay inside free-tier limits (reserve fills any gap)
+  daily_spend_cap_usd: 2.00               # hard stop on OpenRouter spend per UTC day; reserve library fills any gap
+  daily_call_budget: 120                  # backup cap on requests per day
 
 grammar:
   languagetool_url: https://api.languagetool.org/v2/check   # free public API (20 req/min)

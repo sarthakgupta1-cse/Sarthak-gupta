@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 
 from ..config import env
-from ..llm import GeminiClient, LLMError
+from ..llm import LLMClient, LLMError
 from ..reporting import email_report
 from ..util.http import request
 from ..util.timeutil import today_ist
@@ -29,15 +29,19 @@ def run(ctx: Context, notify: bool = False) -> dict:
         except Exception as exc:  # noqa: BLE001
             add("Google token refresh", False, str(exc)[:300])
     add("REPORT_RECIPIENT set", bool(s.report_recipient()))
-    llm = GeminiClient(s)
+    llm = LLMClient(s)
     if llm.available():
-        try:
-            llm.complete_json("Reply with JSON.", 'Return {"ok": true}', temperature=0, max_tokens=200)
-            add("Gemini reachable", True, llm.model_used or "")
+        try:   # free endpoint: no tokens spent
+            info = llm.key_info()
+            limit, usage = info.get("limit"), info.get("usage")
+            left = f"${limit - usage:.2f} left of ${limit:.2f} limit" if limit is not None and usage is not None \
+                else f"${usage or 0:.2f} used so far (no spending limit set on this key)"
+            low = limit is not None and usage is not None and (limit - usage) < 5
+            add("OpenRouter key", not low, left + (" — top up soon" if low else ""), warn=low)
         except LLMError as exc:
-            add("Gemini reachable", False, str(exc)[:300])
+            add("OpenRouter key", False, str(exc)[:300])
     else:
-        add("Gemini key", False, "GEMINI_API_KEY missing — reserve library will be used")
+        add("OpenRouter key", False, "OPENROUTER_API_KEY missing — the reserve library will be used for every slot")
     add("Brave Search key", bool(env("BRAVE_SEARCH_API_KEY")), "6 platforms fall back to 'unavailable' without it", warn=True)
     add("YouTube Data API key", bool(env("YOUTUBE_API_KEY")), "optional — YouTube then uses the search index", warn=True)
     try:

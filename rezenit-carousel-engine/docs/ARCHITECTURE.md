@@ -6,10 +6,10 @@
  │ research (6h) ─▶ adapters ─▶ validate ─▶ cluster ─▶ score ──┐ │   │ Drive: REZENIT DAILY CAROUSELS│
  │                  reddit(Arctic Shift) · youtube · x ·       │ │   │   _ENGINE_STATE/*.sqlite ◀──┐ │
  │                  instagram · tiktok · facebook · pinterest  │ │   │   _STAGING/                 │ │
- │                  · threads (search index)  ─▶ Gemini notes  ▼ │   │   TANMAY/ YASH/ SHALINI/    │ │
+ │                  · threads (search index)  ─▶ LLM notes     ▼ │   │   TANMAY/ YASH/ SHALINI/    │ │
  │                                               research.sqlite ┼──▶│     YYYY-MM-DD/…            │ │
  │ generate (08:00 IST)                                          │   │ Sheets dashboard            │ │
- │  plan ─▶ write (Gemini) ─▶ QC + LanguageTool ─▶ LLM review ─┐ │   │ Gmail report                │ │
+ │  plan ─▶ write (LLM)    ─▶ QC + LanguageTool ─▶ LLM review ─┐ │   │ Gmail report                │ │
  │   ▲            └──── rewrite with feedback ◀── fail ────────┘ │   └──────────────────────────────┘ │
  │   │  memory (60 d)        reserve library if LLM down         │                                  │
  │  render (Playwright) ─▶ DOM + pixel validation ─▶ stage ─▶ verify ─▶ move ─▶ engine.sqlite ─────┘
@@ -52,7 +52,7 @@
 |---|---|
 | `trends` | one row per discovered source post: platform, access method, URL, metrics actually returned, trend/relevance score, confidence, hook type, format, emotional angle, takeaway, suggested angles, cluster |
 | `research_jobs` | every adapter run: platform, method, status (ok/limited/unavailable/error/skipped), counts, errors |
-| `api_usage` | per-provider counters (Brave monthly budget, Gemini daily cap) |
+| `api_usage` | per-provider counters (Brave monthly budget, OpenRouter daily spend and requests) |
 | `carousel_batches` | one per day: status, counts, attempts, email/sheets/cleanup status, Drive date-folder IDs |
 | `carousel_ideas` | the day's plan per slot (category, style, hook style, feature, slide count, trend seeds) |
 | `carousels` | full carousel: content JSON, caption, hashtags, evidence, trend refs, QC report, Drive folder, upload/deletion status |
