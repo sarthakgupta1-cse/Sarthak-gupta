@@ -20,7 +20,7 @@ from ..content.planner import plan_batch
 from ..integrations.drive_layout import ensure_date_folder
 from ..integrations.uploader import upload_carousel
 from ..llm import LLMClient
-from ..rendering.layouts import promo_layout_for
+from ..rendering.look import apply_look, choose_look
 from ..rendering.renderer import Renderer
 from ..rendering.validation import blocking_render_issues
 from ..reporting import dashboard, email_report
@@ -55,8 +55,8 @@ def _save_carousel(eng, car: dict) -> None:
 def write_files(car: dict, out_dir: Path, settings) -> list[Path]:
     """Accompanying files next to the slides."""
     links = settings.brand["links"]
-    caption = (car["caption"].rstrip() + "\n\n" + " ".join(car["hashtags"]) +
-               f"\n\n---\nLinks (for bio / description):\nApp Store: {links['app_store']}\nGoogle Play: {links['google_play']}\n")
+    # No store links in the caption file: promotion stays subtle (links are kept in carousel_metadata.json).
+    caption = car["caption"].rstrip() + "\n\n" + " ".join(car["hashtags"]) + "\n"
     (out_dir / "caption.txt").write_text(caption, encoding="utf-8")
     (out_dir / "hashtags.txt").write_text("\n".join(car["hashtags"]) + "\n", encoding="utf-8")
     research = {"evidence_sources": car["research_sources"], "trend_inspiration": car["trend_refs"],
@@ -66,7 +66,8 @@ def write_files(car: dict, out_dir: Path, settings) -> list[Path]:
     meta = {k: car.get(k) for k in ("id", "batch_id", "batch_date", "creator", "sequence_number", "topic", "hook",
                                     "category", "design_style", "hook_style", "topic_family", "feature", "primary_cta",
                                     "secondary_cta", "secondary_cta_type", "slide_count", "source_kind")}
-    meta.update({"created_at": iso(), "concept": car["content"].get("concept"), "metaphor": car["content"].get("metaphor"),
+    meta.update({"brand_mention": car.get("primary_cta"), "store_links_for_reference": links,
+                 "created_at": iso(), "concept": car["content"].get("concept"), "metaphor": car["content"].get("metaphor"),
                  "qc_warnings": [i["msg"] for i in car.get("qc_report", {}).get("issues", []) if i["severity"] == "warn"],
                  "slides": [{k: s.get(k) for k in ("index", "role", "kicker", "headline", "body", "bullets", "citations")}
                             for s in car["content"]["slides"]], "publishing": "manual review only — never auto-published"})
@@ -153,7 +154,6 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
 
         # ---------------------------------------------------------------- 3. render, validate, upload
         out_root = s.output_dir / date
-        layout_offset = {c: i for i, c in enumerate(s.creator_ids)}
         with Renderer() as renderer:
             for key in sorted(plans):
                 creator, seq = key
@@ -166,17 +166,26 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
                 if row["upload_status"] == "uploaded":
                     continue
                 car = row
-                design = s.designs[creator]
+                base_design = s.designs[creator]
+
+                def looks_today():
+                    return [r["content"].get("look") for r in _carousel_rows(eng, bid).values()
+                            if r["creator"] == creator and r["id"] != car["id"] and (r.get("content") or {}).get("look")]
                 ok, render_issues = False, []
                 taken_today = {r["topic"] for r in _carousel_rows(eng, bid).values() if r.get("topic")}
                 # Render ladder: 2 layouts → shorter rewrite → up to 3 reserve carousels. The folder name is
                 # recomputed every time because a replacement carousel has a different topic slug.
                 for attempt in range(6):
+                    # Each carousel keeps one look (stored with it); a layout failure tries a fresh look first.
+                    if not car["content"].get("look") or attempt in (1, 3):
+                        car["content"]["look"] = choose_look(base_design, memory, creator, car["id"], date, looks_today(),
+                                                             attempt)
+                        _save_carousel(eng, car)
+                    design = apply_look(base_design, car["content"]["look"])
                     out_dir = out_root / creator / f"{date}_{seq:02d}_{car['topic_slug']}"
                     if out_dir.exists():
                         shutil.rmtree(out_dir)
-                    promo = promo_layout_for(car, layout_offset[creator] + attempt)
-                    results = renderer.render_carousel(car, design, out_dir, promo)
+                    results = renderer.render_carousel(car, design, out_dir)
                     render_issues = blocking_render_issues(results)
                     if not render_issues:
                         ok = True
@@ -192,6 +201,8 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
                         new = res.get(seq) if res.get(seq, {}).get("status") == "written" else None
                     elif attempt >= 2:                                      # fall back to the reserve library
                         new = reserve_carousel(s, memory, plans[key], bid, date, reserve_used, taken_today)
+                        if new:
+                            new["content"]["look"] = car["content"].get("look")
                     if new:
                         new["qc_report"].setdefault("issues", []).append(
                             {"severity": "warn", "code": "render_replaced", "slide": None,
@@ -227,7 +238,9 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
                     memory.remember(car)
                     eng.insert("design_experiments", {
                         "carousel_id": car["id"], "creator": creator, "design_style": car["design_style"],
-                        "palette": design["identity"], "layout": f"{car['design_style']} + promo:{promo}",
+                        "palette": car["content"]["look"]["palette"],
+                        "layout": f"{car['design_style']} · frame {car['content']['look']['frame']} · {car['content']['look']['fonts']}"
+                                  f" · hl {car['content']['look']['highlight']}",
                         "category": car["category"], "hook_style": car["hook_style"],
                         "experiment_notes": f"{car['content'].get('inspiration_mode')} · {car['content'].get('visual_concept', '')}"[:300],
                         "created_at": iso()}, ignore=True)

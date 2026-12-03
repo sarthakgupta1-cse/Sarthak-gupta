@@ -11,6 +11,7 @@ from pathlib import Path
 from ..config import FONTS_DIR, chromium_executable
 from ..util.log import get_logger
 from . import layouts
+from .look import counter_text
 from .validation import validate_png
 
 log = get_logger("render")
@@ -22,21 +23,25 @@ FONT_FILES = {
     "JetBrains Mono": ("JetBrainsMono-Variable.ttf", "100 800"), "Fraunces": ("Fraunces-Variable.ttf", "100 900"),
     "DM Serif Display": ("DMSerifDisplay-Regular.ttf", "400 900"), "Bangers": ("Bangers-Regular.ttf", "400 900"),
     "Caveat": ("Caveat-Variable.ttf", "400 700"), "Archivo Black": ("ArchivoBlack-Regular.ttf", "400 900"),
+    "Playfair Display": ("PlayfairDisplay-Variable.ttf", "400 900"), "Syne": ("Syne-Variable.ttf", "400 800"),
+    "Oswald": ("Oswald-Variable.ttf", "200 700"), "Manrope": ("Manrope-Variable.ttf", "200 800"),
+    "Bricolage Grotesque": ("BricolageGrotesque-Variable.ttf", "200 800"),
+    "Instrument Serif": ("InstrumentSerif-Regular.ttf", "400 900"),
+    "Big Shoulders Display": ("BigShouldersDisplay-Variable.ttf", "100 900"), "DM Sans": ("DMSans-Variable.ttf", "100 1000"),
+    "Sora": ("Sora-Variable.ttf", "100 800"),
 }
 FONT_FACES = "\n".join(
     f'@font-face {{ font-family: "{fam}"; src: url("{(FONTS_DIR / f).as_uri()}") format("truetype"); font-weight: {w}; font-display: block; }}'
     for fam, (f, w) in FONT_FILES.items())
 
-SCRIBBLE = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E"
-            "%3Cpath d='M2 14 C40 4 80 18 120 9 S180 6 198 12' fill='none' stroke='%23FF8FA3' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E\")")
 
 FIT_AND_VALIDATE_JS = r"""
-async ({promoRegex, isPromo, expectedCounter, families}) => {
+async ({promoRegex, expectedCounter, families}) => {
   await document.fonts.ready;
   const box = document.querySelector('[data-fit-box]');
   const els = [...document.querySelectorAll('[data-fs]')];
   els.forEach(e => e.style.fontSize = e.dataset.fs + 'px');
-  const lis = [...document.querySelectorAll('.checklist li, .cmp-item, .tl-text, .chain-node')];
+  const lis = [...document.querySelectorAll('.checklist li, .cmp-item, .cmp-title, .tl-text, .tl-label, .chain-node, .bar-row, .bars, .donut-label')];
   const base = new Map(lis.map(e => [e, parseFloat(getComputedStyle(e).fontSize)]));
   let scale = 1;
   const over = () => box.scrollHeight > box.clientHeight + 1 || els.some(e => e.scrollWidth > e.clientWidth + 2);
@@ -50,10 +55,18 @@ async ({promoRegex, isPromo, expectedCounter, families}) => {
   const visuals = [...document.querySelectorAll('.visual')];
   const vh = new Map(visuals.map(v => [v, v.getBoundingClientRect().height]));
   let vs = 1;
+  // Big numbers, meme captions and speech bubbles live inside .visual: they shrink with the diagram, not the headline.
+  const visualText = els.filter(e => e.closest('.visual'));
   while (over() && vs > 0.55 && (visuals.length || lis.length)) {
     vs -= 0.05;
     lis.forEach(e => e.style.fontSize = (base.get(e) * Math.min(vs, Math.max(scale, 0.75))) + 'px');
+    visualText.forEach(e => e.style.fontSize = (e.dataset.fs * Math.min(vs, scale)) + 'px');
     visuals.forEach(v => { v.style.maxHeight = (vh.get(v) * vs) + 'px'; v.style.minHeight = '0px'; });
+  }
+  const textOnly = els.filter(e => !e.closest('.visual'));
+  while (over() && scale > 0.5) {
+    scale -= 0.03;
+    textOnly.forEach(e => e.style.fontSize = (e.dataset.fs * scale) + 'px');
   }
   shrinkText(0.5);
   const issues = [];
@@ -66,6 +79,11 @@ async ({promoRegex, isPromo, expectedCounter, families}) => {
   const lum = c => { const m = chan(c); if (!m) return null; const [r,g,b] = m.map(v => { return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }); return 0.2126*r + 0.7152*g + 0.0722*b; };
   const alpha = c => { if (c.startsWith('color(')) { const a = c.match(/\/\s*([\d.]+)/); return a ? parseFloat(a[1]) : 1; }
       const m = c.match(/[\d.]+/g); return m && m.length > 3 ? parseFloat(m[3]) : 1; };
+  // Semi-transparent text is blended over its background before measuring (e.g. 5% opacity text = invisible).
+  const blendLum = (fg, bg) => { const a = alpha(fg), f = chan(fg), b = chan(bg); if (!f || !b) return null;
+      const mix = f.map((v, i) => v * a + b[i] * (1 - a));
+      const [r, g, bl] = mix.map(v => v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4));
+      return 0.2126*r + 0.7152*g + 0.0722*bl; };
   const bgOf = el => { for (let n = el; n; n = n.parentElement) { const s = getComputedStyle(n); const bc = s.backgroundColor;
       if (bc && alpha(bc) > 0.6 && !bc.startsWith('rgba(0, 0, 0, 0)')) return bc; } return getComputedStyle(document.body).backgroundColor; };
   for (const e of texts) {
@@ -78,7 +96,7 @@ async ({promoRegex, isPromo, expectedCounter, families}) => {
     const min = (e.classList.contains('sources') || e.classList.contains('safety')) ? 21 : (e.dataset.min ? +e.dataset.min * 0.999 : 22);
     if (fs < min) issues.push({code: 'text_too_small', detail: `${fs.toFixed(1)}px < ${min}px: ${label}`});
     const fg = getComputedStyle(e).color; const bg = bgOf(e);
-    const l1 = lum(fg), l2 = lum(bg);
+    const l1 = blendLum(fg, bg), l2 = lum(bg);
     if (l1 !== null && l2 !== null) {
       const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
       const large = fs >= 40 || (fs >= 30 && parseInt(getComputedStyle(e).fontWeight) >= 700);
@@ -92,7 +110,7 @@ async ({promoRegex, isPromo, expectedCounter, families}) => {
     const fg = e instanceof SVGElement ? st.fill : st.color;
     const own = st.backgroundColor;
     const bg = (own && alpha(own) > 0.6 && !own.startsWith('rgba(0, 0, 0, 0)')) ? own : bgOf(e.parentElement || e);
-    const l1 = lum(fg), l2 = lum(bg);
+    const l1 = blendLum(fg, bg), l2 = lum(bg);
     if (l1 === null || l2 === null) continue;
     const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
     if (ratio < 3) issues.push({code: 'low_contrast', detail: `${ratio.toFixed(2)} highlight: ${e.textContent.trim().slice(0, 40)}`});
@@ -113,30 +131,41 @@ async ({promoRegex, isPromo, expectedCounter, families}) => {
     if (!document.fonts.check(`40px "${f}"`)) issues.push({code: 'font_not_loaded', detail: f});
   }
   const counter = document.querySelector('.counter');
-  if (!counter || counter.innerText.replace(/\s/g, '') !== expectedCounter) issues.push({code: 'bad_numbering', detail: counter ? counter.innerText : 'missing'});
+  if (!counter || counter.innerText.replace(/\s/g, '').toLowerCase() !== expectedCounter.toLowerCase()) issues.push({code: 'bad_numbering', detail: counter ? counter.innerText : 'missing'});
   const promo = new RegExp(promoRegex, 'i');
-  if (!isPromo && promo.test(document.body.innerText)) issues.push({code: 'promo_before_final', detail: document.body.innerText.match(promo)[0]});
-  if (isPromo && !/download|app store|google play/i.test(document.body.innerText)) issues.push({code: 'missing_download_cta', detail: ''});
+  // Subtle promotion: no download/store/link wording and no images (logo, app art) on any slide.
+  if (promo.test(document.body.innerText)) issues.push({code: 'promo_wording', detail: document.body.innerText.match(promo)[0]});
+  if (document.images.length) issues.push({code: 'image_present', detail: document.images[0].src.slice(-40)});
   return {scale, issues};
 }
 """
 
 
+def _scribble(color: str) -> str:
+    c = color.replace("#", "%23")
+    return ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E"
+            f"%3Cpath d='M2 14 C40 4 80 18 120 9 S180 6 198 12' fill='none' stroke='{c}' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E\")")
+
+
 def theme_css(design: dict) -> str:
-    p, t = design["palette"], design["typography"]
-    text_on_surface = p.get("text_on_surface", p["bg"])
-    light_surface = design["signature"] == "paper-card"
+    from .look import resolve_palette
+    p = design["palette"] if "card_text" in design["palette"] else resolve_palette(design["palette"])
+    t = design["typography"]
+    light = p.get("light_surface", False)
     vars_ = {
         "--bg": p["bg"], "--bg2": p["bg2"], "--surface": p["surface"], "--text": p["text"],
-        "--text-2": f"color-mix(in srgb, {p['text']} 86%, {p['bg']})", "--muted": p["muted"], "--accent": p["accent"],
-        "--highlight": p["highlight"], "--on-accent": p.get("on_accent", p["bg"]), "--text-on-surface": text_on_surface,
+        "--text-2": f"color-mix(in srgb, {p['text']} 88%, {p['bg']})", "--muted": p["muted"], "--accent": p["accent"],
+        "--highlight": p["highlight"], "--on-accent": p["on_accent"], "--on-highlight": p["on_highlight"],
+        "--card-bg": p["surface"], "--card-text": p["card_text"], "--card-accent": p["card_accent"],
+        "--card-highlight": p["card_highlight"], "--card-muted": p["card_muted"], "--card-on-accent": p["card_on_accent"],
+        "--text-on-surface": p["card_text"],
         "--display": f'"{t["display"]}"', "--body": f'"{t["body"]}"', "--mono": f'"{t["mono"]}"', "--comic": f'"{t["comic"]}"',
         "--display-case": t.get("display_case", "none"), "--display-tracking": t.get("display_tracking", "0"),
-        "--meme-cap-bg": p["surface"] if light_surface else p["text"], "--meme-cap-fg": text_on_surface if light_surface else p["bg"],
-        "--comic-ink": "#15121A", "--panel-bg": p["surface"] if light_surface else p["bg2"],
-        "--note-bg": p["surface"] if light_surface else p["text"], "--note-fg": text_on_surface if light_surface else p["bg"],
-        "--tape": f"color-mix(in srgb, {p['highlight']} 70%, transparent)", "--scribble": SCRIBBLE,
-        "--brand-text": p["text"],
+        "--meme-cap-bg": p["surface"] if light else p["text"], "--meme-cap-fg": p["card_text"] if light else p["bg"],
+        "--comic-ink": "#15121A", "--panel-bg": p["surface"] if light else p["bg2"],
+        "--note-bg": p["surface"] if light else p["text"], "--note-fg": p["card_text"] if light else p["bg"],
+        "--tape": f"color-mix(in srgb, {p['highlight']} 70%, transparent)", "--scribble": _scribble(p["accent"]),
+        "--card-scribble": _scribble(p["card_accent"]), "--brand-text": p["text"],
     }
     return ":root{" + ";".join(f"{k}:{v}" for k, v in vars_.items()) + "}"
 
@@ -164,29 +193,27 @@ class Renderer:
         if self._pw:
             self._pw.stop()
 
-    def render_carousel(self, car: dict, design: dict, out_dir: Path, promo_layout: str | None = None) -> list[dict]:
+    def render_carousel(self, car: dict, design: dict, out_dir: Path) -> list[dict]:
         """Render all slides; returns [{index, path, scale, issues}]. Issues include DOM + PNG checks."""
         out_dir.mkdir(parents=True, exist_ok=True)
         html_dir = out_dir / "_html"
         html_dir.mkdir(exist_ok=True)
         slides = car["content"]["slides"]
-        layout = promo_layout or layouts.promo_layout_for(car)
         fams = sorted(FONT_FILES)
         results = []
         ctx = self._browser.new_context(viewport={"width": 1080, "height": 1350}, device_scale_factor=1)
         page = ctx.new_page()
         try:
             for s in slides:
-                body = (layouts.promo_slide(s, car, design, layout) if s["role"] == "cta"
-                        else layouts.value_slide(s, car, design, car["design_style"]))
+                body = layouts.value_slide(s, car, design, car["design_style"])
                 hp = html_dir / f"slide-{s['index']:02d}.html"
                 hp.write_text(page_html(body, design), encoding="utf-8")
                 page.goto(hp.as_uri(), wait_until="load")
                 from ..content.quality import PROMO_RE
                 res = page.evaluate(FIT_AND_VALIDATE_JS, {
-                    "promoRegex": PROMO_RE.pattern, "isPromo": s["role"] == "cta",
-                    "expectedCounter": f"{s['index']:02d}/{s['total']:02d}" if design["signature"] != "paper-card" or s["role"] == "cta"
-                    else f"{s['index']}/{s['total']}", "families": fams})
+                    "promoRegex": PROMO_RE.pattern,
+                    "expectedCounter": counter_text(layouts.look_of(design), s["index"], s["total"]).replace(" ", ""),
+                    "families": fams})
                 png = out_dir / f"slide-{s['index']:02d}.png"
                 page.screenshot(path=str(png), clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
                 issues = res["issues"] + validate_png(png, design)

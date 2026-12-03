@@ -5,7 +5,6 @@ sends the carousel back to the writer with the messages as feedback.
 """
 from __future__ import annotations
 
-import hashlib
 import re
 from typing import Any
 
@@ -17,8 +16,12 @@ from ..research.clustering import topic_family
 
 log = get_logger("quality")
 
-PROMO_RE = re.compile(r"rezen\s*it|\bdownload|app\s*store|google\s*play|\bour app\b|link in (?:my |the )?bio|\bin-app\b",
-                      re.I)
+# Promotion is deliberately subtle (TikTok is strict about app promotion): no download/store/link wording anywhere,
+# and the brand name appears exactly once per carousel, inside an ordinary sentence.
+PROMO_RE = re.compile(r"\bdownload|app\s*store|google\s*play|play\s*store|\bour app\b|link in (?:my |the )?bio|\bin-app\b|"
+                      r"\binstall\b|\bapp link\b|promo code|use code", re.I)
+BRAND_RE = re.compile(r"rezen\s*it", re.I)
+SALES_VERBS_RE = re.compile(r"\b(download|install|try|get|grab|check out|sign up|join|subscribe|use code)\b", re.I)
 CLAIM_WORDS_RE = re.compile(r"\b(stud(y|ies)|research(ers)?|scientists?|scholars?|historians?|experts?|psychologists?|"
                             r"neuroscientists?|doctors say|data shows?|evidence (shows|suggests)|survey|meta-analysis|trial|"
                             r"experiment(s)? (show|found)|found that|according to)\b|%|\bpercent\b", re.I)
@@ -56,15 +59,6 @@ _WORD_NUMS.update({"thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy
 WORD_NUM_RE = re.compile(r"\b(" + "|".join(sorted(_WORD_NUMS, key=len, reverse=True)) + r")(?:[- ](one|two|three|four|five|"
                          r"six|seven|eight|nine))?\s+(percent|per cent|times (?:more|less|higher|lower|as)|"
                          r"(?:hours?|days?|minutes?|weeks?|months?|years?)\b|out of)", re.I)
-
-DOWNLOAD_LINES = [
-    "Download {brand} on the App Store or Google Play.",
-    "Get {brand} — iPhone & Android.",
-    "Search “{brand}” on the App Store or Google Play.",
-    "Download {brand} today. App Store · Google Play.",
-    "{brand} is on the App Store and Google Play.",
-]
-
 
 def _walk_text(obj: Any, fn):
     if isinstance(obj, str):
@@ -108,7 +102,6 @@ def slide_text(slide: dict) -> str:
 
 def normalize(raw: dict, plan: dict, settings, batch_id: str, batch_date: str) -> dict:
     """Canonical carousel dict (DB row shape) from the writer's raw JSON."""
-    brand = settings.brand["name"]
     raw = _walk_text(raw, lambda s: censor(re.sub(r"[ \t]+", " ", s).strip())) if settings.section("copy").get("censor_word", True) else raw
     creator, seq = plan["creator"], plan["sequence_number"]
     cid = f"{batch_date}-{creator}-{seq:02d}"
@@ -125,25 +118,23 @@ def normalize(raw: dict, plan: dict, settings, batch_id: str, batch_date: str) -
             # Only evidence-bank ids count as citations (the model sometimes lists research-trend ids here).
             "citations": [c for c in (s.get("citations") or []) if isinstance(c, str) and re.fullmatch(r"[EP]\d{2}", c)],
         })
-    feature = raw.get("feature") if raw.get("feature") in settings.brand["features"] else plan["preferred_feature"]
+    feature = raw.get("feature") if raw.get("feature") in settings.brand["features"] else None
     secondary = str(raw.get("secondary_cta") or plan["secondary_cta_hint"]).strip()
     if slides:
         slides[-1]["cta_note"] = secondary
     for s in slides:
         s["sources_line"] = " · ".join(ev[c]["short"] for c in s["citations"] if c in ev and ev[c]["level"] != "practice")
-    final = raw.get("final") or {}
-    h = int(hashlib.sha1(cid.encode()).hexdigest(), 16)
-    download_line = DOWNLOAD_LINES[h % len(DOWNLOAD_LINES)].format(brand=brand)
-    feat = settings.brand["features"][feature]
-    final_slide = {
-        "index": len(slides) + 1, "role": "cta", "headline": str(final.get("headline") or feat["promise"])[:80],
-        "subline": str(final.get("subline") or feat["promise"])[:140], "feature": feature,
-        "feature_name": feat["name"], "download_line": download_line, "brand": brand,
-        "safety_line": settings.brand.get("safety_line", ""),
-    }
-    all_slides = slides + [final_slide]
-    for s in all_slides:
-        s["total"] = len(all_slides)
+        s["total"] = len(slides)
+    brand_mention = ""
+    for s in slides:
+        for sent in re.split(r"(?<=[.!?])\s+|\n+", strip_markup(slide_text(s))):
+            if BRAND_RE.search(sent):
+                brand_mention = sent.strip()
+                s["brand_mention"] = True
+                break
+        if brand_mention:
+            break
+    all_slides = slides
     hook = strip_markup(slides[0]["headline"]) if slides else ""
     topic = str(raw.get("topic") or hook)[:120]
     used_ids = sorted({c for s in slides for c in s["citations"] if c in ev})
@@ -153,18 +144,18 @@ def normalize(raw: dict, plan: dict, settings, batch_id: str, batch_date: str) -
     hashtags = []
     for t in raw.get("hashtags") or []:
         t = "#" + re.sub(r"[^a-z0-9_]", "", str(t).lower().replace("porn", "p0rn"))
-        if len(t) > 2 and t not in hashtags:
+        if len(t) > 2 and t not in hashtags and "rezen" not in t:   # no brand hashtag (subtle promotion)
             hashtags.append(t)
     links = settings.brand["links"]
     return {
         "id": cid, "batch_id": batch_id, "batch_date": batch_date, "creator": creator, "sequence_number": seq,
         "topic": topic, "topic_slug": slugify(topic), "hook": hook, "category": plan["category"],
         "design_style": plan["design_style"], "hook_style": plan["hook_style"], "topic_family": fam,
-        "feature": feature, "primary_cta": download_line, "secondary_cta": secondary,
+        "feature": feature, "primary_cta": brand_mention, "secondary_cta": secondary,
         "secondary_cta_type": plan["secondary_cta_type"], "slide_count": len(all_slides),
         "content": {"concept": raw.get("concept", ""), "metaphor": raw.get("metaphor", ""),
                     "visual_concept": raw.get("visual_concept", ""), "inspiration_mode": raw.get("inspiration_mode", "evergreen"),
-                    "inspired_by": inspired, "slides": all_slides, "final": final_slide},
+                    "inspired_by": inspired, "slides": all_slides, "brand_mention": brand_mention},
         "caption": str(raw.get("caption") or "").strip(),
         "hashtags": hashtags[:10],
         "research_sources": [{"id": i, "short": ev[i]["short"], "citation": ev[i]["citation"], "url": ev[i].get("url", ""),
@@ -183,18 +174,31 @@ def check(car: dict, plan: dict, settings, memory=None, trend_texts: list[str] |
 
     ev = settings.evidence_by_id()
     slides = car["content"]["slides"]
-    value = [s for s in slides if s["role"] != "cta"]
+    value = slides
     bmin, bmax = settings.batch["min_slides"], settings.batch["max_slides"]
 
     # Structure
     if not (bmin <= len(slides) <= bmax):
         add("block", "slide_count", f"carousel has {len(slides)} slides; must be {bmin}-{bmax}")
     if len(slides) != plan["slide_count"]:
-        add("block", "slide_count_plan", f"expected exactly {plan['slide_count'] - 1} value slides, got {len(value)}")
-    if slides[-1]["role"] != "cta":
-        add("block", "final_slide", "final slide must be the promo slide")
-    if car["feature"] not in settings.brand["features"]:
+        add("block", "slide_count_plan", f"expected exactly {plan['slide_count']} slides, got {len(slides)}")
+    if car.get("feature") and car["feature"] not in settings.brand["features"]:
         add("block", "feature", "unknown feature")
+
+    # Subtle promotion: the brand appears exactly once, in a plain sentence, with no sales wording.
+    brand = settings.brand["name"]
+    mentions = sum(len(BRAND_RE.findall(strip_markup(slide_text(s)))) for s in slides)
+    if mentions != 1:
+        add("block", "brand_mentions", f"mention {brand} exactly once in the whole carousel (found {mentions})")
+    mention = car.get("primary_cta") or ""
+    if mention:
+        if SALES_VERBS_RE.search(mention):
+            add("block", "brand_sales_wording", f"the {brand} sentence must not sell ('{SALES_VERBS_RE.search(mention).group(0)}'); "
+                                                f"mention it in passing, e.g. as one of several tools")
+        if re.search(r"\btherap(y|ist)\b", mention, re.I):
+            add("block", "brand_claim", f"don't imply {brand} is therapy (the site calls it an AI coach)")
+        if re.search(r"\b(cure|guarantee|proven|clinically|best app|#1|number one)\b", mention, re.I):
+            add("block", "brand_claim", f"no unverifiable claims about {brand}")
 
     # Hook
     hook = car["hook"]
@@ -217,7 +221,7 @@ def check(car: dict, plan: dict, settings, memory=None, trend_texts: list[str] |
         if len(plain.split()) > 70:
             add("block", "too_many_words", f"{len(plain.split())} words on one slide (max ~60)", n)
         if PROMO_RE.search(plain):
-            add("block", "promo_leak", f"promotional wording before the final slide: '{PROMO_RE.search(plain).group(0)}'", n)
+            add("block", "promo_leak", f"promotional wording is not allowed: '{PROMO_RE.search(plain).group(0)}'", n)
         if re.search(r"\bporn", plain, re.I):
             add("block", "uncensored", "uncensored word", n)
         if english_ratio(plain) < 0.97:
@@ -294,28 +298,16 @@ def check(car: dict, plan: dict, settings, memory=None, trend_texts: list[str] |
     if not car["secondary_cta"] or not re.search(r"\b(save|share|send|keep|screenshot|forward|tag|bookmark|pass)\w*\b",
                                                   car["secondary_cta"], re.I):
         add("block", "secondary_cta", "missing a save/share call to action")
-    final = slides[-1]
-    if "download" not in final["download_line"].lower() and "get" not in final["download_line"].lower() and \
-            "search" not in final["download_line"].lower() and "app store" not in final["download_line"].lower():
-        add("block", "download_cta", "final slide lacks a download CTA")
-    ftext = f"{final['headline']} {final['subline']}"
-    feat_nums = {normalize_number(x) for x in settings.brand["features"][car["feature"]].get("numbers", [])}
-    for num in {n for n, _ in extract_numbers(ftext)}:
-        if normalize_number(num) not in feat_nums:
-            add("block", "final_claim", f"final slide number '{num}' is not a verified fact for feature '{car['feature']}' "
-                                        f"(allowed: {sorted(feat_nums) or 'none'})")
-    for pat, why in BANNED_CLAIMS:
-        if re.search(pat, ftext, re.I):
-            add("block", "final_claim", why)
-    if re.search(r"\btherap(y|ist)\b", ftext, re.I):
-        add("block", "final_claim", "final slide must not imply therapy (the site says 'AI coach')")
-
     # Caption & hashtags
     cap = car["caption"]
     if not (60 <= len(cap) <= 1500):
         add("block", "caption_length", f"caption length {len(cap)} outside 60-1500")
     if re.search(r"\bporn", cap, re.I):
         add("block", "caption_uncensored", "caption contains the uncensored word")
+    if PROMO_RE.search(cap):
+        add("block", "caption_promo", f"caption must not contain download/store/link wording: '{PROMO_RE.search(cap).group(0)}'")
+    if len(BRAND_RE.findall(cap)) > 1:
+        add("block", "caption_brand", f"caption mentions {brand} more than once")
     if not re.search(r"\b(save|share|send)\b", cap, re.I):
         add("warn", "caption_cta", "caption lacks a save/share ask")
     if not (4 <= len(car["hashtags"]) <= 10):

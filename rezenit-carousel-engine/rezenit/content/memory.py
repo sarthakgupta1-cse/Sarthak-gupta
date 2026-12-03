@@ -48,12 +48,18 @@ class ContentMemory:
         slides = content.get("slides") or []
         entries = {
             "topic": [c.get("topic")], "hook": [c.get("hook")], "metaphor": [content.get("metaphor")],
-            "visual": [content.get("visual_concept")], "cta": [c.get("secondary_cta"), content.get("final", {}).get("headline")],
+            "visual": [content.get("visual_concept")], "cta": [c.get("secondary_cta"), content.get("brand_mention")],
             "feature": [c.get("feature")], "category": [c.get("category")], "style": [c.get("design_style")],
             "hook_style": [c.get("hook_style")], "family": [c.get("topic_family")],
             "structure": [" > ".join(f"{s.get('role')}:{(s.get('visual') or {}).get('type', 'none')}" for s in slides)],
             "source": [r.get("id") for r in (c.get("research_sources") or []) if isinstance(r, dict)],
         }
+        look = content.get("look") or {}
+        if look:
+            from ..rendering.look import FINGERPRINT_DIMS, fingerprint
+            for dim in FINGERPRINT_DIMS:
+                entries[f"look_{dim}"] = [look.get(dim)]
+            entries["look_fingerprint"] = [fingerprint(look)]
         for kind, vals in entries.items():
             for v in vals:
                 if v:

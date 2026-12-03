@@ -17,7 +17,7 @@ column a few times a year. **No service in this project was upgraded or given a 
 | **LanguageTool public API** | Grammar/spelling check | Free | 20 requests/min, 20 KB per request — we send 1 per carousel | none | ✅ verified reachable | If unreachable: warning in the report + the LLM reviewer still checks grammar |
 | **Crossref / doi.org** | Verifies every evidence-bank DOI | Free | Polite use | none | ✅ 25 of 26 DOIs/URLs verified automatically; the HHS PDF (E23) blocks automated clients (HTTP 403) and is flagged "blocked", not failed | — |
 | **Playwright + Chromium** | Rendering PNGs | Open source (Apache-2.0 / BSD) | — | none | ✅ | — |
-| **Google Fonts (OFL)** | Typography (Inter, Anton, Bebas Neue, Space Grotesk, JetBrains Mono, Fraunces, DM Serif Display, Bangers, Caveat, Archivo Black) | Free, commercial use allowed under SIL OFL 1.1 | Licences are committed next to the fonts in `design/fonts/` | none | ✅ | — |
+| **Google Fonts (OFL)** | Typography — 19 families: Inter, Anton, Bebas Neue, Space Grotesk, JetBrains Mono, Fraunces, DM Serif Display, Bangers, Caveat, Archivo Black, Playfair Display, Syne, Oswald, Manrope, Bricolage Grotesque, Instrument Serif, Big Shoulders Display, DM Sans, Sora | Free, commercial use allowed under SIL OFL 1.1 | Licences are committed next to the fonts in `design/fonts/` | none | ✅ | — |
 | **Supabase** | Optional queryable Postgres mirror | Free: 500 MB DB, 2 projects; pauses after 7 days of inactivity (daily writes keep it awake) | Not required — SQLite state lives privately in Drive | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | ⚪ optional, not configured | SQLite in Drive (default) |
 
 ## Platforms with no free authorised search (documented limitation)

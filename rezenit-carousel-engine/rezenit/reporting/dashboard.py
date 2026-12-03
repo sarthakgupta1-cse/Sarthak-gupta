@@ -86,7 +86,7 @@ def update(ctx) -> dict:
 
     cars = eng.q("SELECT * FROM carousels WHERE batch_date >= ? ORDER BY batch_date DESC, creator, sequence_number", (since,))
     inventory = [["Date", "Creator", "#", "Topic", "Hook", "Slides", "Category", "Design style", "Hook style", "Feature",
-                  "Primary CTA", "Secondary CTA", "Drive folder", "Evidence", "Inspired by", "Source", "Status", "Deleted"]]
+                  "Brand mention", "Save/share CTA", "Drive folder", "Evidence", "Inspired by", "Source", "Status", "Deleted"]]
     for c in cars:
         inventory.append([c["batch_date"], c["creator"], c["sequence_number"], c["topic"] or "", c["hook"] or "",
                           c["slide_count"] or "", c["category"] or "", c["design_style"] or "", c["hook_style"] or "",

@@ -8,6 +8,7 @@ from rezenit.automation import generate_batch
 from rezenit.automation.context import open_context
 from rezenit.content.engine import load_reserve
 from rezenit.content import quality
+from rezenit.rendering.look import apply_look, choose_look
 
 render = pytest.mark.skipif(os.environ.get("REZENIT_SKIP_RENDER") == "1", reason="rendering disabled")
 
@@ -34,7 +35,7 @@ def test_reserve_library_is_large_and_clean(isolated_env):
     assert len(lib) >= 18
     assert len({r["topic"] for r in lib}) == len(lib)
     for r in lib:
-        p = {"creator": "tanmay", "sequence_number": 1, "slide_count": len(r["slides"]) + 1, "category": r["category"],
+        p = {"creator": "tanmay", "sequence_number": 1, "slide_count": len(r["slides"]), "category": r["category"],
              "design_style": "minimal", "hook_style": "curiosity", "secondary_cta_type": "save",
              "secondary_cta_hint": "Save this.", "preferred_feature": "blocker", "topic_family": "open", "trend_seeds": []}
         car = quality.normalize({k: v for k, v in r.items() if k not in ("key", "category")}, p, isolated_env, "B", "2026-12-01")
@@ -48,15 +49,17 @@ def test_every_reserve_renders_in_every_identity(isolated_env, tmp_path):
     styles = isolated_env.creative["design_styles"]
     with Renderer() as r:
         for i, res in enumerate(load_reserve()):
-            p = {"creator": "x", "sequence_number": 1, "slide_count": len(res["slides"]) + 1, "category": res["category"],
+            p = {"creator": "x", "sequence_number": 1, "slide_count": len(res["slides"]), "category": res["category"],
                  "design_style": styles[i % len(styles)], "hook_style": "curiosity", "secondary_cta_type": "save",
                  "secondary_cta_hint": "Save.", "preferred_feature": "blocker", "topic_family": "open", "trend_seeds": []}
             for creator in isolated_env.creator_ids:
                 car = quality.normalize({k: v for k, v in res.items() if k not in ("key", "category")},
                                         dict(p, creator=creator), isolated_env, "B", "2026-12-01")
                 car["design_style"] = styles[(i + isolated_env.creator_ids.index(creator)) % len(styles)]
-                out = r.render_carousel(car, isolated_env.designs[creator], tmp_path / f"{res['key']}-{creator}")
-                assert not blocking_render_issues(out), (res["key"], creator, car["design_style"], blocking_render_issues(out))
+                look = choose_look(isolated_env.designs[creator], None, creator, f"{res['key']}-{creator}", "2026-12-01", [])
+                design = apply_look(isolated_env.designs[creator], look)
+                out = r.render_carousel(car, design, tmp_path / f"{res['key']}-{creator}")
+                assert not blocking_render_issues(out), (res["key"], creator, car["design_style"], look, blocking_render_issues(out))
 
 
 @render

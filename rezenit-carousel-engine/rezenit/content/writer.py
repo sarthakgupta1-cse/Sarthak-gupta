@@ -41,8 +41,11 @@ NON-NEGOTIABLE RULES
 5. Not medical advice; never suggest the app replaces therapy or medical care. For distress/suicidality, point to
    professional help.
 6. No explicit sexual imagery or graphic description. Write "p*rn" (censored) every time, never the full word.
-7. Slides 1..N-1 are pure value: NO mention of {brand}, apps, downloads, links, "link in bio" or features.
-   Only the final slide sells (you write its headline/subline; the engine adds the logo and download buttons).
+7. PROMOTION IS ALMOST INVISIBLE (TikTok penalises app promotion). Every slide is content — there is no promo slide.
+   Mention "{brand}" by name EXACTLY ONCE in the whole carousel, on any slide, inside an ordinary sentence — e.g. as
+   one of several tools ("a friend, a journal, or something like {brand}"), or a quiet aside. NEVER: "download",
+   "install", "try", "get", "sign up", app stores, "link in bio", urgency, or praise of the app. If the sentence names
+   a feature, it must be one of the verified features below, described only as the site describes it.
 8. Fictional scenarios must be clearly framed as hypothetical ("Picture this:", "Imagine…") — never presented as a
    real person's story. No fake testimonials.
 9. English only. Plain, mobile-readable sentences. Headline <= 90 characters; body <= 220 characters; bullets <= 70
@@ -60,7 +63,7 @@ CRAFT
   lines; experimental = unexpected metaphor/collage of ideas).
 - Use [[double brackets]] around 1-4 words per slide to highlight; **bold** sparingly.
 - "citations" holds ONLY evidence ids like "E05"/"P02"; research item ids go in "inspired_by".
-- Do not name app features (panic button, blocker app, AI coach…) on value slides. Generic advice ("charge your
+- Apart from that single {brand} mention, do not name app features. Generic advice ("charge your
   phone outside the bedroom", "use a content blocker") is fine.
 - If a value slide states anything about the brain, dopamine, studies or numbers, it needs a citation — otherwise
   rephrase it as lived experience or a tip ("For many people…", "Try…").
@@ -84,7 +87,7 @@ COMMON FAILURES — these got drafts rejected before. Check every slide against 
 EVIDENCE BANK (id | level | claim | allowed numbers | caveat)
 {evidence}
 
-REZENIT FEATURES (verified on the official website — promote ONLY these, only on the final slide)
+{brand} FEATURES (verified on the official website — the one {brand} mention may refer to one of these, quietly)
 {features}
 
 OUTPUT: a JSON object {{"carousels": [ ... ]}} with one object per requested slot, in order:
@@ -96,15 +99,15 @@ OUTPUT: a JSON object {{"carousels": [ ... ]}} with one object per requested slo
   "inspiration_mode": "concept-recreation | structural-inspiration | evergreen",
   "metaphor": "<core metaphor/analogy used, or empty>",
   "visual_concept": "<one line describing the visual idea>",
-  "slides": [   // exactly value_slides objects (the final promo slide is separate)
+  "slides": [   // exactly total_slides objects; {brand} appears in exactly one of them, once
     {{"role": "hook|value", "kicker": "<optional 1-4 word label>", "headline": "...", "body": "<optional>",
       "bullets": ["<optional>"], "visual": {{"type": "...", ...}}, "citations": ["E05"]}}
   ],
   "secondary_cta": "<the save/share line for the last value slide; MUST contain the word save, share or send>",
-  "feature": "<feature key from the list that best fits the topic>",
-  "final": {{"headline": "<promo headline tied to the topic, <= 60 chars>", "subline": "<what the feature does, <= 120 chars, only verified facts>"}},
-  "caption": "<120-600 chars caption: hook line, 1-3 value lines, the save/share ask, then 'Download {brand} on the App Store or Google Play.'>",
-  "hashtags": ["#quitp0rn", "... 5-9 total, lowercase, no uncensored p-word"]
+  "feature": "<feature key if your {brand} sentence refers to one, else empty>",
+  "caption": "<120-600 chars caption: hook line, 1-3 value lines and the save/share ask. NO download line, NO app stores,
+              NO links; mentioning {brand} is not needed>",
+  "hashtags": ["#quitp0rn", "... 5-9 total, lowercase, no uncensored p-word, no brand hashtag"]
 }}"""
 
 
@@ -117,7 +120,7 @@ def _evidence_block(settings) -> str:
 
 
 def _features_block(settings) -> str:
-    return "\n".join(f"{k}: {v['name']} — {v['promise']} | only numbers allowed on the final slide: "
+    return "\n".join(f"{k}: {v['name']} — {v['promise']} | only numbers allowed when naming it: "
                      f"{', '.join(v.get('numbers') or []) or 'none'} | fits: {', '.join(v['topics'])}"
                      for k, v in settings.brand["features"].items())
 
@@ -135,14 +138,13 @@ def slot_brief(settings, plan: dict) -> dict:
     return {
         "slot": plan["sequence_number"],
         "total_slides": plan["slide_count"],
-        "value_slides": plan["slide_count"] - 1,
         "category": f"{plan['category']} — {cat['label']}",
         "design_style": plan["design_style"],
         "hook_style": f"{plan['hook_style']} — {settings.creative['hook_styles'][plan['hook_style']]}",
         "topic_family_hint": plan["topic_family"],
         "secondary_cta_type": plan["secondary_cta_type"],
         "secondary_cta_example": plan["secondary_cta_hint"],
-        "preferred_feature": plan["preferred_feature"],
+        "feature_hint_for_the_single_brand_mention": plan["preferred_feature"],
         "research_inspiration": seeds or "none — write an evergreen idea",
     }
 

@@ -10,10 +10,30 @@
     "muted": "#A29C93",
     "accent": "#FF6B2C",
     "highlight": "#FFC24B",
-    "support": ["#7A2E12", "#3A3440", "#C9472B"],
+    "support": [
+      "#7A2E12",
+      "#3A3440",
+      "#C9472B"
+    ],
     "on_accent": "#0A0A0D"
   },
-  "allowed_backgrounds": ["#0A0A0D", "#17151C", "#110F14", "#1F1C24", "#140C0A"],
+  "allowed_backgrounds": [
+    "#060A14",
+    "#0A0A0D",
+    "#0B0C08",
+    "#0C0812",
+    "#0D0B07",
+    "#0E1628",
+    "#110F14",
+    "#12060A",
+    "#140C0A",
+    "#17151C",
+    "#191B12",
+    "#1A1226",
+    "#1C1810",
+    "#1F1C24",
+    "#24101A"
+  ],
   "typography": {
     "display": "Anton",
     "display_alt": "Bebas Neue",
@@ -26,12 +46,151 @@
     "body_size": 40,
     "min_body_size": 30
   },
-  "contrast": {"min_ratio": 7.0, "style": "hard light on black"},
-  "background_treatments": ["film-grain", "ember-glow", "vignette", "light-streak", "letterbox"],
-  "image_grading": {"css_filter": "contrast(1.15) saturate(0.85) sepia(0.15)", "overlay": "linear-gradient(180deg, rgba(10,10,13,0.2), rgba(10,10,13,0.85))"},
+  "contrast": {
+    "min_ratio": 7.0,
+    "style": "hard light on black"
+  },
+  "background_treatments": [
+    "film-grain",
+    "ember-glow",
+    "vignette",
+    "light-streak",
+    "letterbox"
+  ],
+  "image_grading": {
+    "css_filter": "contrast(1.15) saturate(0.85) sepia(0.15)",
+    "overlay": "linear-gradient(180deg, rgba(10,10,13,0.2), rgba(10,10,13,0.85))"
+  },
   "illustration_style": "Bold flat silhouettes with a single ember rim-light; thick 6px strokes.",
-  "layout_patterns": ["left-aligned headline block", "full-bleed number", "letterbox film frame", "bottom-third caption"],
-  "decorative": ["ember underline bar", "film frame counter 01/06", "thin rule with tick marks"],
+  "layout_patterns": [
+    "left-aligned headline block",
+    "full-bleed number",
+    "letterbox film frame",
+    "bottom-third caption"
+  ],
+  "decorative": [
+    "ember underline bar",
+    "film frame counter 01/06",
+    "thin rule with tick marks"
+  ],
   "signature": "ember-bar",
-  "ai_background_prompt": "dark cinematic abstract background, warm orange rim light, smoke, deep black, film grain, no people, no text"
+  "ai_background_prompt": "dark cinematic abstract background, warm orange rim light, smoke, deep black, film grain, no people, no text",
+  "palettes": [
+    {
+      "name": "Ember",
+      "bg": "#0A0A0D",
+      "bg2": "#17151C",
+      "surface": "#1F1C24",
+      "text": "#F4EFE6",
+      "muted": "#A29C93",
+      "accent": "#FF6B2C",
+      "highlight": "#FFC24B",
+      "support": [
+        "#7A2E12",
+        "#3A3440",
+        "#C9472B"
+      ]
+    },
+    {
+      "name": "Crimson Night",
+      "bg": "#12060A",
+      "bg2": "#24101A",
+      "surface": "#2A1520",
+      "text": "#FBEFEF",
+      "muted": "#B79A9F",
+      "accent": "#FF3B4E",
+      "highlight": "#FF9F6E",
+      "support": [
+        "#6E1423",
+        "#3A1C26",
+        "#E2502F"
+      ]
+    },
+    {
+      "name": "Electric Blue",
+      "bg": "#060A14",
+      "bg2": "#0E1628",
+      "surface": "#141E33",
+      "text": "#EEF3FF",
+      "muted": "#93A0BC",
+      "accent": "#3D8BFF",
+      "highlight": "#FFD23F",
+      "support": [
+        "#1B3A73",
+        "#26304A",
+        "#FF7A3D"
+      ]
+    },
+    {
+      "name": "Acid",
+      "bg": "#0B0C08",
+      "bg2": "#191B12",
+      "surface": "#22251A",
+      "text": "#F3F5EA",
+      "muted": "#A3A68F",
+      "accent": "#C6FF3D",
+      "highlight": "#FF6B2C",
+      "support": [
+        "#4A5A12",
+        "#2E3122",
+        "#E9F95A"
+      ]
+    },
+    {
+      "name": "Gold Noir",
+      "bg": "#0D0B07",
+      "bg2": "#1C1810",
+      "surface": "#25201A",
+      "text": "#F6F0E1",
+      "muted": "#ABA28C",
+      "accent": "#E9B949",
+      "highlight": "#FFFFFF",
+      "support": [
+        "#6B5216",
+        "#332C1E",
+        "#D98E2B"
+      ]
+    },
+    {
+      "name": "Violet Heat",
+      "bg": "#0C0812",
+      "bg2": "#1A1226",
+      "surface": "#221832",
+      "text": "#F3EEFA",
+      "muted": "#A79CB8",
+      "accent": "#B65CFF",
+      "highlight": "#FF8A3D",
+      "support": [
+        "#4B2470",
+        "#2E2440",
+        "#FF5FA2"
+      ]
+    }
+  ],
+  "font_pairings": [
+    [
+      "Anton",
+      "Inter"
+    ],
+    [
+      "Bebas Neue",
+      "Inter"
+    ],
+    [
+      "Oswald",
+      "Manrope"
+    ],
+    [
+      "Archivo Black",
+      "DM Sans"
+    ],
+    [
+      "Big Shoulders Display",
+      "Inter"
+    ],
+    [
+      "Syne",
+      "Manrope"
+    ]
+  ]
 }

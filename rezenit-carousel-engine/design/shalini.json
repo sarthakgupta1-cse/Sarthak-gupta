@@ -11,10 +11,29 @@
     "muted": "#C9B8D8",
     "accent": "#FF8FA3",
     "highlight": "#C8B6FF",
-    "support": ["#8FA98A", "#3B1F4A", "#E2725B"],
+    "support": [
+      "#8FA98A",
+      "#3B1F4A",
+      "#E2725B"
+    ],
     "on_accent": "#1A1036"
   },
-  "allowed_backgrounds": ["#1A1036", "#2A1546", "#22102E", "#0C1633", "#F5EDE3"],
+  "allowed_backgrounds": [
+    "#0C1633",
+    "#16224A",
+    "#1A1036",
+    "#1E0F2B",
+    "#22102E",
+    "#241538",
+    "#2A0F24",
+    "#2A1546",
+    "#2B0A16",
+    "#2E1840",
+    "#34204D",
+    "#3D1835",
+    "#3E1222",
+    "#F5EDE3"
+  ],
   "typography": {
     "display": "Fraunces",
     "display_alt": "DM Serif Display",
@@ -27,12 +46,151 @@
     "body_size": 38,
     "min_body_size": 30
   },
-  "contrast": {"min_ratio": 7.0, "style": "soft but legible: cream on plum, plum on cream"},
-  "background_treatments": ["paper-card", "soft-blobs", "dusk-gradient", "torn-edge"],
-  "image_grading": {"css_filter": "saturate(0.8) sepia(0.2) hue-rotate(-15deg)", "overlay": "linear-gradient(180deg, rgba(26,16,54,0.25), rgba(26,16,54,0.85))"},
+  "contrast": {
+    "min_ratio": 7.0,
+    "style": "soft but legible: cream on plum, plum on cream"
+  },
+  "background_treatments": [
+    "paper-card",
+    "soft-blobs",
+    "dusk-gradient",
+    "torn-edge"
+  ],
+  "image_grading": {
+    "css_filter": "saturate(0.8) sepia(0.2) hue-rotate(-15deg)",
+    "overlay": "linear-gradient(180deg, rgba(26,16,54,0.25), rgba(26,16,54,0.85))"
+  },
   "illustration_style": "Soft rounded shapes, hand-drawn underlines in coral, gentle characters with simple faces.",
-  "layout_patterns": ["cream paper card on plum", "journal entry", "centered serif quote", "speech-bubble scenes"],
-  "decorative": ["handwritten coral underline", "soft lilac blob", "paper tape", "small star doodles"],
+  "layout_patterns": [
+    "cream paper card on plum",
+    "journal entry",
+    "centered serif quote",
+    "speech-bubble scenes"
+  ],
+  "decorative": [
+    "handwritten coral underline",
+    "soft lilac blob",
+    "paper tape",
+    "small star doodles"
+  ],
   "signature": "paper-card",
-  "ai_background_prompt": "soft dusk sky gradient, plum and lilac, gentle clouds, painterly, calm, no people, no text"
+  "ai_background_prompt": "soft dusk sky gradient, plum and lilac, gentle clouds, painterly, calm, no people, no text",
+  "palettes": [
+    {
+      "name": "Dusk Journal",
+      "bg": "#1A1036",
+      "bg2": "#2A1546",
+      "surface": "#F5EDE3",
+      "text": "#FBF4EC",
+      "muted": "#C9B8D8",
+      "accent": "#FF8FA3",
+      "highlight": "#C8B6FF",
+      "support": [
+        "#8FA98A",
+        "#3B1F4A",
+        "#E2725B"
+      ]
+    },
+    {
+      "name": "Rose Night",
+      "bg": "#2A0F24",
+      "bg2": "#3D1835",
+      "surface": "#FBEDEF",
+      "text": "#FFF3F6",
+      "muted": "#D5B3C6",
+      "accent": "#FF9EC4",
+      "highlight": "#FFD3A5",
+      "support": [
+        "#B98BD9",
+        "#4D2244",
+        "#F27C8F"
+      ]
+    },
+    {
+      "name": "Navy Blush",
+      "bg": "#0C1633",
+      "bg2": "#16224A",
+      "surface": "#F3EFE8",
+      "text": "#F6F3FB",
+      "muted": "#B6BDD6",
+      "accent": "#FFB199",
+      "highlight": "#9EC5FF",
+      "support": [
+        "#E8A6D9",
+        "#22305E",
+        "#FF8A80"
+      ]
+    },
+    {
+      "name": "Wine & Cream",
+      "bg": "#2B0A16",
+      "bg2": "#3E1222",
+      "surface": "#F8EFE4",
+      "text": "#FFF5EC",
+      "muted": "#D2B2AE",
+      "accent": "#F6C177",
+      "highlight": "#FF9AA2",
+      "support": [
+        "#C49BD9",
+        "#541A2C",
+        "#E9967A"
+      ]
+    },
+    {
+      "name": "Lilac Dusk",
+      "bg": "#241538",
+      "bg2": "#34204D",
+      "surface": "#F2ECF7",
+      "text": "#FAF5FF",
+      "muted": "#C8B8DA",
+      "accent": "#E3A8FF",
+      "highlight": "#FFC9A8",
+      "support": [
+        "#9BD3C6",
+        "#43295F",
+        "#FF8FA3"
+      ]
+    },
+    {
+      "name": "Plum Peach",
+      "bg": "#1E0F2B",
+      "bg2": "#2E1840",
+      "surface": "#F7EDE6",
+      "text": "#FFF6EF",
+      "muted": "#CDB5CF",
+      "accent": "#FFA987",
+      "highlight": "#F5D0FF",
+      "support": [
+        "#A8C69F",
+        "#3F2257",
+        "#FF7E8F"
+      ]
+    }
+  ],
+  "font_pairings": [
+    [
+      "Fraunces",
+      "Inter"
+    ],
+    [
+      "DM Serif Display",
+      "Manrope"
+    ],
+    [
+      "Playfair Display",
+      "DM Sans"
+    ],
+    [
+      "Instrument Serif",
+      "Inter"
+    ],
+    [
+      "Bricolage Grotesque",
+      "Manrope"
+    ],
+    [
+      "Fraunces",
+      "DM Sans"
+    ]
+  ]
 }

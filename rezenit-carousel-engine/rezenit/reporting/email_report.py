@@ -99,14 +99,13 @@ def render_html(ctx, date_str: str, summary: dict, sheets: dict[str, str]) -> tu
                                 for x in (r["research_sources"] or [])) or "none (no factual claims)"
             inspo = "; ".join(f'<a href="{esc(t["url"])}">{esc(t["platform"])}</a>' for t in (r["trend_refs"] or [])) or "evergreen"
             link = f'<a href="{esc(r["folder_url"])}">Open in Drive</a>' if r.get("folder_url") else "<i>not uploaded</i>"
-            feat = s.brand["features"].get(r["feature"], {}).get("name", r["feature"])
             warn = [i["msg"] for i in (r["qc_report"] or {}).get("issues", []) if i["severity"] == "warn"]
             p.append(f'''<div style="border:1px solid #e3e3e8;border-radius:10px;padding:12px 14px;margin:10px 0">
 <b>#{r["sequence_number"]} · {esc(r["topic"] or "")}</b> — {link}<br>
 <span style="color:#555">Hook:</span> {esc(r["hook"] or "")}<br>
 <span style="color:#555">Category / style / hook type:</span> {esc(r["category"] or "")} · {esc(r["design_style"] or "")} · {esc(r["hook_style"] or "")}
  · {r["slide_count"]} slides{" · <b>reserve library</b>" if r.get("source_kind") == "reserve" else ""}<br>
-<span style="color:#555">Feature promoted:</span> {esc(feat)} · <span style="color:#555">CTAs:</span> {esc(r["primary_cta"] or "")} / {esc(r["secondary_cta"] or "")}<br>
+<span style="color:#555">Brand mention:</span> “{esc(r["primary_cta"] or "")}” · <span style="color:#555">Save/share:</span> {esc(r["secondary_cta"] or "")}<br>
 <span style="color:#555">Caption:</span> {esc(r["caption"] or "")}<br>
 <span style="color:#555">Hashtags:</span> {esc(" ".join(r["hashtags"] or []))}<br>
 <span style="color:#555">Evidence:</span> {sources} · <span style="color:#555">Inspired by:</span> {inspo}

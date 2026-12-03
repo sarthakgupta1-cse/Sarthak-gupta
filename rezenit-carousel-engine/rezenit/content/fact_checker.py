@@ -23,6 +23,8 @@ For each carousel, compare every factual statement with the cited evidence entri
   (e.g. "the high lasts sixteen hours", "most relapses happen at night") — advice like "wait 10 minutes" is fine
 - shaming: language that shames people or frames addiction as a moral failure
 - medical: medical advice, cure promises, or implying the app replaces treatment
+- promotion: the brand sentence ("brand_mention") must be a quiet, passing mention — no selling, urgency, "download",
+  "try", "get", store names or links, and any feature it names must match "verified_features"
 - fake_story: a fictional scenario presented as a real person's story, or an invented testimonial/quote
 - incoherent: slides that don't follow logically, filler, or a hook the carousel doesn't deliver on
 - explicit: sexual imagery/graphic description
@@ -40,9 +42,8 @@ def review(llm: LLMClient, settings, carousels: list[dict]) -> dict[str, list[di
         slides = [{"n": s["index"], "text": slide_text(s), "citations": s.get("citations", [])}
                   for s in c["content"]["slides"] if s["role"] != "cta"]
         cited = sorted({x for s in slides for x in s["citations"] if x in ev})
-        final = c["content"]["slides"][-1]
-        payload.append({"id": c["id"], "slides": slides, "final_slide": f"{final['headline']} — {final['subline']}",
-                        "verified_feature_fact": settings.brand["features"][c["feature"]]["site_text"],
+        payload.append({"id": c["id"], "slides": slides, "brand_mention": c.get("primary_cta", ""),
+                        "verified_features": {k: v["site_text"] for k, v in settings.brand["features"].items()},
                         "evidence": {i: {"claim": censor(ev[i]["claim"]), "caveat": censor(ev[i].get("caveat", "")),
                                          "numbers": ev[i].get("numbers", []), "level": ev[i]["level"]} for i in cited}})
     try:

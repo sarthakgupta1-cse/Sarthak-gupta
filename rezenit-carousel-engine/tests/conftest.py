@@ -51,17 +51,17 @@ class FakeLLM:
         data = json.loads(user[user.index("{"):])
         cars = []
         for slot in data["slots"]:
-            n = slot["value_slides"]
+            n = slot["total_slides"]
             slides = [{"role": "hook" if i == 0 else "value", "headline": f"The {self._w(3)} habit nobody notices",
                        "body": f"Try one small change with {self._w(2)} tonight.", "visual": {"type": "none"},
                        "citations": []} for i in range(n)]
             slides[1]["visual"] = {"type": "checklist", "items": ["Charge the phone outside", "Text one friend"]}
+            slides[-1]["body"] = "A friend, a journal, or a blocker like RezenIt's can all add friction."
             cars.append({"slot": slot["slot"], "topic": f"{self._w(4)} and late night p*rn urges",
                          "concept": "test", "inspired_by": [], "metaphor": self._w(2), "visual_concept": "test",
                          "slides": slides, "secondary_cta": "Save this for the next hard night.",
-                         "feature": slot["preferred_feature"],
-                         "final": {"headline": "Make the next urge wait.", "subline": "A blocker with a cooldown."},
-                         "caption": "A practical idea for the next late night. Save this and share it with a friend. "
-                                    "Download RezenIt on the App Store or Google Play.",
+                         "feature": slot["feature_hint_for_the_single_brand_mention"],
+                         "caption": "A practical idea for the next late night. Save this and share it with a friend "
+                                    "who is working on the same thing.",
                          "hashtags": ["#quitp0rn", "#habits", "#recovery", "#rezenit", "#selfimprovement"]})
         return {"carousels": cars}

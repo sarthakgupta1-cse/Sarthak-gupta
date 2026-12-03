@@ -10,10 +10,30 @@
     "muted": "#9CC8B6",
     "accent": "#5CF2B0",
     "highlight": "#7FE7FF",
-    "support": ["#B9A6FF", "#2E6B55", "#F2E86D"],
+    "support": [
+      "#B9A6FF",
+      "#2E6B55",
+      "#F2E86D"
+    ],
     "on_accent": "#062A20"
   },
-  "allowed_backgrounds": ["#062A20", "#0C3B2E", "#08241C", "#0F4636", "#05201A"],
+  "allowed_backgrounds": [
+    "#04232A",
+    "#052019",
+    "#05201A",
+    "#061826",
+    "#062A20",
+    "#08241C",
+    "#0A3540",
+    "#0B1A12",
+    "#0B3026",
+    "#0C3B2E",
+    "#0D2738",
+    "#0F1F1C",
+    "#0F4636",
+    "#15291D",
+    "#1A2F2B"
+  ],
   "typography": {
     "display": "Space Grotesk",
     "display_alt": "Archivo Black",
@@ -26,12 +46,151 @@
     "body_size": 38,
     "min_body_size": 30
   },
-  "contrast": {"min_ratio": 7.0, "style": "luminous lines on deep green"},
-  "background_treatments": ["graph-grid", "dot-matrix", "signal-lines", "scan-glow"],
-  "image_grading": {"css_filter": "hue-rotate(-10deg) saturate(0.7) brightness(0.8)", "overlay": "linear-gradient(180deg, rgba(6,42,32,0.3), rgba(6,42,32,0.9))"},
+  "contrast": {
+    "min_ratio": 7.0,
+    "style": "luminous lines on deep green"
+  },
+  "background_treatments": [
+    "graph-grid",
+    "dot-matrix",
+    "signal-lines",
+    "scan-glow"
+  ],
+  "image_grading": {
+    "css_filter": "hue-rotate(-10deg) saturate(0.7) brightness(0.8)",
+    "overlay": "linear-gradient(180deg, rgba(6,42,32,0.3), rgba(6,42,32,0.9))"
+  },
   "illustration_style": "Technical line diagrams, 3px strokes, mono labels (FIG. 2), arrows and nodes.",
-  "layout_patterns": ["figure + caption", "two-column comparison", "numbered framework", "annotated diagram"],
-  "decorative": ["mono figure labels", "corner crop marks", "grid paper", "mint signal dot"],
+  "layout_patterns": [
+    "figure + caption",
+    "two-column comparison",
+    "numbered framework",
+    "annotated diagram"
+  ],
+  "decorative": [
+    "mono figure labels",
+    "corner crop marks",
+    "grid paper",
+    "mint signal dot"
+  ],
   "signature": "lab-grid",
-  "ai_background_prompt": "abstract dark green laboratory light, soft bokeh, glass, mint glow, minimal, no people, no text"
+  "ai_background_prompt": "abstract dark green laboratory light, soft bokeh, glass, mint glow, minimal, no people, no text",
+  "palettes": [
+    {
+      "name": "Forest Lab",
+      "bg": "#062A20",
+      "bg2": "#0C3B2E",
+      "surface": "#0F4636",
+      "text": "#EAFBF3",
+      "muted": "#9CC8B6",
+      "accent": "#5CF2B0",
+      "highlight": "#7FE7FF",
+      "support": [
+        "#B9A6FF",
+        "#2E6B55",
+        "#F2E86D"
+      ]
+    },
+    {
+      "name": "Deep Teal",
+      "bg": "#04232A",
+      "bg2": "#0A3540",
+      "surface": "#0E4250",
+      "text": "#E8FAFA",
+      "muted": "#93C2C4",
+      "accent": "#3EE6D9",
+      "highlight": "#FFD166",
+      "support": [
+        "#7FB6FF",
+        "#1E5A63",
+        "#FF8C69"
+      ]
+    },
+    {
+      "name": "Midnight Moss",
+      "bg": "#0B1A12",
+      "bg2": "#15291D",
+      "surface": "#1C3426",
+      "text": "#EEF7E9",
+      "muted": "#A3BFA6",
+      "accent": "#A6E36B",
+      "highlight": "#6BE3FF",
+      "support": [
+        "#D9F27A",
+        "#2C4A33",
+        "#9AA7FF"
+      ]
+    },
+    {
+      "name": "Ocean Lab",
+      "bg": "#061826",
+      "bg2": "#0D2738",
+      "surface": "#123247",
+      "text": "#EAF6FF",
+      "muted": "#95B4C8",
+      "accent": "#4FD1FF",
+      "highlight": "#7CF2A6",
+      "support": [
+        "#B7A1FF",
+        "#1D4A66",
+        "#FFD36B"
+      ]
+    },
+    {
+      "name": "Jade Slate",
+      "bg": "#0F1F1C",
+      "bg2": "#1A2F2B",
+      "surface": "#223B36",
+      "text": "#EDF7F3",
+      "muted": "#A2BDB5",
+      "accent": "#58E0A0",
+      "highlight": "#F4D35E",
+      "support": [
+        "#82AFFF",
+        "#2F4D46",
+        "#FF9B85"
+      ]
+    },
+    {
+      "name": "Algae Ink",
+      "bg": "#052019",
+      "bg2": "#0B3026",
+      "surface": "#103B2F",
+      "text": "#E6FFF4",
+      "muted": "#8FC4B0",
+      "accent": "#2FF5A0",
+      "highlight": "#E0FF6B",
+      "support": [
+        "#5AC8FF",
+        "#1C5443",
+        "#FFB4E6"
+      ]
+    }
+  ],
+  "font_pairings": [
+    [
+      "Space Grotesk",
+      "Space Grotesk"
+    ],
+    [
+      "Sora",
+      "Inter"
+    ],
+    [
+      "Bricolage Grotesque",
+      "DM Sans"
+    ],
+    [
+      "Archivo Black",
+      "Manrope"
+    ],
+    [
+      "Syne",
+      "Inter"
+    ],
+    [
+      "Space Grotesk",
+      "Manrope"
+    ]
+  ]
 }
