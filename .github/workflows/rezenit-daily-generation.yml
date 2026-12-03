@@ -21,6 +21,10 @@ on:
         description: "Re-run even if today's batch is already completed and emailed"
         type: boolean
         default: false
+      replace:
+        description: "Replace: move this day's existing carousels to Drive Trash and generate a fresh batch"
+        type: boolean
+        default: false
 
 # Generation and cleanup share one lane: never two batch jobs at once (queued, not cancelled).
 concurrency:
@@ -63,6 +67,7 @@ jobs:
           ARGS=""
           if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
           if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          if [ "${{ inputs.replace }}" = "true" ]; then ARGS="$ARGS --replace"; fi
           python -m rezenit.cli generate $ARGS
       - name: Keep rendered output (3 days) for debugging
         if: always()

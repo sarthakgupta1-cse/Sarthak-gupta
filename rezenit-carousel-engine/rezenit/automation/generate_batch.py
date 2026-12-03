@@ -76,8 +76,46 @@ def write_files(car: dict, out_dir: Path, settings) -> list[Path]:
     return slides + [out_dir / n for n in ("caption.txt", "hashtags.txt", "research.json", "carousel_metadata.json")]
 
 
+def replace_existing(ctx: Context, date: str, bid: str) -> dict:
+    """Throw away a day's batch so it can be generated again: move its carousel folders to Drive Trash
+    (only folders whose metadata matches this batch and carousel), then clear its rows and plan.
+    The old carousels stay in content memory, so the new ones get different topics and hooks."""
+    eng = ctx.engine
+    rows = eng.q("SELECT * FROM carousels WHERE batch_id=?", (bid,))
+    trashed, skipped = [], []
+    for r in rows:
+        fid = r.get("folder_id")
+        if not (ctx.google and fid):
+            continue
+        try:
+            f = ctx.drive.get(fid)
+        except Exception as exc:  # noqa: BLE001
+            skipped.append(f"{r['id']}: not found ({exc})")
+            continue
+        props = f.get("appProperties") or {}
+        if f.get("trashed") or props.get("rezenit_carousel_id") != r["id"] or props.get("rezenit_batch_id") != bid:
+            skipped.append(f"{r['id']}: metadata mismatch or already trashed")
+            continue
+        ctx.drive.trash(fid)
+        trashed.append(f["name"])
+        eng.insert("cleanup_log", {"run_at": iso(), "target_date": date, "carousel_id": r["id"], "folder_id": fid,
+                                   "action": "trash", "status": "ok", "detail": f"replaced: {f['name']}"})
+    eng.x("DELETE FROM design_experiments WHERE carousel_id IN (SELECT id FROM carousels WHERE batch_id=?)", (bid,))
+    eng.x("DELETE FROM carousels WHERE batch_id=?", (bid,))
+    eng.x("DELETE FROM carousel_ideas WHERE batch_id=?", (bid,))
+    n = int(eng.get_kv(f"replace_count:{date}", "0")) + 1
+    eng.set_kv(f"replace_count:{date}", str(n))
+    if eng.one("SELECT id FROM carousel_batches WHERE id=?", (bid,)):
+        eng.update("carousel_batches", {"id": bid}, {"status": "planning", "total_completed": 0, "total_uploaded": 0,
+                                                     "email_status": None, "sheets_status": None,
+                                                     "notes": {"replaced": n, "trashed": len(trashed)}})
+    ctx.save()
+    log.info("replaced batch %s: %d folders moved to Trash, %d skipped", date, len(trashed), len(skipped))
+    return {"trashed": trashed, "skipped": skipped, "replace_count": n}
+
+
 def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_email: bool = False,
-        llm: LLMClient | None = None) -> dict:
+        llm: LLMClient | None = None, replace: bool = False) -> dict:
     s = ctx.settings
     eng = ctx.engine
     date = batch_date or today_ist().isoformat()
@@ -87,6 +125,8 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
     try:
         memory = ContentMemory(eng)
         memory.seed_legacy()
+        if replace:
+            summary["replaced"] = replace_existing(ctx, date, bid)
         batch = eng.one("SELECT * FROM carousel_batches WHERE batch_date=?", (date,))
         if batch and batch["status"] == "completed" and batch["email_status"] == "sent" and not force:
             log.info("batch %s already completed and reported — nothing to do", date)
@@ -102,7 +142,8 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
         # ---------------------------------------------------------------- 1. plan (once per day)
         ideas = eng.q("SELECT * FROM carousel_ideas WHERE batch_id=? ORDER BY creator, sequence_number", (bid,))
         if not ideas:
-            for p in plan_batch(s, eng, ctx.stores.get("research"), date):
+            salt = eng.get_kv(f"replace_count:{date}", "")
+            for p in plan_batch(s, eng, ctx.stores.get("research"), date, salt=salt):
                 d = p.to_dict()
                 eng.insert("carousel_ideas", {"id": f"{date}-{p.creator}-{p.sequence_number:02d}", "batch_id": bid,
                                               "creator": p.creator, "sequence_number": p.sequence_number, "plan": d,
