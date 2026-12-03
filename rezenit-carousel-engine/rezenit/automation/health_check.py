@@ -55,8 +55,10 @@ def run(ctx: Context, notify: bool = False) -> dict:
     today = today_ist().isoformat()
     last = eng.one("SELECT * FROM carousel_batches ORDER BY batch_date DESC LIMIT 1")
     if last:
-        add("latest batch", last["status"] == "completed", f"{last['batch_date']}: {last['status']}",
-            warn=last["batch_date"] != today)
+        running = last["status"] in ("planning", "in_progress")
+        add("latest batch", last["status"] == "completed",
+            f"{last['batch_date']}: {last['status']}" + (" (a run is in progress)" if running else ""),
+            warn=running or last["batch_date"] != today)
     res = ctx.stores.get("research")
     if res is not None:
         lr = res.get_kv("last_research_run")
