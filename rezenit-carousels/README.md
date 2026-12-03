@@ -94,6 +94,7 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - About 10% of U.S. adults under 40 watch p*rn at least daily; men are about twice as likely as women to be daily users (Institute for Family Studies / YouGov, 2,000 adults 18–39, Sept 2024).
 - 54% of Britons say p*rn's impact on real-life relationships between men and women is a problem, rising to 62% of men aged 18–34 (Ipsos UK for JOE, 2025).
 - A 2025 meta-analysis of problematic p*rn use prevalence found about 4.0% of Australian men vs 1.0% of women, with big differences by region, sample and screening tool (Chew et al., Sexual Health, 2025).
+- Almost 1 in 3 dating women worry their partner is more attracted to p*rn than to them, and about the same share worry he isn't truthful about his use (Wheatley Institute / BYU, National Couples and P*rnography Survey, 2021).
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -209,6 +210,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 02-12-26 Shalini: 4 things a 2025 meta-analysis says (Chew 4.0% vs 1.0%) · 5 signs downtime became p*rn time · 6 ways to make your bedroom p*rn-free · 3 conversations before December gets busy · 5 excuses that only sound smart (harsh)
 - 02-12-26 Tanmay: 4 ways endless searching keeps it alive (39B) · 5 lessons from relapses past day 60 · 6 things with an extra hour a day · 4 blind spots about your own use (harsh) · 5 small weekly rewards
 - 02-12-26 Yash: 4 stages of the 10 minutes after saying no (10:28) · 5 signs p*rn leaks into your workday · waiting for January is a trap (harsh) · 7 quick wins for week 1 · 4 kinds of loneliness p*rn pretends to fix
+- 03-12-26 Shalini: 4 fears women have about a partner's use (Wheatley ~1 in 3) · 5 ways a p*rn gap hurts couples (Willoughby 1,755) · 6 replacements for the p*rn "reward" · 5 December boundaries · 4 ways you still feed the habit without watching (harsh)
+- 03-12-26 Tanmay: 5 reasons p*rn hits young men hardest (IFS 42%) · 6 phrases to stop using · 4 signs you need more than a blocker (harsh) · 5 weekend week-prep steps · 7 changes by Day 60
+- 03-12-26 Yash: 4 things a 7-day break study found (Fernandez 2023) · 5 clues your mate is quietly fighting p*rn · 6 things to tell your younger self · 4 holiday travel traps (harsh) · 5 ways to bring up p*rn with your doctor
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
