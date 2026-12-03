@@ -10,25 +10,27 @@ def plan(n=6, **kw):
 
 def raw(slides, **kw):
     base = {"topic": "Late night phone habits and p*rn urges", "slides": slides, "secondary_cta": "Save this for tonight.",
-            "feature": "blocker", "final": {"headline": "Make the urge wait.", "subline": "Turning it off takes 30 minutes."},
+            "feature": "blocker",
             "caption": "A useful caption about urges that is long enough. Save this and share it.",
-            "hashtags": ["#quitp0rn", "#habits", "#recovery", "#rezenit"]}
+            "hashtags": ["#quitp0rn", "#habits", "#recovery", "#selfimprovement"]}
     base.update(kw)
     return base
 
 
-def simple_slides(n, **override):
+def simple_slides(n, brand=True, **override):
     lines = ["The late night scroll is where most bad decisions start", "Your phone in bed makes the choice for you",
              "Boredom is a signal, not a command", "Move the charger to the kitchen tonight",
              "Tell one friend what you are working on", "Write down what happened before the urge"]
     out = [{"headline": lines[i], "body": "", "citations": []} for i in range(n)]
+    if brand:
+        out[-1]["body"] = "A notebook works. So does a private journal like the one in RezenIt."
     for idx, s in override.items():
         out[int(idx)].update(s)
     return out
 
 
 def issues_for(settings, slides, p=None, **kw):
-    p = p or plan(len(slides) + 1)
+    p = p or plan(len(slides))
     car = quality.normalize(raw(slides, **kw), p, settings, "BATCH-2026-12-01", "2026-12-01")
     return car, {i["code"] for i in quality.check(car, p, settings) if i["severity"] == "block"}
 
@@ -36,13 +38,33 @@ def issues_for(settings, slides, p=None, **kw):
 def test_clean_carousel_passes(isolated_env):
     car, codes = issues_for(isolated_env, simple_slides(5))
     assert codes == set(), codes
-    assert car["content"]["slides"][-1]["role"] == "cta"
-    assert car["slide_count"] == 6
+    assert all(s["role"] in ("hook", "value") for s in car["content"]["slides"])
+    assert car["slide_count"] == 5
+    assert car["primary_cta"] == "So does a private journal like the one in RezenIt."
 
 
-def test_promo_leak_before_final_slide_blocked(isolated_env):
-    _, codes = issues_for(isolated_env, simple_slides(5, **{"2": {"body": "Download RezenIt now"}}))
+def test_download_and_store_wording_blocked_anywhere(isolated_env):
+    _, codes = issues_for(isolated_env, simple_slides(5, **{"2": {"body": "It's on the App Store today."}}))
     assert "promo_leak" in codes
+
+
+def test_brand_must_appear_exactly_once(isolated_env):
+    _, codes = issues_for(isolated_env, simple_slides(5, brand=False))
+    assert "brand_mentions" in codes
+    _, codes = issues_for(isolated_env, simple_slides(5, **{"1": {"body": "RezenIt helps here too."}}))
+    assert "brand_mentions" in codes
+
+
+def test_brand_sentence_must_not_sell(isolated_env):
+    _, codes = issues_for(isolated_env, simple_slides(5, **{"4": {"body": "Try RezenIt tonight and see the difference."}}))
+    assert "brand_sales_wording" in codes
+
+
+def test_caption_and_hashtags_stay_subtle(isolated_env):
+    car, codes = issues_for(isolated_env, simple_slides(5), caption="A useful caption about urges. Save this. Download RezenIt now.",
+                            hashtags=["#quitp0rn", "#habits", "#recovery", "#rezenit", "#nofap"])
+    assert "caption_promo" in codes
+    assert "#rezenit" not in car["hashtags"]
 
 
 def test_uncited_statistic_blocked(isolated_env):
@@ -68,13 +90,13 @@ def test_shaming_and_brain_damage_blocked(isolated_env):
     assert "shaming" in codes and "unsupported_claim" in codes
 
 
-def test_final_slide_numbers_must_be_feature_facts(isolated_env):
-    _, codes = issues_for(isolated_env, simple_slides(5), final={"headline": "Quit in 14 days", "subline": "Blocker."})
-    assert "final_claim" in codes
+def test_brand_sentence_cannot_claim_therapy(isolated_env):
+    _, codes = issues_for(isolated_env, simple_slides(5, **{"4": {"body": "Talk to a friend, or the therapist in RezenIt."}}))
+    assert "brand_claim" in codes
 
 
 def test_wrong_slide_count_blocked(isolated_env):
-    _, codes = issues_for(isolated_env, simple_slides(3), p=plan(6))
+    _, codes = issues_for(isolated_env, simple_slides(3), p=plan(5))
     assert "slide_count" in codes
 
 
@@ -93,7 +115,7 @@ def test_censor_and_helpers():
 def test_reserve_library_passes_quality(isolated_env):
     from rezenit.content.engine import load_reserve
     for r in load_reserve():
-        p = plan(len(r["slides"]) + 1, category=r["category"])
+        p = plan(len(r["slides"]), category=r["category"])
         car = quality.normalize({k: v for k, v in r.items() if k not in ("key", "category")}, p, isolated_env,
                                 "B", "2026-12-01")
         blocks = quality.blocking(quality.check(car, p, isolated_env))

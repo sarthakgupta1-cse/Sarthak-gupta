@@ -35,7 +35,7 @@ def test_reserve_library_is_large_and_clean(isolated_env):
     assert len(lib) >= 18
     assert len({r["topic"] for r in lib}) == len(lib)
     for r in lib:
-        p = {"creator": "tanmay", "sequence_number": 1, "slide_count": len(r["slides"]) + 1, "category": r["category"],
+        p = {"creator": "tanmay", "sequence_number": 1, "slide_count": len(r["slides"]), "category": r["category"],
              "design_style": "minimal", "hook_style": "curiosity", "secondary_cta_type": "save",
              "secondary_cta_hint": "Save this.", "preferred_feature": "blocker", "topic_family": "open", "trend_seeds": []}
         car = quality.normalize({k: v for k, v in r.items() if k not in ("key", "category")}, p, isolated_env, "B", "2026-12-01")
@@ -49,7 +49,7 @@ def test_every_reserve_renders_in_every_identity(isolated_env, tmp_path):
     styles = isolated_env.creative["design_styles"]
     with Renderer() as r:
         for i, res in enumerate(load_reserve()):
-            p = {"creator": "x", "sequence_number": 1, "slide_count": len(res["slides"]) + 1, "category": res["category"],
+            p = {"creator": "x", "sequence_number": 1, "slide_count": len(res["slides"]), "category": res["category"],
                  "design_style": styles[i % len(styles)], "hook_style": "curiosity", "secondary_cta_type": "save",
                  "secondary_cta_hint": "Save.", "preferred_feature": "blocker", "topic_family": "open", "trend_seeds": []}
             for creator in isolated_env.creator_ids:

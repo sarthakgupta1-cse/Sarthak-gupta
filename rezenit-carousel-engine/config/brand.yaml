@@ -1,4 +1,6 @@
 # Brand facts VERIFIED against https://www.rezenit.com/ on 2026-11-30.
+# Promotion policy (2026-12-03): subtle — the name appears once per carousel in passing; no logo, no download,
+# no store names. Features below may only be referred to, in that single mention, as the site describes them.
 # Re-verify with:  python -m rezenit.cli verify-brand
 # Do not add features or links here that are not on the official site.
 

@@ -36,7 +36,7 @@ def reserve_carousel(settings, memory: ContentMemory, plan: dict, batch_id: str,
         raw = {k: v for k, v in r.items() if k not in ("key", "category")}
         raw["slot"] = plan["sequence_number"]
         raw["inspiration_mode"] = "evergreen"
-        rplan = dict(plan, slide_count=len(raw["slides"]) + 1, category=r["category"])
+        rplan = dict(plan, slide_count=len(raw["slides"]), category=r["category"])
         car = quality.normalize(raw, rplan, settings, batch_id, batch_date)
         issues = quality.check(car, rplan, settings)   # memory check skipped: repeats are deliberate here
         if quality.blocking(issues):

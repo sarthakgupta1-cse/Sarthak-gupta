@@ -39,7 +39,7 @@ def validate_png(path: Path, design: dict) -> list[dict]:
 
 def blocking_render_issues(results: list[dict]) -> list[str]:
     hard = {"content_overflow", "out_of_bounds", "clipped_by_box", "text_clipped_horizontally", "text_too_small",
-            "overlap", "missing_image", "font_not_loaded", "bad_numbering", "promo_before_final", "missing_download_cta",
+            "overlap", "missing_image", "font_not_loaded", "bad_numbering", "promo_wording", "image_present",
             "wrong_dimensions", "wrong_format", "blank_image", "palette_mismatch", "low_contrast"}
     out = []
     for r in results:

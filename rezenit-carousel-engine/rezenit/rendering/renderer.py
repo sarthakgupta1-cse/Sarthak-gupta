@@ -36,7 +36,7 @@ FONT_FACES = "\n".join(
 
 
 FIT_AND_VALIDATE_JS = r"""
-async ({promoRegex, isPromo, expectedCounter, families}) => {
+async ({promoRegex, expectedCounter, families}) => {
   await document.fonts.ready;
   const box = document.querySelector('[data-fit-box]');
   const els = [...document.querySelectorAll('[data-fs]')];
@@ -133,8 +133,9 @@ async ({promoRegex, isPromo, expectedCounter, families}) => {
   const counter = document.querySelector('.counter');
   if (!counter || counter.innerText.replace(/\s/g, '').toLowerCase() !== expectedCounter.toLowerCase()) issues.push({code: 'bad_numbering', detail: counter ? counter.innerText : 'missing'});
   const promo = new RegExp(promoRegex, 'i');
-  if (!isPromo && promo.test(document.body.innerText)) issues.push({code: 'promo_before_final', detail: document.body.innerText.match(promo)[0]});
-  if (isPromo && !/download|app store|google play/i.test(document.body.innerText)) issues.push({code: 'missing_download_cta', detail: ''});
+  // Subtle promotion: no download/store/link wording and no images (logo, app art) on any slide.
+  if (promo.test(document.body.innerText)) issues.push({code: 'promo_wording', detail: document.body.innerText.match(promo)[0]});
+  if (document.images.length) issues.push({code: 'image_present', detail: document.images[0].src.slice(-40)});
   return {scale, issues};
 }
 """
@@ -192,27 +193,25 @@ class Renderer:
         if self._pw:
             self._pw.stop()
 
-    def render_carousel(self, car: dict, design: dict, out_dir: Path, promo_layout: str | None = None) -> list[dict]:
+    def render_carousel(self, car: dict, design: dict, out_dir: Path) -> list[dict]:
         """Render all slides; returns [{index, path, scale, issues}]. Issues include DOM + PNG checks."""
         out_dir.mkdir(parents=True, exist_ok=True)
         html_dir = out_dir / "_html"
         html_dir.mkdir(exist_ok=True)
         slides = car["content"]["slides"]
-        layout = promo_layout or layouts.promo_layout_for(car)
         fams = sorted(FONT_FILES)
         results = []
         ctx = self._browser.new_context(viewport={"width": 1080, "height": 1350}, device_scale_factor=1)
         page = ctx.new_page()
         try:
             for s in slides:
-                body = (layouts.promo_slide(s, car, design, layout) if s["role"] == "cta"
-                        else layouts.value_slide(s, car, design, car["design_style"]))
+                body = layouts.value_slide(s, car, design, car["design_style"])
                 hp = html_dir / f"slide-{s['index']:02d}.html"
                 hp.write_text(page_html(body, design), encoding="utf-8")
                 page.goto(hp.as_uri(), wait_until="load")
                 from ..content.quality import PROMO_RE
                 res = page.evaluate(FIT_AND_VALIDATE_JS, {
-                    "promoRegex": PROMO_RE.pattern, "isPromo": s["role"] == "cta",
+                    "promoRegex": PROMO_RE.pattern,
                     "expectedCounter": counter_text(layouts.look_of(design), s["index"], s["total"]).replace(" ", ""),
                     "families": fams})
                 png = out_dir / f"slide-{s['index']:02d}.png"

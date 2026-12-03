@@ -7,7 +7,7 @@ Every day, in the cloud, with no laptop involved:
 3. **Writes** original copy with Gemini (free tier), grounded in a verified evidence bank, then **fact-checks** it twice
    (deterministic rules + an LLM editor) and rewrites anything that fails.
 4. **Renders** 5–7 PNG slides per carousel at 1080×1350 in three permanent visual identities, and
-   **validates** every slide (bounds, clipping, text size, overlap, contrast, fonts, numbering, palette, promo placement).
+   **validates** every slide (bounds, clipping, text size, overlap, contrast, fonts, numbering, palette, no promo wording or images).
 5. **Uploads** to Google Drive (`REZENIT DAILY CAROUSELS/<CREATOR>/<YYYY-MM-DD>/<YYYY-MM-DD_NN_TOPIC>/`),
    **updates** a Google Sheets dashboard and **emails** a report with contact sheets.
 6. **Deletes** the previous day's carousels at 11:00 IST — only those, verified by Drive IDs + metadata.
@@ -64,8 +64,10 @@ tests/       unit + end-to-end tests
 
 ## Content rules the engine enforces
 
-* Slides 1…N-1 are pure value; only the final slide promotes RezenIt (download CTA + a verified feature).
-* Every carousel has a download CTA and a save/share CTA; wording varies across the day.
+* **Subtle promotion** (TikTok is strict about app promotion): no promo slide, no logo or app images, no
+  "download", app-store names or "link in bio" anywhere. "RezenIt" appears exactly once per carousel, in an
+  ordinary sentence on any slide, with no sales wording; captions carry no download line or brand hashtag.
+* Every carousel has a save/share line; wording varies across the day.
 * Every statistic or research/brain claim must cite an evidence-bank entry, and only that entry's numbers may appear.
 * No shame, no cure promises, no "dopamine detox", no brain-damage claims, no fake testimonials, "p*rn" always censored.
 * No repeats: hooks/topics are compared with 60 days of history (including the earlier hand-made carousels).

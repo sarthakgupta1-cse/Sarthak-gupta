@@ -6,7 +6,6 @@ import html
 import random
 import re
 
-from ..config import ASSETS_DIR
 from . import illustrations as ill
 from .look import counter_text, default_look
 
@@ -237,63 +236,3 @@ def value_slide(slide: dict, car: dict, design: dict, style: str) -> str:
     <div class="footer">{footer_left}{footer_right}</div>
   </div>
 </div>'''
-
-
-# ----------------------------------------------------------------------------- promo slide
-FEATURE_SCREEN = {
-    "blocker": lambda p: f'<div class="ui-center">{ill.icon("lock", 150, p["accent"], 1.4)}<div class="ui-big">30:00</div><div class="ui-small">Cooldown before the blocker turns off</div></div>',
-    "cooldown": lambda p: f'<div class="ui-ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" fill="none" stroke="{p["bg2"]}" stroke-width="16"/><circle cx="100" cy="100" r="84" fill="none" stroke="{p["accent"]}" stroke-width="16" stroke-dasharray="380 528" stroke-linecap="round" transform="rotate(-90 100 100)"/></svg><div class="ui-big">30:00</div></div><div class="ui-small">Impulse cooldown</div>',
-    "accountability": lambda p: f'<div class="ui-chat"><div class="msg in"></div><div class="msg out"></div><div class="msg in short"></div></div><div class="ui-row">{ill.icon("users", 80, p["accent"], 1.6)}<span class="ui-small">1-on-1 partner chat</span></div>',
-    "combined_streak": lambda p: f'<div class="ui-center">{ill.icon("flame", 160, p["accent"], 1.4)}<div class="ui-avatars"><i></i><i></i></div><div class="ui-small">One streak. Two people.</div></div>',
-    "panic_button": lambda p: '<div class="ui-center"><div class="ui-panic"><span>PANIC</span></div><div class="ui-small">Tools for the moment it hits</div></div>',
-    "ai_coach": lambda p: f'<div class="ui-row head">{ill.icon("spark", 60, p["accent"], 1.6)}<span class="ui-small strong">Rizz · AI coach</span></div><div class="ui-chat"><div class="msg in"></div><div class="msg out"></div><div class="msg in"></div><div class="msg out short"></div></div>',
-    "journal": lambda p: f'<div class="ui-row head">{ill.icon("pen", 60, p["accent"], 1.6)}<span class="ui-small strong">Journal</span></div><div class="ui-lines"><i></i><i></i><i></i><i></i><i class="short"></i></div>',
-    "audio_program": lambda p: f'<div class="ui-center">{ill.icon("wave", 170, p["accent"], 1.4)}<div class="ui-play"></div><div class="ui-small">Guided audio program</div></div>',
-    "daily_guides": lambda p: '<div class="ui-cards"><div></div><div></div><div></div></div><div class="ui-small">Daily guides</div>',
-    "community": lambda p: '<div class="ui-center"><div class="ui-avatars many"><i></i><i></i><i></i><i></i></div><div class="ui-chat"><div class="msg in"></div><div class="msg out short"></div></div><div class="ui-small">Anonymous community</div></div>',
-    "discreet": lambda p: '<div class="ui-grid"><i></i><i></i><i></i><i class="plain"></i><i></i><i></i></div><div class="ui-small">Discreet icon</div>',
-}
-
-
-def promo_slide(slide: dict, car: dict, design: dict, layout: str) -> str:
-    p = design["palette"]
-    rng = seed_rng(car["id"], "cta")
-    feature = slide["feature"]
-    logo = (ASSETS_DIR / "logo-t.png").as_uri()
-    mark = (ASSETS_DIR / "mark-t.png").as_uri()
-    stores = ('<div class="stores"><span class="store" data-check="text">App Store</span>'
-              '<span class="store" data-check="text">Google Play</span></div>')
-    head = f'<h1 class="headline" data-fs="{96 if layout == "poster" else 78}" data-min="44" data-check="text">{rich(slide["headline"])}</h1>'
-    sub = f'<p class="body" data-fs="38" data-min="28" data-check="text">{rich(slide["subline"])}</p>'
-    dl = f'<div class="download" data-check="text">{esc(slide["download_line"])}</div>'
-    chip = f'<div class="feature-chip" data-check="text">{esc(slide["feature_name"])}</div>'
-    safety = f'<div class="safety" data-check="text">{esc(slide.get("safety_line", ""))}</div>'
-    screen = FEATURE_SCREEN.get(feature, FEATURE_SCREEN["daily_guides"])(p)
-    phone = f'<div class="phone"><div class="notch"></div><div class="screen">{screen}</div></div>'
-    look = look_of(design)
-    bg = background_layers(look, "cinematic", p, rng)
-    brand = f'<div class="brandrow"><img class="mark" src="{mark}" alt=""><span class="brandname" data-check="text">{esc(slide["brand"])}</span></div>'
-    if layout == "phone":
-        inner = f'<div class="cta-phone">{brand}{chip}{head}{sub}<div class="cta-bottom">{phone}<div class="cta-side">{dl}{stores}</div></div></div>'
-    elif layout == "split" and feature in ("audio_program", "daily_guides"):
-        art = (ASSETS_DIR / "app.jpg").as_uri()
-        inner = f'<div class="cta-split"><div class="split-art"><img src="{art}" alt=""></div><div class="split-text">{brand}{chip}{head}{sub}{dl}{stores}</div></div>'
-    elif layout == "ticket":
-        inner = f'<div class="cta-ticket"><div class="ticket">{brand}{chip}{head}{sub}<div class="ticket-cut"></div>{dl}{stores}</div></div>'
-    else:  # poster
-        inner = f'<div class="cta-poster"><img class="logo-big" src="{logo}" alt="">{head}{sub}{chip}{dl}{stores}</div>'
-    promo_cls = " ".join(c for c in slide_classes(look, design).split() if not c.startswith(("frame-", "align-", "vpos-")) and c != "on-card")
-    return f'''<div class="slide promo layout-{layout} role-cta {promo_cls}" data-index="{slide["index"]}" data-total="{slide["total"]}">
-  <div class="bgwrap">{bg}</div>
-  <div class="frame"><div class="topbar"><span class="sig empty"></span>{topbar(dict(slide, kicker=""), slide["total"], look).split('</span>', 1)[1]}</div>
-  <div class="content" data-fit-box="1">{inner}</div><div class="footer">{safety}</div></div>
-</div>'''
-
-
-PROMO_LAYOUTS = ["phone", "poster", "ticket", "split"]
-
-
-def promo_layout_for(car: dict, offset: int = 0) -> str:
-    feature = car["feature"]
-    options = PROMO_LAYOUTS if feature in ("audio_program", "daily_guides") else PROMO_LAYOUTS[:3]
-    return options[(car["sequence_number"] + offset) % len(options)]
