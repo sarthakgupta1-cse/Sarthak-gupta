@@ -43,7 +43,7 @@ def test_no_repeats_within_a_day_and_across_days(isolated_env, tmp_path):
             seen_prints[creator] |= prints
     # Over 10 days every palette and frame gets used (least-recently-used rotation).
     used = Counter(r["value"] for r in memory.recent("look_palette", 30, before="2026-12-31"))
-    assert len(used) == 18
+    assert len(used) == 30
 
 
 def test_apply_look_sets_fonts_and_case(isolated_env):

@@ -11,14 +11,19 @@ def test_plan_is_diverse_and_reproducible(isolated_env):
     s = isolated_env
     eng = Store(s.data_dir / "engine.sqlite")
     plans = plan_batch(s, eng, None, "2026-12-01")
-    assert len(plans) == 15
-    assert Counter(p.creator for p in plans) == {"tanmay": 5, "yash": 5, "shalini": 5}
+    assert len(plans) == 25
+    assert Counter(p.creator for p in plans) == {c: 5 for c in s.creator_ids}
     for c in s.creator_ids:
         assert len({p.design_style for p in plans if p.creator == c}) == 5
-    assert {p.design_style for p in plans} == set(s.creative["design_styles"])
-    assert len({p.category for p in plans}) == 15
-    assert max(Counter(p.hook_style for p in plans).values()) <= 2
-    assert max(Counter(p.preferred_feature for p in plans).values()) <= 2
+        own = s.creators[c].get("design_styles")
+        if own:   # text-first creators use exactly their own five layouts and never an excluded category
+            assert {p.design_style for p in plans if p.creator == c} == set(own)
+            assert not {p.category for p in plans if p.creator == c} & set(s.creators[c].get("exclude_categories", []))
+    illustrated = [p for p in plans if not s.creators[p.creator].get("design_styles")]
+    assert {p.design_style for p in illustrated} == set(s.creative["design_styles"])
+    assert len({p.category for p in plans}) == 25
+    assert max(Counter(p.hook_style for p in plans).values()) <= 3
+    assert max(Counter(p.preferred_feature for p in plans).values()) <= 3
     assert set(Counter(p.slide_count for p in plans)) <= {5, 6, 7}
     assert len({p.secondary_cta_hint for p in plans}) >= 8
     again = plan_batch(s, eng, None, "2026-12-01")

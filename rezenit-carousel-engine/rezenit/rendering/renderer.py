@@ -10,12 +10,13 @@ from pathlib import Path
 
 from ..config import FONTS_DIR, chromium_executable
 from ..util.log import get_logger
-from . import layouts
+from . import formats, layouts
 from .look import counter_text
 from .validation import validate_png
 
 log = get_logger("render")
-CSS = (Path(__file__).parent / "templates" / "base.css").read_text()
+CSS = (Path(__file__).parent / "templates" / "base.css").read_text() + "\n" + \
+    (Path(__file__).parent / "templates" / "formats.css").read_text()
 
 FONT_FILES = {
     "Inter": ("Inter-Variable.ttf", "100 900"), "Anton": ("Anton-Regular.ttf", "400 900"),
@@ -205,7 +206,10 @@ class Renderer:
         page = ctx.new_page()
         try:
             for s in slides:
-                body = layouts.value_slide(s, car, design, car["design_style"])
+                if design.get("format") in formats.FORMATS:
+                    body = formats.format_slide(s, car, design, car["design_style"])
+                else:
+                    body = layouts.value_slide(s, car, design, car["design_style"])
                 hp = html_dir / f"slide-{s['index']:02d}.html"
                 hp.write_text(page_html(body, design), encoding="utf-8")
                 page.goto(hp.as_uri(), wait_until="load")

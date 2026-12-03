@@ -28,12 +28,17 @@ def reserve_carousel(settings, memory: ContentMemory, plan: dict, batch_id: str,
     last_used: dict[str, str] = {}
     for r in memory.recent("topic", 3650, before=batch_date):
         last_used.setdefault(r["value"], r["batch_date"])
-    lib = [r for r in load_reserve() if r["key"] not in used_keys and r["topic"] not in exclude_topics]
+    creator = plan["creator"]
+    # Creator-specific reserve carousels (text-first formats) come first; shared ones are open to everyone.
+    lib = [r for r in load_reserve() if r["key"] not in used_keys and r["topic"] not in exclude_topics
+           and (not r.get("creators") or creator in r["creators"])]
+    lib.sort(key=lambda r: 0 if r.get("creators") else 1)
     fresh = [r for r in lib if r["topic"] not in last_used or last_used[r["topic"]] < _days_before(batch_date, 60)]
-    ordered = fresh + (sorted([r for r in lib if r not in fresh], key=lambda r: last_used.get(r["topic"], ""))
+    ordered = fresh + (sorted([r for r in lib if r not in fresh],
+                              key=lambda r: (last_used.get(r["topic"], ""), 0 if r.get("creators") else 1))
                        if allow_repeat else [])
     for r in ordered:
-        raw = {k: v for k, v in r.items() if k not in ("key", "category")}
+        raw = {k: v for k, v in r.items() if k not in ("key", "category", "creators")}
         raw["slot"] = plan["sequence_number"]
         raw["inspiration_mode"] = "evergreen"
         rplan = dict(plan, slide_count=len(raw["slides"]), category=r["category"])

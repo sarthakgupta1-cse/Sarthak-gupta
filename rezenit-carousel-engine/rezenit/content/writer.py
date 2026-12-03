@@ -23,6 +23,39 @@ VISUAL_TYPES = """Visual types (pick what serves the slide; "none" is fine; keep
 - comic {"panels": [{"who": "A|B", "expression": "...", "bubble": "..."}]}   (2-3 panels, original characters, bubbles <= 80 chars)
 - icon {"name": "phone|lock|clock|moon|heart|users|chat|flame|shield|pen|wave|brain|spark|eye|door|leaf"}"""
 
+TEXT_VISUAL_TYPES = """Visual types for this TEXT-FIRST account (no illustrations, no charts, no characters):
+- none                                        (most slides)
+- checklist {"items": ["...", "..."]}         (2-5 short lines)
+- big_number {"value": "66", "label": "..."}  (ONLY from a cited source)"""
+
+CHAT_VISUAL_TYPE = """
+- chat {"messages": [{"from": "you", "text": "..."}, {"from": "me", "text": "..."}]}
+      (2-4 messages, each <= 110 characters. "you" = the reader's imagined question or thought — never a
+      real person's message, never a name; "me" = the creator answering)"""
+
+FORMAT_GUIDES = {
+    "notes": """ACCOUNT FORMAT — RAW NOTES (TikTok). The slides look like a personal note, a short text thread, a
+typewritten page, a bold statement or an index card. Text only. Write in the first person ("I", "me") as the
+creator talking straight to the reader. Short blunt lines; no fluff. Layout meanings for "design_style":
+  notes = a note to self: a title line, then 1-3 short lines or a short list
+  thread = consecutive posts: headline is post 1, body is post 2 (each a complete thought)
+  typewriter = a terse confession-style page: short declarative sentences
+  bold = ONE blunt sentence per slide in the headline; body optional and under 90 characters
+  index-card = one rule or idea per card, with 2-4 short list lines
+Blunt but never reportable: no swearing, slurs, insults, sexual detail, violence, attacks on any group,
+"alpha/beta" talk or mockery of people who struggle.""",
+    "chat": """ACCOUNT FORMAT — BRIGHT DMs (Instagram). The slides look like a chat, Q&A cards, a short letter, sticky
+notes or a quote card. Text only. The creator answers the questions people are too embarrassed to ask out loud.
+Layout meanings for "design_style":
+  chat = each slide has a short headline (the topic of that screen) and a "chat" visual with 2-4 messages
+  qa = a "chat" visual with one "you" question and one or two "me" answers (shown as Q and A cards)
+  letter = headline + a warm, practical body of 1-3 sentences, written to "you"
+  sticky = headline + 2-4 short bullets (each becomes a sticky note)
+  quote-card = one memorable original line as the headline + a short explanation in the body
+Use the "chat" visual on most slides of chat and qa carousels. Instagram readers save practical answers:
+be specific and warm.""",
+}
+
 SYSTEM = """You are the lead writer and creative director for {brand}, a shame-free, science-informed app that helps
 people break compulsive p*rn use. You write Instagram/TikTok carousel copy for creator accounts. The engine renders
 your text programmatically, so write only text and structured visual data.
@@ -83,7 +116,7 @@ COMMON FAILURES — these got drafts rejected before. Check every slide against 
 - Off-brand topics: no religion or theology debates, politics, or claims about what religious texts say.
 
 {visual_types}
-
+{format_guide}
 EVIDENCE BANK (id | level | claim | allowed numbers | caveat)
 {evidence}
 
@@ -125,9 +158,13 @@ def _features_block(settings) -> str:
                      for k, v in settings.brand["features"].items())
 
 
-def system_prompt(settings) -> str:
-    return SYSTEM.format(brand=settings.brand["name"], visual_types=VISUAL_TYPES, evidence=_evidence_block(settings),
-                         features=_features_block(settings))
+def system_prompt(settings, creator: str | None = None) -> str:
+    fmt = settings.creators.get(creator, {}).get("format") if creator else None
+    visual_types = VISUAL_TYPES
+    if fmt in FORMAT_GUIDES:
+        visual_types = TEXT_VISUAL_TYPES + (CHAT_VISUAL_TYPE if fmt == "chat" else "")
+    return SYSTEM.format(brand=settings.brand["name"], visual_types=visual_types, evidence=_evidence_block(settings),
+                         features=_features_block(settings), format_guide=FORMAT_GUIDES.get(fmt, ""))
 
 
 def slot_brief(settings, plan: dict) -> dict:
@@ -158,6 +195,7 @@ def user_prompt(settings, creator: str, plans: list[dict], memory: ContentMemory
     recent_metaphors = memory.values("metaphor", 21, before=batch_date)[:40]
     parts = {
         "creator": c["display_name"],
+        "platform": c.get("platform", "TikTok"),
         "voice": c["voice"],
         "audience": c["audience_angle"],
         "date": batch_date,
@@ -173,7 +211,7 @@ def user_prompt(settings, creator: str, plans: list[dict], memory: ContentMemory
 
 def write_carousels(llm: LLMClient, settings, creator: str, plans: list[dict], memory: ContentMemory,
                     batch_date: str, feedback=None, taken_today=None) -> dict[int, dict]:
-    data = llm.complete_json(system_prompt(settings), user_prompt(settings, creator, plans, memory, batch_date,
+    data = llm.complete_json(system_prompt(settings, creator), user_prompt(settings, creator, plans, memory, batch_date,
                                                                   feedback, taken_today), max_tokens=32000,
                              task="write")
     out = {}

@@ -132,6 +132,8 @@ strong { color: var(--highlight); font-weight: 700; }
 .tile.hl { background: var(--tile-bg); color: var(--tile-fg); padding: 0 16px 4px; box-shadow: 8px 8px 0 color-mix(in srgb, #000 35%, transparent); }
 .style-experimental .body { background: var(--note-bg); color: var(--note-fg); padding: 28px 32px; transform: rotate(-1.2deg);
   box-shadow: 14px 14px 0 color-mix(in srgb, #000 30%, transparent); position: relative; }
+/* The note keeps its own ink, also inside card frames (where --text/--card-text could equal --note-bg). */
+.slide.style-experimental .body { color: var(--note-fg); }
 .style-experimental .body::before { content: ""; position: absolute; top: -18px; left: 40%; width: 160px; height: 36px; background: var(--tape); transform: rotate(3deg); }
 .style-experimental .kicker-line { display: none; }
 

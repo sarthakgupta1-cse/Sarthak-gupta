@@ -53,7 +53,8 @@ def run(ctx: Context, notify: bool = False) -> dict:
 
     eng = ctx.engine
     today = today_ist().isoformat()
-    last = eng.one("SELECT * FROM carousel_batches ORDER BY batch_date DESC LIMIT 1")
+    # Tomorrow's batch may already exist (written ahead at midday): report the latest batch up to today.
+    last = eng.one("SELECT * FROM carousel_batches WHERE batch_date <= ? ORDER BY batch_date DESC LIMIT 1", (today,))
     if last:
         running = last["status"] in ("planning", "in_progress")
         add("latest batch", last["status"] == "completed",

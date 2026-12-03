@@ -74,13 +74,14 @@ def update(ctx) -> dict:
     since = (today_ist() - timedelta(days=s.section("sheets").get("history_days", 60))).isoformat()
 
     batches = eng.q("SELECT * FROM carousel_batches WHERE batch_date >= ? ORDER BY batch_date DESC", (since,))
-    overview = [["Date", "Expected", "Generated", "Uploaded", "Tanmay", "Yash", "Shalini", "Failed carousels",
-                 "Failed uploads", "Status", "Cleanup", "Email", "Sheets"]]
+    per_creator = s.batch["carousels_per_creator"]
+    overview = [["Date", "Expected", "Generated", "Uploaded", *[s.creators[c]["display_name"] for c in s.creator_ids],
+                 "Failed carousels", "Failed uploads", "Status", "Cleanup", "Email", "Sheets"]]
     for b in batches:
         cs = eng.q("SELECT creator, status, upload_status FROM carousels WHERE batch_id=?", (b["id"],))
         per = {c: sum(1 for x in cs if x["creator"] == c and x["status"] in ("validated", "uploaded")) for c in s.creator_ids}
         overview.append([b["batch_date"], b["total_expected"], b["total_completed"], b["total_uploaded"],
-                         f"{per['tanmay']}/5", f"{per['yash']}/5", f"{per['shalini']}/5",
+                         *[f"{per[c]}/{per_creator}" for c in s.creator_ids],
                          sum(1 for x in cs if x["status"] == "failed"), sum(1 for x in cs if x["upload_status"] == "failed"),
                          b["status"], b["cleanup_status"] or "", b["email_status"] or "", b["sheets_status"] or ""])
 

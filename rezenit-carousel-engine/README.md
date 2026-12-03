@@ -3,7 +3,8 @@
 Every day, in the cloud, with no laptop involved:
 
 1. **Researches** what resonates across 8 platforms (every 6 h), scores and clusters trends.
-2. **Plans** a balanced portfolio of 15 carousels — 5 each for **Tanmay**, **Yash** and **Shalini**.
+2. **Plans** a balanced portfolio of 25 carousels — 5 each for **Tanmay**, **Yash**, **Shalini** (illustrated),
+   **Sarthak** (blunt text notes, TikTok) and **Shalini 2** (chat / Q&A / letters, Instagram).
 3. **Writes** original copy with Gemini (free tier), grounded in a verified evidence bank, then **fact-checks** it twice
    (deterministic rules + an LLM editor) and rewrites anything that fails.
 4. **Renders** 5–7 PNG slides per carousel at 1080×1350 in three permanent visual identities, and
@@ -15,7 +16,8 @@ Every day, in the cloud, with no laptop involved:
 **It never publishes anything.** Output is for manual review and posting.
 
 ```
-08:00 IST  generate  ──▶ Drive + Sheets + email
+12:11 IST  write-ahead ──▶ tomorrow's carousels written with today's spare Gemini quota (no upload)
+08:00 IST  generate  ──▶ renders + uploads, retries anything unwritten ──▶ Drive + Sheets + email
 11:00 IST  cleanup   ──▶ yesterday's folders → Drive Trash
 every 6 h  research  ──▶ trend database
 18:37 IST  health    ──▶ email only if something is wrong
@@ -76,6 +78,12 @@ tests/       unit + end-to-end tests
   alignment, vertical position, highlight style, counter and label style, background decorations, headline scale
   and character appearance. No palette or font pairing repeats within a creator's day, the least-recently-used
   options come back first, and no full combination repeats within 30 days (`rezenit/rendering/look.py`).
-* **15 every day.** Each slot falls back step by step: the creator's batch (3 rounds) → a focused single-carousel
+* **Two text-first formats** (`rezenit/rendering/formats.py`), each with 5 layouts so every carousel of the day
+  looks different: Sarthak — notes · thread · typewriter · bold · index card; Shalini 2 — chat · Q&A · letter ·
+  sticky notes · quote card. Both use light "paper" and pastel palettes, unlike the three dark illustrated
+  identities, and follow the same rules (citations, no shame, brand named once, no download wording).
+* **Free, and 25 every day.** Gemini's free tier is never billed. Each creator's 5 carousels are written in one
+  request and reviewed in one; the midday write-ahead spreads the work across two quota windows; the engine stops
+  at 120 requests per quota day. Each slot falls back step by step: the creator's batch (3 rounds) → a focused single-carousel
   rewrite (2 rounds) → an unused reserve carousel → the least-recently-used reserve carousel. A slide that fails
   layout validation gets a different layout, then a shorter rewrite, then a reserve carousel.

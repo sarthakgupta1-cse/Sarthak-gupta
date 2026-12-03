@@ -82,6 +82,8 @@ def slide_text(slide: dict) -> str:
         parts.extend(x for x in v.get(key, []) if isinstance(x, str))
     for st in v.get("steps", []) or []:
         parts.extend([str(st.get("label", "")), str(st.get("text", ""))] if isinstance(st, dict) else [str(st)])
+    for m in v.get("messages", []) or []:
+        parts.append(str(m.get("text", "")) if isinstance(m, dict) else str(m))
     for p in v.get("panels", []) or []:
         parts.append(str(p.get("bubble", "")) if isinstance(p, dict) else str(p))
     for b in v.get("bars", []) or []:
