@@ -9,8 +9,8 @@ name: Rezenit daily generation
 on:
   schedule:
     - cron: "30 2 * * *"    # 08:00 IST — main run
-    - cron: "47 3 * * *"    # 09:17 IST — backup / resume
-    - cron: "19 4 * * *"    # 09:49 IST — last backup before cleanup
+    - cron: "43 3 * * *"    # 09:13 IST — backup / resume
+    - cron: "23 4 * * *"    # 09:53 IST — last backup before cleanup
   workflow_dispatch:
     inputs:
       date:

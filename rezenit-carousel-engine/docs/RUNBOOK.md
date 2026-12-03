@@ -36,6 +36,7 @@ gh workflow run rezenit-daily-generation.yml -f date=2026-12-02
 | Cleanup "stopped without deleting anything" | Nothing was deleted; email explains why (e.g. unknown file inside a date folder) | Remove/move the unexpected item, then *Run workflow* on cleanup (tick *manual*) |
 | Cleanup partial failure | Retries with exponential backoff, then emails | Re-run cleanup; already-deleted folders are skipped |
 | `state file is leased by run …` | Another run is using the state; the lease expires after 90 min | Wait, or re-run after the other run finishes |
+| Scheduled runs stop appearing in Actions (manual runs still work) | — | Actions → each Rezenit workflow → **⋯ → Disable workflow**, then **Enable workflow** (re-registers the schedule under your account). Never re-enable workflows from inside a workflow with the automatic token. GitHub also pauses schedules after 60 days without commits; the same Enable button resumes them. |
 | Need a deleted batch back | Cleanup uses Drive **Trash** (30 days) | Restore from Drive Trash |
 
 ## Changing things

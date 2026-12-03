@@ -9,7 +9,7 @@ name: Rezenit daily cleanup
 on:
   schedule:
     - cron: "30 5 * * *"    # 11:00 IST — main run
-    - cron: "53 6 * * *"    # 12:23 IST — backup
+    - cron: "57 6 * * *"    # 12:27 IST — backup
     - cron: "11 9 * * *"    # 14:41 IST — last backup
   workflow_dispatch:
     inputs:
