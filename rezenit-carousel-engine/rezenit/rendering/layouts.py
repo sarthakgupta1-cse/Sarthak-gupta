@@ -8,6 +8,7 @@ import re
 
 from ..config import ASSETS_DIR
 from . import illustrations as ill
+from .look import counter_text, default_look
 
 esc = html.escape
 
@@ -33,7 +34,7 @@ def checklist_html(items: list[str], numbered: bool = False) -> str:
     return f'<ul class="checklist{" numbered" if numbered else ""}">{"".join(lis)}</ul>'
 
 
-def visual_html(v: dict, p: dict, style: str, slide: dict) -> str:
+def visual_html(v: dict, p: dict, style: str, slide: dict, look: dict | None = None) -> str:
     t = (v or {}).get("type", "none")
     if t == "big_number":
         return (f'<div class="bignum"><div class="bignum-value" data-fs="230" data-check="text">{esc(str(v.get("value", "")))}</div>'
@@ -77,38 +78,79 @@ def visual_html(v: dict, p: dict, style: str, slide: dict) -> str:
     if t == "icon":
         return f'<div class="icon-wrap">{ill.icon(v.get("name", "spark"), 220, p["accent"], 1.3)}</div>'
     if t == "meme":
-        return meme_html(v, p, slide)
+        return meme_html(v, p, slide, look)
     if t == "comic":
-        return comic_html(v, p)
+        return comic_html(v, p, look)
     return ""
 
 
-def meme_html(v: dict, p: dict, slide: dict) -> str:
+def meme_html(v: dict, p: dict, slide: dict, look: dict | None = None) -> str:
     expr = v.get("expression", "neutral")
     sc = ill.scene(v.get("scene", "none"), p)
     prop = "phone" if v.get("scene") in ("phone", "bed") else "none"
     top = f'<div class="meme-cap top" data-check="text" data-fs="46">{rich(v.get("top", ""))}</div>' if v.get("top") else ""
     bottom = f'<div class="meme-cap bottom" data-check="text" data-fs="46">{rich(v.get("bottom", ""))}</div>' if v.get("bottom") else ""
-    return (f'<div class="meme">{top}<div class="meme-stage">{sc}{ill.character(expr, "A", p, prop, 1.15)}</div>{bottom}</div>')
+    return (f'<div class="meme">{top}<div class="meme-stage">{sc}{ill.character(expr, "A", p, prop, 1.15, look)}</div>{bottom}</div>')
 
 
-def comic_html(v: dict, p: dict) -> str:
+def comic_html(v: dict, p: dict, look: dict | None = None) -> str:
     panels = [x for x in (v.get("panels") or []) if isinstance(x, dict)][:3]
     out = []
     for i, pn in enumerate(panels):
         who = "B" if str(pn.get("who", "A")).upper() == "B" else "A"
         out.append(f'<div class="panel"><div class="bubble" data-check="text" data-fs="34">{rich(pn.get("bubble", ""))}</div>'
-                   f'<div class="panel-char">{ill.character(pn.get("expression", "neutral"), who, p, "none", 0.62)}</div></div>')
+                   f'<div class="panel-char">{ill.character(pn.get("expression", "neutral"), who, p, "none", 0.62, look)}</div></div>')
     return f'<div class="comic panels-{len(out)}">{"".join(out)}</div>'
 
 
 # ----------------------------------------------------------------------------- value slides
-SIGNATURE_TOP = {
-    "ember-bar": lambda s, n: (f'<span class="sig">{esc(s.get("kicker") or "")}</span>', f'<span class="counter">{s["index"]:02d}/{n:02d}</span>'),
-    "lab-grid": lambda s, n: (f'<span class="sig">FIG. {s["index"]:02d}{(" · " + esc(s["kicker"])) if s.get("kicker") else ""}</span>',
-                              f'<span class="counter">{s["index"]:02d}/{n:02d}</span>'),
-    "paper-card": lambda s, n: (f'<span class="sig">✦ {esc(s.get("kicker") or "")}</span>', f'<span class="counter">{s["index"]} / {n}</span>'),
-}
+DECO_LAYERS = {"grain": "film-grain", "grid": "graph-grid", "dots": "dot-matrix", "halftone": "halftone",
+               "glow": "ember-glow", "blobs": "soft-blobs", "streak": "light-streak", "vignette": "vignette",
+               "letterbox": "letterbox", "gradient": "dusk-gradient", "waves": "signal-lines"}
+STYLE_LAYERS = {"cinematic": ["ember-glow", "vignette"], "science": ["scan-glow"], "experimental": ["halftone"],
+                "comic": ["halftone"], "minimal": [], "meme": [], "editorial": []}
+
+
+def look_of(design: dict) -> dict:
+    return design.get("look") or default_look(design)
+
+
+def topbar(slide: dict, total: int, look: dict) -> str:
+    kicker = esc(slide.get("kicker") or "")
+    left = f'<span class="sig">{kicker}</span>' if kicker else '<span class="sig empty"></span>'
+    text = counter_text(look, slide["index"], total)
+    if look.get("counter") == "bar":
+        pct = 100 * slide["index"] / total
+        right = f'<span class="counter counter-bar"><i><b style="width:{pct:.0f}%"></b></i>{text}</span>'
+    else:
+        right = f'<span class="counter">{text}</span>'
+    return left + right
+
+
+def deco_html(look: dict, slide: dict, rng: random.Random) -> str:
+    out = []
+    if "watermark" in look["deco"]:
+        out.append(f'<div class="layer wm-layer">{slide["index"]:02d}</div>')
+    if "stars" in look["deco"]:
+        for _ in range(4):
+            out.append(f'<div class="star-mark" style="left:{rng.randint(4, 92)}%;top:{rng.randint(4, 92)}%;'
+                       f'transform:rotate({rng.randint(0, 40)}deg) scale({rng.uniform(.6, 1.3):.2f})">✦</div>')
+    return "".join(out)
+
+
+def slide_classes(look: dict, design: dict) -> str:
+    cls = [f"frame-{look['frame']}", f"align-{look['align']}", f"vpos-{look['vpos']}", f"hl-{look['highlight']}",
+           f"kick-{look['kicker']}"] + [f"deco-{d}" for d in look["deco"]]
+    if look["frame"] == "card":
+        cls.append("on-card")
+    if design["palette"].get("light_surface"):
+        cls.append("surface-light")
+    return " ".join(cls)
+
+
+def background_layers(look: dict, style: str, p: dict, rng: random.Random) -> str:
+    names = STYLE_LAYERS.get(style, [])[:1] + [DECO_LAYERS[d] for d in look["deco"] if d in DECO_LAYERS]
+    return ill.background(list(dict.fromkeys(names)), p, rng)
 
 
 def value_slide(slide: dict, car: dict, design: dict, style: str) -> str:
@@ -118,13 +160,14 @@ def value_slide(slide: dict, car: dict, design: dict, style: str) -> str:
     v = slide.get("visual") or {"type": "none"}
     vtype = v.get("type", "none")
     hook = slide["role"] == "hook"
-    left, right = SIGNATURE_TOP[design["signature"]](slide, n)
+    look = look_of(design)
     head_size = {"minimal": 112, "cinematic": 104, "meme": 64, "science": 76, "comic": 60, "editorial": 92,
                  "experimental": 86}[style]
     if hook:
         head_size = int(head_size * 1.1)
     if vtype in ("habit_loop", "wave", "comparison", "timeline", "bar_chart", "comic", "meme", "chain", "donut", "big_number"):
         head_size = int(head_size * 0.78)
+    head_size = max(52, int(head_size * look.get("scale", 1.0)))   # never start near the 44px readability floor
     body_size = design["typography"]["body_size"]
 
     headline = f'<h1 class="headline" data-fs="{head_size}" data-min="44" data-check="text">{rich(slide["headline"])}</h1>'
@@ -133,12 +176,12 @@ def value_slide(slide: dict, car: dict, design: dict, style: str) -> str:
     if vtype == "checklist" and not bullets:
         bullets = v.get("items") or []
     bullets_html = checklist_html(bullets, numbered=style in ("science", "editorial")) if bullets else ""
-    visual = "" if vtype == "checklist" else visual_html(v, p, style, slide)
+    visual = "" if vtype == "checklist" else visual_html(v, p, style, slide, look)
     vis_block = f'<div class="visual v-{vtype}">{visual}</div>' if visual else ""
 
     if style == "meme" and vtype not in ("meme", "comic"):
         if hook:
-            vis_block = f'<div class="visual v-meme">{meme_html({"expression": rng.choice(["smug", "tired", "shocked", "determined"]), "scene": "none"}, p, slide)}</div>'
+            vis_block = f'<div class="visual v-meme">{meme_html({"expression": rng.choice(["smug", "tired", "shocked", "determined"]), "scene": "none"}, p, slide, look)}</div>'
         else:
             # Text-led meme card: big caption, punchline body in a contrasting strip, no repeated mascot.
             headline = headline.replace('data-fs="%d"' % head_size, 'data-fs="%d"' % int(head_size * 1.45))
@@ -149,23 +192,23 @@ def value_slide(slide: dict, car: dict, design: dict, style: str) -> str:
         body = ""
         vis_block = ('<div class="visual v-comic"><div class="comic panels-1"><div class="panel solo">'
                      + (f'<div class="bubble" data-check="text" data-fs="36">{rich(bubble_text)}</div>' if bubble_text else "")
-                     + f'<div class="panel-char">{ill.character(rng.choice(["calm", "determined", "neutral"]), "A", p, "none", 0.8)}</div></div></div>'
+                     + f'<div class="panel-char">{ill.character(rng.choice(["calm", "determined", "neutral"]), "A", p, "none", 0.8, look)}</div></div></div>'
                      + (f'{vis_inner}' if (vis_inner := visual) else "") + '</div>')
 
     if style == "experimental":
         words = re.split(r"(\s+)", slide["headline"])
         tiles = []
         # Highlight tiles always use accent/highlight with on-accent text (both tuned for contrast per creator).
-        colors = ["var(--accent)", "var(--highlight)"]
+        colors = [("var(--accent)", "var(--on-accent)"), ("var(--highlight)", "var(--on-highlight)")]
         for w in words:
             if not w.strip():
                 continue
             hl = w.startswith("[[") or w.endswith("]]") or "[[" in w
             clean = re.sub(r"\[\[|\]\]", "", w)
             rot = rng.uniform(-3.5, 3.5)
-            bg = rng.choice(colors) if hl else "transparent"
+            bg, fg = rng.choice(colors) if hl else ("transparent", "inherit")
             cls = "tile hl" if hl else "tile"
-            tiles.append(f'<span class="{cls}" style="--rot:{rot:.1f}deg;--tile-bg:{bg}">{esc(clean)}</span>')
+            tiles.append(f'<span class="{cls}" style="--rot:{rot:.1f}deg;--tile-bg:{bg};--tile-fg:{fg}">{esc(clean)}</span>')
         headline = f'<h1 class="headline collage" data-fs="{head_size}" data-min="44" data-check="text">{" ".join(tiles)}</h1>'
 
     content = f'<div class="kicker-line"></div>{headline}{body}{bullets_html}{vis_block}'
@@ -184,21 +227,12 @@ def value_slide(slide: dict, car: dict, design: dict, style: str) -> str:
     elif hook:
         footer_right = f'<div class="swipe" data-check="text">Swipe {ill.icon("arrow", 34, "currentColor", 2.2)}</div>'
 
-    style_bg = {"cinematic": ["ember-glow", "light-streak", "vignette", "film-grain"], "science": ["graph-grid", "scan-glow"],
-                "experimental": ["halftone", "dot-matrix"], "minimal": [], "meme": [], "comic": ["halftone"],
-                "editorial": []}[style]
-    # Creator signature treatments always apply; style treatments add atmosphere.
-    sig = {"ember-bar": ["film-grain"], "lab-grid": ["graph-grid"], "paper-card": ["soft-blobs"]}[design["signature"]]
-    if style == "cinematic" and design["signature"] == "ember-bar":
-        sig.append("letterbox")
-    if style == "cinematic" and design["signature"] == "paper-card":
-        sig = ["dusk-gradient", "soft-blobs"]
-    bg_layers = ill.background(list(dict.fromkeys(style_bg + sig)), p, rng)
-    card = design["signature"] == "paper-card" and style in ("editorial", "minimal", "experimental", "science")
-    return f'''<div class="slide style-{style} sig-{design["signature"]} role-{slide["role"]}{" on-card" if card else ""}" data-index="{slide["index"]}" data-total="{n}">
-  <div class="bgwrap">{bg_layers}</div>
+    bg_layers = background_layers(look, style, p, rng)
+    extras = deco_html(look, slide, rng)
+    return f'''<div class="slide style-{style} role-{slide["role"]} {slide_classes(look, design)}" data-index="{slide["index"]}" data-total="{n}">
+  <div class="bgwrap">{bg_layers}{extras}</div>
   <div class="frame">
-    <div class="topbar">{left}{right}</div>
+    <div class="topbar">{topbar(slide, n, look)}</div>
     <div class="content" data-fit-box="1">{content}</div>
     <div class="footer">{footer_left}{footer_right}</div>
   </div>
@@ -236,8 +270,8 @@ def promo_slide(slide: dict, car: dict, design: dict, layout: str) -> str:
     safety = f'<div class="safety" data-check="text">{esc(slide.get("safety_line", ""))}</div>'
     screen = FEATURE_SCREEN.get(feature, FEATURE_SCREEN["daily_guides"])(p)
     phone = f'<div class="phone"><div class="notch"></div><div class="screen">{screen}</div></div>'
-    bg = ill.background(["ember-glow", "vignette", "film-grain"] if design["signature"] == "ember-bar" else
-                        ["scan-glow", "graph-grid"] if design["signature"] == "lab-grid" else ["dusk-gradient", "soft-blobs"], p, rng)
+    look = look_of(design)
+    bg = background_layers(look, "cinematic", p, rng)
     brand = f'<div class="brandrow"><img class="mark" src="{mark}" alt=""><span class="brandname" data-check="text">{esc(slide["brand"])}</span></div>'
     if layout == "phone":
         inner = f'<div class="cta-phone">{brand}{chip}{head}{sub}<div class="cta-bottom">{phone}<div class="cta-side">{dl}{stores}</div></div></div>'
@@ -248,9 +282,10 @@ def promo_slide(slide: dict, car: dict, design: dict, layout: str) -> str:
         inner = f'<div class="cta-ticket"><div class="ticket">{brand}{chip}{head}{sub}<div class="ticket-cut"></div>{dl}{stores}</div></div>'
     else:  # poster
         inner = f'<div class="cta-poster"><img class="logo-big" src="{logo}" alt="">{head}{sub}{chip}{dl}{stores}</div>'
-    return f'''<div class="slide promo sig-{design["signature"]} layout-{layout} role-cta" data-index="{slide["index"]}" data-total="{slide["total"]}">
+    promo_cls = " ".join(c for c in slide_classes(look, design).split() if not c.startswith(("frame-", "align-", "vpos-")) and c != "on-card")
+    return f'''<div class="slide promo layout-{layout} role-cta {promo_cls}" data-index="{slide["index"]}" data-total="{slide["total"]}">
   <div class="bgwrap">{bg}</div>
-  <div class="frame"><div class="topbar"><span class="sig"></span><span class="counter">{slide["index"]:02d}/{slide["total"]:02d}</span></div>
+  <div class="frame"><div class="topbar"><span class="sig empty"></span>{topbar(dict(slide, kicker=""), slide["total"], look).split('</span>', 1)[1]}</div>
   <div class="content" data-fit-box="1">{inner}</div><div class="footer">{safety}</div></div>
 </div>'''
 

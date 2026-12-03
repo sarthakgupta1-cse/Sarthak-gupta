@@ -21,6 +21,7 @@ from ..integrations.drive_layout import ensure_date_folder
 from ..integrations.uploader import upload_carousel
 from ..llm import LLMClient
 from ..rendering.layouts import promo_layout_for
+from ..rendering.look import apply_look, choose_look
 from ..rendering.renderer import Renderer
 from ..rendering.validation import blocking_render_issues
 from ..reporting import dashboard, email_report
@@ -166,12 +167,22 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
                 if row["upload_status"] == "uploaded":
                     continue
                 car = row
-                design = s.designs[creator]
+                base_design = s.designs[creator]
+
+                def looks_today():
+                    return [r["content"].get("look") for r in _carousel_rows(eng, bid).values()
+                            if r["creator"] == creator and r["id"] != car["id"] and (r.get("content") or {}).get("look")]
                 ok, render_issues = False, []
                 taken_today = {r["topic"] for r in _carousel_rows(eng, bid).values() if r.get("topic")}
                 # Render ladder: 2 layouts → shorter rewrite → up to 3 reserve carousels. The folder name is
                 # recomputed every time because a replacement carousel has a different topic slug.
                 for attempt in range(6):
+                    # Each carousel keeps one look (stored with it); a layout failure tries a fresh look first.
+                    if not car["content"].get("look") or attempt in (1, 3):
+                        car["content"]["look"] = choose_look(base_design, memory, creator, car["id"], date, looks_today(),
+                                                             attempt)
+                        _save_carousel(eng, car)
+                    design = apply_look(base_design, car["content"]["look"])
                     out_dir = out_root / creator / f"{date}_{seq:02d}_{car['topic_slug']}"
                     if out_dir.exists():
                         shutil.rmtree(out_dir)
@@ -192,6 +203,8 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
                         new = res.get(seq) if res.get(seq, {}).get("status") == "written" else None
                     elif attempt >= 2:                                      # fall back to the reserve library
                         new = reserve_carousel(s, memory, plans[key], bid, date, reserve_used, taken_today)
+                        if new:
+                            new["content"]["look"] = car["content"].get("look")
                     if new:
                         new["qc_report"].setdefault("issues", []).append(
                             {"severity": "warn", "code": "render_replaced", "slide": None,
@@ -227,7 +240,9 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
                     memory.remember(car)
                     eng.insert("design_experiments", {
                         "carousel_id": car["id"], "creator": creator, "design_style": car["design_style"],
-                        "palette": design["identity"], "layout": f"{car['design_style']} + promo:{promo}",
+                        "palette": car["content"]["look"]["palette"],
+                        "layout": f"{car['design_style']} · frame {car['content']['look']['frame']} · {car['content']['look']['fonts']}"
+                                  f" · hl {car['content']['look']['highlight']} · promo {promo}",
                         "category": car["category"], "hook_style": car["hook_style"],
                         "experiment_notes": f"{car['content'].get('inspiration_mode')} · {car['content'].get('visual_concept', '')}"[:300],
                         "created_at": iso()}, ignore=True)

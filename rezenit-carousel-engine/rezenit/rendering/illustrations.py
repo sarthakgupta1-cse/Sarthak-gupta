@@ -49,12 +49,17 @@ EXPRESSIONS = {
 }
 
 
+SKINS = ["#F2C9A0", "#E0AC7E", "#C98E62", "#8D5A3B"]
+
+
 def character(expression: str = "neutral", variant: str = "A", palette: dict | None = None, prop: str = "none",
-              scale: float = 1.0) -> str:
+              scale: float = 1.0, look: dict | None = None) -> str:
     p = palette or {}
-    skin = "#F2C9A0" if variant == "A" else "#C98E62"
+    base = (look or {}).get("skin", 0)
+    skin = SKINS[(base + (0 if variant == "A" else 2)) % len(SKINS)]
     shirt = p.get("accent", "#FF6B2C") if variant == "A" else p.get("highlight", "#7FE7FF")
     hair = "#2B2321" if variant == "A" else "#1B1412"
+    hair_style = (look or {}).get("hair", "A") if variant == "A" else ("B" if (look or {}).get("hair") != "B" else "C")
     line = "#15121A"
     brow_l, brow_r, eyes, mouth = EXPRESSIONS.get(expression, EXPRESSIONS["neutral"])
     if eyes == "dot":
@@ -69,8 +74,11 @@ def character(expression: str = "neutral", variant: str = "A", palette: dict | N
         eye_svg = '<path d="M-24 -4 q7 -6 14 0M10 -4 q7 -6 14 0" fill="none" stroke-width="5"/>'
     mouth_svg = ('<ellipse cx="0" cy="26" rx="9" ry="12" fill="#3A1E1E"/>' if mouth == "O"
                  else f'<path d="{mouth}" fill="none" stroke-width="5" stroke-linecap="round"/>')
-    hair_svg = ('<path d="M-62 -20 q2 -58 62 -58 q60 0 62 58 q-20 -26 -62 -28 q-40 2 -62 28z"/>' if variant == "A" else
-                '<path d="M-64 -6 q-6 -70 64 -72 q70 2 64 72 q-6 -40 -30 -44 q-10 16 -34 14 q-30 -2 -64 30z"/>')
+    hair_svg = {
+        "A": '<path d="M-62 -20 q2 -58 62 -58 q60 0 62 58 q-20 -26 -62 -28 q-40 2 -62 28z"/>',
+        "B": '<path d="M-64 -6 q-6 -70 64 -72 q70 2 64 72 q-6 -40 -30 -44 q-10 16 -34 14 q-30 -2 -64 30z"/>',
+        "C": '<circle cx="0" cy="-74" r="26"/><path d="M-60 -18 q0 -52 60 -54 q60 2 60 54 q-26 -30 -60 -30 q-34 0 -60 30z"/>',
+    }[hair_style]
     prop_svg = ""
     if prop == "phone":
         prop_svg = ('<g transform="translate(58 150) rotate(-12)"><rect x="-22" y="-40" width="44" height="80" rx="8" fill="#0E0D12" '

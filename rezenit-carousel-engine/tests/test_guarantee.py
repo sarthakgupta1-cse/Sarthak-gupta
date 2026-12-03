@@ -8,6 +8,7 @@ from rezenit.automation import generate_batch
 from rezenit.automation.context import open_context
 from rezenit.content.engine import load_reserve
 from rezenit.content import quality
+from rezenit.rendering.look import apply_look, choose_look
 
 render = pytest.mark.skipif(os.environ.get("REZENIT_SKIP_RENDER") == "1", reason="rendering disabled")
 
@@ -55,8 +56,10 @@ def test_every_reserve_renders_in_every_identity(isolated_env, tmp_path):
                 car = quality.normalize({k: v for k, v in res.items() if k not in ("key", "category")},
                                         dict(p, creator=creator), isolated_env, "B", "2026-12-01")
                 car["design_style"] = styles[(i + isolated_env.creator_ids.index(creator)) % len(styles)]
-                out = r.render_carousel(car, isolated_env.designs[creator], tmp_path / f"{res['key']}-{creator}")
-                assert not blocking_render_issues(out), (res["key"], creator, car["design_style"], blocking_render_issues(out))
+                look = choose_look(isolated_env.designs[creator], None, creator, f"{res['key']}-{creator}", "2026-12-01", [])
+                design = apply_look(isolated_env.designs[creator], look)
+                out = r.render_carousel(car, design, tmp_path / f"{res['key']}-{creator}")
+                assert not blocking_render_issues(out), (res["key"], creator, car["design_style"], look, blocking_render_issues(out))
 
 
 @render

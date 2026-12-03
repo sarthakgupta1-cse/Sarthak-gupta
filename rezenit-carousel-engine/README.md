@@ -29,7 +29,7 @@ pip install -r requirements.txt && python -m playwright install chromium
 cp .env.example .env                       # add GEMINI_API_KEY at minimum
 python -m rezenit.cli research --local     # build a trend DB
 python -m rezenit.cli generate --local     # full batch into ./output (no Google calls)
-python -m pytest -q tests                  # 42 tests incl. full fake batches and AI-outage scenarios
+python -m pytest -q tests                  # 47 tests incl. full fake batches, AI-outage and visual-variety checks
 ```
 
 Cloud setup (Google authorisation + GitHub secrets): **[docs/SETUP.md](docs/SETUP.md)**.
@@ -69,6 +69,11 @@ tests/       unit + end-to-end tests
 * Every statistic or research/brain claim must cite an evidence-bank entry, and only that entry's numbers may appear.
 * No shame, no cure promises, no "dopamine detox", no brain-damage claims, no fake testimonials, "p*rn" always censored.
 * No repeats: hooks/topics are compared with 60 days of history (including the earlier hand-made carousels).
+* **No two carousels look alike.** Each carousel gets its own look: one of 6 palettes from the creator's
+  palette family, one of 6 font pairings (19 OFL fonts), a frame (full-bleed / card / bordered / inset),
+  alignment, vertical position, highlight style, counter and label style, background decorations, headline scale
+  and character appearance. No palette or font pairing repeats within a creator's day, the least-recently-used
+  options come back first, and no full combination repeats within 30 days (`rezenit/rendering/look.py`).
 * **15 every day.** Each slot falls back step by step: the creator's batch (3 rounds) → a focused single-carousel
   rewrite (2 rounds) → an unused reserve carousel → the least-recently-used reserve carousel. A slide that fails
   layout validation gets a different layout, then a shorter rewrite, then a reserve carousel.
