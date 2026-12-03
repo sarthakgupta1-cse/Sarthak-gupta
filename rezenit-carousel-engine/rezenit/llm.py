@@ -12,7 +12,8 @@ from __future__ import annotations
 import json
 import re
 import time
-from datetime import datetime, timezone
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from .config import env
 from .util.http import HttpError, backoff_delay, request
@@ -47,7 +48,11 @@ def parse_json(text: str):
 
 
 def _today() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    """The Gemini free-tier quota day: it resets at midnight US Pacific time."""
+    return datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
+
+
+USAGE_KEY = "gemini_pt"   # request counter keyed by the Pacific quota day
 
 
 class LLMClient:
@@ -65,7 +70,7 @@ class LLMClient:
 
     # ------------------------------------------------------------------ budget
     def requests_today(self) -> int:
-        return self.store.usage("gemini", _today()) if self.store is not None else 0
+        return self.store.usage(USAGE_KEY, _today()) if self.store is not None else 0
 
     def _check_budget(self) -> None:
         if self.store is not None and self.requests_today() >= int(self.cfg.get("daily_call_budget", 80)):
@@ -74,7 +79,7 @@ class LLMClient:
     def _record(self) -> None:
         """Count requests the API actually processed (success or 429). 503 'overloaded' replies are not quota."""
         if self.store is not None:
-            self.store.bump_usage("gemini", _today())
+            self.store.bump_usage(USAGE_KEY, _today())
 
     # ------------------------------------------------------------------ calls
     def models_for(self, task: str) -> list[str]:

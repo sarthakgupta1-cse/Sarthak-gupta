@@ -28,6 +28,8 @@ def main(argv=None) -> int:
     g.add_argument("--force", action="store_true", help="re-run even if the batch is completed and reported")
     g.add_argument("--local", action="store_true", help="no Google calls; output stays in ./output")
     g.add_argument("--skip-email", action="store_true")
+    g.add_argument("--replace", action="store_true",
+                   help="move this day's existing carousels to Drive Trash and generate a fresh batch")
     c = sub.add_parser("cleanup")
     c.add_argument("--date", help="explicit past date to delete (manual use)")
     c.add_argument("--manual", action="store_true", help="skip the 11:00 IST time guard")
@@ -48,7 +50,7 @@ def main(argv=None) -> int:
         from .automation.context import open_context
         ctx = open_context(local=a.local, stores=("engine", "research"), writable=("engine",))
         try:
-            out = generate_batch.run(ctx, a.date, force=a.force, skip_email=a.skip_email)
+            out = generate_batch.run(ctx, a.date, force=a.force, skip_email=a.skip_email, replace=a.replace)
         finally:
             ctx.close()
         print(json.dumps(out, indent=2, default=str))

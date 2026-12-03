@@ -45,3 +45,24 @@ def test_full_batch_is_complete_valid_and_idempotent(isolated_env):
     forced = generate_batch.run(ctx, "2026-12-01", force=True, skip_email=True, llm=FakeLLM(seed=9))
     assert forced["status"] == "completed"
     assert len(drive.files) == n_files
+
+
+def test_replace_trashes_old_batch_and_delivers_a_new_one(isolated_env):
+    ctx = open_context(fake=True)
+    first = generate_batch.run(ctx, "2026-12-01", llm=FakeLLM())
+    assert first["uploaded"] == 15
+    drive = ctx.drive
+    old_ids = {r["folder_id"] for r in ctx.engine.q("SELECT folder_id FROM carousels")}
+    unrelated = drive.create_folder("my own notes", ctx.layout.root_id, {})
+    out = generate_batch.run(ctx, "2026-12-01", llm=FakeLLM(seed=5), replace=True)
+    assert out["status"] == "completed" and out["uploaded"] == 15
+    assert len(out["replaced"]["trashed"]) == 15
+    assert all(drive.get(i)["trashed"] for i in old_ids)
+    assert not drive.get(unrelated["id"])["trashed"]
+    for fid in ctx.layout.creator_ids.values():
+        day = drive.find(parent=fid, props={APP: "date"})
+        live = [f for f in drive.find(parent=day[0]["id"], folders_only=True)]
+        assert len(live) == 5
+    new_ids = {r["folder_id"] for r in ctx.engine.q("SELECT folder_id FROM carousels")}
+    assert not (new_ids & old_ids)
+    assert len(ctx.sent_mail) == 2      # a fresh report for the new batch

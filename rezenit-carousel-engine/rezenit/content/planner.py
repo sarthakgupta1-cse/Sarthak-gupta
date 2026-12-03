@@ -131,8 +131,8 @@ def _seed_view(r: dict) -> dict:
             "community": r.get("community")}
 
 
-def plan_batch(settings, store, research_store, batch_date: str) -> list[SlotPlan]:
-    rng = random.Random(f"rezenit-{batch_date}")
+def plan_batch(settings, store, research_store, batch_date: str, salt: str = "") -> list[SlotPlan]:
+    rng = random.Random(f"rezenit-{batch_date}{salt}")
     memory = ContentMemory(store)
     creative = settings.creative
     creators = settings.creator_ids
