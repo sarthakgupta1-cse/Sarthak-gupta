@@ -1,11 +1,11 @@
 # Rezenit Carousel Engine — trend research refresh every 6 hours (off-peak minute).
 # 4 runs/day × 7 Brave queries ≈ 840 queries/month (budget-capped in config/research.yaml).
-# Runs at 05:47, 11:47, 17:47, 23:47 IST — the 05:47 run feeds the 08:00 generation.
+# Runs at 05:53, 11:53, 17:53, 23:53 IST — the 05:53 run feeds the 08:00 generation.
 name: Rezenit trend research
 
 on:
   schedule:
-    - cron: "17 0,6,12,18 * * *"
+    - cron: "23 0,6,12,18 * * *"
   workflow_dispatch:
     inputs:
       no_llm:

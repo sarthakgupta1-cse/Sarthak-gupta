@@ -1,11 +1,11 @@
-# Rezenit Carousel Engine — daily health check + schedule keepalive.
-# Emails only when something needs attention. Also re-enables the scheduled workflows,
-# because GitHub disables cron workflows in repositories with no commits for 60 days.
+# Rezenit Carousel Engine — daily health check. Emails only when something needs attention.
+# (No "keep schedules enabled" step: re-enabling workflows with the automatic GITHUB_TOKEN tied the
+# schedules to that token and GitHub stopped firing them — see docs/RUNBOOK.md.)
 name: Rezenit health check
 
 on:
   schedule:
-    - cron: "7 13 * * *"     # 18:37 IST
+    - cron: "11 13 * * *"    # 18:41 IST
   workflow_dispatch:
     inputs:
       notify:
@@ -15,7 +15,6 @@ on:
 
 permissions:
   contents: read
-  actions: write
 
 defaults:
   run:
@@ -44,11 +43,3 @@ jobs:
       - name: Health check
         run: |
           if [ "${{ inputs.notify }}" = "true" ]; then python -m rezenit.cli health --notify; else python -m rezenit.cli health; fi
-      - name: Keep scheduled workflows enabled
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for wf in rezenit-daily-generation.yml rezenit-daily-cleanup.yml rezenit-trend-research.yml rezenit-health-check.yml; do
-            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$wf/enable" || echo "could not enable $wf"
-          done
