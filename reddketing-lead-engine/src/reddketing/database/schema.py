@@ -67,7 +67,7 @@ COLUMNS: dict[str, list[str]] = {
     ],
     RUN_STATE: [
         "Run Date", "Run ID", "Stage", "Status", "Lock Owner", "Lock Heartbeat (UTC)", "Sheets Written At",
-        "Email Sent At", "Email Message ID", "Attempts", "Last Error",
+        "Email Sent At", "Email Message ID", "Attempts", "Last Error", "Promo Scan Note",
     ],
 }
 

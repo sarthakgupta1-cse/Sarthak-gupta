@@ -39,6 +39,7 @@ class ArcticShift:
         self.client = client or httpx.Client(timeout=30, headers={"User-Agent": "ReddketingLeadResearch/1.0"})
         self.deadline: float | None = None  # time.monotonic() value after which no call is made
         self.calls = 0
+        self.deadline_hit = False  # True once a call was skipped because the time limit passed
         self.errors: list[str] = []
         self._last = 0.0
 
@@ -47,7 +48,8 @@ class ArcticShift:
         last = "time limit reached"
         for attempt in range(self.retries + 1):
             if self.deadline is not None and time.monotonic() > self.deadline:
-                break
+                self.deadline_hit = True
+                return None
             wait = self.pause - (time.monotonic() - self._last)
             if wait > 0:
                 time.sleep(wait)
@@ -66,6 +68,7 @@ class ArcticShift:
             if attempt < self.retries:
                 pause = 5 * (attempt + 1)
                 if self.deadline is not None and time.monotonic() + pause > self.deadline:
+                    self.deadline_hit = True
                     break
                 time.sleep(pause)
         self.errors.append(f"Arctic Shift {path} {params.get('subreddit') or params.get('url', '')}: {last}")
@@ -166,6 +169,10 @@ def check_brand_presence(profile, arctic: ArcticShift, llm, settings, today: dat
     if not items:
         months = int(cfg.get("presence_lookback_days", 365)) // 30
         if linked is None and not searched:
+            if arctic.deadline_hit:
+                return {"status": "not checked (time limit)", "mentions": 0, "positive": 0, "negative": 0,
+                        "neutral": 0, "by_company": 0, "subreddits": "", "links": "",
+                        "summary": "Not checked: the run's time limit for Reddit checks was reached."}
             return {"status": "not checked (archive busy)", "mentions": 0, "positive": 0, "negative": 0,
                     "neutral": 0, "by_company": 0, "subreddits": "", "links": "",
                     "summary": "Not checked: the Reddit archive was busy during this run."}
@@ -230,6 +237,9 @@ def coverage_note(cov: dict) -> str:
         return "The scan for Reddit promotion requests did not run today."
     if cov.get("labelling_failed"):
         return "Possible requests were found but could not be checked today; see the sheet tomorrow."
+    if cov.get("failed") and cov.get("time_limit"):
+        return (f"Scan incomplete: stopped at its time limit after reading {cov['scanned']} of "
+                f"{cov['total']} subreddits.")
     if cov.get("failed"):
         return (f"Scan incomplete: {cov['scanned']} of {cov['total']} subreddits could be read "
                 f"(the archive was busy for {', '.join(cov['failed'][:6])}"
@@ -247,6 +257,8 @@ def presence_short(p: dict) -> str:
             return "No Reddit mentions found"
         if status.startswith("no mentions found"):
             return "No Reddit mentions found (partial search)"
+        if "time limit" in status:
+            return "Reddit not checked (time limit)"
         return "Reddit not checked (archive busy)"
     return (f"{p['mentions']} Reddit mentions ({p['positive']}+ / {p['negative']}− / {p['neutral']} neutral)"
             + (f", {p['by_company']} self-promo" if p.get("by_company") else ""))
@@ -290,7 +302,7 @@ def find_promotion_requests(arctic: ArcticShift, llm, settings, now: datetime | 
     after = now - timedelta(hours=int(cfg.get("request_lookback_hours", 36)))
     subs = list(cfg.get("request_subreddits", []))
     cov = coverage if coverage is not None else {}
-    cov.update({"scanned": 0, "total": len(subs), "failed": [], "labelling_failed": False})
+    cov.update({"scanned": 0, "total": len(subs), "failed": [], "labelling_failed": False, "time_limit": False})
     found: dict[str, dict] = {}
     for sub in subs:
         posts = arctic.recent_posts(sub, after)
@@ -301,6 +313,7 @@ def find_promotion_requests(arctic: ArcticShift, llm, settings, now: datetime | 
         for p in posts:
             if REQUEST_PATTERN.search(_text(p)):
                 found[p["id"]] = p
+    cov["time_limit"] = arctic.deadline_hit
     if not found:
         return []
     items = list(found.values())[: int(cfg.get("max_request_candidates", 40))]
