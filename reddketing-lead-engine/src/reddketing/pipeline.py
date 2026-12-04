@@ -343,14 +343,14 @@ def add_reddit_signals(svc: Services, out: ResearchOutcome, run_date: date) -> N
     # The request scan gets at most a third of the time, so brand checks always get the rest. The
     # client stops making calls at its deadline, so one slow brand cannot overrun the cap either.
     coverage: dict = {}
-    arctic.deadline = start + total / 3
+    arctic.set_deadline(start + total / 3)
     try:
         out.promo_requests = find_promotion_requests(arctic, svc.llm, svc.settings, coverage=coverage)
     except Exception as exc:  # noqa: BLE001
         logger.warning("promotion-request scan failed: %s", exc)
         coverage = {}
     out.promo_note = coverage_note(coverage)
-    arctic.deadline = deadline
+    arctic.set_deadline(deadline)
     for p in out.revenue + out.funded:
         if time.monotonic() > deadline:
             p.reddit_presence = {"status": "not checked (time limit)", "mentions": 0,

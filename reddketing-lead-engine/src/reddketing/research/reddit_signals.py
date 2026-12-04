@@ -68,11 +68,15 @@ class ArcticShift:
             if attempt < self.retries:
                 pause = 5 * (attempt + 1)
                 if self.deadline is not None and time.monotonic() + pause > self.deadline:
-                    self.deadline_hit = True
-                    break
+                    break  # the call already failed for its own reason; not a time-limit skip
                 time.sleep(pause)
         self.errors.append(f"Arctic Shift {path} {params.get('subreddit') or params.get('url', '')}: {last}")
         return None
+
+    def set_deadline(self, deadline: float | None) -> None:
+        """Start a new time window; clears the 'skipped because of the time limit' flag."""
+        self.deadline = deadline
+        self.deadline_hit = False
 
     def posts_linking(self, domain: str, after: date) -> list[dict] | None:
         out: list[dict] = []
@@ -141,6 +145,7 @@ def check_brand_presence(profile, arctic: ArcticShift, llm, settings, today: dat
     after = today - timedelta(days=int(cfg.get("presence_lookback_days", 365)))
     name = profile.extraction.company_name
     domain = root_domain(profile.domain) or profile.domain
+    arctic.deadline_hit = False  # judge this brand only by its own calls
     items: dict[str, dict] = {}
     refused = 0
 
@@ -303,6 +308,7 @@ def find_promotion_requests(arctic: ArcticShift, llm, settings, now: datetime | 
     subs = list(cfg.get("request_subreddits", []))
     cov = coverage if coverage is not None else {}
     cov.update({"scanned": 0, "total": len(subs), "failed": [], "labelling_failed": False, "time_limit": False})
+    arctic.deadline_hit = False
     found: dict[str, dict] = {}
     for sub in subs:
         posts = arctic.recent_posts(sub, after)
