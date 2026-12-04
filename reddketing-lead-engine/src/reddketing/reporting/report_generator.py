@@ -52,6 +52,14 @@ def _present(v) -> bool:
     return str(v or "").strip().lower() not in NA_VALUES
 
 
+def presence_line(row: dict) -> str:
+    """First sentence of the Reddit Presence column, for the summary table."""
+    text = str(row.get("Reddit Presence") or "")
+    if not text or text == "Not checked":
+        return ""
+    return text.split(";")[0].split(". ")[0][:140]
+
+
 def mrr_short(row: dict) -> str:
     """Compact revenue for the summary table: "$60K–$980K (low confidence)" or "Assumed ≥ $50K"."""
     lo, hi = row.get("Estimated MRR Minimum"), row.get("Estimated MRR Maximum")
@@ -103,6 +111,7 @@ class ReportData:
     api_errors: list[str] = field(default_factory=list)
     sheet_url: str = ""
     usage: dict = field(default_factory=dict)
+    promo_rows: list[dict] = field(default_factory=list)
 
     def summary(self) -> dict:
         all_rows = self.revenue_rows + self.funded_rows
@@ -126,7 +135,8 @@ def _env() -> Environment:
     env = Environment(loader=FileSystemLoader(str(TEMPLATE_DIR)), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
     env.filters.update(money=money, mrr_range=mrr_range, lines=lines, mrr_short=mrr_short,
-                       subreddits_short=subreddits_short, contact_summary=contact_summary)
+                       subreddits_short=subreddits_short, contact_summary=contact_summary,
+                       presence_line=presence_line)
     return env
 
 

@@ -21,7 +21,7 @@
       <td>{{ r["Product Description"] }}{% if r["Top Competitors"] and r["Top Competitors"] != "Not publicly available" %}<br><span style="color:#52525b;font-size:12px;"><b>Competitors:</b> {{ r["Top Competitors"] }}</span>{% endif %}</td>
       <td>{{ r | mrr_short }}</td>
       <td>{{ r["Total Opportunity Score"] }}</td>
-      <td>{% if subs %}{{ subs }}<br>{% endif %}
+      <td>{% set rp = r | presence_line %}{% if rp %}<span style="color:#b45309;"><b>Reddit:</b> {{ rp }}</span><br>{% endif %}{% if subs %}{{ subs }}<br>{% endif %}
         {% if c.person %}{{ c.person }}{% if c.linkedin %} (<a href="{{ c.linkedin }}" style="color:#2563eb;">LinkedIn</a>){% endif %}{% if c.more %} and {{ c.more }} more in the sheet{% endif %}{% if c.email %}; {% endif %}{% endif %}
         {% if c.email %}<a href="mailto:{{ c.email }}" style="color:#2563eb;">{{ c.email }}</a>{% endif %}
         {% if not c.person and not c.email %}No named contacts found{% endif %}</td>
@@ -42,6 +42,24 @@
   </table>
   {% endif %}
   {% if not d.revenue_rows and not d.funded_rows %}<p style="font-size:13px;color:#52525b;">No new leads today.</p>{% endif %}
+</td></tr>
+
+<!-- PEOPLE ASKING FOR REDDIT MARKETING HELP -->
+<tr><td style="padding:8px 24px 8px;">
+  <h2 style="font-size:17px;margin:0 0 6px;">People looking for Reddit marketing help ({{ d.promo_rows | length }})</h2>
+  <p style="font-size:12px;color:#71717a;margin:0 0 10px;">Reddit posts from the last 36 hours where someone wants to hire or get help promoting on Reddit. Found via the Arctic Shift archive and checked by AI; read the post before replying.</p>
+  {% if d.promo_rows %}
+  <table role="presentation" cellpadding="7" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:13px;">
+    <tr style="background:#1f385f;color:#ffffff;text-align:left;"><th>Post</th><th>What they want</th><th>Where / when</th></tr>
+    {% for r in d.promo_rows %}
+    <tr style="border-bottom:1px solid #dddddd;vertical-align:top;{% if loop.index is even %}background:#f7f9fc;{% endif %}">
+      <td><a href="{{ r['Link'] }}" style="color:#2563eb;">{{ r["Post Title"] }}</a></td>
+      <td>{{ r["What They Want"] }}<br><span style="color:#71717a;font-size:12px;">{{ r["Poster Type"] }}</span></td>
+      <td>{{ r["Subreddit"] }}<br><span style="color:#71717a;font-size:12px;">{{ r["Posted (UTC)"] }} UTC · {{ r["Comments"] }} comments</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p style="font-size:13px;color:#52525b;">None found in the last 36 hours.</p>{% endif %}
 </td></tr>
 
 <!-- SECTION 1 -->
@@ -73,6 +91,7 @@
   <tr><td style="padding:10px 14px;font-size:13px;line-height:1.5;">
     <b>What it sells:</b> {{ r["Product Description"] }}<br>
     <b>Top competitors:</b> {{ r["Top Competitors"] or "Not publicly available" }}<br>
+    <b>Reddit presence:</b> {{ r["Reddit Presence"] or "Not checked" }}{% for u in (r["Reddit Mention Links"] | lines)[:3] %}{% if u.startswith("http") %} · <a href="{{ u }}" style="color:#2563eb;">mention {{ loop.index }}</a>{% endif %}{% endfor %}<br>
     <b>Estimated monthly revenue:</b> {{ r | mrr_range }} <span style="color:#71717a;">(confidence: <b>{{ r["Revenue Confidence"] }}</b>)</span><br>
     <b>How it was estimated:</b> {{ r["Revenue Calculation"] }}<br>
     {% if r["Revenue Assumptions"] and r["Revenue Assumptions"] != "None" %}<b>Assumptions:</b> {{ r["Revenue Assumptions"] | lines | join("; ") }}<br>{% endif %}

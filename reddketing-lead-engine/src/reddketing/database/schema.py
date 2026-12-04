@@ -7,6 +7,7 @@ REJECTED = "Rejected - Low Potential"
 DUPLICATES = "Duplicate Detection Log"
 RUN_LOG = "Daily Run Log"
 RUN_STATE = "_RunState"
+PROMO_REQUESTS = "Reddit Promotion Requests"
 
 SCORE_COLS = ["Revenue Score", "Reddit Opportunity Score", "Product-Market Fit Score", "Marketing Growth Score",
               "Funding Score", "Community Potential Score", "Total Opportunity Score", "Opportunity Tier", "Score Reasons"]
@@ -24,7 +25,7 @@ COLUMNS: dict[str, list[str]] = {
         "Total Funding", "Latest Funding Round", "Latest Funding Date", *CONTACT_COLS,
         "Reddit Suitability", "Relevant Subreddits", "Relevant Audience", "Reddketing Opportunity Explanation",
         *SCORE_COLS, "Primary Sources", "Sources Accessed Date", "Research Notes", "Lead Status",
-        "Top Competitors",
+        "Top Competitors", "Reddit Presence", "Reddit Mention Links",
     ],
     MASTER: [
         "Company Key", "Company Name", "Normalized Company Name", "Core Name", "Official Domain", "All Domains",
@@ -42,7 +43,7 @@ COLUMNS: dict[str, list[str]] = {
         "Reddit Marketing Opportunity", "Relevant Subreddits", "Decision-Maker Names",
         "Decision-Maker Designations", "LinkedIn URLs", "Public Business Email", "Contact Verification Status",
         *SCORE_COLS, "Sources", "Sources Accessed Date", "Research Notes", "Lead Status",
-        "Top Competitors",
+        "Top Competitors", "Reddit Presence", "Reddit Mention Links",
     ],
     REJECTED: [
         "Record ID", "Company Name", "Website", "Official Domain", "Rejection Date", "Reason for Rejection",
@@ -52,6 +53,10 @@ COLUMNS: dict[str, list[str]] = {
     DUPLICATES: [
         "Detection Date", "Newly Discovered Company", "New Domain", "Matched Existing Company", "Matched Domain",
         "Matching Name", "Duplicate Reason", "Match Strength", "Matched Tab", "Discovery Channel",
+    ],
+    PROMO_REQUESTS: [
+        "Found Date", "Subreddit", "Post Title", "What They Want", "Poster Type", "Posted (UTC)", "Comments",
+        "Link", "Emailed Date",
     ],
     RUN_LOG: [
         "Run ID", "Execution Date", "Start Time (IST)", "Completion Time (IST)", "Status",
@@ -66,4 +71,4 @@ COLUMNS: dict[str, list[str]] = {
     ],
 }
 
-TAB_ORDER = [DAILY, MASTER, FUNDED, REJECTED, DUPLICATES, RUN_LOG, RUN_STATE]
+TAB_ORDER = [DAILY, MASTER, FUNDED, REJECTED, DUPLICATES, PROMO_REQUESTS, RUN_LOG, RUN_STATE]

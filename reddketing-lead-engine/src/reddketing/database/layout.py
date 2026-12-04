@@ -18,12 +18,13 @@ WIDE = {
     "Customer Evidence", "Reddketing Opportunity Explanation", "Score Reasons", "Primary Sources", "Sources",
     "Research Notes", "Reason for Rejection", "Evidence", "Errors", "Notes", "Revenue Notes",
     "Reddit Marketing Opportunity", "Relevant Audience", "Last Error", "Duplicate Reason",
+    "Reddit Presence", "Reddit Mention Links", "Post Title", "What They Want",
 }
 MEDIUM = {
     "Company Name", "Newly Discovered Company", "Matched Existing Company", "Official Domain", "Website",
     "Industry", "Product Category", "Decision-Maker Names", "Decision-Maker Designations", "LinkedIn URLs",
     "Public Business Email", "Relevant Subreddits", "Founders", "Founder Names", "Lead Investors",
-    "Headquarters", "Contact Verification Status", "Top Competitors", "Reddit Suitability", "Opportunity Tier", "Run ID",
+    "Headquarters", "Contact Verification Status", "Top Competitors", "Link", "Reddit Suitability", "Opportunity Tier", "Run ID",
     "Email Delivery Status", "Google Sheets Update Status",
 }
 NARROW = {"Revenue Score", "Reddit Opportunity Score", "Product-Market Fit Score", "Marketing Growth Score",
