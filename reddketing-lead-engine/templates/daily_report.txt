@@ -13,6 +13,7 @@ NEW LEADS AT A GLANCE
 {% for r in d.funded_rows %}
 Funded: {{ r["Company Name"] }} ({{ r["Official Domain"] or r["Website"] }}) - {{ r["Amount Raised (USD)"] | money }} {{ r["Funding Round"] }}, {{ r["Announcement Date"] }}
    Competitors: {{ r["Top Competitors"] or "Not publicly available" }}
+   Reddit: {{ r["Reddit Presence"] or "Not checked" }}
 {% endfor %}
 
 PEOPLE LOOKING FOR REDDIT MARKETING HELP ({{ d.promo_rows | length }})
@@ -21,8 +22,10 @@ PEOPLE LOOKING FOR REDDIT MARKETING HELP ({{ d.promo_rows | length }})
   Wants: {{ r["What They Want"] }}
   {{ r["Link"] }}
 {% else %}
-None found in the last 36 hours.
+{% if not d.promo_note %}None found in the last 36 hours.{% endif %}
 {% endfor %}
+{% if d.promo_note %}Note: {{ d.promo_note }}
+{% endif %}
 
 1. DAILY SUMMARY
 - New revenue-qualified companies: {{ s.revenue_count }}
