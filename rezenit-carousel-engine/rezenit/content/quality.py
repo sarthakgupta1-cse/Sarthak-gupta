@@ -166,7 +166,7 @@ def normalize(raw: dict, plan: dict, settings, batch_id: str, batch_date: str) -
         "content": {"concept": raw.get("concept", ""), "metaphor": raw.get("metaphor", ""),
                     "visual_concept": raw.get("visual_concept", ""), "inspiration_mode": raw.get("inspiration_mode", "evergreen"),
                     "inspired_by": inspired, "slides": all_slides, "brand_mention": brand_mention,
-                    "brand_mention_added": bool(inserted)},
+                    "brand_mention_added": bool(inserted), "hook_format": plan.get("hook_format", "")},
         "caption": str(raw.get("caption") or "").strip(),
         "hashtags": hashtags[:10],
         "research_sources": [{"id": i, "short": ev[i]["short"], "citation": ev[i]["citation"], "url": ev[i].get("url", ""),
@@ -218,6 +218,11 @@ def check(car: dict, plan: dict, settings, memory=None, trend_texts: list[str] |
 
     ev = settings.evidence_by_id()
     slides = car["content"]["slides"]
+    fmt = (settings.creative.get("hook_formats") or {}).get(plan.get("hook_format") or "")
+    if fmt and slides and fmt.get("pattern"):
+        first = strip_markup(str(slides[0].get("headline", "")))
+        if not re.search(fmt["pattern"], first, re.I):
+            add("warn", "hook_format", f"slide 1 does not follow the '{plan['hook_format']}' format ({fmt['template']})", 1)
     value = slides
     bmin, bmax = settings.batch["min_slides"], settings.batch["max_slides"]
 

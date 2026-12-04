@@ -102,7 +102,7 @@ def render_html(ctx, date_str: str, summary: dict, sheets: dict[str, str]) -> tu
             warn = [i["msg"] for i in (r["qc_report"] or {}).get("issues", []) if i["severity"] == "warn"]
             p.append(f'''<div style="border:1px solid #e3e3e8;border-radius:10px;padding:12px 14px;margin:10px 0">
 <b>#{r["sequence_number"]} · {esc(r["topic"] or "")}</b> — {link}<br>
-<span style="color:#555">Hook:</span> {esc(r["hook"] or "")}<br>
+<span style="color:#555">Hook:</span> {esc(r["hook"] or "")}{f' <span style="color:#555">(format: {esc(fmt)})</span>' if (fmt := ((r.get("content") or {}).get("hook_format") or "")) else ""}<br>
 <span style="color:#555">Category / style / hook type:</span> {esc(r["category"] or "")} · {esc(r["design_style"] or "")} · {esc(r["hook_style"] or "")}
  · {r["slide_count"]} slides{" · <b>reserve library</b>" if r.get("source_kind") == "reserve" else ""}<br>
 <span style="color:#555">Brand mention:</span> “{esc(r["primary_cta"] or "")}” · <span style="color:#555">Save/share:</span> {esc(r["secondary_cta"] or "")}<br>

@@ -73,6 +73,11 @@ tests/       unit + end-to-end tests
 * Every statistic or research/brain claim must cite an evidence-bank entry, and only that entry's numbers may appear.
 * No shame, no cure promises, no "dopamine detox", no brain-damage claims, no fake testimonials, "p*rn" always censored.
 * No repeats: hooks/topics are compared with 60 days of history (including the earlier hand-made carousels).
+* **Proven hook formats.** Slide 1 of every carousel follows one of 15 hook formats that currently over-perform on
+  TikTok/Instagram (POV, before/after, day N of, if you… know this, ranking, I did this, why do people, nobody tells
+  you, how to, for under $, warning, versus, numbered list, curiosity, direct address), weighted by their reported
+  reach multiplier. 5 different formats per creator, at most 2 of a format per day, and formats used in the last
+  few days are down-weighted (`config/creative.yaml: hook_formats`). The format is shown in the email and dashboard.
 * **Clean design.** One typographic grid for every slide: a quiet top line (creator name + page counter), big
   type, generous margins, solid backgrounds, a single accent colour and flat diagrams. No grain, glows, stickers,
   tilted tiles, icons or cartoon characters (`rezenit/rendering/layouts.py`, `templates/base.css`).

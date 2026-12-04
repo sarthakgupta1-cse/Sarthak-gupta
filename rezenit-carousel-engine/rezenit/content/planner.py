@@ -38,6 +38,7 @@ class SlotPlan:
     preferred_feature: str
     topic_family: str
     trend_seeds: list[dict] = field(default_factory=list)
+    hook_format: str = ""          # structure of slide 1 (config/creative.yaml: hook_formats)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -213,6 +214,9 @@ def plan_batch(settings, store, research_store, batch_date: str, salt: str = "")
 
     used_categories: set[str] = set()
     hook_count: Counter = Counter()
+    formats = creative.get("hook_formats") or {}
+    fmt_pen = recency_penalty(memory, "hook_format", batch_date)
+    fmt_count: Counter = Counter()
     family_count: Counter = Counter()
     plans: list[SlotPlan] = []
     # Text-first creators choose categories first (they have exclusions); illustrated ones then take
@@ -221,6 +225,7 @@ def plan_batch(settings, store, research_store, batch_date: str, salt: str = "")
     for c in order:
         i = creators.index(c) * per
         creator_hooks: set[str] = set()
+        creator_formats: set[str] = set()
         bias = set(settings.creators[c].get("category_bias", []))
         for seq in range(1, per + 1):
             style = creator_styles[c][seq - 1]
@@ -240,6 +245,14 @@ def plan_batch(settings, store, research_store, batch_date: str, salt: str = "")
             creator_hooks.add(hook)
             hook_count[hook] += 1
 
+            hook_format = ""
+            if formats:
+                fopts = {f: v.get("lift", 1.0) * fmt_pen[f] for f, v in formats.items()
+                         if f not in creator_formats and fmt_count[f] < div.get("max_hook_format_per_day", 2)}
+                hook_format = _weighted_choice(rng, fopts or {f: 1.0 for f in formats if f not in creator_formats})
+                creator_formats.add(hook_format)
+                fmt_count[hook_format] += 1
+
             seed = seeds[i]
             fam = seed[0]["topic_family"] if seed else "open"
             if fam != "open" and family_count[fam] >= div.get("max_topic_family_per_day", 2):
@@ -249,7 +262,7 @@ def plan_batch(settings, store, research_store, batch_date: str, salt: str = "")
             ctype = cta_types[i]
             hint = cta_texts[ctype].pop() if cta_texts[ctype] else rng.choice(sec[ctype])
             plans.append(SlotPlan(c, seq, style, category, hook, counts_pool[i], ctype, hint,
-                                  feature_pool[i], fam, seed))
+                                  feature_pool[i], fam, seed, hook_format))
             i += 1
     plans.sort(key=lambda p: (creators.index(p.creator), p.sequence_number))
     return plans

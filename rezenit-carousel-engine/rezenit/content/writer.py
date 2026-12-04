@@ -90,6 +90,9 @@ NON-NEGOTIABLE RULES
 CRAFT
 - Slide 1 is everything: a specific, surprising, emotionally true hook in the requested hook style that makes people
   swipe. Avoid generic hooks ("5 ways to quit p*rn", "How to be disciplined", "Stop watching p*rn").
+- When a slot has "slide_1_hook_format", slide 1's headline MUST follow that format's structure (these formats
+  currently get several times the usual reach), filled with something specific to this carousel. Do not copy the
+  examples; they only show the shape. The hook style is the emotional angle inside that structure.
 - Logical progression (e.g. hook → problem → why it happens → unexpected insight → what to do → takeaway). No filler.
 - The last value slide gives the reader something to do or keep, and carries the save/share line.
 - Match the creator voice and the design style (meme = punchline structure; comic = panels with dialogue;
@@ -168,6 +171,16 @@ def system_prompt(settings, creator: str | None = None) -> str:
                          features=_features_block(settings), format_guide=FORMAT_GUIDES.get(fmt, ""))
 
 
+def _hook_format_brief(settings, plan: dict) -> dict:
+    f = (settings.creative.get("hook_formats") or {}).get(plan.get("hook_format") or "")
+    if not f:
+        return {}
+    out = {"slide_1_hook_format": f"{f['template']}  (examples: {' | '.join(f['examples'])})"}
+    if f.get("note"):
+        out["slide_1_hook_format_rule"] = f["note"]
+    return out
+
+
 def slot_brief(settings, plan: dict) -> dict:
     cat = settings.creative["categories"][plan["category"]]
     seeds = [{k: s.get(k) for k in ("id", "platform", "title", "topic", "hook_type", "content_format", "emotional_angle",
@@ -179,6 +192,7 @@ def slot_brief(settings, plan: dict) -> dict:
         "category": f"{plan['category']} — {cat['label']}",
         "design_style": plan["design_style"],
         "hook_style": f"{plan['hook_style']} — {settings.creative['hook_styles'][plan['hook_style']]}",
+        **_hook_format_brief(settings, plan),
         "topic_family_hint": plan["topic_family"],
         "secondary_cta_type": plan["secondary_cta_type"],
         "secondary_cta_example": plan["secondary_cta_hint"],

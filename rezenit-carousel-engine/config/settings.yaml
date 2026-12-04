@@ -69,6 +69,7 @@ diversity:
   max_topic_family_per_day: 3
   max_feature_per_day: 3
   max_hook_style_per_day: 3
+  max_hook_format_per_day: 2       # proven slide-1 formats (creative.yaml hook_formats)
   require_all_styles_daily: true
 
 state:

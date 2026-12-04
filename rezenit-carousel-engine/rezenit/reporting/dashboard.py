@@ -86,12 +86,12 @@ def update(ctx) -> dict:
                          b["status"], b["cleanup_status"] or "", b["email_status"] or "", b["sheets_status"] or ""])
 
     cars = eng.q("SELECT * FROM carousels WHERE batch_date >= ? ORDER BY batch_date DESC, creator, sequence_number", (since,))
-    inventory = [["Date", "Creator", "#", "Topic", "Hook", "Slides", "Category", "Design style", "Hook style", "Feature",
-                  "Brand mention", "Save/share CTA", "Drive folder", "Evidence", "Inspired by", "Source", "Status", "Deleted"]]
+    inventory = [["Date", "Creator", "#", "Topic", "Hook", "Slides", "Category", "Design style", "Hook style", "Hook format",
+                  "Feature", "Brand mention", "Save/share CTA", "Drive folder", "Evidence", "Inspired by", "Source", "Status", "Deleted"]]
     for c in cars:
         inventory.append([c["batch_date"], c["creator"], c["sequence_number"], c["topic"] or "", c["hook"] or "",
                           c["slide_count"] or "", c["category"] or "", c["design_style"] or "", c["hook_style"] or "",
-                          c["feature"] or "", c["primary_cta"] or "", c["secondary_cta"] or "",
+                          (c.get("content") or {}).get("hook_format") or "", c["feature"] or "", c["primary_cta"] or "", c["secondary_cta"] or "",
                           f'=HYPERLINK("{c["folder_url"]}","open")' if c.get("folder_url") else "",
                           "; ".join(x["short"] for x in (c["research_sources"] or [])),
                           " ".join(t["url"] for t in (c["trend_refs"] or [])), c["source_kind"] or "",
