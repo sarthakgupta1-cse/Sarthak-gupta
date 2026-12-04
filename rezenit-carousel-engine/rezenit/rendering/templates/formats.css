@@ -14,7 +14,7 @@
 .mono-av { flex: 0 0 auto; width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: var(--accent);
   color: var(--on-accent); font-family: var(--display), sans-serif; font-weight: 800; font-size: 30px; }
 .post-name { font-weight: 700; font-size: 34px; color: var(--text); }
-.layer.ruled { background-image: repeating-linear-gradient(transparent 0 63px, color-mix(in srgb, var(--muted) 22%, transparent) 63px 65px);
+.layer.ruled { background-image: repeating-linear-gradient(transparent 0 63px, color-mix(in srgb, var(--muted) 12%, transparent) 63px 65px);
   background-position: 0 40px; }
 .falign-center .content { align-items: center; text-align: center; }
 .falign-center .flist { align-self: center; text-align: left; }
@@ -42,7 +42,7 @@
 .v-bold .bold-head { font-weight: 900; line-height: 1.0; letter-spacing: -0.03em; }
 .v-bold .fbody { font-weight: 600; }
 /* index card */
-.icard { border-radius: 10px; padding: 52px 50px 48px; display: flex; flex-direction: column; gap: 26px; transform: rotate(-0.8deg);
+.icard { border-radius: 10px; padding: 52px 50px 48px; display: flex; flex-direction: column; gap: 26px; 
   box-shadow: 0 30px 60px rgba(0,0,0,.25); background-image: repeating-linear-gradient(transparent 0 57px, color-mix(in srgb, var(--card-highlight) 18%, transparent) 57px 59px);
   background-position: 0 150px; }
 .icard-rule { height: 4px; background: var(--card-accent); margin: -8px -50px 6px; }
@@ -73,7 +73,7 @@
 .stickies { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
 .stickies.n1 { grid-template-columns: 1fr; }
 .sticky { padding: 34px 30px; border-radius: 6px; border-top: 14px solid var(--card-accent); box-shadow: 0 16px 34px rgba(0,0,0,.14); }
-.sticky.s0 { transform: rotate(-1.2deg); } .sticky.s1 { transform: rotate(1deg); border-top-color: var(--card-highlight); } .sticky.s2 { transform: rotate(-0.5deg); }
+.sticky.s1 { border-top-color: var(--card-highlight); }
 .sticky-text { font-size: 36px; line-height: 1.3; overflow-wrap: break-word; }
 /* quote card */
 .qc-mark { font-family: var(--display), serif; font-size: 200px; line-height: .6; height: 90px; color: var(--accent); opacity: .85; }

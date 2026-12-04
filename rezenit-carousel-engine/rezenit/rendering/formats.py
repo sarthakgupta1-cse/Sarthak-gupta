@@ -13,13 +13,11 @@ from __future__ import annotations
 import html
 
 from . import illustrations as ill
-from .layouts import look_of, rich, seed_rng, topbar
+from .layouts import look_of, rich, topbar
 
 esc = html.escape
 FORMATS = {"notes": ["notes", "thread", "typewriter", "bold", "index-card"],
            "chat": ["chat", "qa", "letter", "sticky", "quote-card"]}
-TEXTURES = {"grain": "film-grain", "dots": "dot-matrix", "grid": "graph-grid", "blobs": "soft-blobs",
-            "gradient": "dusk-gradient", "glow": "scan-glow"}
 
 
 # ----------------------------------------------------------------------------- flattening
@@ -132,7 +130,7 @@ def notes_variant(variant: str, slide: dict, look: dict, name: str) -> str:
     if variant == "typewriter":
         return f'{_headline(slide, 100, look)}{big}{body}{_list(items, ">", 44)}'
     if variant == "bold":
-        return f'{_headline(slide, 150, look, "headline bold-head")}{big}{body}{_list(items, "■", 50)}'
+        return f'{_headline(slide, 112 if (big or items) else 150, look, "headline bold-head")}{big}{body}{_list(items, "■", 50)}'
     if variant == "index-card":
         return (f'<div class="icard fcard"><div class="icard-rule"></div>{_headline(slide, 92, look)}{big}{body}'
                 f'{_list(items, "□", 46)}</div>')
@@ -170,13 +168,11 @@ def format_slide(slide: dict, car: dict, design: dict, variant: str) -> str:
     look = look_of(design)
     p = design["palette"]
     n = slide["total"]
-    rng = seed_rng(car["id"], slide["index"])
     name = design.get("display_name") or design["creator"].title()
     if variant not in FORMATS[fmt]:
         variant = FORMATS[fmt][0]
     inner = notes_variant(variant, slide, look, name) if fmt == "notes" else chat_variant(variant, slide, look, name)
-    textures = [TEXTURES[d] for d in look.get("deco", []) if d in TEXTURES][:1]
-    bg = ill.background(textures, p, rng) if textures else ""
+    bg = ""                                   # clean system: no texture layers
     if variant in ("notes", "typewriter"):
         bg += '<div class="layer ruled"></div>'
     if variant == "typewriter":
@@ -190,7 +186,7 @@ def format_slide(slide: dict, car: dict, design: dict, variant: str) -> str:
         footer_right = ""
     align = look.get("align", "left") if variant in ("bold", "quote-card", "notes", "typewriter") else "left"
     vpos = look.get("vpos", "center") if variant in ("bold", "notes", "typewriter", "quote-card") else "center"
-    cls = f"fmt-{fmt} v-{variant} role-{slide['role']} hl-{look['highlight']} kick-{look['kicker']} falign-{align} fvpos-{vpos}"
+    cls = f"fmt-{fmt} v-{variant} role-{slide['role']} hl-{'marker' if look.get('highlight') == 'marker' else 'color'} falign-{align} fvpos-{vpos}"
     if p.get("light_surface"):
         cls += " surface-light"
     return f'''<div class="slide {cls}" data-index="{slide["index"]}" data-total="{n}">

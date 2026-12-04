@@ -1,8 +1,8 @@
 """Per-carousel visual variety ("looks").
 
 Every carousel gets its own combination of palette (from the creator's palette family), font pairing,
-frame, alignment, vertical position, highlight style, slide counter, label style, background
-decorations, headline scale and character appearance. Choices favour the least-recently-used option
+alignment, vertical position (composition), highlight style, slide counter and hook treatment (solid
+accent slide or plain). The system is deliberately clean: no decorative layers. Choices favour the least-recently-used option
 for that creator, never repeat a palette or font pairing within the creator's day, and never repeat a
 full combination within 30 days — so no two posts look alike, while each account keeps its mood.
 """
@@ -12,19 +12,21 @@ import copy
 import hashlib
 import random
 
-FRAMES = ["full", "card", "border", "inset"]
+# Clean system: variety comes from palette, typeface, alignment, composition and how the hook slide is
+# treated — never from decorative noise (no grain, glows, blobs, stickers, frames inside frames).
+FRAMES = ["full"]
 ALIGNS = ["left", "center"]
 VPOS = ["top", "center", "bottom"]
-HIGHLIGHTS = ["color", "block", "underline", "scribble", "outline", "pill"]
-COUNTERS = ["pad", "plain", "word", "bar"]
-KICKERS = ["mono", "pill", "line"]
-DECOS = ["grain", "grid", "dots", "halftone", "glow", "blobs", "streak", "vignette", "corners", "rule", "watermark",
-         "stars", "letterbox", "waves", "gradient"]
-SCALES = [0.92, 1.0, 1.08]
+HIGHLIGHTS = ["color", "marker"]          # accent-coloured words, or a soft marker stroke behind them
+COUNTERS = ["pad", "word"]
+KICKERS = ["plain"]
+DECOS: list[str] = []
+SCALES = [1.0]
+HOOK_FILLS = ["solid", "plain"]           # solid = hook slide on the accent colour; plain = same as the rest
 UPPERCASE_DISPLAY = {"Anton", "Bebas Neue", "Oswald", "Big Shoulders Display"}
 SKINS = ["#F2C9A0", "#E0AC7E", "#C98E62", "#8D5A3B"]
 HAIRS = ["A", "B", "C"]
-FINGERPRINT_DIMS = ("palette", "fonts", "frame", "align", "vpos", "highlight")
+FINGERPRINT_DIMS = ("palette", "fonts", "align", "vpos", "highlight", "hook")
 
 
 # ----------------------------------------------------------------------------- colour helpers
@@ -110,7 +112,7 @@ def choose_look(design: dict, memory, creator: str, carousel_id: str, batch_date
                 out.setdefault(r["value"], r["batch_date"])
         return out
 
-    today = {d: {str(t.get(d)) for t in taken_today} for d in ("palette", "fonts", "frame", "highlight", "vpos")}
+    today = {d: {str(t.get(d)) for t in taken_today} for d in ("palette", "fonts", "vpos")}
     recent_prints = set()
     if memory is not None:
         recent_prints = set(memory.values("look_fingerprint", 30, before=batch_date, creator=creator))
@@ -120,14 +122,15 @@ def choose_look(design: dict, memory, creator: str, carousel_id: str, batch_date
         look = {
             "palette": _lru_pick(rng, pal_names, last("palette"), today["palette"]),
             "fonts": _lru_pick(rng, pairings, last("fonts"), today["fonts"]),
-            "frame": _lru_pick(rng, FRAMES, last("frame"), today["frame"]),
+            "frame": "full",
             "align": rng.choice(ALIGNS),
             "vpos": _lru_pick(rng, VPOS, last("vpos"), today["vpos"], k=3),
-            "highlight": _lru_pick(rng, HIGHLIGHTS, last("highlight"), today["highlight"], k=3),
+            "highlight": rng.choice(HIGHLIGHTS),
+            "hook": rng.choice(HOOK_FILLS),
             "counter": rng.choice(COUNTERS),
-            "kicker": rng.choice(KICKERS),
-            "deco": sorted(rng.sample(DECOS, rng.choice([2, 3]))),
-            "scale": rng.choice(SCALES),
+            "kicker": "plain",
+            "deco": [],
+            "scale": 1.0,
             "skin": rng.randrange(len(SKINS)),
             "hair": rng.choice(HAIRS),
         }
@@ -146,7 +149,7 @@ def apply_look(design: dict, look: dict) -> dict:
     d["typography"] = {**design["typography"], "display": display, "body": body,
                        "display_case": "uppercase" if upper else "none",
                        "display_tracking": "0.01em" if upper else "-0.015em"}
-    d["allowed_backgrounds"] = [pal["bg"], pal["bg2"], pal["surface"]]
+    d["allowed_backgrounds"] = [pal["bg"], pal["bg2"], pal["surface"], pal["accent"]]
     d["look"] = look
     return d
 
@@ -165,5 +168,5 @@ def counter_text(look: dict, index: int, total: int) -> str:
 def default_look(design: dict) -> dict:
     """Used for carousels created before looks existed (and in tests)."""
     return {"palette": design["palettes"][0]["name"], "fonts": "+".join(design["font_pairings"][0]), "frame": "full",
-            "align": "left", "vpos": "center", "highlight": "color", "counter": "pad", "kicker": "mono",
-            "deco": ["grain"], "scale": 1.0, "skin": 0, "hair": "A"}
+            "align": "left", "vpos": "center", "highlight": "color", "hook": "plain", "counter": "pad",
+            "kicker": "plain", "deco": [], "scale": 1.0, "skin": 0, "hair": "A"}

@@ -73,10 +73,12 @@ tests/       unit + end-to-end tests
 * Every statistic or research/brain claim must cite an evidence-bank entry, and only that entry's numbers may appear.
 * No shame, no cure promises, no "dopamine detox", no brain-damage claims, no fake testimonials, "p*rn" always censored.
 * No repeats: hooks/topics are compared with 60 days of history (including the earlier hand-made carousels).
+* **Clean design.** One typographic grid for every slide: a quiet top line (creator name + page counter), big
+  type, generous margins, solid backgrounds, a single accent colour and flat diagrams. No grain, glows, stickers,
+  tilted tiles, icons or cartoon characters (`rezenit/rendering/layouts.py`, `templates/base.css`).
 * **No two carousels look alike.** Each carousel gets its own look: one of 6 palettes from the creator's
-  palette family, one of 6 font pairings (19 OFL fonts), a frame (full-bleed / card / bordered / inset),
-  alignment, vertical position, highlight style, counter and label style, background decorations, headline scale
-  and character appearance. No palette or font pairing repeats within a creator's day, the least-recently-used
+  palette family, one of 6 font pairings (19 OFL fonts), alignment, vertical position, highlight style
+  (accent colour or underline), counter style and hook slide (plain or on the accent colour). No palette or font pairing repeats within a creator's day, the least-recently-used
   options come back first, and no full combination repeats within 30 days (`rezenit/rendering/look.py`).
 * **Two text-first formats** (`rezenit/rendering/formats.py`), each with 5 layouts so every carousel of the day
   looks different: Sarthak — notes · thread · typewriter · bold · index card; Shalini 2 — chat · Q&A · letter ·

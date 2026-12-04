@@ -19,9 +19,9 @@ VISUAL_TYPES = """Visual types (pick what serves the slide; "none" is fine; keep
 - donut {"percent": 43, "label": "..."}    (ONLY from a cited source)
 - chain {"nodes": ["...", "...", "..."]}  (3-5 step cause→effect chain)
 - quote {"text": "..."}                    (an original line, NOT a real person's quote)
-- meme {"top": "...", "bottom": "...", "expression": "smug|tired|shocked|calm|sad|determined", "scene": "phone|bed|mirror|desk|none"}
-- comic {"panels": [{"who": "A|B", "expression": "...", "bubble": "..."}]}   (2-3 panels, original characters, bubbles <= 80 chars)
-- icon {"name": "phone|lock|clock|moon|heart|users|chat|flame|shield|pen|wave|brain|spark|eye|door|leaf"}"""
+- meme {"top": "<setup>", "bottom": "<punchline>"}   (set as clean typography — no pictures)
+- comic {"panels": [{"who": "A|B", "bubble": "..."}]}   (2-3 lines of dialogue set as typography, <= 70 chars each)
+The design is clean and typographic: there are no illustrations, icons or characters."""
 
 TEXT_VISUAL_TYPES = """Visual types for this TEXT-FIRST account (no illustrations, no charts, no characters):
 - none                                        (most slides)
@@ -81,8 +81,9 @@ NON-NEGOTIABLE RULES
    a feature, it must be one of the verified features below, described only as the site describes it.
 8. Fictional scenarios must be clearly framed as hypothetical ("Picture this:", "Imagine…") — never presented as a
    real person's story. No fake testimonials.
-9. English only. Plain, mobile-readable sentences. Headline <= 90 characters; body <= 220 characters; bullets <= 70
-   characters each, max 5. Max ~45 words per slide. No hashtags or emojis on slides.
+9. English only. Plain, mobile-readable sentences. Slides are set in LARGE type with lots of space, so be brief:
+   headline <= 70 characters; body <= 150 characters (one or two short sentences); bullets <= 50 characters each,
+   max 4. Max ~32 words per slide. One idea per slide. No hashtags or emojis on slides.
 10. Every carousel names the topic openly (p*rn, compulsive use, urges, relapse…) and connects to recovery; generic
     productivity content is not allowed.
 

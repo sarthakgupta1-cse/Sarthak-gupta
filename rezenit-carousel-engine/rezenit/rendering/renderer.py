@@ -45,9 +45,10 @@ async ({promoRegex, expectedCounter, families}) => {
   const lis = [...document.querySelectorAll('.checklist li, .cmp-item, .cmp-title, .tl-text, .tl-label, .chain-node, .bar-row, .bars, .donut-label')];
   const base = new Map(lis.map(e => [e, parseFloat(getComputedStyle(e).fontSize)]));
   let scale = 1;
+  const fsAt = (e, k) => Math.max(e.dataset.fs * k, e.dataset.min ? +e.dataset.min : 0) + 'px';   // never below its minimum
   const over = () => box.scrollHeight > box.clientHeight + 1 || els.some(e => e.scrollWidth > e.clientWidth + 2);
   const shrinkText = (floor) => { while (over() && scale > floor) { scale -= 0.03;
-    els.forEach(e => e.style.fontSize = (e.dataset.fs * scale) + 'px');
+    els.forEach(e => e.style.fontSize = fsAt(e, scale));
     lis.forEach(e => e.style.fontSize = (base.get(e) * Math.max(scale, 0.75)) + 'px'); } };
   // 1) gentle text shrink, 2) shrink diagrams/illustrations, 3) more text shrink (validator enforces minimums).
   shrinkText(0.85);
@@ -61,13 +62,13 @@ async ({promoRegex, expectedCounter, families}) => {
   while (over() && vs > 0.55 && (visuals.length || lis.length)) {
     vs -= 0.05;
     lis.forEach(e => e.style.fontSize = (base.get(e) * Math.min(vs, Math.max(scale, 0.75))) + 'px');
-    visualText.forEach(e => e.style.fontSize = (e.dataset.fs * Math.min(vs, scale)) + 'px');
+    visualText.forEach(e => e.style.fontSize = fsAt(e, Math.min(vs, scale)));
     visuals.forEach(v => { v.style.maxHeight = (vh.get(v) * vs) + 'px'; v.style.minHeight = '0px'; });
   }
   const textOnly = els.filter(e => !e.closest('.visual'));
   while (over() && scale > 0.5) {
     scale -= 0.03;
-    textOnly.forEach(e => e.style.fontSize = (e.dataset.fs * scale) + 'px');
+    textOnly.forEach(e => e.style.fontSize = fsAt(e, scale));
   }
   shrinkText(0.5);
   const issues = [];
