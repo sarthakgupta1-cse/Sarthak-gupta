@@ -86,6 +86,9 @@ def test_pipeline_adds_presence_column_and_request_section(settings, tmp_path):
 
     class FakeArctic:
         errors: list = []
+
+        def set_deadline(self, deadline):
+            self.deadline = deadline
     svc, _, sender = build_world(settings, tmp_path, make_companies(2))
     svc.arctic = FakeArctic()
     orig_presence, orig_requests = rs.check_brand_presence, rs.find_promotion_requests
@@ -170,6 +173,9 @@ def test_scan_warning_survives_an_email_retry(settings, tmp_path):
 
     class FakeArctic:
         errors: list = []
+
+        def set_deadline(self, deadline):
+            self.deadline = deadline
     failing = FakeSender(fail_times=10)  # every email fails in the first run, after the sheet is written
     svc, _, _ = build_world(settings, tmp_path, make_companies(2), sender=failing)
     svc.arctic = FakeArctic()
@@ -190,3 +196,24 @@ def test_scan_warning_survives_an_email_retry(settings, tmp_path):
         rs.check_brand_presence, rs.find_promotion_requests = orig
     html = sender.sent[0]["html"]
     assert "Scan incomplete: 1 of 3 subreddits" in html and "None found in the last 36 hours" not in html
+
+
+def test_time_limit_flag_does_not_leak_into_later_checks(settings):
+    import time as _t
+    settings.raw.setdefault("reddit_signals", {}).update(retries=0, request_subreddits=["forhire"])
+    arctic = arctic_with(lambda req: httpx.Response(422, json={"error": "Timeout"}), settings)
+    arctic.set_deadline(_t.monotonic() - 1)            # the scan's short window is already over
+    rs.find_promotion_requests(arctic, LLM(None), settings, coverage={})
+    assert arctic.deadline_hit
+    arctic.set_deadline(_t.monotonic() + 600)          # brand checks get a fresh window
+    p = rs.check_brand_presence(profile(subs=("selfpublish",)), arctic, LLM(None), settings, date(2026, 12, 4))
+    assert p["status"] == "not checked (archive busy)"  # a real archive failure, not the time limit
+
+
+def test_retry_skipped_near_deadline_is_not_a_time_limit_skip(settings):
+    import time as _t
+    settings.raw.setdefault("reddit_signals", {})["retries"] = 2
+    arctic = arctic_with(lambda req: httpx.Response(422, json={"error": "Timeout"}), settings)
+    arctic.set_deadline(_t.monotonic() + 2)            # first call runs, the 5 s retry pause would cross it
+    assert arctic.recent_posts("forhire", datetime(2026, 12, 1, tzinfo=timezone.utc)) is None
+    assert not arctic.deadline_hit
