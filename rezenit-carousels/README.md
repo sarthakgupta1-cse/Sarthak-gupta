@@ -95,6 +95,7 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - 54% of Britons say p*rn's impact on real-life relationships between men and women is a problem, rising to 62% of men aged 18–34 (Ipsos UK for JOE, 2025).
 - A 2025 meta-analysis of problematic p*rn use prevalence found about 4.0% of Australian men vs 1.0% of women, with big differences by region, sample and screening tool (Chew et al., Sexual Health, 2025).
 - Almost 1 in 3 dating women worry their partner is more attracted to p*rn than to them, and about the same share worry he isn't truthful about his use (Wheatley Institute / BYU, National Couples and P*rnography Survey, 2021).
+- 54% of young men worry they watch too much p*rn and 49% worry they struggle to quit or cut back (LADbible survey of 5,300+ 18–28-year-olds, Oct 2025 — media poll, name it as such).
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -213,6 +214,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 03-12-26 Shalini: 4 fears women have about a partner's use (Wheatley ~1 in 3) · 5 ways a p*rn gap hurts couples (Willoughby 1,755) · 6 replacements for the p*rn "reward" · 5 December boundaries · 4 ways you still feed the habit without watching (harsh)
 - 03-12-26 Tanmay: 5 reasons p*rn hits young men hardest (IFS 42%) · 6 phrases to stop using · 4 signs you need more than a blocker (harsh) · 5 weekend week-prep steps · 7 changes by Day 60
 - 03-12-26 Yash: 4 things a 7-day break study found (Fernandez 2023) · 5 clues your mate is quietly fighting p*rn · 6 things to tell your younger self · 4 holiday travel traps (harsh) · 5 ways to bring up p*rn with your doctor
+- 04-12-26 Shalini: 5 barriers to getting help (Bőthe 21–37%) · 4 kinds of "just checking" · 6 ways to make your phone boring · 5 things to say after a hard day · 4 times "I deserve it" is the craving (harsh)
+- 04-12-26 Tanmay: 4 facts on erections and p*rn for under-40s (Capogrosso 1 in 4) · 5 ways to beat boredom on winter evenings · 6 tells you hide in p*rn when goals get hard (harsh) · 4 guardrails at your parents' place · 5 cues to retire the day counter
+- 04-12-26 Yash: 5 reasons young men worry they can't quit (LADbible 49%) · 4 ways to stop the "one more video" spiral · 5 p*rn myths about women (harsh) · 4 ways to use music against urges · 4 athlete habits
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
