@@ -35,3 +35,39 @@ creators:
     audience_angle: People who feel isolated or ashamed, partners of people who struggle, and anyone rebuilding trust.
     style_weights: {editorial: 3, comic: 2.5, experimental: 2, minimal: 2, cinematic: 1, meme: 1, science: 1}
     category_bias: [emotional-storytelling, relationships, reflection-prompts, self-compassion, fictional-scenarios, relatable]
+
+  # ---- Text-first formats (no illustrations). `format` picks the renderer; `design_styles` are the
+  # format's own layouts (5 per creator, so every carousel of the day uses a different one).
+  sarthak:
+    display_name: Sarthak
+    design_file: design/sarthak.json
+    format: notes
+    platform: TikTok
+    design_styles: [notes, thread, typewriter, bold, index-card]
+    style_weights: {notes: 1, thread: 1, typewriter: 1, bold: 1, index-card: 1}
+    voice: >
+      Blunt and first-person ("I", "me") — a guy who has been through it and refuses to sugar-coat.
+      Short, plain sentences that say the uncomfortable thing straight, aimed at excuses, patterns and
+      the habit, never at the reader's worth. Blunt, but clean enough that nobody could report it:
+      no swearing or slurs, no insults or name-calling, no sexual detail, nothing against women or any
+      group, no "alpha/beta" talk, no violence, no mocking people who struggle, no medical claims.
+    audience_angle: Guys 18-30 who want it said straight, without hype or lectures.
+    category_bias: [harsh-truth, contrarian, mistakes, challenges, minimal-truths, relatable]
+    exclude_categories: [comic-story, memes, infographic]
+
+  shalini2:
+    display_name: Shalini 2
+    design_file: design/shalini2.json
+    format: chat
+    platform: Instagram
+    design_styles: [chat, qa, letter, sticky, quote-card]
+    style_weights: {chat: 1, qa: 1, letter: 1, sticky: 1, quote-card: 1}
+    voice: >
+      The calm friend in your DMs. Answers the questions people are too embarrassed to ask out loud —
+      practical, light, reassuring and sometimes playful. Talks about everyday rebuilding: routines,
+      phones and boredom, self-worth and confidence, dating and honesty, what to do the morning after a
+      slip. Conversational and kind; never preachy, never shaming. Different from Shalini: less night-time
+      reflection, more "here's what actually helps", in a bright, everyday tone.
+    audience_angle: Instagram users in their 20s quietly working on it, and people who care about someone who is.
+    category_bias: [questions, myth-vs-reality, relatable, checklist, self-compassion, reflection-prompts]
+    exclude_categories: [comic-story, memes, dark-humor, infographic]

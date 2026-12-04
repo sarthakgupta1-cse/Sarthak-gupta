@@ -19,9 +19,42 @@ VISUAL_TYPES = """Visual types (pick what serves the slide; "none" is fine; keep
 - donut {"percent": 43, "label": "..."}    (ONLY from a cited source)
 - chain {"nodes": ["...", "...", "..."]}  (3-5 step cause→effect chain)
 - quote {"text": "..."}                    (an original line, NOT a real person's quote)
-- meme {"top": "...", "bottom": "...", "expression": "smug|tired|shocked|calm|sad|determined", "scene": "phone|bed|mirror|desk|none"}
-- comic {"panels": [{"who": "A|B", "expression": "...", "bubble": "..."}]}   (2-3 panels, original characters, bubbles <= 80 chars)
-- icon {"name": "phone|lock|clock|moon|heart|users|chat|flame|shield|pen|wave|brain|spark|eye|door|leaf"}"""
+- meme {"top": "<setup>", "bottom": "<punchline>"}   (set as clean typography — no pictures)
+- comic {"panels": [{"who": "A|B", "bubble": "..."}]}   (2-3 lines of dialogue set as typography, <= 70 chars each)
+The design is clean and typographic: there are no illustrations, icons or characters."""
+
+TEXT_VISUAL_TYPES = """Visual types for this TEXT-FIRST account (no illustrations, no charts, no characters):
+- none                                        (most slides)
+- checklist {"items": ["...", "..."]}         (2-5 short lines)
+- big_number {"value": "66", "label": "..."}  (ONLY from a cited source)"""
+
+CHAT_VISUAL_TYPE = """
+- chat {"messages": [{"from": "you", "text": "..."}, {"from": "me", "text": "..."}]}
+      (2-4 messages, each <= 110 characters. "you" = the reader's imagined question or thought — never a
+      real person's message, never a name; "me" = the creator answering)"""
+
+FORMAT_GUIDES = {
+    "notes": """ACCOUNT FORMAT — RAW NOTES (TikTok). The slides look like a personal note, a short text thread, a
+typewritten page, a bold statement or an index card. Text only. Write in the first person ("I", "me") as the
+creator talking straight to the reader. Short blunt lines; no fluff. Layout meanings for "design_style":
+  notes = a note to self: a title line, then 1-3 short lines or a short list
+  thread = consecutive posts: headline is post 1, body is post 2 (each a complete thought)
+  typewriter = a terse confession-style page: short declarative sentences
+  bold = ONE blunt sentence per slide in the headline; body optional and under 90 characters
+  index-card = one rule or idea per card, with 2-4 short list lines
+Blunt but never reportable: no swearing, slurs, insults, sexual detail, violence, attacks on any group,
+"alpha/beta" talk or mockery of people who struggle.""",
+    "chat": """ACCOUNT FORMAT — BRIGHT DMs (Instagram). The slides look like a chat, Q&A cards, a short letter, sticky
+notes or a quote card. Text only. The creator answers the questions people are too embarrassed to ask out loud.
+Layout meanings for "design_style":
+  chat = each slide has a short headline (the topic of that screen) and a "chat" visual with 2-4 messages
+  qa = a "chat" visual with one "you" question and one or two "me" answers (shown as Q and A cards)
+  letter = headline + a warm, practical body of 1-3 sentences, written to "you"
+  sticky = headline + 2-4 short bullets (each becomes a sticky note)
+  quote-card = one memorable original line as the headline + a short explanation in the body
+Use the "chat" visual on most slides of chat and qa carousels. Instagram readers save practical answers:
+be specific and warm.""",
+}
 
 SYSTEM = """You are the lead writer and creative director for {brand}, a shame-free, science-informed app that helps
 people break compulsive p*rn use. You write Instagram/TikTok carousel copy for creator accounts. The engine renders
@@ -48,14 +81,18 @@ NON-NEGOTIABLE RULES
    a feature, it must be one of the verified features below, described only as the site describes it.
 8. Fictional scenarios must be clearly framed as hypothetical ("Picture this:", "Imagine…") — never presented as a
    real person's story. No fake testimonials.
-9. English only. Plain, mobile-readable sentences. Headline <= 90 characters; body <= 220 characters; bullets <= 70
-   characters each, max 5. Max ~45 words per slide. No hashtags or emojis on slides.
+9. English only. Plain, mobile-readable sentences. Slides are set in LARGE type with lots of space, so be brief:
+   headline <= 70 characters; body <= 150 characters (one or two short sentences); bullets <= 50 characters each,
+   max 4. Max ~32 words per slide. One idea per slide. No hashtags or emojis on slides.
 10. Every carousel names the topic openly (p*rn, compulsive use, urges, relapse…) and connects to recovery; generic
     productivity content is not allowed.
 
 CRAFT
 - Slide 1 is everything: a specific, surprising, emotionally true hook in the requested hook style that makes people
   swipe. Avoid generic hooks ("5 ways to quit p*rn", "How to be disciplined", "Stop watching p*rn").
+- When a slot has "slide_1_hook_format", slide 1's headline MUST follow that format's structure (these formats
+  currently get several times the usual reach), filled with something specific to this carousel. Do not copy the
+  examples; they only show the shape. The hook style is the emotional angle inside that structure.
 - Logical progression (e.g. hook → problem → why it happens → unexpected insight → what to do → takeaway). No filler.
 - The last value slide gives the reader something to do or keep, and carries the save/share line.
 - Match the creator voice and the design style (meme = punchline structure; comic = panels with dialogue;
@@ -83,7 +120,7 @@ COMMON FAILURES — these got drafts rejected before. Check every slide against 
 - Off-brand topics: no religion or theology debates, politics, or claims about what religious texts say.
 
 {visual_types}
-
+{format_guide}
 EVIDENCE BANK (id | level | claim | allowed numbers | caveat)
 {evidence}
 
@@ -125,9 +162,23 @@ def _features_block(settings) -> str:
                      for k, v in settings.brand["features"].items())
 
 
-def system_prompt(settings) -> str:
-    return SYSTEM.format(brand=settings.brand["name"], visual_types=VISUAL_TYPES, evidence=_evidence_block(settings),
-                         features=_features_block(settings))
+def system_prompt(settings, creator: str | None = None) -> str:
+    fmt = settings.creators.get(creator, {}).get("format") if creator else None
+    visual_types = VISUAL_TYPES
+    if fmt in FORMAT_GUIDES:
+        visual_types = TEXT_VISUAL_TYPES + (CHAT_VISUAL_TYPE if fmt == "chat" else "")
+    return SYSTEM.format(brand=settings.brand["name"], visual_types=visual_types, evidence=_evidence_block(settings),
+                         features=_features_block(settings), format_guide=FORMAT_GUIDES.get(fmt, ""))
+
+
+def _hook_format_brief(settings, plan: dict) -> dict:
+    f = (settings.creative.get("hook_formats") or {}).get(plan.get("hook_format") or "")
+    if not f:
+        return {}
+    out = {"slide_1_hook_format": f"{f['template']}  (examples: {' | '.join(f['examples'])})"}
+    if f.get("note"):
+        out["slide_1_hook_format_rule"] = f["note"]
+    return out
 
 
 def slot_brief(settings, plan: dict) -> dict:
@@ -141,6 +192,7 @@ def slot_brief(settings, plan: dict) -> dict:
         "category": f"{plan['category']} — {cat['label']}",
         "design_style": plan["design_style"],
         "hook_style": f"{plan['hook_style']} — {settings.creative['hook_styles'][plan['hook_style']]}",
+        **_hook_format_brief(settings, plan),
         "topic_family_hint": plan["topic_family"],
         "secondary_cta_type": plan["secondary_cta_type"],
         "secondary_cta_example": plan["secondary_cta_hint"],
@@ -158,6 +210,7 @@ def user_prompt(settings, creator: str, plans: list[dict], memory: ContentMemory
     recent_metaphors = memory.values("metaphor", 21, before=batch_date)[:40]
     parts = {
         "creator": c["display_name"],
+        "platform": c.get("platform", "TikTok"),
         "voice": c["voice"],
         "audience": c["audience_angle"],
         "date": batch_date,
@@ -173,7 +226,7 @@ def user_prompt(settings, creator: str, plans: list[dict], memory: ContentMemory
 
 def write_carousels(llm: LLMClient, settings, creator: str, plans: list[dict], memory: ContentMemory,
                     batch_date: str, feedback=None, taken_today=None) -> dict[int, dict]:
-    data = llm.complete_json(system_prompt(settings), user_prompt(settings, creator, plans, memory, batch_date,
+    data = llm.complete_json(system_prompt(settings, creator), user_prompt(settings, creator, plans, memory, batch_date,
                                                                   feedback, taken_today), max_tokens=32000,
                              task="write")
     out = {}

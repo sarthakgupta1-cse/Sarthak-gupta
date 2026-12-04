@@ -48,9 +48,21 @@ def test_download_and_store_wording_blocked_anywhere(isolated_env):
     assert "promo_leak" in codes
 
 
+def test_missing_brand_mention_is_added_quietly(isolated_env):
+    """A draft with no mention gets one verified sentence instead of a costly rewrite."""
+    car, codes = issues_for(isolated_env, simple_slides(5, brand=False))
+    assert codes == set(), codes
+    assert car["content"]["brand_mention_added"] and car["primary_cta"] == quality.BRAND_SENTENCES["blocker"]
+    chat = simple_slides(5, brand=False)
+    chat[-1]["visual"] = {"type": "chat", "messages": [{"from": "you", "text": "What now?"}, {"from": "me", "text": "One step."}]}
+    car, codes = issues_for(isolated_env, chat)
+    assert codes == set() and car["content"]["slides"][-1]["visual"]["messages"][-1]["text"].endswith("in RezenIt, so an urge has to wait.")
+    for key, sentence in quality.BRAND_SENTENCES.items():   # every template is itself rule-clean
+        assert key in isolated_env.brand["features"]
+        assert not quality.SALES_VERBS_RE.search(sentence) and not quality.PROMO_RE.search(sentence)
+
+
 def test_brand_must_appear_exactly_once(isolated_env):
-    _, codes = issues_for(isolated_env, simple_slides(5, brand=False))
-    assert "brand_mentions" in codes
     _, codes = issues_for(isolated_env, simple_slides(5, **{"1": {"body": "RezenIt helps here too."}}))
     assert "brand_mentions" in codes
 

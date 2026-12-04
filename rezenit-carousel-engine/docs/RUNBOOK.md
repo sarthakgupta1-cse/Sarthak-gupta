@@ -12,6 +12,13 @@ From a terminal with the GitHub CLI:
 gh workflow run rezenit-daily-generation.yml -f date=2026-12-02
 ```
 
+## Write-ahead (midday)
+
+*Rezenit write-ahead* runs at 12:11 and 12:59 IST and writes **tomorrow's** carousels with Gemini only — no
+rendering, upload, email or reserve. Slots it can't finish stay open; the 08:00 run retries them on the new
+Gemini quota day (it resets at 13:30 IST) and only then uses the reserve library. Run it by hand from
+**Actions → Rezenit write-ahead → Run workflow**.
+
 ## Where to look
 
 | What | Where |
@@ -29,7 +36,7 @@ gh workflow run rezenit-daily-generation.yml -f date=2026-12-02
 |---|---|---|
 | Run failed halfway (API outage, timeout) | Backup runs at 09:17 and 09:49 IST resume from the last checkpoint | Nothing, or *Run workflow* to resume now |
 | Some carousels failed QC repeatedly | Single-carousel rewrites, then the reserve library fill the slot; the email shows how many came from the reserve | Nothing. If the subject ever says `[PARTIAL]`, the run itself was cut short — re-run (only missing slots are regenerated) |
-| Gemini down all day, over quota, or the daily request cap hit | All 15 slots are filled from the 18-carousel reserve library (unused first, then least-recently-used repeats, flagged in the email) | Check quota at https://aistudio.google.com/ — consider a separate key in its own project |
+| Gemini down all day, over quota, or the daily request cap hit | All 25 slots are filled from the 38-carousel reserve library (18 shared + 10 each for Sarthak and Shalini 2) (unused first, then least-recently-used repeats, flagged in the email) | Check quota at https://aistudio.google.com/ — consider a separate key in its own project |
 | Why was a draft rejected? | The last 4 rejected drafts per slot are kept in the carousel's QC report (`qc_report.rejected_drafts` in `engine.sqlite`) with the exact problems | Use them to tune rules or the prompt |
 | Upload failed | Carousel stays `validated` locally; next run re-uploads; staging copies are replaced, never duplicated | Re-run |
 | Email says `invalid_grant` | Refresh token revoked/expired | Repeat SETUP step 1.5 and update `REZENIT_GOOGLE_REFRESH_TOKEN` |

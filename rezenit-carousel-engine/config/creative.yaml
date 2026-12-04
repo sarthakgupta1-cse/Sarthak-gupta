@@ -45,6 +45,95 @@ hook_styles:
   uncomfortable-truth:  "A simple truth people avoid."
   number-list:          "A specific number + list word (signs, mistakes, rules…). Proven performer in past posts."
 
+# Proven slide-1 hook FORMATS (the structure of the first frame), from current TikTok/Instagram hook libraries:
+#   Volume, "top 0.1% viral hooks on TikTok" (Dec 2026): reach vs the account's usual — POV 11x, before/after 11x,
+#   day N of 9.7x, if you…know this 9.6x, ranking 9.5x, I did this 8.9x, why do people 8.8x, nobody tells you 8.7x,
+#   how to 8.5x, for under $ 8.4x.
+#   Jake Coppen, "most viral hooks on TikTok today (by niche)": curiosity, warning, versus, numbered list,
+#   number + price, ranking and direct address over-perform in their niches.
+# `lift` is the reported multiplier (used as the planner's weight); `pattern` checks slide 1 follows the format
+# (a miss is logged as a warning, never a rejection). Each creator gets 5 different formats a day, the day spreads
+# across all formats, and formats used in the last few days are down-weighted.
+hook_formats:
+  pov:
+    template: "POV: you [a specific, relatable moment]"
+    lift: 11.0
+    pattern: '^\s*pov\b'
+    examples: ["POV: it's 1 AM and you're 'just checking one thing'", "POV: day 3 and your brain starts negotiating"]
+  before-after:
+    template: "[Thing] before and after [a change]"
+    lift: 11.0
+    pattern: '\bbefore\b.*\bafter\b|\bafter\b.*\bbefore\b'
+    examples: ["My nights before and after the phone left the bedroom", "Your mornings before and after one honest conversation"]
+  day-n:
+    template: "Day [N] of [chasing a goal]"
+    lift: 9.7
+    pattern: '^\s*day\s+\d+'
+    examples: ["Day 1 of quitting: what nobody warns you about", "Day 7 of a quit attempt: what usually shows up"]
+    note: "Describe what day N typically feels like (cite evidence for anything factual) or what to do on day N. Never claim a real personal streak or result."
+  if-you-know-this:
+    template: "If you [are in a situation], know this"
+    lift: 9.6
+    pattern: '^\s*if\s+you\b'
+    examples: ["If you relapsed last night, know this", "If you keep restarting day 1, read this"]
+  ranking:
+    template: "Ranking every [choice] by [tier / measure]"
+    lift: 9.5
+    pattern: '\brank|\btier\b|\bworst\b.*\bbest\b|\bbest\b.*\bworst\b'
+    examples: ["Ranking every late-night excuse from weakest to most convincing", "Urge-breakers ranked: S tier to useless"]
+  i-did-this:
+    template: "I [did this] and [what happened]"
+    lift: 8.9
+    pattern: '^\s*i\s|\bi\s+(tried|did|stopped|deleted|moved|spent)\b'
+    examples: ["I moved my charger out of the bedroom. Here's what changed", "I stopped arguing with urges and did this instead"]
+    note: "Only small, plausible experiments (a routine, a setting, a habit swap) with modest outcomes. Never a recovery result, a cure, a streak or a 'my life changed' testimonial."
+  why-do-people:
+    template: "Why do people [a common habit]?"
+    lift: 8.8
+    pattern: '^\s*why\s+(do|does|did|are|is)\b'
+    examples: ["Why do people relapse right after a good week?", "Why does scrolling always start with 'just 5 minutes'?"]
+  nobody-tells-you:
+    template: "Nobody tells you [a hidden fact]"
+    lift: 8.7
+    pattern: "\\b(nobody|no one)\\b.*\\b(tells?|talks?|warns?|mentions?)\\b"
+    examples: ["Nobody tells you the urge peaks and then fades", "No one warns you about the boredom after quitting"]
+  how-to:
+    template: "How to [get the result]"
+    lift: 8.5
+    pattern: '^\s*how\s+to\b'
+    examples: ["How to get through the next 10 minutes of an urge", "How to restart after a slip without the shame spiral"]
+  for-under-price:
+    template: "[Item / things] for under $[price] (often $0)"
+    lift: 8.4
+    pattern: '\$\s?\d|\bfree\b|\bcosts?\s+(nothing|\$?0)'
+    examples: ["5 urge-breakers that cost $0", "A night routine for under $10 that protects your streak"]
+  warning:
+    template: "STOP [doing this] / Don't do this to [your X]"
+    lift: 2.1
+    pattern: "^\\s*(stop|don'?t|do not|never|quit)\\b"
+    examples: ["Stop 'just checking' your phone in bed", "Don't do this the morning after a slip"]
+    note: "Aim the warning at a behaviour, never at the reader as a person."
+  versus:
+    template: "[A] vs [B]"
+    lift: 2.0
+    pattern: '\bvs\.?\b|\bversus\b'
+    examples: ["Willpower vs a better setup", "What you feel at 11 PM vs what's true at 8 AM"]
+  numbered-list:
+    template: "[N] ways / things / signs [specific]"
+    lift: 1.7
+    pattern: '^\s*\d+\s+\w+'
+    examples: ["3 signs you're more tired than tempted", "4 things to do in the first 10 minutes of an urge"]
+  curiosity:
+    template: "Did you know [surprising fact]? / The secret to [result]"
+    lift: 3.3
+    pattern: "\\b(did you know|the secret|secret to|what .* actually|here's why)\\b"
+    examples: ["Did you know cravings and enjoyment run on different systems?", "The secret to a quit attempt that lasts isn't willpower"]
+  direct-address:
+    template: "You need this if [situation] / Your [X] looks like this"
+    lift: 1.7
+    pattern: '^\s*(you|your)\b'
+    examples: ["You need this if nights are your hardest hours", "Your brain at 1 AM looks like this"]
+
 # Topic families stop the day collapsing onto one theme (e.g. all dopamine).
 topic_families:
   urges-cravings:      [urge, craving, trigger, impulse, panic]

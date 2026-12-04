@@ -1,8 +1,10 @@
 """Daily portfolio planner.
 
-Allocates the 15 slots so the day is balanced before a single word is written:
-  * every creator uses 5 different design styles, and all 7 styles appear daily
-  * 15 different categories, each compatible with its slot's style
+Allocates the day's slots (5 per creator) so the day is balanced before a single word is written:
+  * every creator uses 5 different design styles; all 7 illustrated styles appear daily across the
+    illustrated creators, and text-first creators (own `design_styles`) use each of their own layouts
+  * a different category per slot (compatible with its style; text-first creators accept any category
+    except their `exclude_categories`)
   * hook styles vary (max 2 per day, distinct per creator)
   * slide counts mix 5/6/7
   * save vs share secondary CTAs alternate, wording never repeats within a day
@@ -36,6 +38,7 @@ class SlotPlan:
     preferred_feature: str
     topic_family: str
     trend_seeds: list[dict] = field(default_factory=list)
+    hook_format: str = ""          # structure of slide 1 (config/creative.yaml: hook_formats)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -139,6 +142,8 @@ def plan_batch(settings, store, research_store, batch_date: str, salt: str = "")
     per = settings.batch["carousels_per_creator"]
     div = settings.section("diversity")
     styles = creative["design_styles"]
+    own = {c: settings.creators[c].get("design_styles") for c in creators}
+    illustrated = [c for c in creators if not own[c]]
 
     style_lift = performance_lift(store, "design_style")
     cat_lift = performance_lift(store, "category")
@@ -149,7 +154,8 @@ def plan_batch(settings, store, research_store, batch_date: str, salt: str = "")
     # 1) Styles: 5 distinct per creator, then repair so all styles appear in the day.
     creator_styles: dict[str, list[str]] = {}
     for c in creators:
-        weights = {s: settings.creators[c]["style_weights"].get(s, 1) * style_lift.get(s, 1) * style_pen[s] for s in styles}
+        weights = {s: settings.creators[c]["style_weights"].get(s, 1) * style_lift.get(s, 1) * style_pen[s]
+                   for s in (own[c] or styles)}
         chosen = []
         pool = dict(weights)
         for _ in range(per):
@@ -157,16 +163,16 @@ def plan_batch(settings, store, research_store, batch_date: str, salt: str = "")
             chosen.append(pick)
             pool.pop(pick)
         creator_styles[c] = chosen
-    if div.get("require_all_styles_daily", True):
+    if div.get("require_all_styles_daily", True) and len(illustrated) * per >= len(styles):
         for _ in range(20):
-            counts = Counter(s for lst in creator_styles.values() for s in lst)
+            counts = Counter(s for c in illustrated for s in creator_styles[c])
             missing = [s for s in styles if counts[s] == 0]
             if not missing:
                 break
             m = missing[0]
             # Give it to the creator who likes it most, replacing one of their styles used by others too.
-            best = max(creators, key=lambda c: settings.creators[c]["style_weights"].get(m, 1))
-            for c in sorted(creators, key=lambda c: -settings.creators[c]["style_weights"].get(m, 1)):
+            best = max(illustrated, key=lambda c: settings.creators[c]["style_weights"].get(m, 1))
+            for c in sorted(illustrated, key=lambda c: -settings.creators[c]["style_weights"].get(m, 1)):
                 dup = [s for s in creator_styles[c] if counts[s] > 1]
                 if dup:
                     weakest = min(dup, key=lambda s: settings.creators[c]["style_weights"].get(s, 1))
@@ -208,16 +214,25 @@ def plan_batch(settings, store, research_store, batch_date: str, salt: str = "")
 
     used_categories: set[str] = set()
     hook_count: Counter = Counter()
+    formats = creative.get("hook_formats") or {}
+    fmt_pen = recency_penalty(memory, "hook_format", batch_date)
+    fmt_count: Counter = Counter()
     family_count: Counter = Counter()
     plans: list[SlotPlan] = []
-    i = 0
-    for c in creators:
+    # Text-first creators choose categories first (they have exclusions); illustrated ones then take
+    # style-compatible categories from what is left. Slot index i still follows the configured order.
+    order = sorted(creators, key=lambda c: 0 if own[c] else 1)
+    for c in order:
+        i = creators.index(c) * per
         creator_hooks: set[str] = set()
+        creator_formats: set[str] = set()
         bias = set(settings.creators[c].get("category_bias", []))
         for seq in range(1, per + 1):
             style = creator_styles[c][seq - 1]
+            excluded = set(settings.creators[c].get("exclude_categories", []))
             cats = {k: v["prior"] * (1.5 if k in bias else 1) * cat_lift.get(k, 1) * cat_pen[k]
-                    for k, v in creative["categories"].items() if style in v["styles"] and k not in used_categories}
+                    for k, v in creative["categories"].items()
+                    if (own[c] or style in v["styles"]) and k not in used_categories and k not in excluded}
             if not cats:  # all compatible categories used — relax compatibility, keep uniqueness
                 cats = {k: v["prior"] for k, v in creative["categories"].items() if k not in used_categories}
             category = _weighted_choice(rng, cats)
@@ -230,6 +245,14 @@ def plan_batch(settings, store, research_store, batch_date: str, salt: str = "")
             creator_hooks.add(hook)
             hook_count[hook] += 1
 
+            hook_format = ""
+            if formats:
+                fopts = {f: v.get("lift", 1.0) * fmt_pen[f] for f, v in formats.items()
+                         if f not in creator_formats and fmt_count[f] < div.get("max_hook_format_per_day", 2)}
+                hook_format = _weighted_choice(rng, fopts or {f: 1.0 for f in formats if f not in creator_formats})
+                creator_formats.add(hook_format)
+                fmt_count[hook_format] += 1
+
             seed = seeds[i]
             fam = seed[0]["topic_family"] if seed else "open"
             if fam != "open" and family_count[fam] >= div.get("max_topic_family_per_day", 2):
@@ -239,6 +262,7 @@ def plan_batch(settings, store, research_store, batch_date: str, salt: str = "")
             ctype = cta_types[i]
             hint = cta_texts[ctype].pop() if cta_texts[ctype] else rng.choice(sec[ctype])
             plans.append(SlotPlan(c, seq, style, category, hook, counts_pool[i], ctype, hint,
-                                  feature_pool[i], fam, seed))
+                                  feature_pool[i], fam, seed, hook_format))
             i += 1
+    plans.sort(key=lambda p: (creators.index(p.creator), p.sequence_number))
     return plans

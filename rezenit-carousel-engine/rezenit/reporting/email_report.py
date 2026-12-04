@@ -71,7 +71,7 @@ def render_html(ctx, date_str: str, summary: dict, sheets: dict[str, str]) -> tu
     p.append(f'<p style="margin:0 0 18px">Batch status: {_status_badge(status)} &nbsp; '
              f'{"" if status == "completed" else "<b>This batch is NOT complete — see Errors below.</b>"}</p>')
     p.append('<h2>Executive summary</h2><table cellpadding="6" style="border-collapse:collapse">')
-    for k, v in [("Carousels expected", batch.get("total_expected", 15)), ("Generated & validated", len(ok)),
+    for k, v in [("Carousels expected", batch.get("total_expected", 25)), ("Generated & validated", len(ok)),
                  ("Uploaded to Drive", batch.get("total_uploaded", 0)), ("Total slides", slides),
                  ("Failed carousels", len({r['id'] for r in failed})),
                  ("Written by the AI / from reserve library",
@@ -102,7 +102,7 @@ def render_html(ctx, date_str: str, summary: dict, sheets: dict[str, str]) -> tu
             warn = [i["msg"] for i in (r["qc_report"] or {}).get("issues", []) if i["severity"] == "warn"]
             p.append(f'''<div style="border:1px solid #e3e3e8;border-radius:10px;padding:12px 14px;margin:10px 0">
 <b>#{r["sequence_number"]} · {esc(r["topic"] or "")}</b> — {link}<br>
-<span style="color:#555">Hook:</span> {esc(r["hook"] or "")}<br>
+<span style="color:#555">Hook:</span> {esc(r["hook"] or "")}{f' <span style="color:#555">(format: {esc(fmt)})</span>' if (fmt := ((r.get("content") or {}).get("hook_format") or "")) else ""}<br>
 <span style="color:#555">Category / style / hook type:</span> {esc(r["category"] or "")} · {esc(r["design_style"] or "")} · {esc(r["hook_style"] or "")}
  · {r["slide_count"]} slides{" · <b>reserve library</b>" if r.get("source_kind") == "reserve" else ""}<br>
 <span style="color:#555">Brand mention:</span> “{esc(r["primary_cta"] or "")}” · <span style="color:#555">Save/share:</span> {esc(r["secondary_cta"] or "")}<br>
@@ -144,7 +144,7 @@ def render_html(ctx, date_str: str, summary: dict, sheets: dict[str, str]) -> tu
     p.append("<ul>" + "".join(f"<li>{esc(e)}</li>" for e in errs) + "</ul>" if errs else "<p>None.</p>")
     p.append('<p style="color:#888;font-size:12px;margin-top:30px">Generated automatically. Nothing was posted to any platform. '
              'Today\'s folders stay until 11:00 IST tomorrow.</p></div>')
-    text = (f"Rezenit Daily Carousel Report – {date_str}\nStatus: {status}\nReady: {len(ok)}/{batch.get('total_expected', 15)} · "
+    text = (f"Rezenit Daily Carousel Report – {date_str}\nStatus: {status}\nReady: {len(ok)}/{batch.get('total_expected', 25)} · "
             f"Uploaded: {batch.get('total_uploaded', 0)}\nErrors: {len(errs)}\n")
     return "".join(p), text
 

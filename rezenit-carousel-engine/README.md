@@ -3,7 +3,8 @@
 Every day, in the cloud, with no laptop involved:
 
 1. **Researches** what resonates across 8 platforms (every 6 h), scores and clusters trends.
-2. **Plans** a balanced portfolio of 15 carousels — 5 each for **Tanmay**, **Yash** and **Shalini**.
+2. **Plans** a balanced portfolio of 25 carousels — 5 each for **Tanmay**, **Yash**, **Shalini** (illustrated),
+   **Sarthak** (blunt text notes, TikTok) and **Shalini 2** (chat / Q&A / letters, Instagram).
 3. **Writes** original copy with Gemini (free tier), grounded in a verified evidence bank, then **fact-checks** it twice
    (deterministic rules + an LLM editor) and rewrites anything that fails.
 4. **Renders** 5–7 PNG slides per carousel at 1080×1350 in three permanent visual identities, and
@@ -15,7 +16,8 @@ Every day, in the cloud, with no laptop involved:
 **It never publishes anything.** Output is for manual review and posting.
 
 ```
-08:00 IST  generate  ──▶ Drive + Sheets + email
+12:11 IST  write-ahead ──▶ tomorrow's carousels written with today's spare Gemini quota (no upload)
+08:00 IST  generate  ──▶ renders + uploads, retries anything unwritten ──▶ Drive + Sheets + email
 11:00 IST  cleanup   ──▶ yesterday's folders → Drive Trash
 every 6 h  research  ──▶ trend database
 18:37 IST  health    ──▶ email only if something is wrong
@@ -71,11 +73,24 @@ tests/       unit + end-to-end tests
 * Every statistic or research/brain claim must cite an evidence-bank entry, and only that entry's numbers may appear.
 * No shame, no cure promises, no "dopamine detox", no brain-damage claims, no fake testimonials, "p*rn" always censored.
 * No repeats: hooks/topics are compared with 60 days of history (including the earlier hand-made carousels).
+* **Proven hook formats.** Slide 1 of every carousel follows one of 15 hook formats that currently over-perform on
+  TikTok/Instagram (POV, before/after, day N of, if you… know this, ranking, I did this, why do people, nobody tells
+  you, how to, for under $, warning, versus, numbered list, curiosity, direct address), weighted by their reported
+  reach multiplier. 5 different formats per creator, at most 2 of a format per day, and formats used in the last
+  few days are down-weighted (`config/creative.yaml: hook_formats`). The format is shown in the email and dashboard.
+* **Clean design.** One typographic grid for every slide: a quiet top line (creator name + page counter), big
+  type, generous margins, solid backgrounds, a single accent colour and flat diagrams. No grain, glows, stickers,
+  tilted tiles, icons or cartoon characters (`rezenit/rendering/layouts.py`, `templates/base.css`).
 * **No two carousels look alike.** Each carousel gets its own look: one of 6 palettes from the creator's
-  palette family, one of 6 font pairings (19 OFL fonts), a frame (full-bleed / card / bordered / inset),
-  alignment, vertical position, highlight style, counter and label style, background decorations, headline scale
-  and character appearance. No palette or font pairing repeats within a creator's day, the least-recently-used
+  palette family, one of 6 font pairings (19 OFL fonts), alignment, vertical position, highlight style
+  (accent colour or underline), counter style and hook slide (plain or on the accent colour). No palette or font pairing repeats within a creator's day, the least-recently-used
   options come back first, and no full combination repeats within 30 days (`rezenit/rendering/look.py`).
-* **15 every day.** Each slot falls back step by step: the creator's batch (3 rounds) → a focused single-carousel
+* **Two text-first formats** (`rezenit/rendering/formats.py`), each with 5 layouts so every carousel of the day
+  looks different: Sarthak — notes · thread · typewriter · bold · index card; Shalini 2 — chat · Q&A · letter ·
+  sticky notes · quote card. Both use light "paper" and pastel palettes, unlike the three dark illustrated
+  identities, and follow the same rules (citations, no shame, brand named once, no download wording).
+* **Free, and 25 every day.** Gemini's free tier is never billed. Each creator's 5 carousels are written in one
+  request and reviewed in one; the midday write-ahead spreads the work across two quota windows; the engine stops
+  at 120 requests per quota day. Each slot falls back step by step: the creator's batch (3 rounds) → a focused single-carousel
   rewrite (2 rounds) → an unused reserve carousel → the least-recently-used reserve carousel. A slide that fails
   layout validation gets a different layout, then a shorter rewrite, then a reserve carousel.

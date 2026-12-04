@@ -6,7 +6,7 @@
  │ research (6h) ─▶ adapters ─▶ validate ─▶ cluster ─▶ score ──┐ │   │ Drive: REZENIT DAILY CAROUSELS│
  │                  reddit(Arctic Shift) · youtube · x ·       │ │   │   _ENGINE_STATE/*.sqlite ◀──┐ │
  │                  instagram · tiktok · facebook · pinterest  │ │   │   _STAGING/                 │ │
- │                  · threads (search index)  ─▶ LLM notes     ▼ │   │   TANMAY/ YASH/ SHALINI/    │ │
+ │                  · threads (search index)  ─▶ LLM notes     ▼ │   │   TANMAY/ YASH/ SHALINI/ …  │ │
  │                                               research.sqlite ┼──▶│     YYYY-MM-DD/…            │ │
  │ generate (08:00 IST)                                          │   │ Sheets dashboard            │ │
  │  plan ─▶ write (LLM)    ─▶ QC + LanguageTool ─▶ LLM review ─┐ │   │ Gmail report                │ │

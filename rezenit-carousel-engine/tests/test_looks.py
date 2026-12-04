@@ -43,13 +43,13 @@ def test_no_repeats_within_a_day_and_across_days(isolated_env, tmp_path):
             seen_prints[creator] |= prints
     # Over 10 days every palette and frame gets used (least-recently-used rotation).
     used = Counter(r["value"] for r in memory.recent("look_palette", 30, before="2026-12-31"))
-    assert len(used) == 18
+    assert len(used) == 30
 
 
 def test_apply_look_sets_fonts_and_case(isolated_env):
     d = isolated_env.designs["tanmay"]
-    look = {"palette": "Acid", "fonts": "Oswald+Manrope", "frame": "card", "align": "center", "vpos": "top",
-            "highlight": "pill", "counter": "word", "kicker": "pill", "deco": ["grain"], "scale": 1.0, "skin": 1, "hair": "C"}
+    look = {"palette": "Acid", "fonts": "Oswald+Manrope", "frame": "full", "align": "center", "vpos": "top",
+            "highlight": "marker", "hook": "solid", "counter": "word", "kicker": "plain", "deco": [], "scale": 1.0, "skin": 1, "hair": "C"}
     out = apply_look(d, look)
     assert out["typography"]["display"] == "Oswald" and out["typography"]["display_case"] == "uppercase"
     assert out["palette"]["accent"] == "#C6FF3D" and set(FINGERPRINT_DIMS) <= set(look)

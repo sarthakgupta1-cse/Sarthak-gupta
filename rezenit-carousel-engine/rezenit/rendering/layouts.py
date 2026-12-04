@@ -1,4 +1,18 @@
-"""HTML for each slide: 7 design styles × creator identity, plus 4 promo-slide layouts."""
+"""HTML for each slide — a clean typographic system.
+
+One grid for every slide: a quiet top line (creator name + page counter), the content block, and a quiet
+footer (source + swipe/save line). Big type, generous margins, solid backgrounds, one highlight style,
+flat diagrams. No grain, glows, stickers, tilted tiles or cartoon figures.
+
+The 7 design styles are compositions on that grid:
+  minimal       one idea, very large type
+  cinematic     large type anchored to the bottom, short lines
+  meme          setup → punchline (big statement, punchline under a rule) — typography only
+  science       headline + a flat diagram or figure
+  comic         a short dialogue set as typography (speaker labels, no drawings)
+  editorial     magazine feel: label, rule, serif-friendly headline, body in a narrower measure
+  experimental  oversized headline with one highlighted phrase and a note set off by an accent bar
+"""
 from __future__ import annotations
 
 import hashlib
@@ -20,157 +34,139 @@ def rich(text: str) -> str:
     return t.replace("\n", "<br>")
 
 
+def plain(text: str) -> str:
+    return re.sub(r"\[\[|\]\]|\*\*", "", text or "")
+
+
 def seed_rng(*parts) -> random.Random:
     return random.Random(int(hashlib.sha1("|".join(map(str, parts)).encode()).hexdigest()[:12], 16))
-
-
-# ----------------------------------------------------------------------------- visuals
-def checklist_html(items: list[str], numbered: bool = False) -> str:
-    lis = []
-    for i, it in enumerate(items, 1):
-        mark = f'<span class="num">{i:02d}</span>' if numbered else f'<span class="tick">{ill.icon("check", 34, "currentColor", 2.6)}</span>'
-        lis.append(f'<li data-check="text">{mark}<span class="li-text">{rich(it)}</span></li>')
-    return f'<ul class="checklist{" numbered" if numbered else ""}">{"".join(lis)}</ul>'
-
-
-def visual_html(v: dict, p: dict, style: str, slide: dict, look: dict | None = None) -> str:
-    t = (v or {}).get("type", "none")
-    if t == "big_number":
-        return (f'<div class="bignum"><div class="bignum-value" data-fs="230" data-check="text">{esc(str(v.get("value", "")))}</div>'
-                f'<div class="bignum-label" data-fs="34" data-check="text">{rich(v.get("label", ""))}</div></div>')
-    if t == "checklist":
-        items = v.get("items") or []
-        return checklist_html(items, numbered=style in ("science", "editorial")) if items and not slide.get("bullets") else ""
-    if t == "habit_loop":
-        return ill.habit_loop(v.get("cue", ""), v.get("routine", ""), v.get("reward", ""), p)
-    if t == "wave":
-        return ill.wave(v.get("start", ""), v.get("peak", ""), v.get("end", ""), p)
-    if t == "donut":
-        try:
-            return f'<div class="donut-wrap">{ill.donut(float(v.get("percent", 0)), p)}<div class="donut-label" data-check="text">{rich(v.get("label", ""))}</div></div>'
-        except (TypeError, ValueError):
-            return ""
-    if t == "bar_chart":
-        return ill.bar_chart(v.get("bars") or [], v.get("unit", ""), p)
-    if t == "comparison":
-        def col(title, items, cls):
-            return (f'<div class="cmp-col {cls}"><div class="cmp-title" data-check="text">{rich(title)}</div>'
-                    + "".join(f'<div class="cmp-item" data-check="text">{rich(i)}</div>' for i in (items or [])[:4]) + "</div>")
-        return f'<div class="comparison">{col(v.get("left_title", ""), v.get("left"), "left")}{col(v.get("right_title", ""), v.get("right"), "right")}</div>'
-    if t == "timeline":
-        steps = []
-        for st in (v.get("steps") or [])[:5]:
-            label, text = (st.get("label", ""), st.get("text", "")) if isinstance(st, dict) else ("", str(st))
-            steps.append(f'<div class="tl-step"><div class="tl-dot"></div><div class="tl-label" data-check="text">{esc(str(label))}</div>'
-                         f'<div class="tl-text" data-check="text">{rich(str(text))}</div></div>')
-        return f'<div class="timeline">{"".join(steps)}</div>'
-    if t == "chain":
-        nodes = [n for n in (v.get("nodes") or []) if isinstance(n, str)][:5]
-        parts = []
-        for i, n in enumerate(nodes):
-            parts.append(f'<div class="chain-node" data-check="text">{rich(n)}</div>')
-            if i < len(nodes) - 1:
-                parts.append(f'<div class="chain-arrow">{ill.icon("arrow_down", 40, "currentColor", 2.2)}</div>')
-        return f'<div class="chain">{"".join(parts)}</div>'
-    if t == "quote":
-        return f'<blockquote class="quote" data-check="text">“{rich(v.get("text", ""))}”</blockquote>'
-    if t == "icon":
-        return f'<div class="icon-wrap">{ill.icon(v.get("name", "spark"), 220, p["accent"], 1.3)}</div>'
-    if t == "meme":
-        return meme_html(v, p, slide, look)
-    if t == "comic":
-        return comic_html(v, p, look)
-    return ""
-
-
-def meme_html(v: dict, p: dict, slide: dict, look: dict | None = None) -> str:
-    expr = v.get("expression", "neutral")
-    sc = ill.scene(v.get("scene", "none"), p)
-    prop = "phone" if v.get("scene") in ("phone", "bed") else "none"
-    top = f'<div class="meme-cap top" data-check="text" data-fs="46">{rich(v.get("top", ""))}</div>' if v.get("top") else ""
-    bottom = f'<div class="meme-cap bottom" data-check="text" data-fs="46">{rich(v.get("bottom", ""))}</div>' if v.get("bottom") else ""
-    return (f'<div class="meme">{top}<div class="meme-stage">{sc}{ill.character(expr, "A", p, prop, 1.15, look)}</div>{bottom}</div>')
-
-
-def comic_html(v: dict, p: dict, look: dict | None = None) -> str:
-    panels = [x for x in (v.get("panels") or []) if isinstance(x, dict)][:3]
-    out = []
-    for i, pn in enumerate(panels):
-        who = "B" if str(pn.get("who", "A")).upper() == "B" else "A"
-        out.append(f'<div class="panel"><div class="bubble" data-check="text" data-fs="34">{rich(pn.get("bubble", ""))}</div>'
-                   f'<div class="panel-char">{ill.character(pn.get("expression", "neutral"), who, p, "none", 0.62, look)}</div></div>')
-    return f'<div class="comic panels-{len(out)}">{"".join(out)}</div>'
-
-
-# ----------------------------------------------------------------------------- value slides
-DECO_LAYERS = {"grain": "film-grain", "grid": "graph-grid", "dots": "dot-matrix", "halftone": "halftone",
-               "glow": "ember-glow", "blobs": "soft-blobs", "streak": "light-streak", "vignette": "vignette",
-               "letterbox": "letterbox", "gradient": "dusk-gradient", "waves": "signal-lines"}
-STYLE_LAYERS = {"cinematic": ["ember-glow", "vignette"], "science": ["scan-glow"], "experimental": ["halftone"],
-                "comic": ["halftone"], "minimal": [], "meme": [], "editorial": []}
 
 
 def look_of(design: dict) -> dict:
     return design.get("look") or default_look(design)
 
 
-def topbar(slide: dict, total: int, look: dict) -> str:
-    kicker = esc(slide.get("kicker") or "")
-    left = f'<span class="sig">{kicker}</span>' if kicker else '<span class="sig empty"></span>'
-    text = counter_text(look, slide["index"], total)
-    if look.get("counter") == "bar":
-        pct = 100 * slide["index"] / total
-        right = f'<span class="counter counter-bar"><i><b style="width:{pct:.0f}%"></b></i>{text}</span>'
-    else:
-        right = f'<span class="counter">{text}</span>'
-    return left + right
+def _t(cls: str, text: str, fs: int, mn: int = 28, tag: str = "div") -> str:
+    return f'<{tag} class="{cls}" data-fs="{fs}" data-min="{mn}" data-check="text">{rich(text)}</{tag}>'
 
 
-def deco_html(look: dict, slide: dict, rng: random.Random) -> str:
+# ----------------------------------------------------------------------------- visuals
+def checklist_html(items: list[str], numbered: bool = False) -> str:
+    lis = []
+    for i, it in enumerate(items[:5], 1):
+        mark = f'<span class="num">{i:02d}</span>' if numbered else '<span class="dot"></span>'
+        lis.append(f'<li>{mark}<span class="li-text" data-fs="44" data-min="28" data-check="text">{rich(it)}</span></li>')
+    return f'<ul class="checklist{" numbered" if numbered else ""}">{"".join(lis)}</ul>'
+
+
+def _rows(items: list[tuple[str, str]], cls: str = "steps") -> str:
+    """Label/text rows (timeline, habit loop, dialogue)."""
     out = []
-    if "watermark" in look["deco"]:
-        out.append(f'<div class="layer wm-layer">{slide["index"]:02d}</div>')
-    if "stars" in look["deco"]:
-        for _ in range(4):
-            out.append(f'<div class="star-mark" style="left:{rng.randint(4, 92)}%;top:{rng.randint(4, 92)}%;'
-                       f'transform:rotate({rng.randint(0, 40)}deg) scale({rng.uniform(.6, 1.3):.2f})">✦</div>')
-    return "".join(out)
+    for label, text in items:
+        out.append(f'<div class="row"><div class="row-label" data-check="text">{esc(label)}</div>'
+                   f'<div class="row-text" data-fs="42" data-min="28" data-check="text">{rich(text)}</div></div>')
+    return f'<div class="{cls}">{"".join(out)}</div>'
+
+
+def visual_html(v: dict, p: dict, style: str, slide: dict, look: dict | None = None) -> str:
+    t = (v or {}).get("type", "none")
+    s = lambda x: str(x or "").strip()  # noqa: E731
+    if t == "big_number":
+        return (f'<div class="bignum"><div class="bignum-value" data-fs="260" data-min="44" data-check="text">{esc(s(v.get("value")))}</div>'
+                f'<div class="bignum-label" data-fs="38" data-min="28" data-check="text">{rich(v.get("label", ""))}</div></div>')
+    if t == "checklist":
+        items = v.get("items") or []
+        return checklist_html(items, numbered=style in ("science", "editorial")) if items and not slide.get("bullets") else ""
+    if t == "habit_loop":
+        return _rows([(k.upper(), s(v.get(k))) for k in ("cue", "routine", "reward") if s(v.get(k))])
+    if t == "wave":
+        return ill.wave(v.get("start", ""), v.get("peak", ""), v.get("end", ""), p)
+    if t == "donut":
+        try:
+            return (f'<div class="donut-wrap">{ill.donut(float(v.get("percent", 0)), p)}'
+                    f'<div class="donut-label" data-fs="38" data-min="28" data-check="text">{rich(v.get("label", ""))}</div></div>')
+        except (TypeError, ValueError):
+            return ""
+    if t == "bar_chart":
+        return ill.bar_chart(v.get("bars") or [], v.get("unit", ""), p)
+    if t == "comparison":
+        def col(title, items, cls):
+            return (f'<div class="cmp-col {cls}"><div class="cmp-title" data-check="text">{esc(plain(title))}</div>'
+                    + "".join(f'<div class="cmp-item" data-fs="38" data-min="28" data-check="text">{rich(i)}</div>'
+                              for i in (items or [])[:4]) + "</div>")
+        return f'<div class="comparison">{col(v.get("left_title", ""), v.get("left"), "left")}{col(v.get("right_title", ""), v.get("right"), "right")}</div>'
+    if t == "timeline":
+        rows = []
+        for st in (v.get("steps") or [])[:5]:
+            label, text = (st.get("label", ""), st.get("text", "")) if isinstance(st, dict) else ("", str(st))
+            rows.append((s(label), s(text)))
+        return _rows(rows, "steps timeline")
+    if t == "chain":
+        nodes = [n for n in (v.get("nodes") or []) if isinstance(n, str) and n.strip()][:5]
+        return _rows([(f"{i:02d}", n) for i, n in enumerate(nodes, 1)], "steps chain")
+    if t == "quote":
+        return f'<blockquote class="quote" data-fs="54" data-min="34" data-check="text">{rich(v.get("text", ""))}</blockquote>'
+    if t == "meme":
+        lines = [x for x in (s(v.get("top")), s(v.get("bottom"))) if x]
+        return "".join(_t("punch" + (" setup" if i == 0 and len(lines) > 1 else ""), x, 50, 30) for i, x in enumerate(lines))
+    if t == "comic":
+        panels = [x for x in (v.get("panels") or []) if isinstance(x, dict) and s(x.get("bubble"))][:3]
+        return _rows([("—", s(pn.get("bubble"))) for pn in panels], "steps dialogue")
+    return ""                                   # "icon" and unknown types: nothing (no clip-art)
+
+
+# ----------------------------------------------------------------------------- chrome
+def topbar(slide: dict, total: int, look: dict, name: str = "") -> str:
+    left = f'<span class="sig" data-check="text">{esc(name)}</span>' if name else '<span class="sig empty"></span>'
+    return left + f'<span class="counter">{counter_text(look, slide["index"], total)}</span>'
 
 
 def slide_classes(look: dict, design: dict) -> str:
-    cls = [f"frame-{look['frame']}", f"align-{look['align']}", f"vpos-{look['vpos']}", f"hl-{look['highlight']}",
-           f"kick-{look['kicker']}"] + [f"deco-{d}" for d in look["deco"]]
-    if look["frame"] == "card":
-        cls.append("on-card")
+    cls = [f"align-{look.get('align', 'left')}", f"vpos-{look.get('vpos', 'center')}",
+           f"hl-{'marker' if look.get('highlight') == 'marker' else 'color'}"]
     if design["palette"].get("light_surface"):
         cls.append("surface-light")
     return " ".join(cls)
 
 
-def background_layers(look: dict, style: str, p: dict, rng: random.Random) -> str:
-    names = STYLE_LAYERS.get(style, [])[:1] + [DECO_LAYERS[d] for d in look["deco"] if d in DECO_LAYERS]
-    return ill.background(list(dict.fromkeys(names)), p, rng)
+def footer(slide: dict) -> str:
+    left = f'<div class="sources" data-check="text">Source: {esc(slide["sources_line"])}</div>' if slide.get("sources_line") else "<div></div>"
+    if slide.get("cta_note"):
+        right = f'<div class="cta-note" data-check="text">{rich(slide["cta_note"])}</div>'
+    elif slide["role"] == "hook":
+        right = f'<div class="swipe" data-check="text">Swipe {ill.icon("arrow", 30, "currentColor", 2.2)}</div>'
+    else:
+        right = ""
+    return left + right
+
+
+# ----------------------------------------------------------------------------- value slides
+HEAD = {"minimal": 144, "cinematic": 132, "meme": 136, "science": 116, "comic": 116, "editorial": 124, "experimental": 136}
+HEAVY = {"wave", "comparison", "timeline", "bar_chart", "chain", "donut", "big_number", "habit_loop", "comic"}
 
 
 def value_slide(slide: dict, car: dict, design: dict, style: str) -> str:
     p = design["palette"]
     n = slide["total"]
-    rng = seed_rng(car["id"], slide["index"])
     v = slide.get("visual") or {"type": "none"}
     vtype = v.get("type", "none")
     hook = slide["role"] == "hook"
     look = look_of(design)
-    head_size = {"minimal": 112, "cinematic": 104, "meme": 64, "science": 76, "comic": 60, "editorial": 92,
-                 "experimental": 86}[style]
-    if hook:
-        head_size = int(head_size * 1.1)
-    if vtype in ("habit_loop", "wave", "comparison", "timeline", "bar_chart", "comic", "meme", "chain", "donut", "big_number"):
-        head_size = int(head_size * 0.78)
-    head_size = max(52, int(head_size * look.get("scale", 1.0)))   # never start near the 44px readability floor
-    body_size = design["typography"]["body_size"]
+    style = style if style in HEAD else "minimal"
 
-    headline = f'<h1 class="headline" data-fs="{head_size}" data-min="44" data-check="text">{rich(slide["headline"])}</h1>'
-    body = f'<p class="body" data-fs="{body_size}" data-min="28" data-check="text">{rich(slide["body"])}</p>' if slide.get("body") else ""
+    size = HEAD[style]
+    words = len(plain(slide.get("headline", "")).split())
+    if hook:
+        size = int(size * 1.08)
+    if vtype in HEAVY or slide.get("bullets"):
+        size = int(size * 0.72)
+    elif words > 12:
+        size = int(size * 0.86)
+    size = max(60, size)
+
+    headline = (f'<h1 class="headline" data-fs="{size}" data-min="44" data-check="text">{rich(slide["headline"])}</h1>')
+    kicker = _t("kicker", plain(slide.get("kicker", "")), 28, 24) if slide.get("kicker") else ""
+    body = _t("body", slide["body"], 48, 28, "p") if slide.get("body") else ""
     bullets = slide.get("bullets") or []
     if vtype == "checklist" and not bullets:
         bullets = v.get("items") or []
@@ -178,61 +174,22 @@ def value_slide(slide: dict, car: dict, design: dict, style: str) -> str:
     visual = "" if vtype == "checklist" else visual_html(v, p, style, slide, look)
     vis_block = f'<div class="visual v-{vtype}">{visual}</div>' if visual else ""
 
-    if style == "meme" and vtype not in ("meme", "comic"):
-        if hook:
-            vis_block = f'<div class="visual v-meme">{meme_html({"expression": rng.choice(["smug", "tired", "shocked", "determined"]), "scene": "none"}, p, slide, look)}</div>'
-        else:
-            # Text-led meme card: big caption, punchline body in a contrasting strip, no repeated mascot.
-            headline = headline.replace('data-fs="%d"' % head_size, 'data-fs="%d"' % int(head_size * 1.45))
-            if body:
-                body = body.replace('class="body"', 'class="body meme-punch"')
-    if style == "comic" and vtype not in ("comic", "meme"):
-        bubble_text = slide.get("body") or ""
-        body = ""
-        vis_block = ('<div class="visual v-comic"><div class="comic panels-1"><div class="panel solo">'
-                     + (f'<div class="bubble" data-check="text" data-fs="36">{rich(bubble_text)}</div>' if bubble_text else "")
-                     + f'<div class="panel-char">{ill.character(rng.choice(["calm", "determined", "neutral"]), "A", p, "none", 0.8, look)}</div></div></div>'
-                     + (f'{vis_inner}' if (vis_inner := visual) else "") + '</div>')
-
-    if style == "experimental":
-        words = re.split(r"(\s+)", slide["headline"])
-        tiles = []
-        # Highlight tiles always use accent/highlight with on-accent text (both tuned for contrast per creator).
-        colors = [("var(--accent)", "var(--on-accent)"), ("var(--highlight)", "var(--on-highlight)")]
-        for w in words:
-            if not w.strip():
-                continue
-            hl = w.startswith("[[") or w.endswith("]]") or "[[" in w
-            clean = re.sub(r"\[\[|\]\]", "", w)
-            rot = rng.uniform(-3.5, 3.5)
-            bg, fg = rng.choice(colors) if hl else ("transparent", "inherit")
-            cls = "tile hl" if hl else "tile"
-            tiles.append(f'<span class="{cls}" style="--rot:{rot:.1f}deg;--tile-bg:{bg};--tile-fg:{fg}">{esc(clean)}</span>')
-        headline = f'<h1 class="headline collage" data-fs="{head_size}" data-min="44" data-check="text">{" ".join(tiles)}</h1>'
-
-    content = f'<div class="kicker-line"></div>{headline}{body}{bullets_html}{vis_block}'
     if style == "editorial":
-        content = (f'<div class="ed-rule"></div>{headline}<div class="ed-cols">{body}{bullets_html}</div>{vis_block}')
-    if style == "meme":
-        content = f'{headline}{vis_block}{body}{bullets_html}' if (hook or vtype in ("meme", "comic")) else \
-            f'<div class="kicker-line"></div>{headline}{body}{bullets_html}{vis_block}'
-    if style == "comic":
-        content = f'<div class="narration">{headline}</div>{vis_block}{bullets_html}'
+        content = f'{kicker}<div class="rule"></div>{headline}<div class="measure">{body}{bullets_html}</div>{vis_block}'
+    elif style == "meme":
+        content = f'{kicker}{headline}<div class="rule short"></div>{vis_block}{body}{bullets_html}'
+    elif style == "experimental":
+        note = f'<div class="note">{body}</div>' if body else ""
+        content = f'{kicker}{headline}{note}{bullets_html}{vis_block}'
+    else:
+        content = f'{kicker}{headline}{body}{bullets_html}{vis_block}'
 
-    footer_left = f'<div class="sources" data-check="text">Source: {esc(slide["sources_line"])}</div>' if slide.get("sources_line") else "<div></div>"
-    footer_right = ""
-    if slide.get("cta_note"):
-        footer_right = f'<div class="cta-note" data-check="text">{rich(slide["cta_note"])}</div>'
-    elif hook:
-        footer_right = f'<div class="swipe" data-check="text">Swipe {ill.icon("arrow", 34, "currentColor", 2.2)}</div>'
-
-    bg_layers = background_layers(look, style, p, rng)
-    extras = deco_html(look, slide, rng)
-    return f'''<div class="slide style-{style} role-{slide["role"]} {slide_classes(look, design)}" data-index="{slide["index"]}" data-total="{n}">
-  <div class="bgwrap">{bg_layers}{extras}</div>
+    fill = "hook-fill" if hook and look.get("hook") == "solid" else ""
+    name = design.get("display_name") or design.get("creator", "").title()
+    return f'''<div class="slide style-{style} role-{slide["role"]} {slide_classes(look, design)} {fill}" data-index="{slide["index"]}" data-total="{n}">
   <div class="frame">
-    <div class="topbar">{topbar(slide, n, look)}</div>
+    <div class="topbar">{topbar(slide, n, look, name)}</div>
     <div class="content" data-fit-box="1">{content}</div>
-    <div class="footer">{footer_left}{footer_right}</div>
+    <div class="footer">{footer(slide)}</div>
   </div>
 </div>'''

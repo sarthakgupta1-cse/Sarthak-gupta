@@ -1,0 +1,183 @@
+{
+  "creator": "sarthak",
+  "identity": "Raw Notes",
+  "mood": "Unfiltered notes and posts: paper, ink and marker. Blunt words, zero decoration.",
+  "format": "notes",
+  "palette": {
+    "name": "Paper",
+    "bg": "#F4EFE6",
+    "bg2": "#EAE3D5",
+    "surface": "#FFFFFF",
+    "text": "#16140F",
+    "muted": "#5F584C",
+    "accent": "#C8361B",
+    "highlight": "#2F55C8",
+    "support": [
+      "#8A7F6A",
+      "#D9D0BE",
+      "#111111"
+    ],
+    "text_on_surface": "#17121C",
+    "on_accent": "#FFFFFF"
+  },
+  "allowed_backgrounds": [
+    "#121212",
+    "#1C1C1E",
+    "#262626",
+    "#2A2A2D",
+    "#303030",
+    "#DCE4EF",
+    "#EAE3D5",
+    "#EDF1F7",
+    "#F1F1F1",
+    "#F2F0EA",
+    "#F3F3F3",
+    "#F4EFE6",
+    "#F6E78A",
+    "#FFF3A8",
+    "#FFFBE0",
+    "#FFFFFF"
+  ],
+  "typography": {
+    "display": "Inter",
+    "display_alt": "Archivo Black",
+    "body": "Inter",
+    "mono": "JetBrains Mono",
+    "handwritten": "Caveat",
+    "comic": "Bangers",
+    "display_case": "none",
+    "display_tracking": "-0.015em",
+    "body_size": 40,
+    "min_body_size": 30
+  },
+  "contrast": {
+    "min_ratio": 7.0,
+    "style": "text-first: dark ink on light paper, or light text on dark"
+  },
+  "background_treatments": [
+    "ruled-paper",
+    "plain",
+    "grain"
+  ],
+  "illustration_style": "none \u2014 text-first format (no characters, no charts)",
+  "signature": "Raw Notes",
+  "palettes": [
+    {
+      "name": "Paper",
+      "bg": "#F4EFE6",
+      "bg2": "#EAE3D5",
+      "surface": "#FFFFFF",
+      "text": "#16140F",
+      "muted": "#5F584C",
+      "accent": "#C8361B",
+      "highlight": "#2F55C8",
+      "support": [
+        "#8A7F6A",
+        "#D9D0BE",
+        "#111111"
+      ]
+    },
+    {
+      "name": "Night Notes",
+      "bg": "#121212",
+      "bg2": "#1C1C1E",
+      "surface": "#2A2A2D",
+      "text": "#F5F5F2",
+      "muted": "#A7A7A2",
+      "accent": "#FFD60A",
+      "highlight": "#FF9F0A",
+      "support": [
+        "#30D158",
+        "#3A3A3C",
+        "#64D2FF"
+      ]
+    },
+    {
+      "name": "Legal Pad",
+      "bg": "#FFF3A8",
+      "bg2": "#F6E78A",
+      "surface": "#FFFBE0",
+      "text": "#1D1A10",
+      "muted": "#5A5230",
+      "accent": "#B71C1C",
+      "highlight": "#1A47C2",
+      "support": [
+        "#8A7A2A",
+        "#E5D46E",
+        "#333333"
+      ]
+    },
+    {
+      "name": "Blueprint Ink",
+      "bg": "#EDF1F7",
+      "bg2": "#DCE4EF",
+      "surface": "#FFFFFF",
+      "text": "#0E1A2B",
+      "muted": "#4A586C",
+      "accent": "#1F48C9",
+      "highlight": "#C2410C",
+      "support": [
+        "#7C8CA6",
+        "#C9D3E2",
+        "#0E1A2B"
+      ]
+    },
+    {
+      "name": "Concrete",
+      "bg": "#262626",
+      "bg2": "#303030",
+      "surface": "#F2F0EA",
+      "text": "#F2F0EA",
+      "muted": "#B4B0A6",
+      "accent": "#FF6A2B",
+      "highlight": "#E6FF5C",
+      "support": [
+        "#8C8C8C",
+        "#3A3A3A",
+        "#FFB199"
+      ]
+    },
+    {
+      "name": "Mono",
+      "bg": "#FFFFFF",
+      "bg2": "#F1F1F1",
+      "surface": "#F3F3F3",
+      "text": "#0A0A0A",
+      "muted": "#555555",
+      "accent": "#D7261E",
+      "highlight": "#1F3FD1",
+      "support": [
+        "#9E9E9E",
+        "#E4E4E4",
+        "#0A0A0A"
+      ]
+    }
+  ],
+  "font_pairings": [
+    [
+      "Inter",
+      "Inter"
+    ],
+    [
+      "Archivo Black",
+      "Inter"
+    ],
+    [
+      "Space Grotesk",
+      "JetBrains Mono"
+    ],
+    [
+      "DM Sans",
+      "DM Sans"
+    ],
+    [
+      "Oswald",
+      "DM Sans"
+    ],
+    [
+      "Manrope",
+      "Manrope"
+    ]
+  ],
+  "display_name": "Sarthak"
+}

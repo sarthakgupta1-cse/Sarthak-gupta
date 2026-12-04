@@ -1,6 +1,7 @@
 """Command line: python -m rezenit.cli <command>
 
   generate        build today's batch (resumes if partially done)
+  write-ahead     midday: write tomorrow's carousels with Gemini (no render/upload/email)
   cleanup         delete yesterday's batch from Drive (11:00 IST job)
   research        refresh trends from the 8 platform adapters
   health          configuration + API health check
@@ -30,6 +31,8 @@ def main(argv=None) -> int:
     g.add_argument("--skip-email", action="store_true")
     g.add_argument("--replace", action="store_true",
                    help="move this day's existing carousels to Drive Trash and generate a fresh batch")
+    w = sub.add_parser("write-ahead")
+    w.add_argument("--date", help="YYYY-MM-DD (default: tomorrow in IST)")
     c = sub.add_parser("cleanup")
     c.add_argument("--date", help="explicit past date to delete (manual use)")
     c.add_argument("--manual", action="store_true", help="skip the 11:00 IST time guard")
@@ -55,6 +58,19 @@ def main(argv=None) -> int:
             ctx.close()
         print(json.dumps(out, indent=2, default=str))
         return 0 if out.get("status") in ("completed", "skipped") else 2
+    if a.cmd == "write-ahead":
+        from datetime import timedelta
+        from .automation import generate_batch
+        from .automation.context import open_context
+        from .util.timeutil import today_ist
+        date = a.date or (today_ist() + timedelta(days=1)).isoformat()
+        ctx = open_context(stores=("engine", "research"), writable=("engine",))
+        try:
+            out = generate_batch.run(ctx, date, skip_email=True, write_only=True)
+        finally:
+            ctx.close()
+        print(json.dumps(out, indent=2, default=str))
+        return 0 if out.get("status") in ("prewritten", "skipped") else 2
     if a.cmd == "cleanup":
         from .automation import cleanup_batch
         from .automation.context import open_context

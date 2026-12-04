@@ -1,0 +1,181 @@
+{
+  "creator": "shalini2",
+  "identity": "Bright DMs",
+  "mood": "Bright, airy daytime: pastel screens, chat bubbles, letters and sticky notes. Friendly and calm.",
+  "format": "chat",
+  "palette": {
+    "name": "Blush Morning",
+    "bg": "#FFF1EE",
+    "bg2": "#FFE3DD",
+    "surface": "#FFFFFF",
+    "text": "#2B1B22",
+    "muted": "#765A62",
+    "accent": "#B8194F",
+    "highlight": "#5B43B8",
+    "support": [
+      "#F7C6BD",
+      "#FFD9CF",
+      "#9C6B78"
+    ],
+    "text_on_surface": "#17121C",
+    "on_accent": "#FFFFFF"
+  },
+  "allowed_backgrounds": [
+    "#1F1714",
+    "#2B201B",
+    "#D6EBFF",
+    "#DFEBDB",
+    "#E6E0FF",
+    "#EAF5FF",
+    "#EEF4EC",
+    "#F3F0FF",
+    "#F7EDE4",
+    "#FFE3DD",
+    "#FFEFC2",
+    "#FFF1EE",
+    "#FFF8E1",
+    "#FFFFFF"
+  ],
+  "typography": {
+    "display": "Instrument Serif",
+    "display_alt": "Playfair Display",
+    "body": "DM Sans",
+    "mono": "JetBrains Mono",
+    "handwritten": "Caveat",
+    "comic": "Bangers",
+    "display_case": "none",
+    "display_tracking": "-0.015em",
+    "body_size": 40,
+    "min_body_size": 30
+  },
+  "contrast": {
+    "min_ratio": 7.0,
+    "style": "text-first: dark ink on light paper, or light text on dark"
+  },
+  "background_treatments": [
+    "soft-blobs",
+    "plain",
+    "dots"
+  ],
+  "illustration_style": "none \u2014 text-first format (no characters, no charts)",
+  "signature": "Bright DMs",
+  "palettes": [
+    {
+      "name": "Blush Morning",
+      "bg": "#FFF1EE",
+      "bg2": "#FFE3DD",
+      "surface": "#FFFFFF",
+      "text": "#2B1B22",
+      "muted": "#765A62",
+      "accent": "#B8194F",
+      "highlight": "#5B43B8",
+      "support": [
+        "#F7C6BD",
+        "#FFD9CF",
+        "#9C6B78"
+      ]
+    },
+    {
+      "name": "Sage Day",
+      "bg": "#EEF4EC",
+      "bg2": "#DFEBDB",
+      "surface": "#FFFFFF",
+      "text": "#1C2A1E",
+      "muted": "#52645A",
+      "accent": "#2A7148",
+      "highlight": "#A84A22",
+      "support": [
+        "#B9D3B0",
+        "#CFE2C8",
+        "#6E8A70"
+      ]
+    },
+    {
+      "name": "Lavender Mist",
+      "bg": "#F3F0FF",
+      "bg2": "#E6E0FF",
+      "surface": "#FFFFFF",
+      "text": "#221B3A",
+      "muted": "#5F5682",
+      "accent": "#5135C4",
+      "highlight": "#B0174F",
+      "support": [
+        "#CFC4FF",
+        "#DDD5FF",
+        "#8C80B8"
+      ]
+    },
+    {
+      "name": "Butter Sky",
+      "bg": "#FFF8E1",
+      "bg2": "#FFEFC2",
+      "surface": "#FFFFFF",
+      "text": "#2A2312",
+      "muted": "#6A5D3C",
+      "accent": "#1B58A3",
+      "highlight": "#B03224",
+      "support": [
+        "#FFE08A",
+        "#FFE9B0",
+        "#A89466"
+      ]
+    },
+    {
+      "name": "Clear Sky",
+      "bg": "#EAF5FF",
+      "bg2": "#D6EBFF",
+      "surface": "#FFFFFF",
+      "text": "#0F2236",
+      "muted": "#49627C",
+      "accent": "#0A5BB5",
+      "highlight": "#B0174F",
+      "support": [
+        "#A9D2FF",
+        "#C6E1FF",
+        "#6A8AAA"
+      ]
+    },
+    {
+      "name": "Cocoa Night",
+      "bg": "#1F1714",
+      "bg2": "#2B201B",
+      "surface": "#F7EDE4",
+      "text": "#FBF3EA",
+      "muted": "#C9B5A6",
+      "accent": "#FF8A65",
+      "highlight": "#FFD54F",
+      "support": [
+        "#A1887F",
+        "#3A2C25",
+        "#FFAB91"
+      ]
+    }
+  ],
+  "font_pairings": [
+    [
+      "Instrument Serif",
+      "DM Sans"
+    ],
+    [
+      "Playfair Display",
+      "Sora"
+    ],
+    [
+      "Sora",
+      "Sora"
+    ],
+    [
+      "DM Serif Display",
+      "DM Sans"
+    ],
+    [
+      "Bricolage Grotesque",
+      "Sora"
+    ],
+    [
+      "Syne",
+      "DM Sans"
+    ]
+  ],
+  "display_name": "Shalini"
+}

@@ -82,6 +82,8 @@ def slide_text(slide: dict) -> str:
         parts.extend(x for x in v.get(key, []) if isinstance(x, str))
     for st in v.get("steps", []) or []:
         parts.extend([str(st.get("label", "")), str(st.get("text", ""))] if isinstance(st, dict) else [str(st)])
+    for m in v.get("messages", []) or []:
+        parts.append(str(m.get("text", "")) if isinstance(m, dict) else str(m))
     for p in v.get("panels", []) or []:
         parts.append(str(p.get("bubble", "")) if isinstance(p, dict) else str(p))
     for b in v.get("bars", []) or []:
@@ -125,6 +127,14 @@ def normalize(raw: dict, plan: dict, settings, batch_id: str, batch_date: str) -
     for s in slides:
         s["sources_line"] = " · ".join(ev[c]["short"] for c in s["citations"] if c in ev and ev[c]["level"] != "practice")
         s["total"] = len(slides)
+    inserted = None
+    if slides and not sum(len(BRAND_RE.findall(strip_markup(slide_text(x)))) for x in slides):
+        # The writer forgot the single brand mention (the most common rejection): add one quiet, verified
+        # sentence instead of spending another Gemini request on a rewrite.
+        key = feature or plan.get("preferred_feature") or "journal"
+        inserted = insert_brand_mention(slides, key if key in BRAND_SENTENCES else "journal")
+        if inserted:
+            feature = feature or (key if key in settings.brand["features"] else None)
     brand_mention = ""
     for s in slides:
         for sent in re.split(r"(?<=[.!?])\s+|\n+", strip_markup(slide_text(s))):
@@ -155,7 +165,8 @@ def normalize(raw: dict, plan: dict, settings, batch_id: str, batch_date: str) -
         "secondary_cta_type": plan["secondary_cta_type"], "slide_count": len(all_slides),
         "content": {"concept": raw.get("concept", ""), "metaphor": raw.get("metaphor", ""),
                     "visual_concept": raw.get("visual_concept", ""), "inspiration_mode": raw.get("inspiration_mode", "evergreen"),
-                    "inspired_by": inspired, "slides": all_slides, "brand_mention": brand_mention},
+                    "inspired_by": inspired, "slides": all_slides, "brand_mention": brand_mention,
+                    "brand_mention_added": bool(inserted), "hook_format": plan.get("hook_format", "")},
         "caption": str(raw.get("caption") or "").strip(),
         "hashtags": hashtags[:10],
         "research_sources": [{"id": i, "short": ev[i]["short"], "citation": ev[i]["citation"], "url": ev[i].get("url", ""),
@@ -166,6 +177,39 @@ def normalize(raw: dict, plan: dict, settings, batch_id: str, batch_date: str) -
     }
 
 
+# One quiet sentence per verified feature (wording follows config/brand.yaml), used when a draft has no mention.
+BRAND_SENTENCES = {
+    "blocker": "Some people add a device-wide blocker, like the one in RezenIt, so an urge has to wait.",
+    "cooldown": "A 30-minute cooldown, like the one in RezenIt, gives an urge time to pass.",
+    "accountability": "An accountability partner, like the ones matched on RezenIt, can make this lighter.",
+    "combined_streak": "Some people share a streak with a partner, the way RezenIt does.",
+    "panic_button": "Some people keep a panic button for that moment, like the one in RezenIt.",
+    "ai_coach": "Talking it through helps, with a friend or an AI coach like RezenIt's Rizz.",
+    "journal": "A private journal, like the one in RezenIt, helps you spot your patterns.",
+    "audio_program": "A guided audio program, like the one in RezenIt, can take it one step at a time.",
+    "daily_guides": "Short daily guides, like the ones in RezenIt, keep the next step clear.",
+    "community": "An anonymous community, like the one on RezenIt, is a reminder you're not alone.",
+    "discreet": "Recovery can stay private too; RezenIt uses discreet icons and widgets.",
+}
+
+
+def insert_brand_mention(slides: list[dict], feature: str) -> str | None:
+    """Add the brand sentence to the last value slide that has room (as a chat reply on chat slides)."""
+    sentence = BRAND_SENTENCES[feature]
+    for s in reversed(slides[1:]):
+        v = s.get("visual") or {}
+        if v.get("type") == "chat" and isinstance(v.get("messages"), list):
+            if len(v["messages"]) < 4 and len(strip_markup(slide_text(s)).split()) + len(sentence.split()) <= 60:
+                v["messages"].append({"from": "me", "text": sentence})
+                return sentence
+            continue
+        body = s.get("body") or ""
+        if len(body) + len(sentence) + 1 <= 250 and len(strip_markup(slide_text(s)).split()) + len(sentence.split()) <= 60:
+            s["body"] = f"{body} {sentence}".strip()
+            return sentence
+    return None
+
+
 def check(car: dict, plan: dict, settings, memory=None, trend_texts: list[str] | None = None) -> list[dict]:
     issues: list[dict] = []
 
@@ -174,6 +218,11 @@ def check(car: dict, plan: dict, settings, memory=None, trend_texts: list[str] |
 
     ev = settings.evidence_by_id()
     slides = car["content"]["slides"]
+    fmt = (settings.creative.get("hook_formats") or {}).get(plan.get("hook_format") or "")
+    if fmt and slides and fmt.get("pattern"):
+        first = strip_markup(str(slides[0].get("headline", "")))
+        if not re.search(fmt["pattern"], first, re.I):
+            add("warn", "hook_format", f"slide 1 does not follow the '{plan['hook_format']}' format ({fmt['template']})", 1)
     value = slides
     bmin, bmax = settings.batch["min_slides"], settings.batch["max_slides"]
 

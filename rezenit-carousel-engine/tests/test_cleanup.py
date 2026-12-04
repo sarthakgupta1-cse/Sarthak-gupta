@@ -41,7 +41,7 @@ def test_deletes_only_yesterday(tmp_path):
     seed(ctx, "2026-12-01", tmp_path)
     unrelated = ctx.drive.create_folder("2026-11-30", None, {})          # same name, not ours, outside root
     res = cleanup_batch.run(ctx, now=NOON_IST, sleep=lambda s: None)
-    assert res["status"] == "ok" and len(res["deleted"]) == 3
+    assert res["status"] == "ok" and len(res["deleted"]) == len(ctx.settings.creator_ids)
     assert live_dates(ctx) == ["2026-12-01"]
     assert not ctx.drive.get(unrelated["id"])["trashed"]
     assert ctx.engine.one("SELECT deletion_status FROM carousels WHERE id='2026-11-30-yash-01'")["deletion_status"] == "deleted"

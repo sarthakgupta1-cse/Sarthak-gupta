@@ -918,3 +918,937 @@ carousels:
   - '#journaling'
   - '#recovery'
   - '#habits'
+# ---- Text-first creators (only used for the creators listed in 'creators'). Chat slides carry their
+# messages in a 'chat' visual; any shared carousel above can also be used for them (flattened to text).
+- key: S01
+  category: harsh-truth
+  topic: Why my midnight willpower plan kept failing every single week
+  concept: Blunt first-person case for fixing the setup before the urge shows up.
+  metaphor: leaving the door unlocked and blaming the burglar
+  visual_concept: a plain note with a crossed-out plan
+  feature: blocker
+  secondary_cta: Save this before tonight, not after.
+  slides:
+  - headline: My plan was [[willpower at midnight]]. It lost every time.
+    body: Tired, alone, phone in hand. That's not a fair fight.
+    visual:
+      type: none
+    citations: []
+  - headline: Resisting in the moment is the hardest version of this.
+    body: Researchers argue that changing your situation before temptation shows up often works better than fighting it live.
+    visual:
+      type: none
+    citations:
+    - E10
+  - headline: So I stopped fighting at midnight.
+    bullets:
+    - Phone charges outside the bedroom
+    - Laptop stays in the living room
+    - Bed means sleep, nothing else
+    visual:
+      type: checklist
+    citations: []
+  - headline: The fight moved to [[9 PM]].
+    body: That's when I set things up. Calm me makes the rules for tired me.
+    visual:
+      type: none
+    citations: []
+  - headline: Make the bad option slow.
+    body: A blocker with a 30-minute cooldown, like the one in RezenIt, means the urge has to wait. Most of mine didn't survive
+      the wait.
+    visual:
+      type: none
+    citations: []
+  caption: Willpower at midnight lost every time for me. Changing the setup at 9 PM worked better. Save this before tonight,
+    not after.
+  hashtags: &id001
+  - '#quitp0rn'
+  - '#selfimprovement'
+  - '#discipline'
+  - '#recovery'
+  - '#mensmentalhealth'
+  creators:
+  - sarthak
+- key: S02
+  category: mistakes
+  topic: How my streak obsession turned one slip into a whole lost week
+  concept: 'The abstinence violation effect, told bluntly: the counter isn''t the point.'
+  metaphor: dropping one plate and smashing the rest
+  visual_concept: a streak counter reset to zero
+  feature: combined_streak
+  secondary_cta: Send this to someone who just reset their counter.
+  slides:
+  - headline: One slip never wrecked me. [[What I did next]] did.
+    body: I'd slip once, decide the streak was ruined, and give up for days.
+    visual:
+      type: none
+    citations: []
+  - headline: There's a name for that spiral.
+    body: 'The ''abstinence violation effect'': treating one slip as proof you''ve failed is linked to the slip turning into
+      a full relapse.'
+    visual:
+      type: none
+    citations:
+    - E16
+  - headline: I was treating a counter like a verdict.
+    body: It's a number. It doesn't know how hard the week was, or what I learned.
+    visual:
+      type: none
+    citations: []
+  - headline: What I do now after a slip
+    bullets:
+    - Write down what set it off
+    - Fix that one thing today
+    - Carry on the same night
+    visual:
+      type: checklist
+    citations: []
+  - headline: Keep the streak human.
+    body: Some people share a combined streak with a partner, the way RezenIt does, so a bad night isn't the end of the story.
+    visual:
+      type: none
+    citations: []
+  caption: One slip didn't wreck me. Deciding I'd failed did. Send this to someone who just reset their counter.
+  hashtags: *id001
+  creators:
+  - sarthak
+- key: S03
+  category: contrarian
+  topic: Deleting everything in one dramatic night is not a real plan
+  concept: 'Contrarian take: the dramatic purge feels good, the boring setup does the work.'
+  metaphor: a new year's resolution with no calendar
+  visual_concept: a note listing boring fixes
+  feature: discreet
+  secondary_cta: Save this and do one line of it today.
+  slides:
+  - headline: I deleted everything five times. [[Nothing changed.]]
+    body: The purge felt powerful for one night. Then the same evening came back.
+    visual:
+      type: none
+    citations: []
+  - headline: A purge is a mood, not a system.
+    body: It runs on motivation. Motivation is gone by Thursday.
+    visual:
+      type: none
+    citations: []
+  - headline: What actually stuck was boring.
+    bullets:
+    - Same bedtime most nights
+    - Phone out of reach after 11 PM
+    - A plan for the first bored hour
+    visual:
+      type: checklist
+    citations: []
+  - headline: Boring is the point.
+    body: If it needs a dramatic moment every time, it won't last.
+    visual:
+      type: none
+    citations: []
+  - headline: Keep it quiet, too.
+    body: Nobody needs to see your recovery on your home screen. Tools like RezenIt use discreet icons for exactly that reason.
+    visual:
+      type: none
+    citations: []
+  caption: I deleted everything five times and nothing changed. The boring setup is what worked. Save this and do one line
+    of it today.
+  hashtags: *id001
+  creators:
+  - sarthak
+- key: S04
+  category: challenges
+  topic: The ten-minute wait I use the moment an urge shows up
+  concept: 'A blunt challenge: wait, move rooms, use your hands — the urge doesn''t need to vanish.'
+  metaphor: a wave you watch instead of swim against
+  visual_concept: a typewritten rule card
+  feature: panic_button
+  secondary_cta: Save this for the next urge.
+  slides:
+  - headline: 'My rule: no decisions for [[ten minutes]].'
+    body: Not forever. Just ten minutes. That's the whole challenge.
+    visual:
+      type: none
+    citations: []
+  - headline: You don't have to make the urge disappear.
+    body: In one small study, smokers taught to notice urges without acting on them smoked less over the next week.
+    visual:
+      type: none
+    citations:
+    - E08
+  - headline: What I do inside those minutes
+    bullets:
+    - Leave the room I'm in
+    - Do something with my hands
+    - Drink a glass of water
+    visual:
+      type: checklist
+    citations:
+    - P02
+  - headline: Most of the time it fades.
+    body: Not always. But often enough that the ten minutes became a habit.
+    visual:
+      type: none
+    citations: []
+  - headline: Have a button for the bad ones.
+    body: Some nights I need more than a rule. A panic button like RezenIt's gives the urge somewhere else to go.
+    visual:
+      type: none
+    citations: []
+  caption: No decisions for ten minutes. That's the whole challenge. Save this for the next urge.
+  hashtags: *id001
+  creators:
+  - sarthak
+- key: S05
+  category: relatable
+  topic: Bored Sunday afternoons were my real trigger all along
+  concept: 'Blunt self-check: hungry, angry, lonely or tired — and bored.'
+  metaphor: an empty afternoon as an open door
+  visual_concept: an index card with HALT
+  feature: journal
+  secondary_cta: Share this with a friend who hates Sundays.
+  slides:
+  - headline: It was never late nights. It was [[Sunday at 4 PM]].
+    body: Nothing planned. Nobody around. Phone in my hand.
+    visual:
+      type: none
+    citations: []
+  - headline: I started checking four things first.
+    bullets:
+    - Hungry?
+    - Angry?
+    - Lonely?
+    - Tired?
+    visual:
+      type: checklist
+    citations:
+    - P01
+  - headline: Usually it was two of them.
+    body: Lonely and tired. The urge was just the loudest answer in the room.
+    visual:
+      type: none
+    citations: []
+  - headline: Now Sunday has a plan.
+    body: A walk, a call, a meal with someone. Empty hours are where I lose.
+    visual:
+      type: none
+    citations: []
+  - headline: Write your pattern down.
+    body: A private journal, even the one in RezenIt, shows you which afternoon keeps getting you.
+    visual:
+      type: none
+    citations: []
+  caption: My trigger wasn't late nights. It was bored Sunday afternoons. Share this with a friend who hates Sundays.
+  hashtags: *id001
+  creators:
+  - sarthak
+- key: S06
+  category: minimal-truths
+  topic: Nobody is coming to make you quit so tell one person
+  concept: 'Blunt: secrecy keeps it alive; one honest person changes the math.'
+  metaphor: carrying a heavy box alone up the stairs
+  visual_concept: bold single sentences
+  feature: accountability
+  secondary_cta: Send this to the one person you'd tell.
+  slides:
+  - headline: Nobody is coming to make you quit.
+    visual:
+      type: none
+    citations: []
+  - headline: And doing it [[completely alone]] is the hard mode.
+    body: I tried that for years.
+    visual:
+      type: none
+    citations: []
+  - headline: Secrets grow in the dark.
+    body: The moment one person knew, it got smaller.
+    visual:
+      type: none
+    citations: []
+  - headline: You don't need an audience.
+    body: One friend. One honest sentence. That's enough to start.
+    visual:
+      type: none
+    citations: []
+  - headline: No friend you trust yet?
+    body: A matched accountability partner, like the ones on RezenIt, is a start. Then work on the real-life one too.
+    visual:
+      type: none
+    citations: []
+  caption: Nobody is coming to make you quit. But you don't have to do it alone either. Send this to the one person you'd
+    tell.
+  hashtags: *id001
+  creators:
+  - sarthak
+- key: S07
+  category: questions
+  topic: Three questions I ask before I take my phone to bed
+  concept: A blunt pre-bed check that catches the slip before it starts.
+  metaphor: checking the locks before you sleep
+  visual_concept: a note with three questions
+  feature: daily_guides
+  secondary_cta: Save this and read it at 10 PM.
+  slides:
+  - headline: Three questions before the phone comes to bed.
+    body: If I can't answer them honestly, the phone stays out.
+    visual:
+      type: none
+    citations: []
+  - headline: 1. Why do I [[actually]] want it here?
+    body: Alarm? Fine, use a cheap clock. Scrolling? That's the trap.
+    visual:
+      type: none
+    citations: []
+  - headline: 2. How do I feel right now?
+    body: Restless, lonely, wired. Those nights are when it goes wrong.
+    visual:
+      type: none
+    citations: []
+  - headline: 3. What will I do if the urge hits?
+    body: If the answer is 'nothing', I don't have a plan. I have a hope.
+    visual:
+      type: none
+    citations: []
+  - headline: Answer them every night.
+    body: It gets automatic. Daily guides, like RezenIt's, can keep the questions in front of you.
+    visual:
+      type: none
+    citations: []
+  caption: Three questions before the phone comes to bed. Save this and read it at 10 PM.
+  hashtags: *id001
+  creators:
+  - sarthak
+- key: S08
+  category: psychology
+  topic: Why calling myself an addict made everything feel heavier
+  concept: Moral disapproval feeds the feeling of being hooked; fix the behaviour, drop the label war.
+  metaphor: carrying a sign around your neck
+  visual_concept: a thread of short posts
+  feature: ai_coach
+  secondary_cta: Share this with someone who's hard on himself.
+  slides:
+  - headline: Calling myself an addict didn't help me [[quit]].
+    body: It just made every slip feel like proof.
+    visual:
+      type: none
+    citations: []
+  - headline: The label and the shame are tangled.
+    body: A meta-analysis found that feeling 'addicted' is strongly linked to moral disapproval of your own use — not only
+      how much you watch.
+    visual:
+      type: none
+    citations:
+    - E15
+  - headline: That doesn't mean the struggle is fake.
+    body: It's real. It means shame was turning the volume up.
+    visual:
+      type: none
+    citations: []
+  - headline: What I focus on instead
+    bullets:
+    - What happened before the urge
+    - What I'll change tomorrow
+    - Who I can talk to
+    visual:
+      type: checklist
+    citations: []
+  - headline: Talk it through without judgment.
+    body: A friend, a counsellor, or an AI coach like RezenIt's Rizz can help you look at it straight.
+    visual:
+      type: none
+    citations: []
+  caption: The label made every slip feel like proof. Focusing on what happens before the urge helped more. Share this with
+    someone who's hard on himself.
+  hashtags: *id001
+  creators:
+  - sarthak
+- key: S09
+  category: self-compassion
+  topic: Hating myself after a slip never once made me better
+  concept: 'Blunt self-compassion: self-hate is a bad coach.'
+  metaphor: a coach who only screams
+  visual_concept: a bold statement
+  feature: audio_program
+  secondary_cta: Save this for the morning after.
+  slides:
+  - headline: Hating myself after a slip [[never]] fixed anything.
+    visual:
+      type: none
+    citations: []
+  - headline: I thought being hard on myself was discipline.
+    body: It was just noise. And it made me want to escape again.
+    visual:
+      type: none
+    citations: []
+  - headline: Being kind to yourself isn't soft.
+    body: In experiments, people encouraged to be self-compassionate after a failure tried harder to improve.
+    visual:
+      type: none
+    citations:
+    - E17
+  - headline: The morning-after script
+    bullets:
+    - That happened
+    - Here's what set it off
+    - Here's my next step
+    visual:
+      type: checklist
+    citations: []
+  - headline: Then follow a plan, one step at a time.
+    body: A guided audio program, like the one in RezenIt, helps on the mornings my own voice is too loud.
+    visual:
+      type: none
+    citations: []
+  caption: Hating myself after a slip never fixed anything. Being kind and specific did. Save this for the morning after.
+  hashtags: *id001
+  creators:
+  - sarthak
+- key: S10
+  category: myth-vs-reality
+  topic: Having urges does not mean you are failing at this
+  concept: Desires are frequent and ordinary; the goal is fewer fights, not zero urges.
+  metaphor: weather passing over a house
+  visual_concept: a myth and reality index card
+  feature: community
+  secondary_cta: Share this with someone who thinks he's broken.
+  slides:
+  - headline: I thought having urges meant I was [[failing]].
+    body: Turns out that's just being a person.
+    visual:
+      type: none
+    citations: []
+  - headline: Desires are frequent and ordinary.
+    body: A study tracking 205 adults through their day found people want things constantly — and those with more self-control
+      had fewer desires to fight.
+    visual:
+      type: none
+    citations:
+    - E09
+  - headline: Myth vs. what helped me
+    bullets:
+    - 'Myth: real progress means no urges'
+    - 'Reality: urges come less when the setup is better'
+    visual:
+      type: checklist
+    citations: []
+  - headline: The win isn't zero urges.
+    body: It's an urge showing up and nothing happening.
+    visual:
+      type: none
+    citations: []
+  - headline: You're not the only one dealing with this.
+    body: An anonymous community, like the one in RezenIt, is proof of that on the bad nights.
+    visual:
+      type: none
+    citations: []
+  caption: Having urges doesn't mean you're failing. Urges showing up and nothing happening is the win. Share this with someone
+    who thinks he's broken.
+  hashtags: *id001
+  creators:
+  - sarthak
+- key: H01
+  category: questions
+  topic: Is it normal to feel flat and empty the morning after a slip
+  concept: 'A DM-style answer to the morning-after crash: information, not a verdict.'
+  metaphor: a hangover of the heart
+  visual_concept: a chat thread
+  feature: journal
+  secondary_cta: Save this for the next hard morning.
+  slides:
+  - headline: '"Why do I feel so [[empty]] the morning after?"'
+    visual:
+      type: chat
+      messages:
+      - from: you
+        text: I slipped last night and today I feel so flat. Is that normal?
+      - from: me
+        text: Very normal. It doesn't mean you're back at zero.
+    citations: []
+  - headline: That crash isn't a verdict
+    visual:
+      type: chat
+      messages:
+      - from: you
+        text: It feels like proof I'll never change.
+      - from: me
+        text: Treating one slip as total failure is exactly what keeps the spiral going.
+    citations:
+    - E16
+  - headline: What helps this morning
+    visual:
+      type: chat
+      messages:
+      - from: me
+        text: Eat something. Get outside, even briefly.
+      - from: me
+        text: Then write down what happened before it started.
+    citations: []
+  - headline: Be kind, then be specific
+    visual:
+      type: chat
+      messages:
+      - from: you
+        text: Isn't being kind just letting myself off?
+      - from: me
+        text: No. Self-compassion after a failure is linked to trying harder, not less.
+    citations:
+    - E17
+  - headline: Keep a record
+    visual:
+      type: chat
+      messages:
+      - from: you
+        text: Where do I even write it?
+      - from: me
+        text: Anywhere private. A notebook, your notes, or the journal in RezenIt.
+    citations: []
+  caption: Feeling flat the morning after a slip is normal. It's information, not a verdict. Save this for the next hard morning.
+  hashtags: &id002
+  - '#quitp0rn'
+  - '#healing'
+  - '#selfcompassion'
+  - '#mentalhealth'
+  - '#recoveryjourney'
+  - '#selfworth'
+  creators:
+  - shalini2
+- key: H02
+  category: relationships
+  topic: Should I tell my partner I am working on this
+  concept: A gentle, practical answer about honesty and timing with a partner.
+  metaphor: opening a window, not a floodgate
+  visual_concept: Q&A cards
+  feature: accountability
+  secondary_cta: Send this to someone who's been carrying this alone.
+  slides:
+  - headline: '"Do I have to tell my partner?"'
+    visual:
+      type: chat
+      messages:
+      - from: you
+        text: I'm trying to quit. Do I have to tell my partner?
+      - from: me
+        text: You don't owe it to anyone tonight. But secrets get heavy.
+    citations: []
+  - headline: Start with why you want to
+    visual:
+      type: chat
+      messages:
+      - from: you
+        text: What if it makes things worse?
+      - from: me
+        text: Tell them because you want honesty, not to unload guilt.
+    citations: []
+  - headline: Pick a calm moment
+    bullets:
+    - Not after an argument
+    - Not late at night
+    - Somewhere private and unhurried
+    visual:
+      type: checklist
+    citations: []
+  - headline: Say what you're doing about it
+    visual:
+      type: chat
+      messages:
+      - from: me
+        text: '"I''ve been struggling with this, and here''s what I''m changing."'
+      - from: me
+        text: Their feelings are valid too. Give them time.
+    citations: []
+  - headline: You don't have to start with them
+    visual:
+      type: chat
+      messages:
+      - from: you
+        text: I'm not ready yet.
+      - from: me
+        text: That's okay. A friend, a counsellor, or a matched partner on RezenIt can come first.
+    citations: []
+  caption: Telling a partner is a choice, not a test. Start with why, pick a calm moment, and say what you're changing. Send
+    this to someone who's been carrying this alone.
+  hashtags: *id002
+  creators:
+  - shalini2
+- key: H03
+  category: checklist
+  topic: What to put on your phone home screen instead of temptation
+  concept: Design the first screen you see so the easy tap is a good one.
+  metaphor: rearranging a kitchen so fruit is on the counter
+  visual_concept: sticky notes
+  feature: discreet
+  secondary_cta: Save this and fix your home screen today.
+  slides:
+  - headline: Your home screen is a [[decision]] you made once
+    body: It decides what your thumb does when you're tired.
+    visual:
+      type: none
+    citations: []
+  - headline: Change the setup, not your mood
+    body: Researchers argue that shaping your situation before temptation often beats resisting it in the moment.
+    visual:
+      type: none
+    citations:
+    - E10
+  - headline: Put these on page one
+    bullets:
+    - Your messages
+    - A notes app
+    - Music or a podcast
+    - Your alarm
+    visual:
+      type: checklist
+    citations: []
+  - headline: Move these off it
+    bullets:
+    - Endless scroll apps
+    - The browser
+    - Anything you open on autopilot
+    visual:
+      type: checklist
+    citations: []
+  - headline: Keep it private if you like
+    body: Recovery tools can stay quiet too. RezenIt uses discreet icons and widgets, so nobody has to know.
+    visual:
+      type: none
+    citations: []
+  caption: Your home screen decides what your thumb does when you're tired. Save this and fix yours today.
+  hashtags: *id002
+  creators:
+  - shalini2
+- key: H04
+  category: myth-vs-reality
+  topic: Does taking a week off really cause withdrawal and cravings
+  concept: A chat that calms a common fear with one honest study and its caveat.
+  metaphor: a storm that turns out to be a drizzle
+  visual_concept: Q&A cards
+  feature: daily_guides
+  secondary_cta: Share this with someone who's scared to start.
+  slides:
+  - headline: '"Won''t the first week be [[unbearable]]?"'
+    visual:
+      type: chat
+      messages:
+      - from: you
+        text: I'm scared the first week will be awful.
+      - from: me
+        text: That fear stops a lot of people from starting.
+    citations: []
+  - headline: What one study found
+    visual:
+      type: chat
+      messages:
+      - from: me
+        text: In one study, a 7-day break didn't cause more craving than continuing as usual.
+    citations:
+    - E25
+  - headline: The honest caveat
+    visual:
+      type: chat
+      messages:
+      - from: you
+        text: So it'll be easy?
+      - from: me
+        text: Not always. It was a student sample, and heavy users may feel it differently.
+    citations:
+    - E25
+  - headline: Plan for the hard moments
+    bullets:
+    - Know your riskiest hour
+    - Have a ten-minute plan
+    - Tell one person
+    visual:
+      type: checklist
+    citations: []
+  - headline: Take it a day at a time
+    visual:
+      type: chat
+      messages:
+      - from: me
+        text: Short daily guides, like the ones in RezenIt, can make each day feel smaller.
+    citations: []
+  caption: The first week might be calmer than you fear. One study found a 7-day break didn't cause more craving. Share this
+    with someone who's scared to start.
+  hashtags: *id002
+  creators:
+  - shalini2
+- key: H05
+  category: self-compassion
+  topic: How to talk to yourself after a really bad night
+  concept: A short letter-style script for self-talk after a slip.
+  metaphor: talking to yourself like a friend at your door
+  visual_concept: a warm letter
+  feature: ai_coach
+  secondary_cta: Save this for the next bad night.
+  slides:
+  - headline: What would you say to a [[friend]] who slipped?
+    body: Probably not what you're saying to yourself right now.
+    visual:
+      type: none
+    citations: []
+  - headline: Harsh words don't help you change
+    body: Self-compassion after a failure is linked to more effort to improve, not less.
+    visual:
+      type: none
+    citations:
+    - E17
+  - headline: Try this script
+    bullets:
+    - This was hard, and I'm still here
+    - Here's what set it off
+    - Here's one thing I'll change
+    visual:
+      type: checklist
+    citations: []
+  - headline: Then do the one thing
+    body: Move the charger. Text someone. Go to bed earlier. Small and specific beats big and vague.
+    visual:
+      type: none
+    citations: []
+  - headline: Talk it out if words won't come
+    body: A friend, a counsellor, or an AI coach like RezenIt's Rizz can help you find them.
+    visual:
+      type: none
+    citations: []
+  caption: Talk to yourself like you'd talk to a friend who slipped. Save this for the next bad night.
+  hashtags: *id002
+  creators:
+  - shalini2
+- key: H06
+  category: relatable
+  topic: Why Sunday evenings feel so much harder than they should
+  concept: Naming the Sunday-evening mix of tired, lonely and anxious, and planning for it.
+  metaphor: the quiet before the week
+  visual_concept: a chat thread
+  feature: community
+  secondary_cta: Send this to your Sunday-evening friend.
+  slides:
+  - headline: '"Why is Sunday night always the [[worst]]?"'
+    visual:
+      type: chat
+      messages:
+      - from: you
+        text: Every Sunday evening the urge gets so loud.
+      - from: me
+        text: You're not imagining it. A lot of people feel that.
+    citations: []
+  - headline: Check the four basics
+    bullets:
+    - Hungry?
+    - Angry or anxious?
+    - Lonely?
+    - Tired?
+    visual:
+      type: checklist
+    citations:
+    - P01
+  - headline: Usually it's more than one
+    visual:
+      type: chat
+      messages:
+      - from: you
+        text: Honestly, lonely and dreading Monday.
+      - from: me
+        text: Then the urge is answering the wrong question.
+    citations: []
+  - headline: Give Sunday a shape
+    bullets:
+    - An early dinner with someone
+    - A short walk before dark
+    - Phone away by 10 PM
+    visual:
+      type: checklist
+    citations: []
+  - headline: You're not the only one
+    visual:
+      type: chat
+      messages:
+      - from: me
+        text: An anonymous community, like the one in RezenIt, is busy on Sundays for a reason.
+    citations: []
+  caption: Sunday evenings can be hungry, anxious, lonely and tired all at once. Give Sunday a shape. Send this to your Sunday-evening
+    friend.
+  hashtags: *id002
+  creators:
+  - shalini2
+- key: H07
+  category: reflection-prompts
+  topic: Four questions to answer in your notes app tonight
+  concept: Prompts that turn writing into a small, practical tool.
+  metaphor: clearing a messy desk
+  visual_concept: sticky notes with prompts
+  feature: journal
+  secondary_cta: Save this and answer one tonight.
+  slides:
+  - headline: Four questions for your [[notes app]] tonight
+    body: Five minutes. No one else will read it.
+    visual:
+      type: none
+    citations: []
+  - headline: Why writing helps a little
+    body: A meta-analysis of 146 studies found writing about thoughts and feelings has a small but real benefit.
+    visual:
+      type: none
+    citations:
+    - E19
+  - headline: Questions one and two
+    bullets:
+    - When did I feel the pull today?
+    - What was going on just before?
+    visual:
+      type: checklist
+    citations: []
+  - headline: Questions three and four
+    bullets:
+    - What did I actually need then?
+    - What's one thing I'll do differently tomorrow?
+    visual:
+      type: checklist
+    citations: []
+  - headline: Keep them in one place
+    body: Patterns show up after a week or two. A private journal, like the one in RezenIt, keeps them together.
+    visual:
+      type: none
+    citations: []
+  caption: Four small questions, five minutes, no audience. Save this and answer one tonight.
+  hashtags: *id002
+  creators:
+  - shalini2
+- key: H08
+  category: psychology
+  topic: Naming the feeling before the urge decides for you
+  concept: Affect labelling as a tiny pause tool.
+  metaphor: turning on a light in a dark room
+  visual_concept: a quote card
+  feature: panic_button
+  secondary_cta: Share this with someone who feels everything at once.
+  slides:
+  - headline: Name it to [[tame]] it
+    body: The urge is often a feeling wearing a disguise.
+    visual:
+      type: none
+    citations: []
+  - headline: Words change the reaction
+    body: In one lab study, putting a feeling into words reduced activity in the amygdala, a brain region involved in emotional
+      reactions.
+    visual:
+      type: none
+    citations:
+    - E18
+  - headline: Try finishing this sentence
+    bullets:
+    - Right now I feel…
+    - Because…
+    - What I need is…
+    visual:
+      type: checklist
+    citations: []
+  - headline: Say it out loud or write it
+    body: '"I feel lonely and wired." It sounds small. It creates a pause.'
+    visual:
+      type: none
+    citations: []
+  - headline: For the moments it's too loud
+    body: Keep one quick option ready, like a friend's number or the panic button in RezenIt.
+    visual:
+      type: none
+    citations: []
+  caption: Name the feeling before the urge decides for you. Share this with someone who feels everything at once.
+  hashtags: *id002
+  creators:
+  - shalini2
+- key: H09
+  category: unexpected-facts
+  topic: Loneliness is far more common than it feels at night
+  concept: Half of adults report loneliness; connection is part of recovery.
+  metaphor: every lit window on a dark street
+  visual_concept: a quote card
+  feature: community
+  secondary_cta: Send this to someone you haven't talked to in a while.
+  slides:
+  - headline: If you feel lonely, you're in [[big company]]
+    body: It just doesn't feel like it at midnight.
+    visual:
+      type: none
+    citations: []
+  - headline: About half of adults feel it
+    body: The U.S. Surgeon General's 2023 advisory reported that about half of U.S. adults experience measurable loneliness.
+    visual:
+      type: none
+    citations:
+    - E23
+  - headline: And loneliness can look like an urge
+    body: Sometimes the pull isn't about the screen at all. It's about wanting company.
+    visual:
+      type: none
+    citations: []
+  - headline: Small ways to reach out
+    bullets:
+    - Reply to the message you left
+    - Ask someone for a walk
+    - Join something weekly
+    visual:
+      type: checklist
+    citations: []
+  - headline: Start wherever feels safe
+    body: An anonymous community, like the one in RezenIt, can be a first step. Real friends are the next.
+    visual:
+      type: none
+    citations: []
+  caption: About half of U.S. adults report loneliness. If you feel it at night, you're in big company. Send this to someone
+    you haven't talked to in a while.
+  hashtags: *id002
+  creators:
+  - shalini2
+- key: H10
+  category: frameworks
+  topic: A tiny if-then plan for the next late-night urge
+  concept: Implementation intentions in friendly chat form.
+  metaphor: a fire drill for your evening
+  visual_concept: Q&A cards
+  feature: cooldown
+  secondary_cta: Save this and write your if-then tonight.
+  slides:
+  - headline: '"What do I do when it hits at [[11 PM]]?"'
+    visual:
+      type: chat
+      messages:
+      - from: you
+        text: I always tell myself I'll be strong, then I'm not.
+      - from: me
+        text: Let's swap 'be strong' for a plan.
+    citations: []
+  - headline: If this, then that
+    visual:
+      type: chat
+      messages:
+      - from: me
+        text: Specific if-then plans had a medium-to-large effect on reaching goals across 94 studies.
+    citations:
+    - E07
+  - headline: Write yours like this
+    bullets:
+    - If I'm in bed with my phone…
+    - …then it goes on the desk
+    - If the urge is loud, I go to the kitchen
+    visual:
+      type: checklist
+    citations: []
+  - headline: Make it boringly specific
+    visual:
+      type: chat
+      messages:
+      - from: you
+        text: Isn't that too simple?
+      - from: me
+        text: Simple is the point. Tired you can follow it.
+    citations: []
+  - headline: Add a pause you can't skip
+    visual:
+      type: chat
+      messages:
+      - from: me
+        text: A 30-minute cooldown, like RezenIt's blocker has, turns 'now' into 'later'.
+    citations: []
+  caption: Swap 'I'll be strong' for a specific if-then plan. Save this and write your if-then tonight.
+  hashtags: *id002
+  creators:
+  - shalini2

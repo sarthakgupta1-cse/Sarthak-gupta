@@ -1,4 +1,4 @@
-"""The '15 carousels every day' guarantee and reserve-library health."""
+"""The '25 carousels every day' guarantee and reserve-library health."""
 import os
 
 import pytest
@@ -32,13 +32,17 @@ class RuleBreakingLLM(FakeLLM):
 
 def test_reserve_library_is_large_and_clean(isolated_env):
     lib = load_reserve()
-    assert len(lib) >= 18
+    assert len(lib) >= 38
+    for c in ("sarthak", "shalini2"):
+        assert sum(1 for r in lib if c in (r.get("creators") or [])) >= 10
     assert len({r["topic"] for r in lib}) == len(lib)
     for r in lib:
         p = {"creator": "tanmay", "sequence_number": 1, "slide_count": len(r["slides"]), "category": r["category"],
              "design_style": "minimal", "hook_style": "curiosity", "secondary_cta_type": "save",
              "secondary_cta_hint": "Save this.", "preferred_feature": "blocker", "topic_family": "open", "trend_seeds": []}
-        car = quality.normalize({k: v for k, v in r.items() if k not in ("key", "category")}, p, isolated_env, "B", "2026-12-01")
+        p["creator"] = (r.get("creators") or ["tanmay"])[0]
+        car = quality.normalize({k: v for k, v in r.items() if k not in ("key", "category", "creators")}, p, isolated_env,
+                                "B", "2026-12-01")
         assert not quality.blocking(quality.check(car, p, isolated_env)), r["key"]
 
 
@@ -52,10 +56,11 @@ def test_every_reserve_renders_in_every_identity(isolated_env, tmp_path):
             p = {"creator": "x", "sequence_number": 1, "slide_count": len(res["slides"]), "category": res["category"],
                  "design_style": styles[i % len(styles)], "hook_style": "curiosity", "secondary_cta_type": "save",
                  "secondary_cta_hint": "Save.", "preferred_feature": "blocker", "topic_family": "open", "trend_seeds": []}
-            for creator in isolated_env.creator_ids:
-                car = quality.normalize({k: v for k, v in res.items() if k not in ("key", "category")},
+            for creator in res.get("creators") or isolated_env.creator_ids:
+                car = quality.normalize({k: v for k, v in res.items() if k not in ("key", "category", "creators")},
                                         dict(p, creator=creator), isolated_env, "B", "2026-12-01")
-                car["design_style"] = styles[(i + isolated_env.creator_ids.index(creator)) % len(styles)]
+                own = isolated_env.creators[creator].get("design_styles") or styles
+                car["design_style"] = own[(i + isolated_env.creator_ids.index(creator)) % len(own)]
                 look = choose_look(isolated_env.designs[creator], None, creator, f"{res['key']}-{creator}", "2026-12-01", [])
                 design = apply_look(isolated_env.designs[creator], look)
                 out = r.render_carousel(car, design, tmp_path / f"{res['key']}-{creator}")
@@ -64,20 +69,20 @@ def test_every_reserve_renders_in_every_identity(isolated_env, tmp_path):
 
 @render
 @pytest.mark.parametrize("llm_cls", [DeadLLM, RuleBreakingLLM])
-def test_fifteen_carousels_even_when_llm_fails(isolated_env, llm_cls):
+def test_full_day_even_when_llm_fails(isolated_env, llm_cls):
     ctx = open_context(fake=True)
     out = generate_batch.run(ctx, "2026-12-01", llm=llm_cls())
-    assert out["status"] == "completed" and out["uploaded"] == 15, out
+    assert out["status"] == "completed" and out["uploaded"] == 25, out
     kinds = {r["source_kind"] for r in ctx.engine.q("SELECT source_kind FROM carousels")}
     assert kinds == {"reserve"}
 
 
 @render
-def test_fifteen_even_when_reserve_was_used_recently(isolated_env):
+def test_full_day_even_when_reserve_was_used_recently(isolated_env):
     """Second consecutive outage day: unused reserves run out, least-recently-used repeats fill the gap."""
     ctx = open_context(fake=True)
-    assert generate_batch.run(ctx, "2026-12-01", llm=DeadLLM())["uploaded"] == 15
+    assert generate_batch.run(ctx, "2026-12-01", llm=DeadLLM())["uploaded"] == 25
     day2 = generate_batch.run(ctx, "2026-12-02", llm=DeadLLM())
-    assert day2["status"] == "completed" and day2["uploaded"] == 15
+    assert day2["status"] == "completed" and day2["uploaded"] == 25
     rows = ctx.engine.q("SELECT qc_report FROM carousels WHERE batch_date='2026-12-02'")
     assert any(i["code"] == "reserve_repeat" for r in rows for i in r["qc_report"]["issues"])

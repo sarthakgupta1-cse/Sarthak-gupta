@@ -115,12 +115,15 @@ def replace_existing(ctx: Context, date: str, bid: str) -> dict:
 
 
 def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_email: bool = False,
-        llm: LLMClient | None = None, replace: bool = False) -> dict:
+        llm: LLMClient | None = None, replace: bool = False, write_only: bool = False) -> dict:
+    """write_only=True is the midday write-ahead for TOMORROW's batch: plan + write with Gemini only
+    (no reserve fallback, no rendering, upload or email). The 08:00 run then renders what is ready
+    and retries anything still unwritten on a fresh Gemini quota day before using the reserve library."""
     s = ctx.settings
     eng = ctx.engine
     date = batch_date or today_ist().isoformat()
     bid = batch_id_for(date)
-    job_id = eng.start_job("generate", date)
+    job_id = eng.start_job("write_ahead" if write_only else "generate", date)
     summary: dict = {"date": date, "batch_id": bid, "errors": []}
     try:
         memory = ContentMemory(eng)
@@ -157,13 +160,16 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
         llm = llm or LLMClient(s, eng)
         reserve_used: set[str] = set()      # reserve keys used in this run
         rows = _carousel_rows(eng, bid)
+        produced = 0                        # carousels written in THIS run (0 = all written at midday)
         for creator in s.creator_ids:
             todo = [plans[k] for k in sorted(plans) if k[0] == creator and
                     (k not in rows or rows[k]["status"] in ("planned", "failed"))]
             if not todo:
                 continue
             taken = [r["topic"] for r in _carousel_rows(eng, bid).values() if r.get("topic")]
-            results = produce(s, llm, memory, creator, todo, bid, date, taken, reserve_used)
+            results = produce(s, llm, memory, creator, todo, bid, date, taken, reserve_used,
+                              allow_reserve=not write_only)
+            produced += sum(1 for c in results.values() if c.get("status") == "written")
             for seq, car in results.items():
                 if car.get("status") == "failed":
                     plan = plans[(creator, seq)]
@@ -177,8 +183,9 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
             ctx.save()
 
         # ---------------------------------------------------------------- 2b. day-level diversity
+        # Skipped when nothing new was written (the write-ahead already balanced the day): saves quota.
         written = [r for r in _carousel_rows(eng, bid).values() if r["status"] == "written"]
-        problems = day_level_problems(s, written)
+        problems = day_level_problems(s, written) if produced else {}
         for cid, msgs in problems.items():
             row = next(r for r in written if r["id"] == cid)
             plan = plans[(row["creator"], row["sequence_number"])]
@@ -192,6 +199,16 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
             else:
                 log.warning("diversity rewrite failed for %s; keeping original (%s)", cid, msgs)
         ctx.save()
+        if write_only:
+            rows = list(_carousel_rows(eng, bid).values())
+            ready = sum(1 for r in rows if r["status"] == "written")
+            summary.update(status="prewritten", written=ready, expected=expected, llm_calls=llm.calls,
+                           llm_models=getattr(llm, "model_counts", {}), llm_failures=getattr(llm, "failures", {}))
+            log.info("write-ahead for %s: %d/%d carousels written by Gemini; the 08:00 run does the rest",
+                     date, ready, expected)
+            eng.finish_job(job_id, "ok", summary)
+            ctx.save()
+            return summary
 
         # ---------------------------------------------------------------- 3. render, validate, upload
         out_root = s.output_dir / date

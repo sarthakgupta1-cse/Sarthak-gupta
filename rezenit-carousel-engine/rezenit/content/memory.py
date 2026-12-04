@@ -11,7 +11,7 @@ from ..util.text import similarity, strip_markup
 from ..util.timeutil import iso
 
 KINDS = ("topic", "hook", "structure", "metaphor", "visual", "cta", "feature", "source", "category", "style",
-         "hook_style", "family")
+         "hook_style", "hook_format", "family")
 LEGACY_DIR = ROOT.parent / "rezenit-carousels" / "content"
 
 
@@ -50,7 +50,7 @@ class ContentMemory:
             "topic": [c.get("topic")], "hook": [c.get("hook")], "metaphor": [content.get("metaphor")],
             "visual": [content.get("visual_concept")], "cta": [c.get("secondary_cta"), content.get("brand_mention")],
             "feature": [c.get("feature")], "category": [c.get("category")], "style": [c.get("design_style")],
-            "hook_style": [c.get("hook_style")], "family": [c.get("topic_family")],
+            "hook_style": [c.get("hook_style")], "hook_format": [content.get("hook_format")], "family": [c.get("topic_family")],
             "structure": [" > ".join(f"{s.get('role')}:{(s.get('visual') or {}).get('type', 'none')}" for s in slides)],
             "source": [r.get("id") for r in (c.get("research_sources") or []) if isinstance(r, dict)],
         }

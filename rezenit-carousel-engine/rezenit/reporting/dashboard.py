@@ -74,23 +74,24 @@ def update(ctx) -> dict:
     since = (today_ist() - timedelta(days=s.section("sheets").get("history_days", 60))).isoformat()
 
     batches = eng.q("SELECT * FROM carousel_batches WHERE batch_date >= ? ORDER BY batch_date DESC", (since,))
-    overview = [["Date", "Expected", "Generated", "Uploaded", "Tanmay", "Yash", "Shalini", "Failed carousels",
-                 "Failed uploads", "Status", "Cleanup", "Email", "Sheets"]]
+    per_creator = s.batch["carousels_per_creator"]
+    overview = [["Date", "Expected", "Generated", "Uploaded", *[s.creators[c]["display_name"] for c in s.creator_ids],
+                 "Failed carousels", "Failed uploads", "Status", "Cleanup", "Email", "Sheets"]]
     for b in batches:
         cs = eng.q("SELECT creator, status, upload_status FROM carousels WHERE batch_id=?", (b["id"],))
         per = {c: sum(1 for x in cs if x["creator"] == c and x["status"] in ("validated", "uploaded")) for c in s.creator_ids}
         overview.append([b["batch_date"], b["total_expected"], b["total_completed"], b["total_uploaded"],
-                         f"{per['tanmay']}/5", f"{per['yash']}/5", f"{per['shalini']}/5",
+                         *[f"{per[c]}/{per_creator}" for c in s.creator_ids],
                          sum(1 for x in cs if x["status"] == "failed"), sum(1 for x in cs if x["upload_status"] == "failed"),
                          b["status"], b["cleanup_status"] or "", b["email_status"] or "", b["sheets_status"] or ""])
 
     cars = eng.q("SELECT * FROM carousels WHERE batch_date >= ? ORDER BY batch_date DESC, creator, sequence_number", (since,))
-    inventory = [["Date", "Creator", "#", "Topic", "Hook", "Slides", "Category", "Design style", "Hook style", "Feature",
-                  "Brand mention", "Save/share CTA", "Drive folder", "Evidence", "Inspired by", "Source", "Status", "Deleted"]]
+    inventory = [["Date", "Creator", "#", "Topic", "Hook", "Slides", "Category", "Design style", "Hook style", "Hook format",
+                  "Feature", "Brand mention", "Save/share CTA", "Drive folder", "Evidence", "Inspired by", "Source", "Status", "Deleted"]]
     for c in cars:
         inventory.append([c["batch_date"], c["creator"], c["sequence_number"], c["topic"] or "", c["hook"] or "",
                           c["slide_count"] or "", c["category"] or "", c["design_style"] or "", c["hook_style"] or "",
-                          c["feature"] or "", c["primary_cta"] or "", c["secondary_cta"] or "",
+                          (c.get("content") or {}).get("hook_format") or "", c["feature"] or "", c["primary_cta"] or "", c["secondary_cta"] or "",
                           f'=HYPERLINK("{c["folder_url"]}","open")' if c.get("folder_url") else "",
                           "; ".join(x["short"] for x in (c["research_sources"] or [])),
                           " ".join(t["url"] for t in (c["trend_refs"] or [])), c["source_kind"] or "",
