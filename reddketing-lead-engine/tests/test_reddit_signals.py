@@ -107,3 +107,37 @@ def test_pipeline_adds_presence_column_and_request_section(settings, tmp_path):
     html = sender.sent[0]["html"]
     assert "People looking for Reddit marketing help (1)" in html and "Need Reddit marketer" in html
     assert "3 mentions in the last 12 months" in html
+
+
+def test_failed_link_search_is_not_reported_as_no_mentions(settings):
+    def handler(req):
+        if "url" in dict(req.url.params):
+            return httpx.Response(422, json={"error": "Timeout. Maybe slow down a bit"})
+        return httpx.Response(200, json={"data": []})
+    settings.raw.setdefault("reddit_signals", {})["retries"] = 0
+    p = rs.check_brand_presence(profile(subs=("selfpublish",)), arctic_with(handler, settings), LLM(None), settings,
+                                date(2026, 12, 4))
+    assert p["status"] == "no mentions found (partial search)"
+    assert "could not search the all-Reddit search for links" in p["summary"]
+    assert rs.presence_short(p) == "No Reddit mentions found (partial search)"
+
+
+def test_incomplete_request_scan_is_flagged(settings):
+    settings.raw.setdefault("reddit_signals", {}).update(request_subreddits=["forhire", "SaaS"], retries=0)
+    def handler(req):
+        if dict(req.url.params).get("subreddit") == "SaaS":
+            return httpx.Response(422, json={"error": "Timeout"})
+        return httpx.Response(200, json={"data": []})
+    cov = {}
+    rows = rs.find_promotion_requests(arctic_with(handler, settings), LLM(None), settings, coverage=cov)
+    assert rows == [] and cov["scanned"] == 1 and cov["failed"] == ["r/SaaS"]
+    assert rs.coverage_note(cov).startswith("Scan incomplete: 1 of 2 subreddits")
+    assert rs.coverage_note({"scanned": 2, "total": 2, "failed": [], "labelling_failed": False}) == ""
+
+
+def test_client_stops_at_deadline(settings):
+    import time as _t
+    calls = []
+    arctic = arctic_with(lambda req: calls.append(1) or httpx.Response(200, json={"data": []}), settings)
+    arctic.deadline = _t.monotonic() - 1
+    assert arctic.recent_posts("forhire", datetime(2026, 12, 1, tzinfo=timezone.utc)) is None and calls == []

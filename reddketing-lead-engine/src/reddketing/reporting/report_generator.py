@@ -112,6 +112,7 @@ class ReportData:
     sheet_url: str = ""
     usage: dict = field(default_factory=dict)
     promo_rows: list[dict] = field(default_factory=list)
+    promo_note: str = ""
 
     def summary(self) -> dict:
         all_rows = self.revenue_rows + self.funded_rows

@@ -82,6 +82,7 @@ class ResearchOutcome:
     discovered: int = 0
     researched: int = 0
     promo_requests: list[dict] = field(default_factory=list)
+    promo_note: str = ""
 
 
 @dataclass
@@ -335,12 +336,21 @@ def add_reddit_signals(svc: Services, out: ResearchOutcome, run_date: date) -> N
     arctic = getattr(svc, "arctic", None)
     if arctic is None:
         return
-    from .research.reddit_signals import check_brand_presence, find_promotion_requests
-    deadline = time.monotonic() + 60 * float((svc.settings.get("reddit_signals", {}) or {}).get("max_minutes", 15))
+    from .research.reddit_signals import check_brand_presence, coverage_note, find_promotion_requests
+    total = 60 * float((svc.settings.get("reddit_signals", {}) or {}).get("max_minutes", 15))
+    start = time.monotonic()
+    deadline = start + total
+    # The request scan gets at most a third of the time, so brand checks always get the rest. The
+    # client stops making calls at its deadline, so one slow brand cannot overrun the cap either.
+    coverage: dict = {}
+    arctic.deadline = start + total / 3
     try:
-        out.promo_requests = find_promotion_requests(arctic, svc.llm, svc.settings)
+        out.promo_requests = find_promotion_requests(arctic, svc.llm, svc.settings, coverage=coverage)
     except Exception as exc:  # noqa: BLE001
         logger.warning("promotion-request scan failed: %s", exc)
+        coverage = {}
+    out.promo_note = coverage_note(coverage)
+    arctic.deadline = deadline
     for p in out.revenue + out.funded:
         if time.monotonic() > deadline:
             p.reddit_presence = {"status": "not checked (time limit)", "mentions": 0,
@@ -434,6 +444,7 @@ def build_report_from_sheets(sheets, run_date: str, *, extra_notes: dict | None 
     promo = [r for r in sheets.read_records(schema.PROMO_REQUESTS)
              if r.get("Found Date") == run_date and (resend_today or not r.get("Emailed Date"))]
     data = ReportData(run_date=run_date, revenue_rows=rev, funded_rows=fund, rejected_rows=rejected, promo_rows=promo,
+                      promo_note=(extra_notes or {}).get("promo_note", ""),
                       duplicates_avoided=len(dups), insufficient=notes.get("insufficient", []),
                       limitations=LIMITATIONS + notes.get("limitations", []), api_errors=notes.get("errors", []),
                       sheet_url=sheets.url, usage=notes.get("usage", {}))
@@ -518,7 +529,7 @@ def run_pipeline(svc: Services, *, run_date: date | None = None, force_lock: boo
 
         stage = "email"
         notes = {"insufficient": out.insufficient, "errors": out.errors + svc.budget.warnings,
-                 "usage": svc.budget.summary()}
+                 "usage": svc.budget.summary(), "promo_note": out.promo_note}
         data, blocked = build_report_from_sheets(sheets, rd, extra_notes=notes,
                                                  resend_today=force_lock and not add_more)
         if blocked:

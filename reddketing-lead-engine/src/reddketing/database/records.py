@@ -114,7 +114,10 @@ def common_fields(p: CompanyProfile, run_date: str) -> dict:
         "Primary Sources": _sources_text(p),
         "Sources Accessed Date": p.sources[0].accessed_at if p.sources else run_date,
         "Research Notes": "\n".join(filter(None, [ex.research_notes, *revenue_notes, *p.validation_notes[:8],
-                                                  "Reddit fit assessed from public info; no Reddit listening performed."])),
+                                                  ("Reddit presence checked in the Arctic Shift archive (see Reddit Presence); "
+                                                   "subreddit fit scores are a judgement from public info."
+                                                   if (p.reddit_presence or {}).get("status", "").startswith(("checked", "no mentions"))
+                                                   else "Reddit fit assessed from public info; Reddit mentions not checked.")])),
         "Top Competitors": competitors_text(p),
         "Reddit Presence": presence_text(p.reddit_presence),
         "Reddit Mention Links": p.reddit_presence.get("links") or NA,

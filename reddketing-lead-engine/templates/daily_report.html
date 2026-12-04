@@ -36,7 +36,7 @@
     <tr style="border-bottom:1px solid #dddddd;vertical-align:top;">
       <td><b>{{ r["Company Name"] }}</b><br><a href="{{ r['Website'] }}" style="color:#2563eb;">{{ r["Official Domain"] or r["Website"] }}</a></td>
       <td>{{ r["Product Description"] }}{% if r["Top Competitors"] and r["Top Competitors"] != "Not publicly available" %}<br><span style="color:#52525b;font-size:12px;"><b>Competitors:</b> {{ r["Top Competitors"] }}</span>{% endif %}</td>
-      <td>{{ r["Amount Raised (USD)"] | money }} {{ r["Funding Round"] }}, announced {{ r["Announcement Date"] }}</td>
+      <td>{{ r["Amount Raised (USD)"] | money }} {{ r["Funding Round"] }}, announced {{ r["Announcement Date"] }}{% set rp = r | presence_line %}{% if rp %}<br><span style="color:#b45309;font-size:12px;"><b>Reddit:</b> {{ rp }}</span>{% endif %}</td>
     </tr>
     {% endfor %}
   </table>
@@ -59,7 +59,8 @@
     </tr>
     {% endfor %}
   </table>
-  {% else %}<p style="font-size:13px;color:#52525b;">None found in the last 36 hours.</p>{% endif %}
+  {% elif not d.promo_note %}<p style="font-size:13px;color:#52525b;">None found in the last 36 hours.</p>{% endif %}
+  {% if d.promo_note %}<p style="font-size:13px;color:#92400e;background:#fffbeb;padding:8px 10px;border-radius:4px;">{{ d.promo_note }}</p>{% endif %}
 </td></tr>
 
 <!-- SECTION 1 -->
@@ -131,6 +132,7 @@
   <tr><td style="padding:10px 14px;font-size:13px;line-height:1.5;">
     <b>Product:</b> {{ r["Product Description"] }}<br>
     <b>Top competitors:</b> {{ r["Top Competitors"] or "Not publicly available" }}<br>
+    <b>Reddit presence:</b> {{ r["Reddit Presence"] or "Not checked" }}{% for u in (r["Reddit Mention Links"] | lines)[:3] %}{% if u.startswith("http") %} · <a href="{{ u }}" style="color:#2563eb;">mention {{ loop.index }}</a>{% endif %}{% endfor %}<br>
     <b>Funding:</b> {{ r["Amount Raised (USD)"] | money }} · {{ r["Funding Round"] }} · announced {{ r["Announcement Date"] }}<br>
     <b>Investors:</b> {{ r["Lead Investors"] }}<br>
     <b>Founders:</b> {{ r["Founders"] }}<br>
