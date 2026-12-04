@@ -49,6 +49,7 @@ class Settings:
     creative: dict
     research: dict
     designs: dict = field(default_factory=dict)
+    story: dict = field(default_factory=dict)       # config/story.yaml (photo-carousel look)
     data_dir: Path = ROOT / "data"
     output_dir: Path = ROOT / "output"
 
@@ -108,6 +109,7 @@ def load_settings() -> Settings:
         creative=_load_yaml("creative.yaml"),
         research=_load_yaml("research.yaml"),
         designs=designs,
+        story=_load_yaml("story.yaml") if (CONFIG_DIR / "story.yaml").exists() else {},
     )
     s.data_dir = Path(env("REZENIT_DATA_DIR", str(ROOT / "data")))
     s.output_dir = Path(env("REZENIT_OUTPUT_DIR", str(ROOT / "output")))

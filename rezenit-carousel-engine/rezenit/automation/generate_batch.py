@@ -20,6 +20,7 @@ from ..content.planner import plan_batch
 from ..integrations.drive_layout import ensure_date_folder
 from ..integrations.uploader import upload_carousel
 from ..llm import LLMClient
+from ..rendering import story
 from ..rendering.look import apply_look, choose_look
 from ..rendering.renderer import Renderer
 from ..rendering.validation import blocking_render_issues
@@ -235,11 +236,28 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
                 # recomputed every time because a replacement carousel has a different topic slug.
                 for attempt in range(6):
                     # Each carousel keeps one look (stored with it); a layout failure tries a fresh look first.
-                    if not car["content"].get("look") or attempt in (1, 3):
-                        car["content"]["look"] = choose_look(base_design, memory, creator, car["id"], date, looks_today(),
-                                                             attempt)
+                    use_story = story.enabled(s)
+                    stale = bool(car["content"].get("look")) and (car["content"]["look"].get("format") == "story") != use_story
+                    if not car["content"].get("look") or stale or attempt in (1, 3):
+                        if use_story:
+                            car["content"]["look"] = story.choose_story_look(s, memory, creator, car, date, looks_today(),
+                                                                             attempt)
+                        else:
+                            car["content"]["look"] = choose_look(base_design, memory, creator, car["id"], date,
+                                                                 looks_today(), attempt)
                         _save_carousel(eng, car)
-                    design = apply_look(base_design, car["content"]["look"])
+                    if use_story:
+                        try:
+                            design = story.story_design(s, base_design, car["content"]["look"])
+                        except Exception as exc:  # noqa: BLE001 — paintings unreachable: plain colour instead
+                            log.warning("%s: paintings unavailable (%s); using a plain background", car["id"], exc)
+                            car["content"]["look"] = story.choose_story_look(s, memory, creator, car, date, [], 0)
+                            car["content"]["look"].update(mode="plain", frame="story-plain", art=[],
+                                                          palette=(s.story["creators"].get(creator, {}).get("palettes")
+                                                                   or ["Black"])[0])
+                            design = story.story_design(s, base_design, car["content"]["look"])
+                    else:
+                        design = apply_look(base_design, car["content"]["look"])
                     out_dir = out_root / creator / f"{date}_{seq:02d}_{car['topic_slug']}"
                     if out_dir.exists():
                         shutil.rmtree(out_dir)
@@ -298,7 +316,7 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
                         "carousel_id": car["id"], "creator": creator, "design_style": car["design_style"],
                         "palette": car["content"]["look"]["palette"],
                         "layout": f"{car['design_style']} · frame {car['content']['look']['frame']} · {car['content']['look']['fonts']}"
-                                  f" · hl {car['content']['look']['highlight']}",
+                                  f" · hl {car['content']['look'].get('highlight', '-')}",
                         "category": car["category"], "hook_style": car["hook_style"],
                         "experiment_notes": f"{car['content'].get('inspiration_mode')} · {car['content'].get('visual_concept', '')}"[:300],
                         "created_at": iso()}, ignore=True)

@@ -78,6 +78,14 @@ tests/       unit + end-to-end tests
   you, how to, for under $, warning, versus, numbered list, curiosity, direct address), weighted by their reported
   reach multiplier. 5 different formats per creator, at most 2 of a format per day, and formats used in the last
   few days are down-weighted (`config/creative.yaml: hook_formats`). The format is shown in the email and dashboard.
+* **Story carousels (default, `config/story.yaml`).** The photo-carousel look of the big TikTok/Instagram
+  accounts: one full-bleed background per slide and centred white or dark text in TikTok Sans — no name, no
+  counter, no footer, no decoration. Each carousel is either *art* (a different public-domain painting from The
+  Met on every slide, picked by the mood the writer gives that slide, darkened just enough for the text) or
+  *plain* (one solid colour from 12 high-contrast palettes). The art/plain mix and colours are set per creator;
+  no painting or colour repeats within a creator's day. Sources go in the caption. Paintings are bundled in
+  `design/art/` (add more with `tools/bundle_art.py`), so rendering needs no network and no API key. Set
+  `enabled: false` to go back to the designed formats below.
 * **Clean design.** One typographic grid for every slide: a quiet top line (creator name + page counter), big
   type, generous margins, solid backgrounds, a single accent colour and flat diagrams. No grain, glows, stickers,
   tilted tiles, icons or cartoon characters (`rezenit/rendering/layouts.py`, `templates/base.css`).

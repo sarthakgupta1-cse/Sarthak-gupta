@@ -56,6 +56,24 @@ Use the "chat" visual on most slides of chat and qa carousels. Instagram readers
 be specific and warm.""",
 }
 
+STORY_GUIDE = """FORMAT — PHOTO CAROUSEL (the look that wins on TikTok/Instagram in this niche). Each slide is ONE full-screen
+background (a classic painting or a plain colour) with centred text and NOTHING else: no labels, no charts, no
+icons, no page numbers. The words carry everything, so every slide must earn the swipe and the save.
+- Slide 1 (hook): "headline" only, <= 60 characters, in the requested slide-1 hook format. Optional "body": one
+  short subline <= 60 characters (e.g. "what nobody explains about the first week").
+- Value slides: "headline" is a short title of 2-6 words. If the carousel is a list, start it with its number
+  ("1. Delete the triggers", "2. Replace the ritual"). "body" is 1-3 short, concrete sentences (<= 220 characters):
+  the reason, a tiny real-life example, or the exact action. Split two thoughts with "\n\n".
+- Last slide: the takeaway or what to do tonight. The save/share line goes in "secondary_cta" (shown at the end).
+- "visual" is always {"type": "none"}. Do not use "bullets" or "kicker"; put short lines in the body with "\n".
+- "mood" on every slide picks the painting behind it — one of: {moods}.
+  (e.g. an urge → wave or storm, late at night → night, a slip → relapse or storm, starting again → dawn,
+  loneliness → solitude, your room or phone → room or window, temptation → temptation, resolve → mountain)
+- "design_style" in the slot brief is only a tone hint (minimal = sparse; cinematic = dramatic; meme/comic = wry
+  and conversational; science/editorial = evidence-led; experimental = an unexpected angle). Ignore layout ideas.
+- Quality bar: specific, true, practical. Write like a person who has been through it and read the research.
+  No filler and no generic motivation ("stay strong", "you got this", "believe in yourself")."""
+
 SYSTEM = """You are the lead writer and creative director for {brand}, a shame-free, science-informed app that helps
 people break compulsive p*rn use. You write Instagram/TikTok carousel copy for creator accounts. The engine renders
 your text programmatically, so write only text and structured visual data.
@@ -81,7 +99,7 @@ NON-NEGOTIABLE RULES
    a feature, it must be one of the verified features below, described only as the site describes it.
 8. Fictional scenarios must be clearly framed as hypothetical ("Picture this:", "Imagine…") — never presented as a
    real person's story. No fake testimonials.
-9. English only. Plain, mobile-readable sentences. Slides are set in LARGE type with lots of space, so be brief:
+9. English only. Plain, mobile-readable sentences. Unless the FORMAT section below sets other limits, be brief:
    headline <= 70 characters; body <= 150 characters (one or two short sentences); bullets <= 50 characters each,
    max 4. Max ~32 words per slide. One idea per slide. No hashtags or emojis on slides.
 10. Every carousel names the topic openly (p*rn, compulsive use, urges, relapse…) and connects to recovery; generic
@@ -138,7 +156,8 @@ OUTPUT: a JSON object {{"carousels": [ ... ]}} with one object per requested slo
   "visual_concept": "<one line describing the visual idea>",
   "slides": [   // exactly total_slides objects; {brand} appears in exactly one of them, once
     {{"role": "hook|value", "kicker": "<optional 1-4 word label>", "headline": "...", "body": "<optional>",
-      "bullets": ["<optional>"], "visual": {{"type": "...", ...}}, "citations": ["E05"]}}
+      "bullets": ["<optional>"], "visual": {{"type": "...", ...}}, "citations": ["E05"],
+      "mood": "<photo-carousel format only: one mood word>"}}
   ],
   "secondary_cta": "<the save/share line for the last value slide; MUST contain the word save, share or send>",
   "feature": "<feature key if your {brand} sentence refers to one, else empty>",
@@ -162,8 +181,16 @@ def _features_block(settings) -> str:
                      for k, v in settings.brand["features"].items())
 
 
+def story_mode(settings) -> bool:
+    return bool((getattr(settings, "story", None) or {}).get("enabled"))
+
+
 def system_prompt(settings, creator: str | None = None) -> str:
     fmt = settings.creators.get(creator, {}).get("format") if creator else None
+    if story_mode(settings):
+        guide = STORY_GUIDE.replace("{moods}", ", ".join(settings.story.get("moods") or []))
+        return SYSTEM.format(brand=settings.brand["name"], visual_types=guide, evidence=_evidence_block(settings),
+                             features=_features_block(settings), format_guide="")
     visual_types = VISUAL_TYPES
     if fmt in FORMAT_GUIDES:
         visual_types = TEXT_VISUAL_TYPES + (CHAT_VISUAL_TYPE if fmt == "chat" else "")

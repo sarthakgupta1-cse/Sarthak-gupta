@@ -1,0 +1,94 @@
+# "Story" carousels: the TikTok/Instagram photo-carousel look that performs in this niche (e.g. @stoicbro3,
+# @startritenow, @lucashartgym): ONE full-bleed background per slide and plain centred text in TikTok Sans.
+# No name, no page counter, no footer, no decoration. Sources go in the caption.
+#
+# Backgrounds per carousel:
+#   art    a PUBLIC-DOMAIN painting per slide from The Metropolitan Museum of Art's Open Access collection (CC0),
+#          bundled in design/art/ pre-cropped to 1080x1350 by tools/bundle_art.py, so rendering never needs the
+#          network. Every painting was checked by eye: no nudity, no religious scenes, no violence, no sketches,
+#          portraits or objects. Chosen by the slide's
+#          mood, never repeated inside a carousel, least recently used first. Dimmed automatically so white
+#          text stays readable.
+#   plain  one solid colour for the whole carousel (palettes below), dark text on light colours and vice versa.
+enabled: true
+font: "TikTok Sans"
+
+# Share of each creator's carousels that use paintings (the rest are plain colour), and which plain palettes.
+creators:
+  tanmay:   {art: 0.6, palettes: [Black, Navy, Slate, Forest, Burgundy, Ocean]}
+  yash:     {art: 0.5, palettes: [Black, Slate, Navy, Terracotta, Ocean, Forest]}
+  shalini:  {art: 0.5, palettes: [Off-white, Sand, Sage, Lavender, Butter, Burgundy]}
+  sarthak:  {art: 0.3, palettes: [Black, Off-white, Slate, Navy, Forest, Burgundy]}
+  shalini2: {art: 0.3, palettes: [Off-white, Sand, Sage, Lavender, Butter, Terracotta]}
+
+palettes:
+  Black:      {bg: "#000000", text: "#FFFFFF"}
+  Off-white:  {bg: "#F5F1E8", text: "#141414"}
+  Navy:       {bg: "#0F1B2D", text: "#F3F1EA"}
+  Forest:     {bg: "#13261D", text: "#EDE7D9"}
+  Burgundy:   {bg: "#3A0F17", text: "#F6EDE4"}
+  Sand:       {bg: "#E8DCC6", text: "#2A2118"}
+  Slate:      {bg: "#2B2F36", text: "#F2F2F2"}
+  Sage:       {bg: "#CAD5C3", text: "#1C2419"}
+  Lavender:   {bg: "#DCD6EC", text: "#1E1A2B"}
+  Terracotta: {bg: "#7E301D", text: "#FFF6EE"}
+  Ocean:      {bg: "#0E3B43", text: "#EAF4F2"}
+  Butter:     {bg: "#F4E7B8", text: "#2B2410"}
+
+# Moods the writer may give each slide ("mood"); paintings are matched on these.
+moods: [night, storm, sea, wave, calm, hope, dawn, sunset, solitude, room, window, city, road, mountain, growth,
+        struggle, temptation, reflection, rain, fog, relapse, urge]
+
+art:   # id = met:<Met objectID>  (https://www.metmuseum.org/art/collection/search/<objectID>)
+  - {file: "met:441933", name: "Moonlight, Strandgade 30 — Vilhelm Hammershøi (1900–1906)", moods: [room, window, night]}
+  - {file: "met:441379", name: "The North Cape by Moonlight — Peder Balke (1848)", moods: [night, sea]}
+  - {file: "met:437979", name: "Ship by Moonlight — Ivan Konstantinovich Aivazovsky (Hovhannes Aivazian) ()", moods: [night, sea, calm]}
+  - {file: "met:439343", name: "Copenhagen Harbor by Moonlight — Johan Christian Dahl (1846)", moods: [night, city, temptation]}
+  - {file: "met:438643", name: "Cloud Study (Distant Storm) — Simon Denis (ca. 1786–1806)", moods: [calm, storm]}
+  - {file: "met:439333", name: "Wanderer in the Storm — Julius von Leypold (1835)", moods: [storm, struggle]}
+  - {file: "met:438950", name: "A Storm off the Normandy Coast — Eugène Isabey (probably 1850s)", moods: [storm, struggle, relapse]}
+  - {file: "met:436006", name: "Marine: The Waterspout — Gustave Courbet (1870)", moods: [storm, wave, urge]}
+  - {file: "met:441967", name: "View over Hallingdal — Johan Christian Dahl (1844)", moods: [mountain, fog]}
+  - {file: "met:436021", name: "The Sea — Gustave Courbet (1865 or later)", moods: [storm, sea, urge]}
+  - {file: "met:437914", name: "Calm Sea — Simon de Vlieger (after 1640)", moods: [calm, sea]}
+  - {file: "met:438951", name: "An Evening beside Lake Arresø — Johan Thomas Lundbye (ca. 1837)", moods: [dawn, calm, reflection]}
+  - {file: "met:437520", name: "Sunset near Arbonne — Théodore Rousseau (ca. 1860–65)", moods: [sunset]}
+  - {file: "met:436827", name: "Sunset on the Rhine — Barend Cornelis Koekkoek (1853)", moods: [sunset, hope]}
+  - {file: "met:439344", name: "Two Men before a Waterfall at Sunset — Johan Christian Dahl (1823)", moods: [friendship, mountain]}
+  - {file: "met:437860", name: "Going Home — Fritz von Uhde (ca. 1889)", moods: [road, struggle]}
+  - {file: "met:436826", name: "Winter Landscape, Holland — Barend Cornelis Koekkoek (1833)", moods: [road, solitude]}
+  - {file: "met:437686", name: "Rue Eugène Moussoir at Moret: Winter — Alfred Sisley (1891)", moods: [road, city]}
+  - {file: "met:437310", name: "The Boulevard Montmartre on a Winter Morning — Camille Pissarro (1897)", moods: [city, temptation]}
+  - {file: "met:437192", name: "Sports on a Frozen River — Aert van der Neer (ca. 1660)", moods: [sunset, city]}
+  - {file: "met:437881", name: "Young Woman with a Water Pitcher — Johannes Vermeer (ca. 1662)", moods: [window, room, dawn]}
+  - {file: "met:437880", name: "Young Woman with a Lute — Johannes Vermeer (ca. 1662–63)", moods: [room, window, solitude]}
+  - {file: "met:782305", name: "A Bedroom in Bernstorff Palace near Copenhagen — Johan Vilhelm Gertner (ca. 1845)", moods: [room]}
+  - {file: "met:438624", name: "Lake Fucino and the Abruzzi Mountains — Joseph Bidauld (ca. 1789)", moods: [calm, mountain]}
+  - {file: "met:437655", name: "The Forest at Pontaubert — Georges Seurat (1881)", moods: [growth]}
+  - {file: "met:437546", name: "The Forest Stream — Jacob van Ruisdael (ca. 1660)", moods: [growth, calm]}
+  - {file: "met:437526", name: "A Forest at Dawn with a Deer Hunt — Peter Paul Rubens (ca. 1635)", moods: [dawn, growth]}
+  - {file: "met:437517", name: "An Early Summer Morning in the Forest of Fontainebleau — Théodore Rousseau (probably 1861)", moods: [dawn, growth, hope]}
+  - {file: "met:11305", name: "Entrance to Harbor—Moonlight — David Johnson Kennedy (1881)", moods: [night, sea, calm]}
+  - {file: "met:11900", name: "Moonlight on Mount Lafayette, New Hampshire — William Trost Richards (1873)", moods: [night, mountain]}
+  - {file: "met:11981", name: "The Toilers of the Sea — Albert Pinkham Ryder (ca. 1880–85)", moods: [night, sea, struggle]}
+  - {file: "met:11050", name: "Approaching Thunder Storm — Martin Johnson Heade (1859)", moods: [storm, solitude]}
+  - {file: "met:11289", name: "Approaching Storm — William Keith (1880)", moods: [storm]}
+  - {file: "met:11319", name: "Passing off of the Storm — John Frederick Kensett (1872)", moods: [hope, calm, relapse]}
+  - {file: "met:11309", name: "Gathering Storm on Long Island Sound — John Frederick Kensett (1872)", moods: [storm, urge]}
+  - {file: "met:11325", name: "Sunset on the Sea — John Frederick Kensett (1872)", moods: [sunset, calm, sea]}
+  - {file: "met:11235", name: "Sunrise — George Inness (1887)", moods: [dawn, hope]}
+  - {file: "met:10158", name: "Sunrise on the Matterhorn — Albert Bierstadt (after 1875)", moods: [dawn, mountain, resolve]}
+  - {file: "met:11329", name: "Twilight on the Sound, Darien, Connecticut — John Frederick Kensett (1872)", moods: [sunset, calm]}
+  - {file: "met:11020", name: "Santa Maria della Salute, Sunset — William Stanley Haseltine (1870–85)", moods: [city, sunset]}
+  - {file: "met:10945", name: "Isola Bella in Lago Maggiore — Sanford Robinson Gifford (1871)", moods: [calm, sunset, reflection]}
+  - {file: "met:12800", name: "The Belated Party on Mansfield Mountain — Jerome B. Thompson (1858)", moods: [mountain, friendship]}
+  - {file: "met:18354", name: "Lake George and the Village of Caldwell — Thomas Chambers (ca. 1850s)", moods: [dawn, hope]}
+  - {file: "met:10154", name: "The Rocky Mountains, Lander's Peak — Albert Bierstadt (1863)", moods: [mountain, resolve]}
+  - {file: "met:11310", name: "Hudson River Scene — John Frederick Kensett (1857)", moods: [fog, calm]}
+  - {file: "met:11138", name: "Shore and Surf, Nassau — Winslow Homer (1899)", moods: [wave, sea, urge]}
+  - {file: "met:11230", name: "Evening at Medfield, Massachusetts — George Inness (1875)", moods: [night, solitude]}
+  - {file: "met:13313", name: "Evening in the Woods — Worthington Whittredge (1876)", moods: [growth, hope]}
+  - {file: "met:39799", name: "Under the Wave off Kanagawa (Kanagawa oki nami ura), or The Great Wave, from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei) — Katsushika Hokusai (ca. 1830–32)", moods: [wave, urge]}
+  - {file: "met:51084", name: "Ochanomizu in the Rain — Utagawa Kuniyoshi (mid-19th century)", moods: [rain]}
+  - {file: "met:36708", name: "Paulownia Trees at Akasaka in the Evening Rain — Utagawa Hiroshige II (1859)", moods: [rain, night, temptation]}
+  - {file: "met:51086", name: "Night Rain at Ōyama, from the series 'Eight Famous Views of Kanagawa' — Utagawa Toyokuni II (ca. 1830)", moods: [rain, storm]}

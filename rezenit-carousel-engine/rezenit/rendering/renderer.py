@@ -10,7 +10,7 @@ from pathlib import Path
 
 from ..config import FONTS_DIR, chromium_executable
 from ..util.log import get_logger
-from . import formats, layouts
+from . import formats, layouts, story
 from .look import counter_text
 from .validation import validate_png
 
@@ -133,7 +133,7 @@ async ({promoRegex, expectedCounter, families}) => {
     if (!document.fonts.check(`40px "${f}"`)) issues.push({code: 'font_not_loaded', detail: f});
   }
   const counter = document.querySelector('.counter');
-  if (!counter || counter.innerText.replace(/\s/g, '').toLowerCase() !== expectedCounter.toLowerCase()) issues.push({code: 'bad_numbering', detail: counter ? counter.innerText : 'missing'});
+  if (expectedCounter && (!counter || counter.innerText.replace(/\s/g, '').toLowerCase() !== expectedCounter.toLowerCase())) issues.push({code: 'bad_numbering', detail: counter ? counter.innerText : 'missing'});
   const promo = new RegExp(promoRegex, 'i');
   // Subtle promotion: no download/store/link wording and no images (logo, app art) on any slide.
   if (promo.test(document.body.innerText)) issues.push({code: 'promo_wording', detail: document.body.innerText.match(promo)[0]});
@@ -207,17 +207,20 @@ class Renderer:
         page = ctx.new_page()
         try:
             for s in slides:
-                if design.get("format") in formats.FORMATS:
-                    body = formats.format_slide(s, car, design, car["design_style"])
+                if design.get("format") == "story":
+                    doc = story.page_html(s, design)
+                elif design.get("format") in formats.FORMATS:
+                    doc = page_html(formats.format_slide(s, car, design, car["design_style"]), design)
                 else:
-                    body = layouts.value_slide(s, car, design, car["design_style"])
+                    doc = page_html(layouts.value_slide(s, car, design, car["design_style"]), design)
                 hp = html_dir / f"slide-{s['index']:02d}.html"
-                hp.write_text(page_html(body, design), encoding="utf-8")
+                hp.write_text(doc, encoding="utf-8")
                 page.goto(hp.as_uri(), wait_until="load")
                 from ..content.quality import PROMO_RE
                 res = page.evaluate(FIT_AND_VALIDATE_JS, {
                     "promoRegex": PROMO_RE.pattern,
-                    "expectedCounter": counter_text(layouts.look_of(design), s["index"], s["total"]).replace(" ", ""),
+                    "expectedCounter": "" if design.get("format") == "story" else
+                    counter_text(layouts.look_of(design), s["index"], s["total"]).replace(" ", ""),
                     "families": fams})
                 png = out_dir / f"slide-{s['index']:02d}.png"
                 page.screenshot(path=str(png), clip={"x": 0, "y": 0, "width": 1080, "height": 1350})

@@ -60,6 +60,7 @@ class ContentMemory:
             for dim in FINGERPRINT_DIMS:
                 entries[f"look_{dim}"] = [look.get(dim)]
             entries["look_fingerprint"] = [fingerprint(look)]
+            entries["art"] = list(look.get("art") or [])          # paintings behind story carousels
         for kind, vals in entries.items():
             for v in vals:
                 if v:
