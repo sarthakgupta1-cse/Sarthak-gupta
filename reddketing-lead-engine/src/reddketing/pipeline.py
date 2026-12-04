@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import time
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
@@ -60,6 +61,7 @@ class Services:
     free: object
     llm_factory: Callable[[], object]
     sender_factory: Callable[[], object] | None
+    arctic: object = None  # ArcticShift client; None skips the Reddit signals
     _llm: object = None
 
     @property
@@ -79,6 +81,7 @@ class ResearchOutcome:
     errors: list[str] = field(default_factory=list)
     discovered: int = 0
     researched: int = 0
+    promo_requests: list[dict] = field(default_factory=list)
 
 
 @dataclass
@@ -326,6 +329,31 @@ def research_phase(svc: Services, run_date: date, index: DuplicateIndex, query_s
     return out
 
 
+def add_reddit_signals(svc: Services, out: ResearchOutcome, run_date: date) -> None:
+    """Brand presence for each selected lead, and today's 'help me promote on Reddit' posts.
+    Optional: any failure is logged and the run carries on without these columns filled."""
+    arctic = getattr(svc, "arctic", None)
+    if arctic is None:
+        return
+    from .research.reddit_signals import check_brand_presence, find_promotion_requests
+    deadline = time.monotonic() + 60 * float((svc.settings.get("reddit_signals", {}) or {}).get("max_minutes", 15))
+    try:
+        out.promo_requests = find_promotion_requests(arctic, svc.llm, svc.settings)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("promotion-request scan failed: %s", exc)
+    for p in out.revenue + out.funded:
+        if time.monotonic() > deadline:
+            p.reddit_presence = {"status": "not checked (time limit)", "mentions": 0,
+                                 "summary": "Not checked: the run's time limit for Reddit checks was reached."}
+            continue
+        try:
+            p.reddit_presence = check_brand_presence(p, arctic, svc.llm, svc.settings, run_date)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("reddit presence failed for %s: %s", p.extraction.company_name, exc)
+            p.reddit_presence = {"status": "not checked (error)", "mentions": 0}
+    out.errors += arctic.errors[:5]
+
+
 # ============================================================== write phase
 def write_phase(sheets, out: ResearchOutcome, run_date: str) -> dict:
     """Idempotent: re-running for the same date never inserts the same record twice."""
@@ -372,6 +400,8 @@ def write_phase(sheets, out: ResearchOutcome, run_date: str) -> dict:
     dup_rows = [r for r in dup_rows if (r["Detection Date"], r["Newly Discovered Company"]) not in existing_dups]
     sheets.append_rows(schema.DUPLICATES, dup_rows)
     counts["duplicates"] = len(dup_rows)
+    promo = [dict(r, **{"Found Date": run_date, "Emailed Date": ""}) for r in out.promo_requests]
+    counts["promo_requests"] = append_new(schema.PROMO_REQUESTS, promo, key="Link")
     return counts
 
 
@@ -401,7 +431,9 @@ def build_report_from_sheets(sheets, run_date: str, *, extra_notes: dict | None 
     rejected = [r for r in sheets.read_records(schema.REJECTED) if r.get("Rejection Date") == run_date]
     dups = [r for r in sheets.read_records(schema.DUPLICATES) if r.get("Detection Date") == run_date]
     notes = extra_notes or {}
-    data = ReportData(run_date=run_date, revenue_rows=rev, funded_rows=fund, rejected_rows=rejected,
+    promo = [r for r in sheets.read_records(schema.PROMO_REQUESTS)
+             if r.get("Found Date") == run_date and (resend_today or not r.get("Emailed Date"))]
+    data = ReportData(run_date=run_date, revenue_rows=rev, funded_rows=fund, rejected_rows=rejected, promo_rows=promo,
                       duplicates_avoided=len(dups), insufficient=notes.get("insufficient", []),
                       limitations=LIMITATIONS + notes.get("limitations", []), api_errors=notes.get("errors", []),
                       sheet_url=sheets.url, usage=notes.get("usage", {}))
@@ -412,6 +444,8 @@ def mark_emailed(sheets, data: ReportData, run_date: str) -> None:
     for r in data.revenue_rows + data.funded_rows:
         sheets.update_where(schema.MASTER, "Company Key", r.get("Official Domain"),
                             {"Emailed Date": run_date, "Last Updated Date": run_date})
+    for r in data.promo_rows:
+        sheets.update_where(schema.PROMO_REQUESTS, "Link", r.get("Link"), {"Emailed Date": run_date})
 
 
 # ============================================================== orchestration
@@ -473,6 +507,7 @@ def run_pipeline(svc: Services, *, run_date: date | None = None, force_lock: boo
                 out.errors = list(dict.fromkeys(out.errors + more.errors))
                 out.discovered += more.discovered
                 out.researched += more.researched
+            add_reddit_signals(svc, out, run_date)
             store.advance(state, "researched")
             stage = "sheets_write"
             counts = write_phase(sheets, out, rd)

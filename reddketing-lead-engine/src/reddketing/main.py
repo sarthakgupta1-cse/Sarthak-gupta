@@ -36,7 +36,15 @@ def build_services(settings, *, dry_run: bool = False):
     return Services(settings=settings, sheets=sheets, budget=budget, http=HttpClient(settings, cache),
                     search=build_search_provider(settings, budget, cache), free=FreeSources(settings),
                     llm_factory=lambda: build_llm_provider(settings, budget, cache),
-                    sender_factory=None if dry_run else build_sender)
+                    sender_factory=None if dry_run else build_sender,
+                    arctic=_arctic(settings))
+
+
+def _arctic(settings):
+    if not (settings.get("reddit_signals", {}) or {}).get("enabled", False):
+        return None
+    from .research.reddit_signals import ArcticShift
+    return ArcticShift(settings)
 
 
 def cmd_run(args, settings) -> int:

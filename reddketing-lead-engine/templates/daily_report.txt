@@ -6,12 +6,22 @@ NEW LEADS AT A GLANCE
 {{ loop.index }}. {{ r["Company Name"] }} ({{ r["Official Domain"] or r["Website"] }}) - {{ r | mrr_short }} - score {{ r["Total Opportunity Score"] }}
    {{ r["Product Description"] }}
    Competitors: {{ r["Top Competitors"] or "Not publicly available" }}
+   Reddit: {{ r["Reddit Presence"] or "Not checked" }}
    {{ r | subreddits_short }}{% if c.person %} | {{ c.person }}{% endif %}{% if c.email %} | {{ c.email }}{% endif %}
 
 {% endfor %}
 {% for r in d.funded_rows %}
 Funded: {{ r["Company Name"] }} ({{ r["Official Domain"] or r["Website"] }}) - {{ r["Amount Raised (USD)"] | money }} {{ r["Funding Round"] }}, {{ r["Announcement Date"] }}
    Competitors: {{ r["Top Competitors"] or "Not publicly available" }}
+{% endfor %}
+
+PEOPLE LOOKING FOR REDDIT MARKETING HELP ({{ d.promo_rows | length }})
+{% for r in d.promo_rows %}
+- {{ r["Post Title"] }} ({{ r["Subreddit"] }}, {{ r["Posted (UTC)"] }} UTC)
+  Wants: {{ r["What They Want"] }}
+  {{ r["Link"] }}
+{% else %}
+None found in the last 36 hours.
 {% endfor %}
 
 1. DAILY SUMMARY

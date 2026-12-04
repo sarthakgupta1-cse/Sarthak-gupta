@@ -11,6 +11,7 @@ from ..research.funding_research import funding_amount, funding_date, funding_ro
 from ..research.pricing_research import format_pricing
 from ..research.revenue_estimator import usd
 from ..research.traffic_research import traffic_summary
+from ..research.reddit_signals import presence_text
 from ..utils.normalize import core_name, normalize_name
 from . import schema
 
@@ -115,6 +116,8 @@ def common_fields(p: CompanyProfile, run_date: str) -> dict:
         "Research Notes": "\n".join(filter(None, [ex.research_notes, *revenue_notes, *p.validation_notes[:8],
                                                   "Reddit fit assessed from public info; no Reddit listening performed."])),
         "Top Competitors": competitors_text(p),
+        "Reddit Presence": presence_text(p.reddit_presence),
+        "Reddit Mention Links": p.reddit_presence.get("links") or NA,
         "Lead Status": "New",
     }
 

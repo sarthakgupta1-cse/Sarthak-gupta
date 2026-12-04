@@ -63,7 +63,7 @@ llm:
       retry_cap_seconds: 15
       fallback_models: []
   max_output_tokens: 8000
-  max_calls_per_run: 150
+  max_calls_per_run: 180   # includes ~20 for Reddit-presence labelling
   # Characters of page text passed per source document (keeps tokens and cost bounded).
   max_chars_per_document: 6000
   max_documents_per_company: 9
@@ -123,6 +123,21 @@ revenue_assumptions:
 
 # Companies too large to prospect: people already discuss them on Reddit, and they are hard to reach.
 # Target band is $50K-$1M MRR; anything above max_mrr_usd is excluded, $1M-$5M ranks last.
+# Reddit signals from the Arctic Shift archive (free, read-only, no Reddit login).
+reddit_signals:
+  enabled: true
+  pause_seconds: 1.5           # between archive calls
+  retries: 2
+  presence_lookback_days: 365
+  subreddits_per_lead: 3       # keyword-search the brand in this many of its relevant subreddits
+  max_minutes: 15              # time cap for all Reddit checks in one run; later leads are marked "not checked"
+  max_mentions: 30             # labelled for sentiment per lead (one LLM call)
+  request_lookback_hours: 36   # posts scanned for "help me promote on Reddit"
+  max_request_candidates: 40
+  request_subreddits: [forhire, hiring, slavelabour, jobbit, SaaS, startups, Entrepreneur, smallbusiness,
+                       marketing, DigitalMarketing, GrowthHacking, indiehackers, SideProject, EntrepreneurRideAlong,
+                       startup, ecommerce, shopify, AskMarketing, socialmedia, content_marketing]
+
 size_limits:
   max_users: 100000            # total users (free + paid), customers, or app downloads
   max_mrr_usd: 5000000
