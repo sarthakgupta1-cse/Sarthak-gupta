@@ -90,6 +90,12 @@ scoring arithmetic, validation of the LLM's claims against sources, budget, Shee
    deep-tech/hardware companies before research; consumer, prosumer, developer and self-serve SMB
    products are researched first. If a pass ends under 15 leads, up to two extra passes run with
    fresh search queries (free feeds are not re-read), within the run's LLM and search caps.
+7. **Size limits** (`size_limits` in settings): target band $50K-$1M MRR. Excluded as too large:
+   100,000+ users/customers/downloads, estimated MRR above $5M, 500+ employees, 2M+ monthly visits, a large company's domain, or any product owned by another company.
+   Funding size is not a limit: recently, heavily funded companies are often still unknown on
+   Reddit. Companies between $1M and $5M MRR rank after the target band. The discovery prompt also skips
+   household names, public companies and big-tech products before any research is paid for.
+   Numbers the model gives in units ("$2B" as 2, "10k users" as 10) are scaled from the signal text.
 8. **Reddit signals (Arctic Shift archive, read-only):** after selection, each lead's Reddit presence
    is checked: posts linking to its website across all of Reddit, plus posts naming it in up to 3 of
    its relevant subreddits (the archive only allows keyword search in small and mid-sized
@@ -99,12 +105,6 @@ scoring arithmetic, validation of the LLM's claims against sources, budget, Shee
    hire or get help promoting on Reddit; an LLM keeps only genuine requests. Results go to the
    "Reddit Presence" column and the "Reddit Promotion Requests" tab, and into the email. Capped at
    15 minutes per run; nothing is posted and nobody is contacted.
-7. **Size limits** (`size_limits` in settings): target band $50K-$1M MRR. Excluded as too large:
-   100,000+ users/customers/downloads, estimated MRR above $5M, 500+ employees, 2M+ monthly visits, a large company's domain, or any product owned by another company.
-   Funding size is not a limit: recently, heavily funded companies are often still unknown on
-   Reddit. Companies between $1M and $5M MRR rank after the target band. The discovery prompt also skips
-   household names, public companies and big-tech products before any research is paid for.
-   Numbers the model gives in units ("$2B" as 2, "10k users" as 10) are scaled from the signal text.
 
 ## Lead score (`qualification/opportunity_scoring.py`)
 
