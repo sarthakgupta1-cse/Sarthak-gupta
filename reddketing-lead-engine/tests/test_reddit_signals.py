@@ -141,3 +141,52 @@ def test_client_stops_at_deadline(settings):
     arctic = arctic_with(lambda req: calls.append(1) or httpx.Response(200, json={"data": []}), settings)
     arctic.deadline = _t.monotonic() - 1
     assert arctic.recent_posts("forhire", datetime(2026, 12, 1, tzinfo=timezone.utc)) is None and calls == []
+
+
+def test_time_limit_is_not_reported_as_archive_busy(settings):
+    import time as _t
+    arctic = arctic_with(lambda req: httpx.Response(200, json={"data": []}), settings)
+    arctic.deadline = _t.monotonic() - 1
+    p = rs.check_brand_presence(profile(), arctic, LLM(None), settings, date(2026, 12, 4))
+    assert p["status"] == "not checked (time limit)" and rs.presence_short(p) == "Reddit not checked (time limit)"
+    cov = {}
+    settings.raw.setdefault("reddit_signals", {})["request_subreddits"] = ["forhire", "SaaS"]
+    rs.find_promotion_requests(arctic, LLM(None), settings, coverage=cov)
+    assert rs.coverage_note(cov).startswith("Scan incomplete: stopped at its time limit")
+
+
+def test_glance_line_keeps_partial_search_warning():
+    from reddketing.reporting.report_generator import presence_line
+    partial = {"Reddit Presence": "No Reddit mentions in the last 12 months (searched posts in r/a; could not search r/b)."}
+    assert presence_line(partial) == "No mentions found (partial search)"
+    assert presence_line({"Reddit Presence": "No Reddit mentions in the last 12 months (searched r/a)."}) == "No mentions found"
+    assert presence_line({"Reddit Presence": "3 mentions in the last 12 months: 2 positive; where: r/x"}).startswith("3 mentions")
+
+
+def test_scan_warning_survives_an_email_retry(settings, tmp_path):
+    from conftest import FakeSender, build_world, make_companies
+    from test_pipeline import D1
+    from reddketing.pipeline import run_pipeline
+
+    class FakeArctic:
+        errors: list = []
+    failing = FakeSender(fail_times=10)  # every email fails in the first run, after the sheet is written
+    svc, _, _ = build_world(settings, tmp_path, make_companies(2), sender=failing)
+    svc.arctic = FakeArctic()
+    orig = (rs.check_brand_presence, rs.find_promotion_requests)
+    def scan(*a, coverage=None, **k):
+        coverage.update({"scanned": 1, "total": 3, "failed": ["r/SaaS", "r/startups"], "labelling_failed": False,
+                         "time_limit": False})
+        return []
+    rs.check_brand_presence = lambda *a, **k: {"status": "no mentions found", "mentions": 0, "summary": "x"}
+    rs.find_promotion_requests = scan
+    try:
+        assert run_pipeline(svc, run_date=D1).status == "failed" and not failing.sent
+        sender = FakeSender()
+        svc2, _, _ = build_world(settings, tmp_path, make_companies(2), sheets=svc.sheets, sender=sender)
+        svc2.arctic = None  # the resumed run starts after the sheet write and never re-scans
+        assert run_pipeline(svc2, run_date=D1).status == "success"
+    finally:
+        rs.check_brand_presence, rs.find_promotion_requests = orig
+    html = sender.sent[0]["html"]
+    assert "Scan incomplete: 1 of 3 subreddits" in html and "None found in the last 36 hours" not in html

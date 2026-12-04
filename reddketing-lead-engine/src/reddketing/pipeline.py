@@ -523,9 +523,11 @@ def run_pipeline(svc: Services, *, run_date: date | None = None, force_lock: boo
             stage = "sheets_write"
             counts = write_phase(sheets, out, rd)
             result.sheets_status = f"ok ({counts})"
-            store.advance(state, "sheets_written")
+            # Saved so a resumed run (email retry) still shows an incomplete-scan warning.
+            store.advance(state, "sheets_written", **{"Promo Scan Note": out.promo_note})
         else:
             result.sheets_status = "already written earlier today (resumed)"
+            out.promo_note = (store.get(rd) or {}).get("Promo Scan Note", "") or ""
 
         stage = "email"
         notes = {"insufficient": out.insufficient, "errors": out.errors + svc.budget.warnings,
