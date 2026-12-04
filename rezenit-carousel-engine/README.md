@@ -16,7 +16,7 @@ Every day, in the cloud, with no laptop involved:
 **It never publishes anything.** Output is for manual review and posting.
 
 ```
-12:11 IST  write-ahead ──▶ tomorrow's carousels written with today's spare Gemini quota (no upload)
+14:11 IST  write-ahead ──▶ tomorrow's carousels written on the fresh Gemini quota day (no upload)
 08:00 IST  generate  ──▶ renders + uploads, retries anything unwritten ──▶ Drive + Sheets + email
 11:00 IST  cleanup   ──▶ yesterday's folders → Drive Trash
 every 6 h  research  ──▶ trend database
@@ -90,7 +90,7 @@ tests/       unit + end-to-end tests
   sticky notes · quote card. Both use light "paper" and pastel palettes, unlike the three dark illustrated
   identities, and follow the same rules (citations, no shame, brand named once, no download wording).
 * **Free, and 25 every day.** Gemini's free tier is never billed. Each creator's 5 carousels are written in one
-  request and reviewed in one; the midday write-ahead spreads the work across two quota windows; the engine stops
+  request and reviewed in one; the afternoon write-ahead writes tomorrow's batch right after the quota resets, so the morning run only renders; the engine stops
   at 120 requests per quota day. Each slot falls back step by step: the creator's batch (3 rounds) → a focused single-carousel
   rewrite (2 rounds) → an unused reserve carousel → the least-recently-used reserve carousel. A slide that fails
   layout validation gets a different layout, then a shorter rewrite, then a reserve carousel.

@@ -1,14 +1,15 @@
 # Rezenit Carousel Engine — midday write-ahead (free Gemini quota, no rendering/upload/email).
 #
-# Writes TOMORROW's carousels with Gemini after the morning run and the 11:00 IST cleanup, while
-# today's free quota still has room (it resets at 13:30 IST). Slots Gemini can't finish stay open;
-# the 08:00 IST run retries them on a fresh quota day and only then uses the reserve library.
+# Writes TOMORROW's carousels with Gemini right after the free quota resets (midnight US Pacific =
+# 13:30 IST in winter, 12:30 IST in summer), so it gets first claim on a fresh quota day. The next
+# 08:00 IST run is in that same quota day: it only renders, and writes whatever is still open with
+# the remaining quota before falling back to the reserve library.
 name: Rezenit write-ahead
 
 on:
   schedule:
-    - cron: "41 6 * * *"    # 12:11 IST
-    - cron: "29 7 * * *"    # 12:59 IST — backup / finish what's left
+    - cron: "41 8 * * *"    # 14:11 IST — just after the Gemini quota reset
+    - cron: "29 9 * * *"    # 14:59 IST — backup / finish what's left
   workflow_dispatch:
     inputs:
       date:
