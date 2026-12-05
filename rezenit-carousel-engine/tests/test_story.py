@@ -102,3 +102,14 @@ def test_caption_sources_skip_practice_tips(isolated_env):
     cap = _caption_with_sources("Hi", [{"short": "Smith 2020", "level": "study"}, {"short": "Tip", "level": "practice"}], s)
     assert cap == "Hi\n\nSources: Smith 2020"
     assert _caption_with_sources("Hi", [{"short": "Tip", "level": "practice"}], s) == "Hi"
+
+
+def test_photo_credits_never_push_the_caption_over_the_limit(isolated_env):
+    s = isolated_env
+    by = [p["file"] for p in s.story["photos"] if p["license"].startswith("CC BY")]
+    look = {"mode": "photo", "art": by[:6]}
+    long_caption = ("This is a sentence about urges at night. " * 60).strip()
+    cap = story.caption_with_credits(long_caption, s, look)
+    assert len(cap) <= story.CAPTION_MAX and "\n\nPhotos: " in cap
+    assert cap.split("\n\nPhotos: ")[0].endswith(".")                     # cut at a sentence boundary
+    assert story.caption_with_credits(cap, s, look) == cap                  # stable on re-render

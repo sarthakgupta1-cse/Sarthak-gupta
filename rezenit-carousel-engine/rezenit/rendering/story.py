@@ -120,11 +120,24 @@ def photo_credits(settings, look: dict) -> list[str]:
     return out
 
 
-def caption_with_credits(caption: str, settings, look: dict) -> str:
-    """Caption plus a 'Photos:' credit line (replacing any earlier one, so re-renders never stack credits)."""
+CAPTION_MAX = 1500                                   # same limit as the blocking QC check (quality.py)
+
+
+def caption_with_credits(caption: str, settings, look: dict, max_len: int = CAPTION_MAX) -> str:
+    """Caption plus a 'Photos:' credit line (replacing any earlier one, so re-renders never stack credits).
+    The credits are required by the licence, so if the total would pass the caption limit the caption text
+    is shortened (at a sentence or word boundary) instead."""
     base = re.sub(r"\n*Photos: [^\n]*$", "", caption.rstrip())
     credits = photo_credits(settings, look)
-    return f"{base}\n\nPhotos: " + "; ".join(credits) if credits else base
+    if not credits:
+        return base
+    line = "\n\nPhotos: " + "; ".join(credits)
+    room = max_len - len(line)
+    if len(base) > room:
+        cut = base[:room - 1]
+        end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "), cut.rfind("\n"))
+        base = cut[:end + 1].rstrip() if end > room // 2 else cut.rsplit(" ", 1)[0].rstrip() + "…"
+    return base + line
 
 
 def painting_path(settings, file: str) -> Path:
