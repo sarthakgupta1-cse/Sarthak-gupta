@@ -126,18 +126,20 @@ CAPTION_MAX = 1500                                   # same limit as the blockin
 def caption_with_credits(caption: str, settings, look: dict, max_len: int = CAPTION_MAX) -> str:
     """Caption plus a 'Photos:' credit line (replacing any earlier one, so re-renders never stack credits).
     The credits are required by the licence, so if the total would pass the caption limit the caption text
-    is shortened (at a sentence or word boundary) instead."""
+    is shortened (at a sentence or word boundary) instead. A trailing 'Sources:' block is never cut."""
     base = re.sub(r"\n*Photos: [^\n]*$", "", caption.rstrip())
     credits = photo_credits(settings, look)
     if not credits:
         return base
+    m = re.search(r"\n\nSources: [^\n]*$", base)
+    text, sources = (base[:m.start()], m.group(0)) if m else (base, "")
     line = "\n\nPhotos: " + "; ".join(credits)
-    room = max_len - len(line)
-    if len(base) > room:
-        cut = base[:room - 1]
+    room = max_len - len(line) - len(sources)
+    if len(text) > room:
+        cut = text[:room - 1]
         end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "), cut.rfind("\n"))
-        base = cut[:end + 1].rstrip() if end > room // 2 else cut.rsplit(" ", 1)[0].rstrip() + "…"
-    return base + line
+        text = cut[:end + 1].rstrip() if end > room // 2 else cut.rsplit(" ", 1)[0].rstrip() + "…"
+    return text + sources + line
 
 
 def painting_path(settings, file: str) -> Path:

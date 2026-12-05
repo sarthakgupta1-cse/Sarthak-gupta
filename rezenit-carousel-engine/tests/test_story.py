@@ -113,3 +113,13 @@ def test_photo_credits_never_push_the_caption_over_the_limit(isolated_env):
     assert len(cap) <= story.CAPTION_MAX and "\n\nPhotos: " in cap
     assert cap.split("\n\nPhotos: ")[0].endswith(".")                     # cut at a sentence boundary
     assert story.caption_with_credits(cap, s, look) == cap                  # stable on re-render
+
+
+def test_caption_trim_keeps_the_sources_block(isolated_env):
+    s = isolated_env
+    by = [p["file"] for p in s.story["photos"] if p["license"].startswith("CC BY")]
+    look = {"mode": "photo", "art": by[:6]}
+    caption = ("A sentence about urges at night. " * 50).strip() + "\n\nSources: Smith 2020; Lee 2019"
+    cap = story.caption_with_credits(caption, s, look)
+    assert len(cap) <= story.CAPTION_MAX
+    assert "\n\nSources: Smith 2020; Lee 2019\n\nPhotos: " in cap
