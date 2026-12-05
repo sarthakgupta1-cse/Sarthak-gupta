@@ -7,7 +7,8 @@
   logos. Put the licence and the author in the entry ("license", "credit"); CC BY authors are credited in captions.
 
 Each image is centre-cropped to 4:5 and saved at 1080x1350 as <sha1(id)[:12]>.jpg, so rendering never needs the
-network. Add the entry with its moods to config/story.yaml, then run:
+network. Every run re-checks all photo licences against Commons, bundled or not. Add the entry with its moods to
+config/story.yaml, then run:
     python tools/bundle_art.py
 """
 from __future__ import annotations
@@ -56,6 +57,26 @@ def commons_url(name: str, declared: str = "") -> str:
     return ii["thumburl"] if ii["width"] > 1920 else ii["url"]
 
 
+def verify_licences(photos: list[dict]) -> None:
+    """Compare every photo's declared licence with Commons (50 files per request, so no rate limiting)."""
+    bad = []
+    for i in range(0, len(photos), 50):
+        chunk = {"File:" + p["file"].partition(":")[2]: p for p in photos[i:i + 50]}
+        q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": "|".join(chunk),
+                                    "prop": "imageinfo", "iiprop": "extmetadata"})
+        data = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))["query"]
+        names = {n["to"]: n["from"] for n in data.get("normalized", [])}
+        for page in data["pages"].values():
+            p = chunk[names.get(page["title"], page["title"])]
+            lic = ((page.get("imageinfo") or [{}])[0].get("extmetadata", {}).get("LicenseShortName", {})
+                   .get("value", "missing"))
+            if lic not in ALLOWED or lic != p.get("license"):
+                bad.append(f"{p['file']}: config/story.yaml says {p.get('license')!r}, Commons says {lic!r}")
+    if bad:
+        raise SystemExit("licence check failed:\n  " + "\n  ".join(bad))
+    print(f"licences ok: {len(photos)} photos match Wikimedia Commons")
+
+
 def source_url(art_id: str, declared_license: str = "") -> str:
     kind, _, ref = art_id.partition(":")
     if kind == "commons":
@@ -70,6 +91,7 @@ def source_url(art_id: str, declared_license: str = "") -> str:
 
 def main() -> None:
     cfg = yaml.safe_load(open(ROOT / "config" / "story.yaml", encoding="utf-8"))
+    verify_licences(cfg.get("photos", []))   # every photo, bundled or not: captions credit from the YAML licence
     for a in cfg.get("art", []) + cfg.get("photos", []):
         out = art_file(a["file"])
         out.parent.mkdir(parents=True, exist_ok=True)
