@@ -43,7 +43,7 @@ def get(url: str, tries: int = 4) -> bytes:
 ALLOWED = ("CC0", "Public domain", "CC BY 2.0", "CC BY 2.5", "CC BY 3.0", "CC BY 4.0")
 
 
-def commons_url(name: str) -> str:
+def commons_url(name: str, declared: str = "") -> str:
     q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": "File:" + name, "prop": "imageinfo",
                                 "iiprop": "url|size|extmetadata", "iiurlwidth": 1920})
     page = next(iter(json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))["query"]["pages"].values()))
@@ -51,13 +51,15 @@ def commons_url(name: str) -> str:
     lic = ii.get("extmetadata", {}).get("LicenseShortName", {}).get("value", "")
     if lic not in ALLOWED:
         raise ValueError(f"commons:{name} has licence {lic!r}; only {ALLOWED} are allowed")
+    if lic != declared:     # captions credit photos from the YAML licence, so it must match Commons exactly
+        raise ValueError(f"commons:{name}: config/story.yaml says license {declared!r} but Commons says {lic!r}")
     return ii["thumburl"] if ii["width"] > 1920 else ii["url"]
 
 
-def source_url(art_id: str) -> str:
+def source_url(art_id: str, declared_license: str = "") -> str:
     kind, _, ref = art_id.partition(":")
     if kind == "commons":
-        return commons_url(ref)
+        return commons_url(ref, declared_license)
     if kind != "met":
         raise ValueError(f"unsupported art id {art_id!r}")
     obj = json.loads(get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{ref}"))
@@ -73,7 +75,7 @@ def main() -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
         if out.exists():
             continue
-        im = Image.open(io.BytesIO(get(source_url(a["file"])))).convert("RGB")
+        im = Image.open(io.BytesIO(get(source_url(a["file"], a.get("license", ""))))).convert("RGB")
         w, h = im.size
         r = 1080 / 1350
         if w / h > r:
