@@ -21,11 +21,16 @@ def _car(cid="2026-12-06-tanmay-01", n=6):
 
 def test_every_painting_is_bundled_and_palettes_are_readable(isolated_env):
     s = isolated_env
-    missing = [a["file"] for a in s.story["art"] if not story.art_file(a["file"]).exists()]
+    images = s.story["art"] + s.story["photos"]
+    missing = [a["file"] for a in images if not story.art_file(a["file"]).exists()]
     assert not missing, missing
     moods = set(s.story["moods"])
-    for a in s.story["art"]:
-        assert moods & set(a["moods"]), a          # every painting is reachable from at least one writer mood
+    for a in images:
+        assert moods & set(a["moods"]), a          # every image is reachable from at least one writer mood
+    for p in s.story["photos"]:                    # attribution-only licences: no share-alike, NC or ND
+        assert p["license"] in ("CC0", "Public domain") or p["license"].startswith("CC BY "), p
+        assert "SA" not in p["license"] and "NC" not in p["license"] and "ND" not in p["license"], p
+        assert p.get("credit"), p
     for name, p in s.story["palettes"].items():
         assert contrast(p["text"], p["bg"]) >= 7, name
     for c, cfg in s.story["creators"].items():
@@ -38,24 +43,41 @@ def test_each_creator_gets_its_art_plain_mix_and_no_repeats(isolated_env):
         looks = []
         for seq in range(1, 6):
             looks.append(story.choose_story_look(s, None, creator, _car(f"2026-12-06-{creator}-{seq:02d}"), "2026-12-06", looks))
-        arts = [lk for lk in looks if lk["mode"] == "art"]
-        assert len(arts) == round(cfg["art"] * 5), creator
+        for mode in ("art", "photo"):
+            assert sum(lk["mode"] == mode for lk in looks) == round(cfg.get(mode, 0) * 5), (creator, mode)
         plains = [lk["palette"] for lk in looks if lk["mode"] == "plain"]
         assert len(plains) == len(set(plains)), creator          # no plain colour twice in a creator's day
-        used = [f for lk in arts for f in lk["art"]]
-        assert len(used) == len(set(used)), creator              # no painting twice in a creator's day
-        for lk in arts:
+        images = [lk for lk in looks if lk["mode"] in ("art", "photo")]
+        used = [f for lk in images for f in lk["art"]]
+        assert len(used) == len(set(used)), creator              # no painting or photo twice in a creator's day
+        for lk in images:
             assert len(lk["art"]) == 6
+            prefix = "met:" if lk["mode"] == "art" else "commons:"
+            assert all(f.startswith(prefix) for f in lk["art"]), lk
+
+
+def test_cc_by_photos_are_credited_in_the_caption_once(isolated_env):
+    s = isolated_env
+    by = [p["file"] for p in s.story["photos"] if p["license"].startswith("CC BY")]
+    free = [p["file"] for p in s.story["photos"] if not p["license"].startswith("CC BY")]
+    look = {"mode": "photo", "art": by[:2] + free[:2]}
+    cap = story.caption_with_credits("Save this.", s, look)
+    assert cap.startswith("Save this.\n\nPhotos: ") and cap.count("Wikimedia Commons") == 2
+    assert story.caption_with_credits(cap, s, look) == cap                       # re-render: no stacking
+    assert story.caption_with_credits(cap, s, {"mode": "plain"}) == "Save this."  # fell back to plain: no credits
+    assert story.caption_with_credits("Hi", s, {"mode": "photo", "art": free[:3]}) == "Hi"
 
 
 @render
-@pytest.mark.parametrize("mode", ["art", "plain"])
+@pytest.mark.parametrize("mode", ["art", "photo", "plain"])
 def test_story_slides_render_cleanly(isolated_env, tmp_path, mode):
     from rezenit.rendering.renderer import Renderer
     from rezenit.rendering.validation import blocking_render_issues
     s = isolated_env
     car = _car()
-    look = story.choose_story_look(s, None, "tanmay", car, "2026-12-06", [], attempt=0 if mode == "art" else 1)
+    # tanmay's day (art 0.4, photo 0.4) goes plain, photo, art, photo, art
+    prior = {"plain": [], "photo": [{"mode": "plain"}], "art": [{"mode": "plain"}, {"mode": "photo", "art": []}]}[mode]
+    look = story.choose_story_look(s, None, "tanmay", car, "2026-12-06", prior)
     assert look["mode"] == mode
     design = story.story_design(s, s.designs["tanmay"], look)
     with Renderer() as r:
