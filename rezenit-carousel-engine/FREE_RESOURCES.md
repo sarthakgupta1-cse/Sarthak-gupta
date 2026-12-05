@@ -19,6 +19,7 @@ column a few times a year. **No service in this project was upgraded or given a 
 | **Playwright + Chromium** | Rendering PNGs | Open source (Apache-2.0 / BSD) | — | none | ✅ | — |
 | **Google Fonts (OFL)** | Typography — 19 families: Inter, Anton, Bebas Neue, Space Grotesk, JetBrains Mono, Fraunces, DM Serif Display, Bangers, Caveat, Archivo Black, Playfair Display, Syne, Oswald, Manrope, Bricolage Grotesque, Instrument Serif, Big Shoulders Display, DM Sans, Sora | Free, commercial use allowed under SIL OFL 1.1 | Licences are committed next to the fonts in `design/fonts/` | none | ✅ | — |
 | **The Met Open Access (CC0)** | Painting backgrounds for story carousels — 52 hand-checked works bundled in `design/art/` | Free, public domain (CC0), no attribution required | Object IDs listed in `config/story.yaml` | none | ✅ | — |
+| **Wikimedia Commons** | Gym photo backgrounds for story carousels — 43 hand-checked photos (no faces) bundled in `design/photos/` | Free; only public domain, CC0 or CC BY (attribution) — no share-alike, NC or ND | CC BY photographers credited automatically in the caption; licence per file in `config/story.yaml` | none | ✅ | — |
 | **TikTok Sans (OFL)** | Story carousel typeface | Free, SIL OFL 1.1 | Licence in `design/fonts/OFL-tiktoksans.txt` | none | ✅ | — |
 | **Supabase** | Optional queryable Postgres mirror | Free: 500 MB DB, 2 projects; pauses after 7 days of inactivity (daily writes keep it awake) | Not required — SQLite state lives privately in Drive | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | ⚪ optional, not configured | SQLite in Drive (default) |
 
@@ -40,5 +41,5 @@ The engine never logs in, scrapes, bypasses CAPTCHAs or uses browser automation 
 | Service | Why not |
 |---|---|
 | AI image generation (Cloudflare Workers AI, Hugging Face, Gemini image models) | Not needed: every visual is an original SVG/CSS illustration rendered with the text, so there is no dependency on a free GPU tier that can disappear, and no risk of garbled AI text. Cloudflare Workers AI (10,000 free "neurons"/day) is the best candidate if atmospheric backgrounds are wanted later. |
-| Stock photos (Unsplash, Pexels, Openverse, Wikimedia) | Pexels/Unsplash need API keys (Pexels unavailable); Wikimedia rate-limits. Public-domain paintings from The Met are bundled instead. Stock photos add licensing/attribution tracking and risks off-brand or inappropriate imagery for this topic. |
+| Stock photos (Unsplash, Pexels, Openverse, Wikimedia) | Pexels/Unsplash need API keys (Pexels unavailable); Wikimedia rate-limits. Public-domain paintings from The Met and hand-checked Wikimedia Commons gym photos are bundled instead. Stock photos add licensing/attribution tracking and risks off-brand or inappropriate imagery for this topic. |
 | Paid search (SerpAPI, Apify), paid X API | Paid — would need your approval. |

@@ -1,10 +1,13 @@
-"""Bundle the paintings listed in config/story.yaml into design/art/.
+"""Bundle the backgrounds listed in config/story.yaml (art: paintings, photos: gym photos).
 
-Paintings come from The Metropolitan Museum of Art's Open Access collection (CC0, public domain), ids "met:<objectID>".
-Each image is centre-cropped to 4:5 and saved at 1080x1350 as design/art/<sha1(id)[:12]>.jpg, so rendering never
-needs the network. To add paintings: find the object on metmuseum.org (filter: Open Access), check it by eye (no
-nudity, no religious scene, no violence, not a sketch/portrait/object), add it to config/story.yaml with its moods,
-then run:
+* Paintings: The Metropolitan Museum of Art's Open Access collection (CC0), ids "met:<objectID>" -> design/art/.
+  Check by eye: no nudity, no religious scene, no violence, not a sketch/portrait/object.
+* Photos: Wikimedia Commons, ids "commons:<file name>" -> design/photos/. Only public domain, CC0 or CC BY (the
+  licence is re-checked here; share-alike, NC and ND are refused). Check by eye: no recognisable faces, no big
+  logos. Put the licence and the author in the entry ("license", "credit"); CC BY authors are credited in captions.
+
+Each image is centre-cropped to 4:5 and saved at 1080x1350 as <sha1(id)[:12]>.jpg, so rendering never needs the
+network. Add the entry with its moods to config/story.yaml, then run:
     python tools/bundle_art.py
 """
 from __future__ import annotations
@@ -13,6 +16,7 @@ import io
 import json
 import sys
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -36,8 +40,24 @@ def get(url: str, tries: int = 4) -> bytes:
     raise RuntimeError(f"download failed: {url}")
 
 
+ALLOWED = ("CC0", "Public domain", "CC BY 2.0", "CC BY 2.5", "CC BY 3.0", "CC BY 4.0")
+
+
+def commons_url(name: str) -> str:
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": "File:" + name, "prop": "imageinfo",
+                                "iiprop": "url|size|extmetadata", "iiurlwidth": 1920})
+    page = next(iter(json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))["query"]["pages"].values()))
+    ii = page["imageinfo"][0]
+    lic = ii.get("extmetadata", {}).get("LicenseShortName", {}).get("value", "")
+    if lic not in ALLOWED:
+        raise ValueError(f"commons:{name} has licence {lic!r}; only {ALLOWED} are allowed")
+    return ii["thumburl"] if ii["width"] > 1920 else ii["url"]
+
+
 def source_url(art_id: str) -> str:
     kind, _, ref = art_id.partition(":")
+    if kind == "commons":
+        return commons_url(ref)
     if kind != "met":
         raise ValueError(f"unsupported art id {art_id!r}")
     obj = json.loads(get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{ref}"))
@@ -48,9 +68,9 @@ def source_url(art_id: str) -> str:
 
 def main() -> None:
     cfg = yaml.safe_load(open(ROOT / "config" / "story.yaml", encoding="utf-8"))
-    art_file(cfg["art"][0]["file"]).parent.mkdir(parents=True, exist_ok=True)
-    for a in cfg["art"]:
+    for a in cfg.get("art", []) + cfg.get("photos", []):
         out = art_file(a["file"])
+        out.parent.mkdir(parents=True, exist_ok=True)
         if out.exists():
             continue
         im = Image.open(io.BytesIO(get(source_url(a["file"])))).convert("RGB")
@@ -64,7 +84,7 @@ def main() -> None:
             im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
         note = " (upscaled)" if im.size[0] < 1080 else ""
         im.resize((1080, 1350), Image.LANCZOS).save(out, quality=80, optimize=True, progressive=True)
-        print(f"ok  {a['file']}  {a['name']}{note}")
+        print(f"ok  {a['file']}  {a.get('name', '')}{note}")
         time.sleep(0.5)
 
 

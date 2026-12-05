@@ -9,16 +9,18 @@
 #          portraits or objects. Chosen by the slide's
 #          mood, never repeated inside a carousel, least recently used first. Dimmed automatically so white
 #          text stays readable.
+#   photo  a dark GYM PHOTO per slide (equipment, hands, chalk, stairs — no faces) from Wikimedia Commons, public
+#          domain / CC0 / CC BY only, bundled in design/photos/. CC BY photographers are credited in the caption.
 #   plain  one solid colour for the whole carousel (palettes below), dark text on light colours and vice versa.
 enabled: true
 font: "TikTok Sans"
 
-# Share of each creator's carousels that use paintings (the rest are plain colour), and which plain palettes.
+# Share of each creator's carousels that use paintings (art) and gym photos (photo); the rest are plain colour.
 creators:
-  tanmay:   {art: 0.6, palettes: [Black, Navy, Slate, Forest, Burgundy, Ocean]}
-  yash:     {art: 0.5, palettes: [Black, Slate, Navy, Terracotta, Ocean, Forest]}
+  tanmay:   {art: 0.4, photo: 0.4, palettes: [Black, Navy, Slate, Forest, Burgundy, Ocean]}
+  yash:     {art: 0.3, photo: 0.4, palettes: [Black, Slate, Navy, Terracotta, Ocean, Forest]}
   shalini:  {art: 0.5, palettes: [Off-white, Sand, Sage, Lavender, Butter, Burgundy]}
-  sarthak:  {art: 0.3, palettes: [Black, Off-white, Slate, Navy, Forest, Burgundy]}
+  sarthak:  {art: 0.2, photo: 0.2, palettes: [Black, Off-white, Slate, Navy, Forest, Burgundy]}
   shalini2: {art: 0.3, palettes: [Off-white, Sand, Sage, Lavender, Butter, Terracotta]}
 
 palettes:
@@ -35,9 +37,9 @@ palettes:
   Ocean:      {bg: "#0E3B43", text: "#EAF4F2"}
   Butter:     {bg: "#F4E7B8", text: "#2B2410"}
 
-# Moods the writer may give each slide ("mood"); paintings are matched on these.
+# Moods the writer may give each slide ("mood"); paintings and photos are matched on these.
 moods: [night, storm, sea, wave, calm, hope, dawn, sunset, solitude, room, window, city, road, mountain, growth,
-        struggle, temptation, reflection, rain, fog, relapse, urge]
+        struggle, temptation, reflection, rain, fog, relapse, urge, gym, discipline, climb]
 
 art:   # id = met:<Met objectID>  (https://www.metmuseum.org/art/collection/search/<objectID>)
   - {file: "met:441933", name: "Moonlight, Strandgade 30 — Vilhelm Hammershøi (1900–1906)", moods: [room, window, night]}
@@ -92,3 +94,51 @@ art:   # id = met:<Met objectID>  (https://www.metmuseum.org/art/collection/sear
   - {file: "met:51084", name: "Ochanomizu in the Rain — Utagawa Kuniyoshi (mid-19th century)", moods: [rain]}
   - {file: "met:36708", name: "Paulownia Trees at Akasaka in the Evening Rain — Utagawa Hiroshige II (1859)", moods: [rain, night, temptation]}
   - {file: "met:51086", name: "Night Rain at Ōyama, from the series 'Eight Famous Views of Kanagawa' — Utagawa Toyokuni II (ca. 1830)", moods: [rain, storm]}
+
+# Gym photos (mode 'photo'): Wikimedia Commons, public domain / CC0 / CC BY only (no share-alike, no NC/ND).
+# Checked by eye: equipment, hands, chalk, stairs — no recognisable faces, no big logos. CC BY photos are credited
+# in the caption automatically (never on the slide). Bundled in design/photos/ by tools/bundle_art.py.
+photos:   # id = commons:<file name>  (https://commons.wikimedia.org/wiki/File:<file name>)
+  - {file: "commons:A close-up view of a set of heavy dumbbells.jpg", license: "CC BY 2.0", credit: "Shixart1985", moods: ["gym", "discipline"]}
+  - {file: "commons:Attractive man lifting dumbbell weight for exercise in fitness gym.jpg", license: "CC BY 2.0", credit: "Nenad Stojkovic", moods: ["gym", "discipline"]}
+  - {file: "commons:Close-up Hand holding dumbbell in gym.jpg", license: "CC BY 2.0", credit: "Nenad Stojkovic", moods: ["gym", "discipline"]}
+  - {file: "commons:Gym Dumbbells For Working Out (193383405).jpeg", license: "CC BY 3.0", credit: "Sterling", moods: ["gym", "discipline"]}
+  - {file: "commons:Kettlebell and dumbbell in front of a woman in the gym.jpg", license: "CC BY 2.0", credit: "Shixart1985", moods: ["gym", "discipline"]}
+  - {file: "commons:New Drawsko Pomorskie Training Area Gym (7411444).jpg", license: "Public domain", credit: "Capt. Lena Witham", moods: ["gym", "discipline"]}
+  - {file: "commons:Strength training session in a gym focusing on leg workouts with dumbbells closeup.jpg", license: "CC BY 2.0", credit: "Shixart1985", moods: ["gym", "discipline"]}
+  - {file: "commons:Young man lifting dumbbell weight for exercise in fitness gym.jpg", license: "CC BY 2.0", credit: "Nenad Stojkovic", moods: ["gym", "discipline"]}
+  - {file: "commons:2025 Skelton Gym Powerlifting Competition (9326219).jpg", license: "Public domain", credit: "Senior Airman Haiden Morris", moods: ["gym", "discipline"]}
+  - {file: "commons:Barbells on a shelf at the gym.jpg", license: "CC0", credit: "Ser Amantio di Nicolao", moods: ["gym", "discipline"]}
+  - {file: "commons:Colorful barbells on a shelf.jpg", license: "CC0", credit: "Ser Amantio di Nicolao", moods: ["gym", "discipline"]}
+  - {file: "commons:Fit young man doing deadlift exercise in gym.jpg", license: "CC BY 2.0", credit: "Nenad Stojkovic", moods: ["gym", "discipline"]}
+  - {file: "commons:Person preparing to lift a barbell at a gym with water bottle nearby during a workout session.jpg", license: "CC BY 2.0", credit: "Shixart1985", moods: ["gym", "discipline"]}
+  - {file: "commons:Join the club, Cherry Point weight lifters have goals to achieve in the gym 130307-M-EY704-019.jpg", license: "Public domain", credit: "Cory D. Polom", moods: ["gym", "discipline"]}
+  - {file: "commons:Join the club, Cherry Point weight lifters have goals to achieve in the gym 130307-M-EY704-021.jpg", license: "Public domain", credit: "Cory D. Polom", moods: ["gym", "discipline"]}
+  - {file: "commons:OK Foundry Kettlebells (13890138982).jpg", license: "CC BY 2.0", credit: "OKFoundryCompany from Richmond, USA", moods: ["gym", "discipline"]}
+  - {file: "commons:OK Foundry Kettlebells (13890140131).jpg", license: "CC BY 2.0", credit: "OKFoundryCompany from Richmond, USA", moods: ["gym", "discipline"]}
+  - {file: "commons:OK Foundry Kettlebells (13890157702).jpg", license: "CC BY 2.0", credit: "OKFoundryCompany from Richmond, USA", moods: ["gym", "discipline"]}
+  - {file: "commons:OK Foundry Kettlebells (13913264095).jpg", license: "CC BY 2.0", credit: "OKFoundryCompany from Richmond, USA", moods: ["gym", "discipline"]}
+  - {file: "commons:OK Foundry Kettlebells (13913670054).jpg", license: "CC BY 2.0", credit: "OKFoundryCompany from Richmond, USA", moods: ["gym", "discipline"]}
+  - {file: "commons:OK Foundry Kettlebells (13913682854).jpg", license: "CC BY 2.0", credit: "OKFoundryCompany from Richmond, USA", moods: ["gym", "discipline"]}
+  - {file: "commons:Omasali kettlebells.JPG", license: "CC BY 4.0", credit: "Santeri Viinam\u00e4ki", moods: ["gym", "discipline"]}
+  - {file: "commons:Climbing- a good way to stay grounded (6864879).jpg", license: "Public domain", credit: "Staff Sgt. Timothy Kirchner", moods: ["gym", "discipline"]}
+  - {file: "commons:USMC-100320-M-1298M-135.jpg", license: "Public domain", credit: "Unknown", moods: ["gym", "discipline"]}
+  - {file: "commons:Running track near Japan National Stadium 2.jpg", license: "CC0", credit: "Syced", moods: ["gym", "climb", "growth", "struggle"]}
+  - {file: "commons:Marines' voices echo, prompt new gym hours 150927-M-AI083-067.jpg", license: "Public domain", credit: "Jason Jimenez", moods: ["gym", "discipline"]}
+  - {file: "commons:Two Miles Ahead of the Curve- 86 MXSO Airman embraces new fitness standards (9782534).jpg", license: "Public domain", credit: "Airman 1st Class Paden Henry", moods: ["gym", "discipline"]}
+  - {file: "commons:A man rolling a weight plate on the gym ground.jpg", license: "CC BY 2.0", credit: "Shixart1985", moods: ["gym", "discipline"]}
+  - {file: "commons:Bumper plates on bottom rack.webp", license: "CC0", credit: "Wikideas1", moods: ["gym", "discipline"]}
+  - {file: "commons:Dumbbells - Hanteln (3211594364).jpg", license: "CC BY 2.0", credit: "I G", moods: ["gym", "discipline"]}
+  - {file: "commons:Iron heavy plates stacked for exercise.jpg", license: "CC BY 2.0", credit: "Nenad Stojkovic", moods: ["gym", "discipline"]}
+  - {file: "commons:Trap bar with load.jpg", license: "CC0", credit: "RickyBennison", moods: ["gym", "discipline"]}
+  - {file: "commons:Close-up of a woman reaching for a kettlebell. Barbell with two green plates behind her.jpg", license: "CC BY 2.0", credit: "Shixart1985", moods: ["gym", "discipline"]}
+  - {file: "commons:Heavy ropes. (16589110973).jpg", license: "CC0", credit: "Bernard Spragg. NZ from Christchurch, New Zealand", moods: ["gym", "struggle"]}
+  - {file: "commons:Exercise Treadmill Convey Motion.jpg", license: "CC BY 4.0", credit: "Larry D. Moore", moods: ["gym", "road"]}
+  - {file: "commons:Treadmills.webp", license: "CC0", credit: "Wikideas1", moods: ["gym", "road"]}
+  - {file: "commons:Black boxing gloves.jpg", license: "Public domain", credit: "Kerelin Molina", moods: ["gym", "struggle"]}
+  - {file: "commons:Helsinki Olympic Stadium 1938 (6803B; JOKAHBL3B I21-17).tif", license: "CC BY 4.0", credit: "Hugo Sundstr\u00f6m", moods: ["gym", "climb", "growth", "struggle"]}
+  - {file: "commons:StadiumMerdeka StairsAtGate4 Sep2024.jpg", license: "CC BY 4.0", credit: "Fazley01", moods: ["gym", "climb", "growth", "struggle"]}
+  - {file: "commons:Stairs in the Helsinki Olympic tower.jpg", license: "CC0", credit: "Ypsilon from Finland", moods: ["gym", "climb", "growth", "struggle"]}
+  - {file: "commons:Sabers Compete in Alpha Warrior Event (4568302).jpg", license: "Public domain", credit: "Airman 1st Class Valerie Seelye", moods: ["gym", "discipline"]}
+  - {file: "commons:USMC-120121-M-XR064-101.jpg", license: "Public domain", credit: "Unknown", moods: ["gym", "discipline"]}
+  - {file: "commons:Watch me lift (5047992).jpg", license: "Public domain", credit: "Airman 1st Class Jovante Johnson", moods: ["gym", "discipline"]}
