@@ -1,7 +1,7 @@
 """Story carousels: the TikTok/Instagram photo-carousel look (config/story.yaml).
 
-One full-bleed background per slide — a public-domain painting chosen by the slide's mood, or one plain colour
-for the whole carousel — and centred text in TikTok Sans. Nothing else on the slide: no name, no counter, no
+One full-bleed background per slide — a public-domain painting or a gym photo chosen by the slide's mood, or one
+plain colour for the whole carousel — and centred text in TikTok Sans. Nothing else on the slide: no name, no counter, no
 footer, no decoration. The words carry the carousel.
 """
 from __future__ import annotations
@@ -31,16 +31,20 @@ def enabled(settings) -> bool:
 # ----------------------------------------------------------------------------- look
 def choose_story_look(settings, memory, creator: str, car: dict, batch_date: str, today_looks: list[dict],
                       attempt: int = 0) -> dict:
-    """Background mode + palette (plain) or one painting per slide (art), varied across the day and recent days."""
+    """Background mode — plain colour, one painting per slide (art) or one gym photo per slide (photo) — following
+    each creator's shares in config/story.yaml, varied across the day and recent days."""
     cfg = settings.story
     ccfg = cfg.get("creators", {}).get(creator, {})
-    share = float(ccfg.get("art", 0.5))
     today = [lk for lk in today_looks if lk and lk.get("mode")]
-    n_art = sum(1 for lk in today if lk["mode"] == "art")
-    mode = "art" if n_art < round(share * (len(today) + 1)) else "plain"
+    mode = "plain"
+    for m in IMAGE_MODES:                         # the first image mode that is behind its share gets this carousel
+        share = float(ccfg.get(m, 0.5 if m == "art" else 0))
+        if sum(1 for lk in today if lk["mode"] == m) < round(share * (len(today) + 1)):
+            mode = m
+            break
     if attempt:                                   # a render retry switches background type
-        mode = "plain" if mode == "art" else "art"
-    if mode == "art" and len(available_art(settings)) < len(car["content"]["slides"]):
+        mode = "plain" if mode != "plain" else "art"
+    if mode != "plain" and len(available_art(settings, mode)) < len(car["content"]["slides"]):
         mode = "plain"
     rng = _rng(car["id"], attempt)
     look = {"format": "story", "mode": mode, "fonts": cfg.get("font", "TikTok Sans"), "frame": f"story-{mode}"}
@@ -53,22 +57,24 @@ def choose_story_look(settings, memory, creator: str, car: dict, batch_date: str
             return (n in used_today, -age, rng.random())
         look["palette"] = sorted(names, key=score)[0]
         return look
-    look["palette"] = "Art"
-    look["art"] = pick_paintings(settings, memory, car, batch_date, today, rng)
+    look["palette"] = "Art" if mode == "art" else "Photo"
+    look["art"] = pick_paintings(settings, memory, car, batch_date, today, rng, mode)
     return look
 
 
-def pick_paintings(settings, memory, car: dict, batch_date: str, today_looks: list[dict], rng) -> list[str]:
-    library = available_art(settings)
+def pick_paintings(settings, memory, car: dict, batch_date: str, today_looks: list[dict], rng,
+                   mode: str = "art") -> list[str]:
+    """One background per slide from the mode's library (paintings or photos), matched on the slide's mood."""
+    library = available_art(settings, mode)
     if len(library) < len(car["content"]["slides"]):
-        raise FileNotFoundError("not enough bundled paintings")
+        raise FileNotFoundError(f"not enough bundled {LIBRARY[mode]}")
     recent = set(memory.values("art", 10, before=batch_date)) if memory else set()
     today = {f for lk in today_looks for f in (lk.get("art") or [])}
     slides = car["content"]["slides"]
     chosen: list[str] = []
     for i, s in enumerate(slides):
         role = "hook" if i == 0 else "last" if i == len(slides) - 1 else "value"
-        mood = str(s.get("mood") or DEFAULT_MOOD.get(role, "")).lower().strip()
+        mood = str(s.get("mood") or (DEFAULT_MOOD.get(role, "") if mode == "art" else "gym")).lower().strip()
         def score(a):
             return ((mood in a["moods"]) * 3 + (a["file"] not in recent) * 2 + (a["file"] not in today) * 2
                     + rng.random())
@@ -80,18 +86,45 @@ def pick_paintings(settings, memory, car: dict, batch_date: str, today_looks: li
     return chosen
 
 
-# ----------------------------------------------------------------------------- paintings
+# ----------------------------------------------------------------------------- paintings and photos
 ART_DIR = Path(__file__).resolve().parents[2] / "design" / "art"
+PHOTO_DIR = Path(__file__).resolve().parents[2] / "design" / "photos"
+IMAGE_MODES = ("photo", "art")
+LIBRARY = {"art": "art", "photo": "photos"}          # mode -> config/story.yaml list
+FREE_LICENSES = ("CC0", "Public domain")             # anything else (CC BY …) is credited in the caption
 
 
 def art_file(file: str) -> Path:
-    """Bundled copy of a painting: design/art/<sha1(file)[:12]>.jpg, pre-cropped to 1080x1350.
-    (Downloaded once from The Met Open Access by tools/bundle_art.py; carousels never depend on the network to render.)"""
-    return ART_DIR / (hashlib.sha1(file.encode()).hexdigest()[:12] + ".jpg")
+    """Bundled copy of a background: design/art/ (met:… paintings) or design/photos/ (commons:… photos), named
+    <sha1(id)[:12]>.jpg and pre-cropped to 1080x1350 by tools/bundle_art.py, so rendering never needs the network."""
+    folder = PHOTO_DIR if file.startswith("commons:") else ART_DIR
+    return folder / (hashlib.sha1(file.encode()).hexdigest()[:12] + ".jpg")
 
 
-def available_art(settings) -> list[dict]:
-    return [a for a in settings.story.get("art", []) if art_file(a["file"]).exists()]
+def available_art(settings, mode: str = "art") -> list[dict]:
+    return [a for a in settings.story.get(LIBRARY[mode], []) if art_file(a["file"]).exists()]
+
+
+def photo_credits(settings, look: dict) -> list[str]:
+    """'Name (CC BY 2.0)' for every photo in the look whose licence asks for attribution."""
+    if (look or {}).get("mode") != "photo":
+        return []
+    by = {p["file"]: p for p in settings.story.get("photos", [])}
+    out = []
+    for f in look.get("art") or []:
+        p = by.get(f)
+        if p and not any(x in p.get("license", "") for x in FREE_LICENSES):
+            c = f'{p.get("credit") or "Unknown"} ({p["license"]}, Wikimedia Commons)'
+            if c not in out:
+                out.append(c)
+    return out
+
+
+def caption_with_credits(caption: str, settings, look: dict) -> str:
+    """Caption plus a 'Photos:' credit line (replacing any earlier one, so re-renders never stack credits)."""
+    base = re.sub(r"\n*Photos: [^\n]*$", "", caption.rstrip())
+    credits = photo_credits(settings, look)
+    return f"{base}\n\nPhotos: " + "; ".join(credits) if credits else base
 
 
 def painting_path(settings, file: str) -> Path:
@@ -101,7 +134,7 @@ def painting_path(settings, file: str) -> Path:
     return path
 
 
-def dim_for(path: Path) -> float:
+def dim_for(path: Path, floor: float = 0.25) -> float:
     """How much to darken a painting so white text in the centre stays readable (busy/bright → darker)."""
     from PIL import Image, ImageStat
     with Image.open(path) as im:
@@ -118,17 +151,18 @@ def dim_for(path: Path) -> float:
         band = g.crop((int(w * .08), int(h * .25), int(w * .92), int(h * .75)))
         st = ImageStat.Stat(band)
     mean, sd = st.mean[0] / 255, st.stddev[0] / 255
-    return round(max(0.25, min(0.66, 1 - 0.3 / max(mean, 0.01) + sd * 0.6)), 2)
+    return round(max(floor, min(0.7, 1 - 0.3 / max(mean, 0.01) + sd * 0.6)), 2)
 
 
 def story_design(settings, base_design: dict, look: dict) -> dict:
     """Design dict for the renderer and the pixel checks."""
     d = {"creator": base_design.get("creator"), "format": "story", "look": look, "font": look.get("fonts")}
-    if look.get("mode") == "art":
+    if look.get("mode") in IMAGE_MODES:
         d["palette"] = {"bg": "#000000", "text": "#FFFFFF"}
         d["skip_edge_check"] = True
-        paths = [painting_path(settings, f) for f in look.get("art") or []]   # raises if a painting is not bundled
-        d["art_files"] = [{"uri": pth.as_uri(), "dim": dim_for(pth)} for pth in paths]
+        paths = [painting_path(settings, f) for f in look.get("art") or []]   # raises if an image is not bundled
+        floor = 0.45 if look["mode"] == "photo" else 0.25                     # photos are busier than paintings
+        d["art_files"] = [{"uri": pth.as_uri(), "dim": dim_for(pth, floor)} for pth in paths]
     else:
         d["palette"] = dict(settings.story["palettes"][look["palette"]])
     d["allowed_backgrounds"] = [d["palette"]["bg"]]
@@ -141,6 +175,20 @@ def _rich(text: str) -> str:
     t = re.sub(r"\[\[(.+?)\]\]", r"\1", t)                  # no highlight styling: plain words
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     return t.replace("\n", "<br>")
+
+
+def _extra_lines(slide: dict) -> list[str]:
+    """Bullets, or a reserve carousel's checklist / timeline / comparison / chat flattened into plain lines."""
+    lines = [b for b in slide.get("bullets") or [] if b.strip()]
+    if lines:
+        return lines
+    from .formats import visual_lines
+    v = slide.get("visual") or {}
+    if not v or v.get("type") in (None, "none"):
+        return []
+    if v.get("type") == "big_number":
+        return [f'{v.get("value", "")} {v.get("label", "")}'.strip()]
+    return visual_lines(v)[:3] if v.get("type") in ("meme", "comic", "chat") else visual_lines(v)
 
 
 def slide_body(slide: dict, design: dict) -> str:
@@ -157,19 +205,10 @@ def slide_body(slide: dict, design: dict) -> str:
             parts.append(f'<h2 class="st-title" data-fs="54" data-min="36" data-check="text">{_rich(head)}</h2>')
         if slide.get("body"):
             parts.append(f'<p class="st-body" data-fs="44" data-min="30" data-check="text">{_rich(slide["body"])}</p>')
-        lines = [b for b in slide.get("bullets") or [] if b.strip()]
-        if not lines:                     # reserve carousels: flatten checklists, timelines, comparisons… into lines
-            from .formats import visual_lines
-            v = slide.get("visual") or {}
-            if v.get("type") == "big_number":
-                lines = [f'{v.get("value", "")} {v.get("label", "")}'.strip()]
-            elif v.get("type") not in ("meme", "comic", "chat"):
-                lines = visual_lines(v)
-            else:
-                lines = visual_lines(v)[:3]
-        if lines:
-            parts.append('<p class="st-body" data-fs="44" data-min="30" data-check="text">'
-                         + "<br>".join(_rich(b) for b in lines) + "</p>")
+    lines = _extra_lines(slide)               # hooks too: reserve carousels sometimes keep their copy in a visual
+    if lines:
+        parts.append('<p class="st-body" data-fs="44" data-min="30" data-check="text">'
+                     + "<br>".join(_rich(b) for b in lines) + "</p>")
     if last and slide.get("cta_note"):
         parts.append(f'<p class="st-body st-cta" data-fs="44" data-min="30" data-check="text">{_rich(slide["cta_note"])}</p>')
     return "".join(parts)
@@ -199,7 +238,7 @@ def page_html(slide: dict, design: dict) -> str:
     p = design["palette"]
     font = (FONTS_DIR / "TikTokSans-Variable.ttf").as_uri()
     bg_style, shade, cls = "", "", "plain"
-    if look.get("mode") == "art":
+    if look.get("mode") in IMAGE_MODES:
         files = design["art_files"]
         art = files[(slide["index"] - 1) % len(files)]
         bg_style = f' style="background-image:url(\'{art["uri"]}\')"'

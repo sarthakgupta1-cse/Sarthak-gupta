@@ -180,6 +180,7 @@ def normalize(raw: dict, plan: dict, settings, batch_id: str, batch_date: str) -
 
 def _caption_with_sources(caption: str, sources: list[dict], settings) -> str:
     """Story carousels carry no source line on the slides, so the sources go at the end of the caption."""
+    sources = [e for e in sources if e.get("level") != "practice"]   # practice tips are not research sources
     if not sources or not (getattr(settings, "story", None) or {}).get("enabled") or "Sources:" in caption:
         return caption
     return f"{caption}\n\nSources: " + "; ".join(e["short"] for e in sources)

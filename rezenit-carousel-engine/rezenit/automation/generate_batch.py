@@ -249,8 +249,8 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
                     if use_story:
                         try:
                             design = story.story_design(s, base_design, car["content"]["look"])
-                        except Exception as exc:  # noqa: BLE001 — paintings unreachable: plain colour instead
-                            log.warning("%s: paintings unavailable (%s); using a plain background", car["id"], exc)
+                        except Exception as exc:  # noqa: BLE001 — images not bundled: plain colour instead
+                            log.warning("%s: background images unavailable (%s); using a plain background", car["id"], exc)
                             car["content"]["look"] = story.choose_story_look(s, memory, creator, car, date, [], 0)
                             car["content"]["look"].update(mode="plain", frame="story-plain", art=[],
                                                           palette=(s.story["creators"].get(creator, {}).get("palettes")
@@ -265,6 +265,9 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
                     render_issues = blocking_render_issues(results)
                     if not render_issues:
                         ok = True
+                        if use_story:                     # CC BY gym photos are credited in the caption
+                            car["caption"] = story.caption_with_credits(car.get("caption") or "", s,
+                                                                        car["content"]["look"])
                         break
                     log.warning("%s render attempt %d failed: %s", car["id"], attempt + 1, render_issues[:4])
                     shutil.rmtree(out_dir, ignore_errors=True)

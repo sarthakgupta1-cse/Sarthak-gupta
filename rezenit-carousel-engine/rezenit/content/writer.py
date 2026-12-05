@@ -57,7 +57,7 @@ be specific and warm.""",
 }
 
 STORY_GUIDE = """FORMAT — PHOTO CAROUSEL (the look that wins on TikTok/Instagram in this niche). Each slide is ONE full-screen
-background (a classic painting or a plain colour) with centred text and NOTHING else: no labels, no charts, no
+background (a classic painting, a dark gym photo or a plain colour) with centred text and NOTHING else: no labels, no charts, no
 icons, no page numbers. The words carry everything, so every slide must earn the swipe and the save.
 - Slide 1 (hook): "headline" only, <= 60 characters, in the requested slide-1 hook format. Optional "body": one
   short subline <= 60 characters (e.g. "what nobody explains about the first week").
@@ -66,9 +66,10 @@ icons, no page numbers. The words carry everything, so every slide must earn the
   the reason, a tiny real-life example, or the exact action. Split two thoughts with "\n\n".
 - Last slide: the takeaway or what to do tonight. The save/share line goes in "secondary_cta" (shown at the end).
 - "visual" is always {"type": "none"}. Do not use "bullets" or "kicker"; put short lines in the body with "\n".
-- "mood" on every slide picks the painting behind it — one of: {moods}.
+- "mood" on every slide picks the painting or photo behind it — one of: {moods}.
   (e.g. an urge → wave or storm, late at night → night, a slip → relapse or storm, starting again → dawn,
-  loneliness → solitude, your room or phone → room or window, temptation → temptation, resolve → mountain)
+  loneliness → solitude, your room or phone → room or window, temptation → temptation, resolve → mountain,
+  training or effort → gym, routines and showing up → discipline, slow progress → climb)
 - "design_style" in the slot brief is only a tone hint (minimal = sparse; cinematic = dramatic; meme/comic = wry
   and conversational; science/editorial = evidence-led; experimental = an unexpected angle). Ignore layout ideas.
 - Quality bar: specific, true, practical. Write like a person who has been through it and read the research.

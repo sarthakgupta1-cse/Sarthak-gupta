@@ -53,8 +53,10 @@ same quota day: they share the 120-request cap. Run it by hand from
 * **AI models / quota**: `config/settings.yaml` → `llm.models` (per task: write, review, annotate) and
   `llm.daily_call_budget`. `python -m rezenit.cli health` lists which configured models your key can see.
 * **Schedules**: `.github/workflows/rezenit-*.yml` (cron is UTC; IST = UTC + 5:30).
-* **Story look (paintings / plain colours)**: `config/story.yaml` — `creators.<id>.art` is the share of
-  painting carousels, `palettes` the plain colours. To add a painting: pick an Open Access object on
+* **Story look (paintings / gym photos / plain colours)**: `config/story.yaml` — `creators.<id>.art` and
+  `.photo` are the shares of painting and gym-photo carousels, `palettes` the plain colours. To add a gym photo:
+  pick a Commons file that is public domain, CC0 or CC BY (no share-alike), with no recognisable face, add
+  `commons:<file name>` with `license`, `credit` and moods, run `python tools/bundle_art.py`, commit `design/photos/`. To add a painting: pick an Open Access object on
   metmuseum.org, check it by eye, add `met:<objectID>` with moods, run `python tools/bundle_art.py`, commit `design/art/`.
 * **Creators' looks**: `design/<creator>.json` (palette/fonts) — the validator checks slides against it.
 * **Evidence**: add entries to `config/evidence.yaml` with a DOI or URL, then `python -m rezenit.cli verify-sources`.
