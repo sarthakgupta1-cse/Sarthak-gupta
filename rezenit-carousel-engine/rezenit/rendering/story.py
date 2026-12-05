@@ -177,6 +177,20 @@ def _rich(text: str) -> str:
     return t.replace("\n", "<br>")
 
 
+def _extra_lines(slide: dict) -> list[str]:
+    """Bullets, or a reserve carousel's checklist / timeline / comparison / chat flattened into plain lines."""
+    lines = [b for b in slide.get("bullets") or [] if b.strip()]
+    if lines:
+        return lines
+    from .formats import visual_lines
+    v = slide.get("visual") or {}
+    if not v or v.get("type") in (None, "none"):
+        return []
+    if v.get("type") == "big_number":
+        return [f'{v.get("value", "")} {v.get("label", "")}'.strip()]
+    return visual_lines(v)[:3] if v.get("type") in ("meme", "comic", "chat") else visual_lines(v)
+
+
 def slide_body(slide: dict, design: dict) -> str:
     hook = slide["role"] == "hook"
     last = slide["index"] == slide["total"]
@@ -191,19 +205,10 @@ def slide_body(slide: dict, design: dict) -> str:
             parts.append(f'<h2 class="st-title" data-fs="54" data-min="36" data-check="text">{_rich(head)}</h2>')
         if slide.get("body"):
             parts.append(f'<p class="st-body" data-fs="44" data-min="30" data-check="text">{_rich(slide["body"])}</p>')
-        lines = [b for b in slide.get("bullets") or [] if b.strip()]
-        if not lines:                     # reserve carousels: flatten checklists, timelines, comparisons… into lines
-            from .formats import visual_lines
-            v = slide.get("visual") or {}
-            if v.get("type") == "big_number":
-                lines = [f'{v.get("value", "")} {v.get("label", "")}'.strip()]
-            elif v.get("type") not in ("meme", "comic", "chat"):
-                lines = visual_lines(v)
-            else:
-                lines = visual_lines(v)[:3]
-        if lines:
-            parts.append('<p class="st-body" data-fs="44" data-min="30" data-check="text">'
-                         + "<br>".join(_rich(b) for b in lines) + "</p>")
+    lines = _extra_lines(slide)               # hooks too: reserve carousels sometimes keep their copy in a visual
+    if lines:
+        parts.append('<p class="st-body" data-fs="44" data-min="30" data-check="text">'
+                     + "<br>".join(_rich(b) for b in lines) + "</p>")
     if last and slide.get("cta_note"):
         parts.append(f'<p class="st-body st-cta" data-fs="44" data-min="30" data-check="text">{_rich(slide["cta_note"])}</p>')
     return "".join(parts)
