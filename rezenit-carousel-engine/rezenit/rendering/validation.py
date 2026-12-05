@@ -32,7 +32,7 @@ def validate_png(path: Path, design: dict) -> list[dict]:
         allowed = [_hex(c) for c in design.get("allowed_backgrounds", [])] + [_hex(design["palette"]["bg"]), (0, 0, 0)]
         samples = [rgb.getpixel((x, y)) for x, y in ((6, 200), (W - 7, 600), (6, H - 300), (W - 7, 1000), (540, 30), (540, H - 30))]
         avg_dist = sum(min(_dist(s, a) for a in allowed) for s in samples) / len(samples)
-        if avg_dist > 70:
+        if avg_dist > 70 and not design.get("skip_edge_check"):   # painting backgrounds have no fixed palette
             issues.append({"code": "palette_mismatch", "detail": f"edge colours {samples[:2]} far from {design['creator']} palette ({avg_dist:.0f})"})
     return issues
 

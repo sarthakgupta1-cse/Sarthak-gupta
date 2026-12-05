@@ -117,6 +117,7 @@ def normalize(raw: dict, plan: dict, settings, batch_id: str, batch_date: str) -
             "headline": str(s.get("headline") or ""), "body": str(s.get("body") or ""),
             "bullets": [str(b) for b in (s.get("bullets") or []) if str(b).strip()][:6],
             "visual": visual,
+            "mood": str(s.get("mood") or "").strip().lower()[:20],
             # Only evidence-bank ids count as citations (the model sometimes lists research-trend ids here).
             "citations": [c for c in (s.get("citations") or []) if isinstance(c, str) and re.fullmatch(r"[EP]\d{2}", c)],
         })
@@ -167,7 +168,7 @@ def normalize(raw: dict, plan: dict, settings, batch_id: str, batch_date: str) -
                     "visual_concept": raw.get("visual_concept", ""), "inspiration_mode": raw.get("inspiration_mode", "evergreen"),
                     "inspired_by": inspired, "slides": all_slides, "brand_mention": brand_mention,
                     "brand_mention_added": bool(inserted), "hook_format": plan.get("hook_format", "")},
-        "caption": str(raw.get("caption") or "").strip(),
+        "caption": _caption_with_sources(str(raw.get("caption") or "").strip(), [ev[i] for i in used_ids], settings),
         "hashtags": hashtags[:10],
         "research_sources": [{"id": i, "short": ev[i]["short"], "citation": ev[i]["citation"], "url": ev[i].get("url", ""),
                               "level": ev[i]["level"]} for i in used_ids],
@@ -175,6 +176,13 @@ def normalize(raw: dict, plan: dict, settings, batch_id: str, batch_date: str) -
                         "access_method": seeds[i]["access_method"], "title": seeds[i]["title"]} for i in inspired],
         "links": {"app_store": links["app_store"], "google_play": links["google_play"]},
     }
+
+
+def _caption_with_sources(caption: str, sources: list[dict], settings) -> str:
+    """Story carousels carry no source line on the slides, so the sources go at the end of the caption."""
+    if not sources or not (getattr(settings, "story", None) or {}).get("enabled") or "Sources:" in caption:
+        return caption
+    return f"{caption}\n\nSources: " + "; ".join(e["short"] for e in sources)
 
 
 # One quiet sentence per verified feature (wording follows config/brand.yaml), used when a draft has no mention.

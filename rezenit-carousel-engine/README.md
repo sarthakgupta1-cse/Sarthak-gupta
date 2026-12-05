@@ -16,7 +16,7 @@ Every day, in the cloud, with no laptop involved:
 **It never publishes anything.** Output is for manual review and posting.
 
 ```
-12:11 IST  write-ahead ──▶ tomorrow's carousels written with today's spare Gemini quota (no upload)
+14:11 IST  write-ahead ──▶ tomorrow's carousels written on the fresh Gemini quota day (no upload)
 08:00 IST  generate  ──▶ renders + uploads, retries anything unwritten ──▶ Drive + Sheets + email
 11:00 IST  cleanup   ──▶ yesterday's folders → Drive Trash
 every 6 h  research  ──▶ trend database
@@ -78,6 +78,14 @@ tests/       unit + end-to-end tests
   you, how to, for under $, warning, versus, numbered list, curiosity, direct address), weighted by their reported
   reach multiplier. 5 different formats per creator, at most 2 of a format per day, and formats used in the last
   few days are down-weighted (`config/creative.yaml: hook_formats`). The format is shown in the email and dashboard.
+* **Story carousels (default, `config/story.yaml`).** The photo-carousel look of the big TikTok/Instagram
+  accounts: one full-bleed background per slide and centred white or dark text in TikTok Sans — no name, no
+  counter, no footer, no decoration. Each carousel is either *art* (a different public-domain painting from The
+  Met on every slide, picked by the mood the writer gives that slide, darkened just enough for the text) or
+  *plain* (one solid colour from 12 high-contrast palettes). The art/plain mix and colours are set per creator;
+  no painting or colour repeats within a creator's day. Sources go in the caption. Paintings are bundled in
+  `design/art/` (add more with `tools/bundle_art.py`), so rendering needs no network and no API key. Set
+  `enabled: false` to go back to the designed formats below.
 * **Clean design.** One typographic grid for every slide: a quiet top line (creator name + page counter), big
   type, generous margins, solid backgrounds, a single accent colour and flat diagrams. No grain, glows, stickers,
   tilted tiles, icons or cartoon characters (`rezenit/rendering/layouts.py`, `templates/base.css`).
@@ -90,7 +98,7 @@ tests/       unit + end-to-end tests
   sticky notes · quote card. Both use light "paper" and pastel palettes, unlike the three dark illustrated
   identities, and follow the same rules (citations, no shame, brand named once, no download wording).
 * **Free, and 25 every day.** Gemini's free tier is never billed. Each creator's 5 carousels are written in one
-  request and reviewed in one; the midday write-ahead spreads the work across two quota windows; the engine stops
+  request and reviewed in one; the afternoon write-ahead writes tomorrow's batch right after the quota resets, so the morning run only renders; the engine stops
   at 120 requests per quota day. Each slot falls back step by step: the creator's batch (3 rounds) → a focused single-carousel
   rewrite (2 rounds) → an unused reserve carousel → the least-recently-used reserve carousel. A slide that fails
   layout validation gets a different layout, then a shorter rewrite, then a reserve carousel.

@@ -12,11 +12,13 @@ From a terminal with the GitHub CLI:
 gh workflow run rezenit-daily-generation.yml -f date=2026-12-02
 ```
 
-## Write-ahead (midday)
+## Write-ahead (afternoon)
 
-*Rezenit write-ahead* runs at 12:11 and 12:59 IST and writes **tomorrow's** carousels with Gemini only — no
-rendering, upload, email or reserve. Slots it can't finish stay open; the 08:00 run retries them on the new
-Gemini quota day (it resets at 13:30 IST) and only then uses the reserve library. Run it by hand from
+*Rezenit write-ahead* runs at 14:11 and 14:59 IST, just after the Gemini free quota resets (13:30 IST; 12:30 IST
+during US summer time), and writes **tomorrow's** carousels with Gemini only — no rendering, upload, email or
+reserve. The next 08:00 run falls in the same quota day: it renders, writes any open slots with the quota that is
+left, and only then uses the reserve library. Avoid starting a manual write-ahead *and* a manual replace on the
+same quota day: they share the 120-request cap. Run it by hand from
 **Actions → Rezenit write-ahead → Run workflow**.
 
 ## Where to look
@@ -51,6 +53,9 @@ Gemini quota day (it resets at 13:30 IST) and only then uses the reserve library
 * **AI models / quota**: `config/settings.yaml` → `llm.models` (per task: write, review, annotate) and
   `llm.daily_call_budget`. `python -m rezenit.cli health` lists which configured models your key can see.
 * **Schedules**: `.github/workflows/rezenit-*.yml` (cron is UTC; IST = UTC + 5:30).
+* **Story look (paintings / plain colours)**: `config/story.yaml` — `creators.<id>.art` is the share of
+  painting carousels, `palettes` the plain colours. To add a painting: pick an Open Access object on
+  metmuseum.org, check it by eye, add `met:<objectID>` with moods, run `python tools/bundle_art.py`, commit `design/art/`.
 * **Creators' looks**: `design/<creator>.json` (palette/fonts) — the validator checks slides against it.
 * **Evidence**: add entries to `config/evidence.yaml` with a DOI or URL, then `python -m rezenit.cli verify-sources`.
 * **Brand facts**: `config/brand.yaml` — only features listed on rezenit.com; run `verify-brand` after edits.

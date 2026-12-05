@@ -38,12 +38,12 @@ def parse_json(text: str):
     if fence:
         text = fence.group(1).strip()
     try:
-        return json.loads(text)
+        return json.loads(text, strict=False)
     except json.JSONDecodeError:
         start = min([i for i in (text.find("{"), text.find("[")) if i >= 0], default=-1)
         end = max(text.rfind("}"), text.rfind("]"))
         if start >= 0 and end > start:
-            return json.loads(text[start:end + 1])
+            return json.loads(text[start:end + 1], strict=False)
         raise
 
 
