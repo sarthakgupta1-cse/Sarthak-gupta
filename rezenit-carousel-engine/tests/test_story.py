@@ -85,3 +85,20 @@ def test_story_slides_render_cleanly(isolated_env, tmp_path, mode):
     assert not blocking_render_issues(out), blocking_render_issues(out)
     html = (tmp_path / mode / "_html" / "slide-02.html").read_text()
     assert "counter" not in html and "footer" not in html and "Source" not in html   # nothing but the text
+
+
+def test_hook_slide_keeps_bullets_and_visual_copy(isolated_env):
+    hook = {"index": 1, "total": 6, "role": "hook", "headline": "3 signs", "body": "", "bullets": ["one", "two"],
+            "visual": {"type": "none"}}
+    html = story.slide_body(hook, {})
+    assert "one" in html and "two" in html
+    hook2 = {**hook, "bullets": [], "visual": {"type": "big_number", "value": "90", "label": "days"}}
+    assert "90 days" in story.slide_body(hook2, {})
+
+
+def test_caption_sources_skip_practice_tips(isolated_env):
+    from rezenit.content.quality import _caption_with_sources
+    s = isolated_env
+    cap = _caption_with_sources("Hi", [{"short": "Smith 2020", "level": "study"}, {"short": "Tip", "level": "practice"}], s)
+    assert cap == "Hi\n\nSources: Smith 2020"
+    assert _caption_with_sources("Hi", [{"short": "Tip", "level": "practice"}], s) == "Hi"
