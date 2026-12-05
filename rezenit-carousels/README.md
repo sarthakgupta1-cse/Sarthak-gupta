@@ -217,6 +217,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 04-12-26 Shalini: 5 barriers to getting help (Bőthe 21–37%) · 4 kinds of "just checking" · 6 ways to make your phone boring · 5 things to say after a hard day · 4 times "I deserve it" is the craving (harsh)
 - 04-12-26 Tanmay: 4 facts on erections and p*rn for under-40s (Capogrosso 1 in 4) · 5 ways to beat boredom on winter evenings · 6 tells you hide in p*rn when goals get hard (harsh) · 4 guardrails at your parents' place · 5 cues to retire the day counter
 - 04-12-26 Yash: 5 reasons young men worry they can't quit (LADbible 49%) · 4 ways to stop the "one more video" spiral · 5 p*rn myths about women (harsh) · 4 ways to use music against urges · 4 athlete habits
+- 05-12-26 Shalini: 5 ways loneliness and p*rn feed each other (IFS 36%) · 6 signs your partner is really trying · 5 evening rituals · 4 things after a weekend slip · 5 tells you guard p*rn like treasure (harsh)
+- 05-12-26 Tanmay: "only weekly" still counts (JSR 46%) · 6 two-minute interrupts · 4 reasons your "type" keeps changing (harsh) · 5 guards for Saturday mornings · 7 things men say they got back
+- 05-12-26 Yash: 5 signs you've slipped into daily use (IFS ~10%) · 5 fidget fixes for restless hands · 6 weekend excuses (harsh) · 4 attention drills · 5 things to say to "just this once"
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
