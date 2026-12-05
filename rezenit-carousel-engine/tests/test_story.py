@@ -123,3 +123,16 @@ def test_caption_trim_keeps_the_sources_block(isolated_env):
     cap = story.caption_with_credits(caption, s, look)
     assert len(cap) <= story.CAPTION_MAX
     assert "\n\nSources: Smith 2020; Lee 2019\n\nPhotos: " in cap
+
+
+@pytest.mark.parametrize("n_sources", [0, 5, 60, 400])
+def test_caption_with_credits_never_exceeds_the_limit(isolated_env, n_sources):
+    s = isolated_env
+    by = [p["file"] for p in s.story["photos"] if p["license"].startswith("CC BY")]
+    look = {"mode": "photo", "art": by[:6]}
+    sources = ("\n\nSources: " + "; ".join(f"Author{i} 20{i % 100:02d}" for i in range(n_sources))) if n_sources else ""
+    for text in ("Short caption.", ("A sentence about urges. " * 80).strip()):
+        cap = story.caption_with_credits(text + sources, s, look)
+        assert len(cap) <= story.CAPTION_MAX, (n_sources, len(cap))
+        assert "Photos: " in cap
+        assert story.caption_with_credits(cap, s, look) == cap                  # stable on re-render

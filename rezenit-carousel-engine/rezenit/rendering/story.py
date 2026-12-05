@@ -123,10 +123,25 @@ def photo_credits(settings, look: dict) -> list[str]:
 CAPTION_MAX = 1500                                   # same limit as the blocking QC check (quality.py)
 
 
+def _trim(text: str, n: int, sep: str = " ") -> str:
+    """Shorten text to at most n characters, at a sentence end or a `sep` boundary, marking a cut with '…'."""
+    if len(text) <= n:
+        return text
+    if n <= 1:
+        return ""
+    cut = text[:n - 1]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "), cut.rfind("\n"))
+    if sep == " " and end > n // 2:
+        return cut[:end + 1].rstrip()
+    head = cut.rsplit(sep, 1)[0].rstrip() if sep in cut else cut
+    return head + "…"
+
+
 def caption_with_credits(caption: str, settings, look: dict, max_len: int = CAPTION_MAX) -> str:
     """Caption plus a 'Photos:' credit line (replacing any earlier one, so re-renders never stack credits).
-    The credits are required by the licence, so if the total would pass the caption limit the caption text
-    is shortened (at a sentence or word boundary) instead. A trailing 'Sources:' block is never cut."""
+    The credits are required by the licence, so if the total would pass the caption limit the caption text is
+    shortened first; the trailing 'Sources:' block is cut (between entries) only if it alone still does not fit.
+    The result is never longer than max_len."""
     base = re.sub(r"\n*Photos: [^\n]*$", "", caption.rstrip())
     credits = photo_credits(settings, look)
     if not credits:
@@ -134,12 +149,13 @@ def caption_with_credits(caption: str, settings, look: dict, max_len: int = CAPT
     m = re.search(r"\n\nSources: [^\n]*$", base)
     text, sources = (base[:m.start()], m.group(0)) if m else (base, "")
     line = "\n\nPhotos: " + "; ".join(credits)
-    room = max_len - len(line) - len(sources)
-    if len(text) > room:
-        cut = text[:room - 1]
-        end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "), cut.rfind("\n"))
-        text = cut[:end + 1].rstrip() if end > room // 2 else cut.rsplit(" ", 1)[0].rstrip() + "…"
-    return text + sources + line
+    if len(line) > max_len:                               # cannot happen with real credits; never exceed the limit
+        return _trim(line.strip(), max_len, "; ")
+    if len(sources) > max_len - len(line):                # sources alone do not fit: keep as many entries as fit
+        sources = _trim(sources, max_len - len(line), "; ")
+    text = _trim(text, max_len - len(line) - len(sources))
+    out = (text + sources + line).lstrip()
+    return out if len(out) <= max_len else _trim(out, max_len)
 
 
 def painting_path(settings, file: str) -> Path:
