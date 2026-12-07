@@ -223,6 +223,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 06-12-26 Shalini: 5 conversations that rebuild intimacy (Ipsos 62%) · 4 TikTok claims about quitting to doubt · 6 lines for the first hour after discovery · 5 cosy winter rituals · 4 ways you act surprised every relapse (harsh)
 - 06-12-26 Tanmay: 4 tricks behind 115M visits a day · 5 monk-mode mistakes · 6 phrases before a relapse (harsh) · 5 signs it's p*rn, not libido · 7 screen-free weekend ideas
 - 06-12-26 Yash: 4 reasons ICD-11 matters · 5 ways outgrowing p*rn is part of becoming a man · 6 rules for the laptop at night · can't "just moderate" (harsh) · 5 December peace protectors
+- 07-12-26 Shalini: 5 ways to be the one person who helps (Barna 84%) · 4 ways shame keeps p*rn going · 6 quick night resets · 4 ways to tell a family member · "I'm just stressed" isn't the full story (harsh)
+- 07-12-26 Tanmay: 5 search habits that lead back (Ogas 13%) · 6 readiness checks for 90 days · 5 regrets at 35 (harsh) · 4 people every recovery crew needs · 7 small daily proofs you're changing
+- 07-12-26 Yash: 6 habits for Gen Z men (Barna 39%) · 5 ways to rebuild after a month of failing · 6 things you're really craving · 4 ways to handle gym triggers · 5 signs your recovery needs structure
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
