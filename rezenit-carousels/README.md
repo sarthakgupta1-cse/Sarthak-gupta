@@ -226,6 +226,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 07-12-26 Shalini: 5 ways to be the one person who helps (Barna 84%) · 4 ways shame keeps p*rn going · 6 quick night resets · 4 ways to tell a family member · "I'm just stressed" isn't the full story (harsh)
 - 07-12-26 Tanmay: 5 search habits that lead back (Ogas 13%) · 6 readiness checks for 90 days · 5 regrets at 35 (harsh) · 4 people every recovery crew needs · 7 small daily proofs you're changing
 - 07-12-26 Yash: 6 habits for Gen Z men (Barna 39%) · 5 ways to rebuild after a month of failing · 6 things you're really craving · 4 ways to handle gym triggers · 5 signs your recovery needs structure
+- 08-12-26 Shalini: 5 reasons women struggle in silence (JAMA 7.0%) · 4 holiday conversations with your accountability partner · 6 self-care swaps · 5 red flags it's therapist time · 4 ways you hand p*rn the win before the night (harsh)
+- 08-12-26 Tanmay: "it's normal" doesn't make it harmless (Ofcom 18%) · 5 moves for the work Christmas do · 6 things hiding behind "I'm just bored" (harsh) · 4 ways to handle a partner who still watches · 7 things in a relapse prevention plan
+- 08-12-26 Yash: 5 study habits (23.3% med students) · 4 December calendar traps · 6 jobs you think p*rn does (harsh) · 5 Day 1 mantras · 5 safeguards for shared laptops and TVs
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
