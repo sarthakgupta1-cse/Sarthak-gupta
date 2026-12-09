@@ -12,6 +12,7 @@ from ..util.timeutil import iso
 from . import clustering, trend_scorer
 from .adapters.facebook import FacebookSearchIndex
 from .adapters.instagram import InstagramSearchIndex
+from .adapters.monid import ENDPOINTS as MONID_PLATFORMS, MonidAdapter, MonidHub
 from .adapters.pinterest import PinterestSearchIndex
 from .adapters.reddit import RedditArcticShift, RedditOfficial
 from .adapters.threads import ThreadsOfficial, ThreadsSearchIndex
@@ -49,6 +50,8 @@ def build_adapters(settings, store, search, run_index: int):
     plan = plan_search_queries(settings, run_index, list(SEARCH_INDEX))
     for platform, cls in SEARCH_INDEX.items():
         adapters.append(cls(settings, store, search, queries=plan.get(platform, [])))
+    hub = MonidHub(settings, store, run_index=run_index)       # one parallel batch of free Monid calls
+    adapters += [MonidAdapter(settings, store, hub, p) for p in MONID_PLATFORMS]
     return adapters
 
 

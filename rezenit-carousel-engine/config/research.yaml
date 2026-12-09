@@ -23,6 +23,29 @@ youtube:
   max_queries_per_run: 2
   published_within_days: 14
 
+monid:
+  # Monid free tools (https://monid.ai) — FREE "sft" endpoints only, needs MONID_API_KEY.
+  # Free tier: 50/hour, 200/day shared by the social tools (per workspace). We cap ourselves at
+  # daily_call_budget; 4 research runs × 9 calls = 36/day. A 404 = nothing found (not counted).
+  enabled: true
+  base: https://api.monid.ai
+  daily_call_budget: 40
+  max_workers: 9            # calls take 1–4 minutes each, so they run in parallel
+  timeout_seconds: 420
+  poll_seconds: 15
+  limit: 10
+  posted_within: this-week  # tiktok + reddit: yesterday | this-week | this-month
+  per_run: {tiktok: 3, reddit: 2, youtube: 2, instagram: 2}
+  # Monid filters explicit words (e.g. "quit porn" finds nothing) — use niche-safe phrasing.
+  tiktok_queries: [nofap, dopamine detox, semen retention, discipline habits, quit bad habits, urge surfing,
+                   phone addiction, relapse recovery, self control, lonely men, accountability partner, dopamine reset]
+  reddit_queries: [nofap streak, relapse urges, pornfree recovery, dopamine detox, quit addiction tips, accountability partner,
+                   discipline habits, phone addiction, lonely at night, urge surfing]
+  youtube_queries: [nofap, dopamine detox, quit bad habits, semen retention, self control psychology, how to stop relapsing,
+                    phone addiction, discipline motivation]
+  # Instagram has no free search: these public accounts' latest posts are read instead (404 = private/unknown).
+  instagram_handles: [startritenow, conquerlust, nofap, pornfreeradio, fightthenewdrug, thedopamineproject]
+
 web_search:
   provider: brave            # Brave Search API (free monthly credit — check your dashboard)
   monthly_query_budget: 900

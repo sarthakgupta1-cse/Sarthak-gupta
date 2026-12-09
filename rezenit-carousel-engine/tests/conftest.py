@@ -13,7 +13,7 @@ def isolated_env(tmp_path, monkeypatch):
     monkeypatch.setenv("REZENIT_DATA_DIR", str(tmp_path / "data"))
     monkeypatch.setenv("REZENIT_OUTPUT_DIR", str(tmp_path / "output"))
     for k in ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN", "GEMINI_API_KEY",
-              "BRAVE_SEARCH_API_KEY", "SUPABASE_URL"):
+              "BRAVE_SEARCH_API_KEY", "SUPABASE_URL", "MONID_API_KEY"):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("REPORT_RECIPIENT", "reports@example.com")
     from rezenit.config import load_settings

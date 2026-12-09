@@ -46,6 +46,8 @@ same quota day: they share the 120-request cap. Run it by hand from
 | Cleanup partial failure | Retries with exponential backoff, then emails | Re-run cleanup; already-deleted folders are skipped |
 | `state file is leased by run …` | Another run is using the state; the lease expires after 90 min | Wait, or re-run after the other run finishes |
 | Scheduled runs stop appearing in Actions (manual runs still work) | — | Actions → each Rezenit workflow → **⋯ → Disable workflow**, then **Enable workflow** (re-registers the schedule under your account). Never re-enable workflows from inside a workflow with the automatic token. GitHub also pauses schedules after 60 days without commits; the same Enable button resumes them. |
+| Old days still in Drive | GitHub often starts the 11:00 cleanup cron hours late | Nothing to do: the afternoon generate and write-ahead runs end with `cleanup --sweep`, which removes every past day that passes the safety checks. To force it: *Run workflow* on cleanup (tick *manual*) |
+| Monid research "skipped" / "budget reached" | `MONID_API_KEY` secret missing, or the engine's 40-calls/day cap was hit | Add the secret, or lower `monid.per_run` in `config/research.yaml` |
 | Need a deleted batch back | Cleanup uses Drive **Trash** (30 days) | Restore from Drive Trash |
 
 ## Changing things
