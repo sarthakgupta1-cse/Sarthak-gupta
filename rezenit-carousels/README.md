@@ -96,6 +96,8 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - A 2025 meta-analysis of problematic p*rn use prevalence found about 4.0% of Australian men vs 1.0% of women, with big differences by region, sample and screening tool (Chew et al., Sexual Health, 2025).
 - Almost 1 in 3 dating women worry their partner is more attracted to p*rn than to them, and about the same share worry he isn't truthful about his use (Wheatley Institute / BYU, National Couples and P*rnography Survey, 2021).
 - 54% of young men worry they watch too much p*rn and 49% worry they struggle to quit or cut back (LADbible survey of 5,300+ 18–28-year-olds, Oct 2025 — media poll, name it as such).
+- In a nationally representative sample of 2,075 U.S. adults, about 11% of men and 3% of women at least somewhat agreed they were addicted to p*rn; how often they watched, being male and moral incongruence (values clashing with use) predicted it (Grubbs, Kraus & Perry, Journal of Behavioral Addictions, 2019).
+- A meta-analysis of 111 samples (121,728 people, studies 2012–2025) linked problematic p*rn use most strongly to craving and sexual shame (r≈0.54, few studies), then depression (0.32), emotion dysregulation (0.29), moral disapproval (0.27) and loneliness (0.23) (Sheikhi, Mohammadkhani & Akbari, Addictive Behaviors Reports, 2026). Mostly cross-sectional — linked, not causal.
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -229,6 +231,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 08-12-26 Shalini: 5 reasons women struggle in silence (JAMA 7.0%) · 4 holiday conversations with your accountability partner · 6 self-care swaps · 5 red flags it's therapist time · 4 ways you hand p*rn the win before the night (harsh)
 - 08-12-26 Tanmay: "it's normal" doesn't make it harmless (Ofcom 18%) · 5 moves for the work Christmas do · 6 things hiding behind "I'm just bored" (harsh) · 4 ways to handle a partner who still watches · 7 things in a relapse prevention plan
 - 08-12-26 Yash: 5 study habits (23.3% med students) · 4 December calendar traps · 6 jobs you think p*rn does (harsh) · 5 Day 1 mantras · 5 safeguards for shared laptops and TVs
+- 09-12-26 Shalini: 4 emotions linked to p*rn struggles (Sheikhi 2026, 121,728) · 5 steps to rebuild trust after a confession · 4 ways holiday grief pulls you toward p*rn · 6 ways to mark 100 days · 4 lies you tell the mirror the morning after (harsh)
+- 09-12-26 Tanmay: 5 facts about feeling addicted (Grubbs 2019 11% of men) · 7 things former smokers know · 4 breathing drills for urges · 6 hard truths about holiday-mode binges (harsh) · 4 online shopping traps
+- 09-12-26 Yash: 6 things to check with a counselor (Kraus 6.4%) · 5 fixes for skin hunger / touch-starved · 8 questions for a relapse post-mortem · 3 reasons your hidden stash has to go (harsh) · 5 tells perfectionism is wrecking your comeback
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
