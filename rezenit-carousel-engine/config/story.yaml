@@ -312,7 +312,6 @@ photos:   # id = commons:<file name>  (https://commons.wikimedia.org/wiki/File:<
   - {file: "commons:Spielplatz Klimmzugstangen Volkspark Friedrichshain 3v5.jpg", license: "CC0", credit: "Singlespeedfahrer", moods: ["discipline", "growth"]}
   - {file: "commons:Tagil Outdoor gym 20260919 143133.jpg", license: "CC0", credit: "MSDN.WhiteKnight", moods: ["discipline", "growth"]}
   - {file: "commons:Green Templeton College Gym.jpg", license: "CC BY 4.0", credit: "Oxfordhistorian101", moods: ["gym", "discipline"]}
-  - {file: "commons:Camp 1 exercise yard -b.JPG", license: "Public domain", credit: "Michael Billings", moods: ["gym", "discipline"]}
   - {file: "commons:Denich Gym renovations unveiled 140508-A-PO157-005.jpg", license: "Public domain", credit: "Staff Sgt. Carmen Steinbach", moods: ["gym", "discipline"]}
   - {file: "commons:Fitness equipment in a modern gym with various machines and workout space during the morning hours.jpg", license: "CC BY 2.0", credit: "Shixart1985", moods: ["gym", "discipline"]}
   - {file: "commons:Kilo Company takes Campbell Cup at final event 130427-M-YG378-023.jpg", license: "Public domain", credit: "Cpl. John Robbart III", moods: ["gym", "road"]}
