@@ -27,7 +27,7 @@ def test_full_batch_is_complete_valid_and_idempotent(isolated_env):
         for c in cars:
             names = {f["name"] for f in drive.find(parent=c["id"])}
             slides = sorted(n for n in names if n.startswith("slide-"))
-            assert 5 <= len(slides) <= 7
+            assert 6 <= len(slides) <= 8                    # 5-7 content slides + the app CTA slide
             assert {"caption.txt", "hashtags.txt", "research.json", "carousel_metadata.json"} <= names
     # Local PNGs are exact size.
     for png in (isolated_env.output_dir / "2026-12-01").rglob("slide-*.png"):
