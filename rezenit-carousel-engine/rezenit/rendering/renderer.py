@@ -226,6 +226,17 @@ class Renderer:
                 page.screenshot(path=str(png), clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
                 issues = res["issues"] + validate_png(png, design)
                 results.append({"index": s["index"], "path": str(png), "scale": res["scale"], "issues": issues})
+            if design.get("format") == "story" and design.get("cta") and slides:
+                # The app CTA slide: the one place download/store wording is allowed (so no promo check here).
+                n = len(slides) + 1
+                hp = html_dir / f"slide-{n:02d}.html"
+                hp.write_text(story.cta_page_html(design, n, n), encoding="utf-8")
+                page.goto(hp.as_uri(), wait_until="load")
+                res = page.evaluate(FIT_AND_VALIDATE_JS, {"promoRegex": "(?!)", "expectedCounter": "", "families": fams})
+                png = out_dir / f"slide-{n:02d}.png"
+                page.screenshot(path=str(png), clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
+                issues = res["issues"] + validate_png(png, {**design, "skip_edge_check": True})
+                results.append({"index": n, "path": str(png), "scale": res["scale"], "issues": issues, "cta": design["cta"]["variant"]})
         finally:
             ctx.close()
         (out_dir / "_html" / "render_report.json").write_text(json.dumps(results, indent=1))

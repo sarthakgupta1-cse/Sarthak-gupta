@@ -319,7 +319,8 @@ def run(ctx: Context, batch_date: str | None = None, force: bool = False, skip_e
                         "carousel_id": car["id"], "creator": creator, "design_style": car["design_style"],
                         "palette": car["content"]["look"]["palette"],
                         "layout": f"{car['design_style']} · frame {car['content']['look']['frame']} · {car['content']['look']['fonts']}"
-                                  f" · hl {car['content']['look'].get('highlight', '-')}",
+                                  f" · hl {car['content']['look'].get('highlight', '-')}"
+                                  + (f" · cta {car['content']['look']['cta']['variant']}" if car['content']['look'].get('cta') else ""),
                         "category": car["category"], "hook_style": car["hook_style"],
                         "experiment_notes": f"{car['content'].get('inspiration_mode')} · {car['content'].get('visual_concept', '')}"[:300],
                         "created_at": iso()}, ignore=True)

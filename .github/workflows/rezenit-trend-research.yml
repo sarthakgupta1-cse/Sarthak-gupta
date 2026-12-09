@@ -31,6 +31,7 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.REZENIT_GEMINI_API_KEY || secrets.GEMINI_API_KEY }}
       BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+      MONID_API_KEY: ${{ secrets.MONID_API_KEY }}
       YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
       REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}

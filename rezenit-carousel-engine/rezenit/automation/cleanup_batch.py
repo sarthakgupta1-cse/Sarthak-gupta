@@ -10,6 +10,9 @@ Safety rules (all must hold, otherwise the job aborts without deleting and email
   5. The batch must exist in the engine DB with the same batch id as the folder metadata.
   6. Every child folder must be a carousel folder carrying the same batch id/date; any unknown
      child aborts the run (someone may have put something there by hand).
+`sweep()` applies the same per-date checks to EVERY past date that still has engine date folders,
+so a late or dropped GitHub cron never leaves old carousels behind; generation and write-ahead
+runs call it at the end (it refuses quietly before 11:00 IST).
 Deletion moves folders to Drive Trash by default (recoverable 30 days). Retries use exponential
 backoff. Running twice is harmless: already-trashed folders are no longer found.
 """
@@ -151,3 +154,45 @@ def run(ctx: Context, target_date: str | None = None, now: datetime | None = Non
         eng.finish_job(job_id, "failed", result, error=tb[-4000:])
         email_report.send_error(ctx, f"Cleanup for {target} crashed", tb)
         return result
+
+
+def past_dates(ctx: Context, today: date) -> list[str]:
+    """Every date before `today` that still has an engine date folder inside a creator folder."""
+    dates = set()
+    for creator_fid in ctx.layout.creator_ids.values():
+        for df in ctx.drive.find(parent=creator_fid, props={APP: "date"}, folders_only=True):
+            d = (df.get("appProperties") or {}).get("rezenit_batch_date", "")
+            try:
+                if date.fromisoformat(d) < today:
+                    dates.add(d)
+            except ValueError:
+                continue
+    return sorted(dates)
+
+
+def sweep(ctx: Context, now: datetime | None = None, scheduled: bool = True, sleep=time.sleep) -> dict:
+    """Clean every past date still on Drive (each with the full single-date safety checks)."""
+    now = now or now_utc()
+    today = today_ist(now)
+    out = {"mode": "sweep", "dates": {}, "deleted": [], "failed": [], "status": "nothing_to_delete"}
+    if not ctx.google:
+        out.update(status="aborted", reason="Google Drive is not configured; nothing can be cleaned")
+        return out
+    if scheduled and now.astimezone(IST).hour < ctx.settings.section("drive").get("cleanup_earliest_hour_ist", 11):
+        out.update(status="skipped", reason=f"sweep waits until 11:00 IST (now {now.astimezone(IST):%H:%M})")
+        return out
+    try:
+        dates = past_dates(ctx, today)
+    except Exception as exc:  # noqa: BLE001
+        out.update(status="failed", reason=f"could not list Drive folders: {exc}")
+        return out
+    for d in dates:
+        r = run(ctx, d, now=now, scheduled=scheduled, sleep=sleep)
+        out["dates"][d] = r["status"]
+        out["deleted"] += r["deleted"]
+        out["failed"] += r["failed"] + ([f"{d}: {r.get('reason')}"] if r["status"] in ("aborted", "failed") else [])
+    if out["failed"]:
+        out["status"] = "partial" if out["deleted"] else "failed"
+    elif out["deleted"]:
+        out["status"] = "ok"
+    return out
