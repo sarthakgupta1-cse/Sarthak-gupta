@@ -98,6 +98,8 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - 54% of young men worry they watch too much p*rn and 49% worry they struggle to quit or cut back (LADbible survey of 5,300+ 18–28-year-olds, Oct 2025 — media poll, name it as such).
 - In a nationally representative sample of 2,075 U.S. adults, about 11% of men and 3% of women at least somewhat agreed they were addicted to p*rn; how often they watched, being male and moral incongruence (values clashing with use) predicted it (Grubbs, Kraus & Perry, Journal of Behavioral Addictions, 2019).
 - A meta-analysis of 111 samples (121,728 people, studies 2012–2025) linked problematic p*rn use most strongly to craving and sexual shame (r≈0.54, few studies), then depression (0.32), emotion dysregulation (0.29), moral disapproval (0.27) and loneliness (0.23) (Sheikhi, Mohammadkhani & Akbari, Addictive Behaviors Reports, 2026). Mostly cross-sectional — linked, not causal.
+- 63% of daily p*rn watchers said they feel like a failure, far more than young men overall (Institute for Family Studies / YouGov, 2,000 U.S. men aged 18–29, April 2026). Correlational; advocacy-linked source.
+- Young men's support for making online p*rn harder to access rose from 43% (2021) to nearly two-thirds (2025) (Survey Center on American Life / AEI, 2025).
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -234,6 +236,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 09-12-26 Shalini: 4 emotions linked to p*rn struggles (Sheikhi 2026, 121,728) · 5 steps to rebuild trust after a confession · 4 ways holiday grief pulls you toward p*rn · 6 ways to mark 100 days · 4 lies you tell the mirror the morning after (harsh)
 - 09-12-26 Tanmay: 5 facts about feeling addicted (Grubbs 2019 11% of men) · 7 things former smokers know · 4 breathing drills for urges · 6 hard truths about holiday-mode binges (harsh) · 4 online shopping traps
 - 09-12-26 Yash: 6 things to check with a counselor (Kraus 6.4%) · 5 fixes for skin hunger / touch-starved · 8 questions for a relapse post-mortem · 3 reasons your hidden stash has to go (harsh) · 5 tells perfectionism is wrecking your comeback
+- 10-12-26 Shalini: 5 reasons daily p*rn leaves you feeling like a failure (IFS 2026 63%) · 4 truths for partners asking "is it my fault?" · 4 ways values-guilt feeds the cycle · 5 ways to support a partner in therapy · "it's just fantasy" (harsh)
+- 10-12-26 Tanmay: 5 reasons young men want tighter limits (AEI two-thirds) · 4 facts about AI p*rn (harsh) · 5 tactics in a shared room/dorm · 6 steps for a p*rn-free New Year's Eve · 5 truths your screen time report shows (harsh)
+- 10-12-26 Yash: 5 links between bad sleep and p*rn (Rhode Island 1 in 13) · 4 fitness-feed traps · 8 boring habits · blaming the algorithm (harsh) · 5 benefits of volunteering
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a

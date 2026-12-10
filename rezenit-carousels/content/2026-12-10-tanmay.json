@@ -1,0 +1,332 @@
+{
+  "date": "10-12-26",
+  "owner": "Tanmay",
+  "carousels": [
+    {
+      "name": "5 reasons young men now want tighter limits on p*rn (AEI two-thirds)",
+      "seed": 12011,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#FF6B6B",
+        "a2": "#FFB86B"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "AEI Survey Center, 2025",
+          "title": "5 reasons young men now want [[tighter limits on p*rn.]]",
+          "sub": "Nearly two-thirds of young men backed making online p*rn harder to get."
+        },
+        {
+          "type": "point",
+          "title": "Of [[young men]]",
+          "body": "The Survey Center on American Life found <b>43% of young men</b> supported making online p*rn harder to access in 2021 — and <b>nearly two-thirds</b> by 2025.",
+          "num": "2/3"
+        },
+        {
+          "type": "list",
+          "title": "Reasons [[1–3]]",
+          "items": [
+            "<b>They've felt the cost</b> — time, focus, confidence.",
+            "<b>It's too easy</b> — p*rn is one tap away, always.",
+            "<b>Willpower runs out</b> late at night."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Reasons [[4–5]]",
+          "items": [
+            "<b>Friction works</b> — the harder p*rn is to reach, the less you reach.",
+            "<b>They want a fair fight</b> against apps built to hook them."
+          ],
+          "marks": [
+            "4",
+            "5"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Don't wait for [[laws]]",
+          "items": [
+            "<b>Block p*rn</b> on every device tonight.",
+            "<b>Charge your phone</b> outside the bedroom.",
+            "<b>Give someone</b> your blocker password.",
+            "<b>Build your own limits</b> — today."
+          ],
+          "note": "Save this. Share it with a guy who wants out ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Your own guardrails.\n[[RezenIt helps.]]",
+          "lead": "A p*rn blocker on every device, a panic button and 1-on-1 accountability.",
+          "features": [
+            "P*rn blocker",
+            "Panic button",
+            "Accountability"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AI-generated p*rn: 4 facts against the loophole (harsh)",
+      "seed": 12013,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#7FE7FF",
+        "a2": "#A98BFF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "New loophole, same trap",
+          "title": "4 facts that make AI [[p*rn just as risky.]]",
+          "sub": "\"It's not real people\" isn't the clean slate you think."
+        },
+        {
+          "type": "point",
+          "title": "Same [[loop]]",
+          "body": "Your brain doesn't care who made the image.\n\n<b>Urge, click, crash. Same as any p*rn.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "[[Endless]] novelty",
+          "body": "AI can generate anything, forever.\n\n<b>That's not safer. That's more fuel.</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Facts [[3–4]]",
+          "items": [
+            "<b>Same hours lost</b> — and the same shame after.",
+            "<b>\"Technically\" is an excuse</b> — you know it's p*rn."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Close the [[loophole]]",
+          "items": [
+            "<b>Block AI image sites</b> and apps too.",
+            "<b>Delete the prompts</b> you saved.",
+            "<b>Tell your ally</b> about this side door.",
+            "<b>Count it</b> as a slip if it happens."
+          ],
+          "note": "Send this to a guy who thinks AI p*rn doesn't count ↗"
+        },
+        {
+          "type": "cta",
+          "title": "No loopholes.\n[[RezenIt helps.]]",
+          "lead": "A p*rn blocker, accountability that sees the whole picture and a panic button.",
+          "features": [
+            "P*rn blocker",
+            "Accountability",
+            "Panic button"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dorm or shared flat: 5 tactics against p*rn",
+      "seed": 12015,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#8FFFC9",
+        "a2": "#7FB8FF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Dorm, hostel, shared flat",
+          "title": "5 tactics against p*rn [[in a shared room.]]",
+          "sub": "No privacy can make it harder — or easier."
+        },
+        {
+          "type": "point",
+          "title": "Use the [[lack]] of privacy",
+          "body": "Someone could walk in any time.\n\n<b>Let that be friction against p*rn, not a challenge.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "Find a [[second space]]",
+          "body": "Library, gym, common room.\n\n<b>Spend evenings where you'd never open p*rn.</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Tactics [[3–5]]",
+          "items": [
+            "<b>Headphones in, phone on the desk</b> — not in bed.",
+            "<b>Know the hours</b> you're alone and plan them.",
+            "<b>Block on the laptop</b> and phone."
+          ],
+          "marks": [
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Plan for [[alone time]]",
+          "items": [
+            "<b>Write down</b> when the room is empty.",
+            "<b>Book something</b> for those hours.",
+            "<b>Message a friend</b> at the start.",
+            "<b>Leave the door open</b> if you can."
+          ],
+          "note": "Send this to someone in a dorm or shared flat ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Quit anywhere.\n[[RezenIt helps.]]",
+          "lead": "A p*rn blocker, a panic button and a step-by-step recovery program.",
+          "features": [
+            "P*rn blocker",
+            "Panic button",
+            "Recovery program"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 steps to plan a p*rn-free New Year's Eve",
+      "seed": 12017,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#FF8A5B",
+        "a2": "#FFD36B"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Plan it now",
+          "title": "6 steps to plan a [[p*rn-free New Year's Eve.]]",
+          "sub": "Don't let p*rn be the last thing you do this year."
+        },
+        {
+          "type": "list",
+          "title": "Steps [[1–2]]",
+          "items": [
+            "<b>Decide your plans</b> now — with people, not your phone.",
+            "<b>Know your risk hour</b> — usually after midnight, alone."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Steps [[3–4]]",
+          "items": [
+            "<b>Pick your exit time</b> and how you'll get home.",
+            "<b>Set limits on drinks</b> — p*rn loves lowered guards."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Steps [[5–6]]",
+          "items": [
+            "<b>Plan getting home</b> — phone charges outside the bedroom.",
+            "<b>Write January 1 plans</b> — breakfast, a walk, a call."
+          ],
+          "marks": [
+            "5",
+            "6"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Do it [[today]]",
+          "items": [
+            "<b>Put the plan</b> in your calendar.",
+            "<b>Tell a friend</b> your goal.",
+            "<b>Agree on a check-in</b> at 1 AM.",
+            "<b>Start 2027 without p*rn.</b>"
+          ],
+          "note": "Save this for December 31 🔖"
+        },
+        {
+          "type": "cta",
+          "title": "Start the year free.\n[[RezenIt helps.]]",
+          "lead": "A panic button, streak tracking and accountability that's there at midnight.",
+          "features": [
+            "Panic button",
+            "Streaks",
+            "Accountability"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 harsh truths your screen time report shows about p*rn",
+      "seed": 12019,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#B79BFF",
+        "a2": "#7FE7FF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Check your phone",
+          "title": "5 harsh truths your screen time report [[shows about p*rn.]]",
+          "sub": "The numbers don't lie. You do."
+        },
+        {
+          "type": "list",
+          "title": "Truths [[1–2]]",
+          "items": [
+            "<b>Late-night browser hours</b> — you know what that was.",
+            "<b>Pickups at 1 AM</b> aren't \"just checking\"."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Truths [[3–5]]",
+          "items": [
+            "<b>Hours lost a week</b> would fill a part-time job.",
+            "<b>\"I don't watch that much p*rn\"</b> — the chart disagrees.",
+            "<b>Your goals got minutes.</b> Your feed got hours."
+          ],
+          "marks": [
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Face the [[number]]",
+          "body": "Don't delete the report. Screenshot it.\n\n<b>Let it be the reason you quit p*rn.</b>"
+        },
+        {
+          "type": "list",
+          "title": "This [[week]]",
+          "items": [
+            "<b>Check the report</b> every Sunday.",
+            "<b>Set app limits</b> on browsers at night.",
+            "<b>Turn on downtime</b> after 11 PM.",
+            "<b>Send the number</b> to your ally."
+          ],
+          "note": "Comment your weekly screen time 👇"
+        },
+        {
+          "type": "cta",
+          "title": "Win back the hours.\n[[RezenIt helps.]]",
+          "lead": "Habit tracking, a p*rn blocker and daily actions to fill the time.",
+          "features": [
+            "Habit tracking",
+            "P*rn blocker",
+            "Daily actions"
+          ]
+        }
+      ]
+    }
+  ]
+}

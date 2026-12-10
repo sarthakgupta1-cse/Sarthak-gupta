@@ -1,0 +1,327 @@
+{
+  "date": "10-12-26",
+  "owner": "Yash",
+  "carousels": [
+    {
+      "name": "Insomnia loop: 5 links between bad sleep and p*rn (1 in 13)",
+      "seed": 12021,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#7FFFD4",
+        "a2": "#8FA8FF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "2025 survey, 1,008 young adults",
+          "title": "5 links between bad sleep [[and p*rn.]]",
+          "sub": "About 1 in 13 screened positive for p*rn addiction — and insomnia was linked."
+        },
+        {
+          "type": "point",
+          "title": "Young [[adults]]",
+          "body": "A Rhode Island survey of 1,008 young adults found <b>7.9%</b> screened positive for p*rn addiction, and <b>insomnia was linked to higher odds</b>, mainly in heterosexual men.",
+          "num": "1 in 13"
+        },
+        {
+          "type": "list",
+          "title": "Links [[1–3]]",
+          "items": [
+            "<b>Can't sleep</b> → reach for the phone → p*rn.",
+            "<b>P*rn late</b> → mind wired → sleep later.",
+            "<b>Tired brain</b> → weaker brakes the next night."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Links [[4–5]]",
+          "items": [
+            "<b>Poor sleep</b> → low mood → more urges.",
+            "<b>Waking at night</b> → the phone is right there."
+          ],
+          "marks": [
+            "4",
+            "5"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Break the [[loop]]",
+          "items": [
+            "<b>Same wake-up time</b> every day.",
+            "<b>Phone off the bed</b> — across the room.",
+            "<b>Can't sleep?</b> Get up, read paper, dim light.",
+            "<b>Bad insomnia?</b> See a doctor."
+          ],
+          "note": "Save this for tonight 🔖"
+        },
+        {
+          "type": "cta",
+          "title": "Better nights.\n[[RezenIt helps.]]",
+          "lead": "Guided audio sessions, a p*rn blocker and a panic button for 2 AM.",
+          "features": [
+            "Guided audio",
+            "P*rn blocker",
+            "Panic button"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fitness feed: 4 traps that pull you to p*rn",
+      "seed": 12023,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#9CFFB8",
+        "a2": "#86C5FF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Fitness feed trap",
+          "title": "4 traps in your fitness feed [[that pull you toward p*rn.]]",
+          "sub": "You came for workout tips. The algorithm had other ideas."
+        },
+        {
+          "type": "list",
+          "title": "Traps [[1–2]]",
+          "items": [
+            "<b>\"Physique\" videos</b> that are thirst traps in disguise.",
+            "<b>Dating-advice clips</b> full of suggestive thumbnails."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Traps [[3–4]]",
+          "items": [
+            "<b>Comparison</b> — you feel behind, then escape to p*rn.",
+            "<b>Endless motivation scrolling</b> instead of doing."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Learn, then [[leave]]",
+          "body": "Watching people improve isn't improving.\n\n<b>The feed keeps you close to p*rn and far from action.</b>"
+        },
+        {
+          "type": "list",
+          "title": "Fix your [[feed]]",
+          "items": [
+            "<b>Follow 3 creators</b> max — the useful ones.",
+            "<b>Mute anything</b> that uses bodies as bait.",
+            "<b>Use written guides</b> over short videos.",
+            "<b>Do the workout</b> instead of watching it."
+          ],
+          "note": "Send this to your gym buddy ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Less scrolling. More doing.\n[[RezenIt helps.]]",
+          "lead": "Daily actions, a p*rn blocker and habit tracking for real progress.",
+          "features": [
+            "Daily actions",
+            "P*rn blocker",
+            "Habit tracking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "8 boring habits that make quitting p*rn work",
+      "seed": 12025,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#7FE7FF",
+        "a2": "#B79BFF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Not exciting. Effective.",
+          "title": "8 boring habits that make [[quitting p*rn work.]]",
+          "sub": "Nobody posts these. Everyone who stays free does them."
+        },
+        {
+          "type": "list",
+          "title": "Habits [[1–3]]",
+          "items": [
+            "<b>Same bedtime</b>, even on weekends.",
+            "<b>Making your bed</b> every morning.",
+            "<b>Eating proper meals</b> at set times."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Habits [[4–6]]",
+          "items": [
+            "<b>A daily walk</b> — rain or not.",
+            "<b>Clearing your inbox</b> so stress doesn't pile up.",
+            "<b>Laptop off</b> at the same time each night."
+          ],
+          "marks": [
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Habits [[7–8]]",
+          "items": [
+            "<b>Short daily check-in</b> with yourself about p*rn urges.",
+            "<b>Weekly plan</b> every Sunday."
+          ],
+          "marks": [
+            "7",
+            "8"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Start [[small]]",
+          "items": [
+            "<b>Pick 2 habits</b> this week.",
+            "<b>Do them daily</b> for 14 days.",
+            "<b>Add one more</b> each fortnight.",
+            "<b>Boring beats p*rn</b> every time."
+          ],
+          "note": "Save this and pick your 2 👇"
+        },
+        {
+          "type": "cta",
+          "title": "Build boring wins.\n[[RezenIt helps.]]",
+          "lead": "Habit tracking, daily actions and a step-by-step recovery program.",
+          "features": [
+            "Habit tracking",
+            "Daily actions",
+            "Recovery program"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 harsh truths about blaming the algorithm for p*rn",
+      "seed": 12027,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#FFD36B",
+        "a2": "#7FFFD4"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "No excuses",
+          "title": "3 harsh truths about [[blaming the algorithm for p*rn.]]",
+          "sub": "Yes, the feed is designed to hook you. You still hold the phone."
+        },
+        {
+          "type": "point",
+          "title": "You [[trained]] it",
+          "body": "Every pause, like and search taught your feed what to show.\n\n<b>You can retrain it away from p*rn.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "It [[suggests]]. You click.",
+          "body": "A thumbnail isn't a relapse.\n\n<b>Opening p*rn is a choice, every time.</b>",
+          "num": "02"
+        },
+        {
+          "type": "point",
+          "title": "Blame keeps you [[stuck]]",
+          "body": "If it's the algorithm's fault, there's nothing to change.\n\n<b>Own it and you get your power back.</b>",
+          "num": "03"
+        },
+        {
+          "type": "list",
+          "title": "Take [[control]]",
+          "items": [
+            "<b>Clear your watch history</b> today.",
+            "<b>Tap \"not interested\"</b> on every bait post.",
+            "<b>Remove apps</b> you can't use cleanly.",
+            "<b>Block p*rn</b> on your router and phone."
+          ],
+          "note": "Send this to someone who blames the feed ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Take back control.\n[[RezenIt helps.]]",
+          "lead": "A p*rn blocker, a panic button and habit tracking.",
+          "features": [
+            "P*rn blocker",
+            "Panic button",
+            "Habit tracking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Season of giving: 5 volunteering benefits for recovery",
+      "seed": 12029,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#A8FFDF",
+        "a2": "#9B8CFF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Season of giving",
+          "title": "5 benefits of volunteering [[when you're leaving p*rn behind.]]",
+          "sub": "Helping others might be the most underrated recovery tool."
+        },
+        {
+          "type": "list",
+          "title": "Benefits [[1–3]]",
+          "items": [
+            "<b>It fills empty evenings</b> — p*rn's favourite time.",
+            "<b>It gets you out</b> of your head and room.",
+            "<b>It builds real connection</b> with real people."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Benefits [[4–5]]",
+          "items": [
+            "<b>It rebuilds self-respect</b> after years of p*rn.",
+            "<b>It gives purpose</b> beyond your own urges."
+          ],
+          "marks": [
+            "4",
+            "5"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Give [[back]]",
+          "body": "Food banks, shelters and coat drives need help this month.\n\n<b>Every hour spent helping is an hour p*rn doesn't get.</b>"
+        },
+        {
+          "type": "list",
+          "title": "This [[week]]",
+          "items": [
+            "<b>Search</b> local volunteering.",
+            "<b>Sign up</b> for one shift.",
+            "<b>Bring a friend</b> along.",
+            "<b>Notice</b> how you feel that night."
+          ],
+          "note": "Comment where you'll volunteer 👇"
+        },
+        {
+          "type": "cta",
+          "title": "Live with purpose.\n[[RezenIt helps.]]",
+          "lead": "An anonymous community, daily actions and a guided recovery program.",
+          "features": [
+            "Community",
+            "Daily actions",
+            "Recovery program"
+          ]
+        }
+      ]
+    }
+  ]
+}
