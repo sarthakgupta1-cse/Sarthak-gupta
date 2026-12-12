@@ -102,6 +102,9 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - Young men's support for making online p*rn harder to access rose from 43% (2021) to nearly two-thirds (2025) (Survey Center on American Life / AEI, 2025).
 - About 20% (1 in 5) of couples said p*rn had been a source of conflict; 37% of men reported more p*rn use than their partner believed, and about a quarter said they actively hid it (National Couples and P*rnography Survey, Wheatley Institute / Austin Institute, 2021, 3,750 people in committed relationships + 713 couples).
 - 72.2% of Polish university students who had tried to stop using p*rn recalled at least one withdrawal-like symptom (Dwulit & Rzymski, IJERPH, 2019). Self-reported recall — contrast with the Fernandez 2023 7-day RCT; say "many people describe".
+- In 265 men in German-speaking Europe, problematic p*rn use looked like it may help some men mask depressive symptoms, like other "externalizing" behaviours (Walther, Ehlert & Komlenac, Journal of Behavioral Addictions, Sept 2025). Small, not representative — "a clue, not a diagnosis".
+- In 890 Hungarian adults, frequent p*rn use and problematic p*rn use showed distinct psychological/motivational profiles rather than points on one severity scale ("Motivational pathways diverge between frequent and problematic pornography use", accepted Dec 2025).
+- Fernandez 2023 extra detail: a little under half of the 7-day abstinence group viewed sexual content more than once despite instructions.
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -244,6 +247,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 11-12-26 Shalini: 6 rules for fighting fair about p*rn (1 in 5 couples, 2021 couples survey) · 8 clues you're recovering from his p*rn betrayal · 4 ways p*rn comparison shapes women's body image · 5 ways through the longest nights (solstice) · 4 hard facts for adults who say they can handle it (harsh)
 - 11-12-26 Tanmay: the p*rn she doesn't know about (37% of men, harsh) · 5 ways to handle urges on night shifts · 3 problems with your secret alt account (harsh) · 4 cues to join a recovery group · 7 things for the dead week (Dec 27–31)
 - 11-12-26 Yash: 5 rough patches in the first weeks off (Dwulit 72.2%) · 6 tactics for students home on winter break · 3 checks before you "test yourself" (harsh) · 7 ways to reconnect with old friends · 5 signs your accountability partner is too soft
+- 12-12-26 Shalini: 6 motives behind p*rn use (Hungarian 890-adult study) · 5 things to say to a friend whose partner is hooked · 7 festive traditions for evenings · 4 ways to handle surprise memory triggers · "he's a good guy, it's just p*rn" (harsh)
+- 12-12-26 Tanmay: 5 signs p*rn may be masking depression (Walther 2025, 265 men) · waiting to feel motivated (harsh) · 4 kinds of fake productivity · 6 rules for Christmas Day · 4 reasons a sports team helps
+- 12-12-26 Yash: 4 reasons quitting with no plan fails (Fernandez 2023, ~half slipped) · "I watch less than most guys" (harsh) · 6 skills that make you a better boyfriend · 5 Discord/online boundaries · 7 reading habits
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
