@@ -18,7 +18,8 @@ Every day, in the cloud, with no laptop involved:
 ```
 14:11 IST  write-ahead ──▶ tomorrow's carousels written on the fresh Gemini quota day (no upload)
 08:00 IST  generate  ──▶ renders + uploads, retries anything unwritten ──▶ Drive + Sheets + email
-11:00 IST  cleanup   ──▶ yesterday's folders → Drive Trash
+11:00 IST  cleanup   ──▶ every past day's folders → Drive Trash (also swept at the end of
+                          the afternoon generate / write-ahead runs, since GitHub starts crons late)
 every 6 h  research  ──▶ trend database
 18:37 IST  health    ──▶ email only if something is wrong
 ```
@@ -44,7 +45,7 @@ Costs and limits: **[FREE_RESOURCES.md](FREE_RESOURCES.md)**.
 | Command | Purpose |
 |---|---|
 | `python -m rezenit.cli generate [--date D] [--force] [--local]` | Build (or resume) a day's batch |
-| `python -m rezenit.cli cleanup [--date D] [--manual]` | Delete a past day's batch from Drive |
+| `python -m rezenit.cli cleanup [--date D] [--sweep] [--manual]` | Delete a past day's batch from Drive (`--sweep`: every past day still there) |
 | `python -m rezenit.cli research [--local] [--no-llm]` | Refresh trends |
 | `python -m rezenit.cli health [--notify]` | Check credentials, APIs and last runs |
 | `python -m rezenit.cli sandbox-test [--fake]` | Rehearse cleanup in an isolated Drive sandbox |
@@ -66,9 +67,13 @@ tests/       unit + end-to-end tests
 
 ## Content rules the engine enforces
 
-* **Subtle promotion** (TikTok is strict about app promotion): no promo slide, no logo or app images, no
-  "download", app-store names or "link in bio" anywhere. "RezenIt" appears exactly once per carousel, in an
-  ordinary sentence on any slide, with no sales wording; captions carry no download line or brand hashtag.
+* **One clear CTA, kept out of the content.** The content slides stay promotion-free (no app name, "download",
+  store names or "link in bio"). After them comes one **CTA slide** about the RezenIt app — headline matched to
+  the carousel's feature, what the app does, "On the App Store and Google Play", "Link in bio" — on one of two
+  backgrounds that are A/B tested (alternating within each creator's day; `cta A`/`cta B` in the dashboard's
+  Design tab): **A** the home-screen "Quit P*rn" folder screenshot with the RezenIt icon (`design/cta/folder.jpg`,
+  folder title censored), **B** a designed dark background with the icon drawn in vector. The caption gets one
+  matching CTA line ("… link in bio") before Sources. Copy lives in `config/story.yaml: cta`.
 * Every carousel has a save/share line; wording varies across the day.
 * Every statistic or research/brain claim must cite an evidence-bank entry, and only that entry's numbers may appear.
 * No shame, no cure promises, no "dopamine detox", no brain-damage claims, no fake testimonials, "p*rn" always censored.
@@ -83,9 +88,10 @@ tests/       unit + end-to-end tests
   counter, no footer, no decoration. Each carousel is either *art* (a different public-domain painting from The
   Met on every slide, picked by the mood the writer gives that slide, darkened just enough for the text),
   *photo* (a dark gym photo per slide — equipment, hands, chalk, stairs, no faces — from Wikimedia Commons, public
-  domain / CC0 / CC BY only; CC BY photographers are credited in the caption) or *plain* (one solid colour from 12
-  high-contrast palettes). The art/photo/plain mix and colours are set per creator (gym photos mainly for Tanmay
-  and Yash); no image or colour repeats within a creator's day. Sources go in the caption. Images are bundled in
+  domain / CC0 / CC BY only; CC BY photographers are credited in the caption). **Every carousel has image
+  backgrounds** — a plain colour is only a last resort if the bundled images are missing. The art/photo mix is
+  set per creator (Tanmay and Yash half gym photos, Sarthak mostly paintings, Shalini and Shalini 2 paintings);
+  no image repeats within a creator's day. 168 paintings and 77 photos are bundled. Sources go in the caption. Images are bundled in
   `design/art/` and `design/photos/` (add more with `tools/bundle_art.py`), so rendering needs no network and no
   API key. Set
   `enabled: false` to go back to the designed formats below.

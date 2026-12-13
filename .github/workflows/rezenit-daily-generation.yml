@@ -72,6 +72,10 @@ jobs:
           if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
           if [ "${{ inputs.replace }}" = "true" ]; then ARGS="$ARGS --replace"; fi
           python -m rezenit.cli generate $ARGS
+      - name: Sweep old days off Drive (after 11:00 IST; same safety checks as the cleanup job)
+        if: always()
+        continue-on-error: true
+        run: python -m rezenit.cli cleanup --sweep
       - name: Keep rendered output (3 days) for debugging
         if: always()
         uses: actions/upload-artifact@v4

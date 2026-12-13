@@ -104,3 +104,24 @@ def test_upload_adopts_instead_of_duplicating(tmp_path):
 
 def test_sandbox_rehearsal():
     assert sandbox_test.run(fake=True)["ok"] is True
+
+
+def test_sweep_cleans_every_past_day_but_not_today(tmp_path):
+    ctx = open_context(fake=True, stores=("engine",))
+    for d in ("2026-11-27", "2026-11-29", "2026-11-30", "2026-12-01"):
+        seed(ctx, d, tmp_path)
+    res = cleanup_batch.sweep(ctx, now=NOON_IST, sleep=lambda s: None)
+    assert res["status"] == "ok" and set(res["dates"]) == {"2026-11-27", "2026-11-29", "2026-11-30"}
+    assert live_dates(ctx) == ["2026-12-01"]
+    assert cleanup_batch.sweep(ctx, now=NOON_IST, sleep=lambda s: None)["status"] == "nothing_to_delete"
+
+
+def test_sweep_waits_until_11_ist_and_keeps_safety_checks(tmp_path):
+    ctx = open_context(fake=True, stores=("engine",))
+    seed(ctx, "2026-11-29", tmp_path, record=False)        # no batch record -> must not be deleted
+    seed(ctx, "2026-11-30", tmp_path)
+    early = cleanup_batch.sweep(ctx, now=EARLY_IST, sleep=lambda s: None)
+    assert early["status"] == "skipped" and live_dates(ctx) == ["2026-11-29", "2026-11-30"]
+    res = cleanup_batch.sweep(ctx, now=NOON_IST, sleep=lambda s: None)
+    assert res["status"] == "partial" and res["dates"]["2026-11-29"] == "aborted"
+    assert live_dates(ctx) == ["2026-11-29"]

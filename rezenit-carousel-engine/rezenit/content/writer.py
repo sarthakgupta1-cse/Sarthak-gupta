@@ -93,11 +93,9 @@ NON-NEGOTIABLE RULES
 5. Not medical advice; never suggest the app replaces therapy or medical care. For distress/suicidality, point to
    professional help.
 6. No explicit sexual imagery or graphic description. Write "p*rn" (censored) every time, never the full word.
-7. PROMOTION IS ALMOST INVISIBLE (TikTok penalises app promotion). Every slide is content — there is no promo slide.
-   Mention "{brand}" by name EXACTLY ONCE in the whole carousel, on any slide, inside an ordinary sentence — e.g. as
-   one of several tools ("a friend, a journal, or something like {brand}"), or a quiet aside. NEVER: "download",
-   "install", "try", "get", "sign up", app stores, "link in bio", urgency, or praise of the app. If the sentence names
-   a feature, it must be one of the verified features below, described only as the site describes it.
+7. NO PROMOTION ON YOUR SLIDES. Every slide you write is content. Do NOT name "{brand}" on the slides — a final
+   slide about the app (and a caption line) is added automatically after your last slide, so the carousel should
+   end on real value, not on an app. Never write "download", "install", app stores, "link in bio" or urgency.
 8. Fictional scenarios must be clearly framed as hypothetical ("Picture this:", "Imagine…") — never presented as a
    real person's story. No fake testimonials.
 9. English only. Plain, mobile-readable sentences. Unless the FORMAT section below sets other limits, be brief:
@@ -119,7 +117,7 @@ CRAFT
   lines; experimental = unexpected metaphor/collage of ideas).
 - Use [[double brackets]] around 1-4 words per slide to highlight; **bold** sparingly.
 - "citations" holds ONLY evidence ids like "E05"/"P02"; research item ids go in "inspired_by".
-- Apart from that single {brand} mention, do not name app features. Generic advice ("charge your
+- Do not name app features. Generic advice ("charge your
   phone outside the bedroom", "use a content blocker") is fine.
 - If a value slide states anything about the brain, dopamine, studies or numbers, it needs a citation — otherwise
   rephrase it as lived experience or a tip ("For many people…", "Try…").
@@ -143,7 +141,8 @@ COMMON FAILURES — these got drafts rejected before. Check every slide against 
 EVIDENCE BANK (id | level | claim | allowed numbers | caveat)
 {evidence}
 
-{brand} FEATURES (verified on the official website — the one {brand} mention may refer to one of these, quietly)
+{brand} FEATURES (verified on the official website — for context only; the automatic final slide covers the app.
+"feature" = the one these slides' advice relates to most, or empty)
 {features}
 
 OUTPUT: a JSON object {{"carousels": [ ... ]}} with one object per requested slot, in order:
@@ -155,13 +154,13 @@ OUTPUT: a JSON object {{"carousels": [ ... ]}} with one object per requested slo
   "inspiration_mode": "concept-recreation | structural-inspiration | evergreen",
   "metaphor": "<core metaphor/analogy used, or empty>",
   "visual_concept": "<one line describing the visual idea>",
-  "slides": [   // exactly total_slides objects; {brand} appears in exactly one of them, once
+  "slides": [   // exactly total_slides objects; {brand} is NOT named on them
     {{"role": "hook|value", "kicker": "<optional 1-4 word label>", "headline": "...", "body": "<optional>",
       "bullets": ["<optional>"], "visual": {{"type": "...", ...}}, "citations": ["E05"],
       "mood": "<photo-carousel format only: one mood word>"}}
   ],
   "secondary_cta": "<the save/share line for the last value slide; MUST contain the word save, share or send>",
-  "feature": "<feature key if your {brand} sentence refers to one, else empty>",
+  "feature": "<feature key the advice relates to most, else empty>",
   "caption": "<120-600 chars caption: hook line, 1-3 value lines and the save/share ask. NO download line, NO app stores,
               NO links; mentioning {brand} is not needed>",
   "hashtags": ["#quitp0rn", "... 5-9 total, lowercase, no uncensored p-word, no brand hashtag"]

@@ -16,8 +16,8 @@ from ..research.clustering import topic_family
 
 log = get_logger("quality")
 
-# Promotion is deliberately subtle (TikTok is strict about app promotion): no download/store/link wording anywhere,
-# and the brand name appears exactly once per carousel, inside an ordinary sentence.
+# Content slides and the writer's caption stay promotion-free (TikTok is strict about app promotion): the download
+# ask lives only on the automatic CTA slide and the caption CTA line added at render time (rendering/story.py).
 PROMO_RE = re.compile(r"\bdownload|app\s*store|google\s*play|play\s*store|\bour app\b|link in (?:my |the )?bio|\bin-app\b|"
                       r"\binstall\b|\bapp link\b|promo code|use code", re.I)
 BRAND_RE = re.compile(r"rezen\s*it", re.I)
@@ -128,14 +128,9 @@ def normalize(raw: dict, plan: dict, settings, batch_id: str, batch_date: str) -
     for s in slides:
         s["sources_line"] = " · ".join(ev[c]["short"] for c in s["citations"] if c in ev and ev[c]["level"] != "practice")
         s["total"] = len(slides)
+    # The app is named on the automatic CTA slide and caption line (rendering/story.py), not in the slides.
     inserted = None
-    if slides and not sum(len(BRAND_RE.findall(strip_markup(slide_text(x)))) for x in slides):
-        # The writer forgot the single brand mention (the most common rejection): add one quiet, verified
-        # sentence instead of spending another Gemini request on a rewrite.
-        key = feature or plan.get("preferred_feature") or "journal"
-        inserted = insert_brand_mention(slides, key if key in BRAND_SENTENCES else "journal")
-        if inserted:
-            feature = feature or (key if key in settings.brand["features"] else None)
+    feature = feature or (plan.get("preferred_feature") if plan.get("preferred_feature") in settings.brand["features"] else None)
     brand_mention = ""
     for s in slides:
         for sent in re.split(r"(?<=[.!?])\s+|\n+", strip_markup(slide_text(s))):
@@ -243,11 +238,13 @@ def check(car: dict, plan: dict, settings, memory=None, trend_texts: list[str] |
     if car.get("feature") and car["feature"] not in settings.brand["features"]:
         add("block", "feature", "unknown feature")
 
-    # Subtle promotion: the brand appears exactly once, in a plain sentence, with no sales wording.
+    # The app has its own CTA slide now; the content slides may name it at most once (older reserve carousels do),
+    # in a plain sentence, with no sales wording.
     brand = settings.brand["name"]
     mentions = sum(len(BRAND_RE.findall(strip_markup(slide_text(s)))) for s in slides)
-    if mentions != 1:
-        add("block", "brand_mentions", f"mention {brand} exactly once in the whole carousel (found {mentions})")
+    if mentions > 1:
+        add("block", "brand_mentions", f"name {brand} at most once on the content slides (found {mentions}); "
+                                       f"the final CTA slide covers the app")
     mention = car.get("primary_cta") or ""
     if mention:
         if SALES_VERBS_RE.search(mention):

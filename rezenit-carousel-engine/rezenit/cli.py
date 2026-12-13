@@ -2,7 +2,7 @@
 
   generate        build today's batch (resumes if partially done)
   write-ahead     midday: write tomorrow's carousels with Gemini (no render/upload/email)
-  cleanup         delete yesterday's batch from Drive (11:00 IST job)
+  cleanup         delete yesterday's batch from Drive (11:00 IST job; --sweep = all past days)
   research        refresh trends from the 8 platform adapters
   health          configuration + API health check
   sandbox-test    rehearse cleanup in an isolated Drive sandbox
@@ -36,6 +36,7 @@ def main(argv=None) -> int:
     c = sub.add_parser("cleanup")
     c.add_argument("--date", help="explicit past date to delete (manual use)")
     c.add_argument("--manual", action="store_true", help="skip the 11:00 IST time guard")
+    c.add_argument("--sweep", action="store_true", help="clean EVERY past date still on Drive (not just yesterday)")
     r = sub.add_parser("research")
     r.add_argument("--local", action="store_true")
     r.add_argument("--no-llm", action="store_true")
@@ -76,11 +77,14 @@ def main(argv=None) -> int:
         from .automation.context import open_context
         ctx = open_context(stores=("engine",), writable=("engine",))
         try:
-            out = cleanup_batch.run(ctx, a.date, scheduled=not a.manual)
+            if a.sweep and not a.date:
+                out = cleanup_batch.sweep(ctx, scheduled=not a.manual)
+            else:
+                out = cleanup_batch.run(ctx, a.date, scheduled=not a.manual)
         finally:
             ctx.close()
         print(json.dumps(out, indent=2, default=str))
-        return 0 if out["status"] in ("ok", "nothing_to_delete") else 2
+        return 0 if out["status"] in ("ok", "nothing_to_delete", "skipped") else 2
     if a.cmd == "research":
         from .automation import research_refresh
         from .automation.context import open_context

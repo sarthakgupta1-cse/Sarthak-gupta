@@ -52,3 +52,7 @@ jobs:
           ARGS=""
           if [ -n "${{ inputs.date }}" ]; then ARGS="--date ${{ inputs.date }}"; fi
           python -m rezenit.cli write-ahead $ARGS
+      - name: Sweep old days off Drive (after 11:00 IST; same safety checks as the cleanup job)
+        if: always()
+        continue-on-error: true
+        run: python -m rezenit.cli cleanup --sweep

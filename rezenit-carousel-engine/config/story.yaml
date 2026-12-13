@@ -11,18 +11,52 @@
 #          text stays readable.
 #   photo  a dark GYM PHOTO per slide (equipment, hands, chalk, stairs — no faces) from Wikimedia Commons, public
 #          domain / CC0 / CC BY only, bundled in design/photos/. CC BY photographers are credited in the caption.
-#   plain  one solid colour for the whole carousel (palettes below), dark text on light colours and vice versa.
+#   plain  LAST RESORT only (images missing): one solid colour (palettes below). Never chosen on purpose —
+#          every carousel gets an image background.
 enabled: true
 font: "TikTok Sans"
 
-# Share of each creator's carousels that use paintings (art) and gym photos (photo); the rest are plain colour.
+# Share of each creator's carousels that use paintings (art) vs gym photos (photo). Shares are normalised;
+# the palettes are only used for the plain last-resort fallback.
 creators:
-  tanmay:   {art: 0.4, photo: 0.4, palettes: [Black, Navy, Slate, Forest, Burgundy, Ocean]}
-  yash:     {art: 0.3, photo: 0.4, palettes: [Black, Slate, Navy, Terracotta, Ocean, Forest]}
-  shalini:  {art: 0.5, palettes: [Off-white, Sand, Sage, Lavender, Butter, Burgundy]}
-  sarthak:  {art: 0.2, photo: 0.2, palettes: [Black, Off-white, Slate, Navy, Forest, Burgundy]}
-  shalini2: {art: 0.3, palettes: [Off-white, Sand, Sage, Lavender, Butter, Terracotta]}
+  tanmay:   {art: 0.5, photo: 0.5, palettes: [Black, Navy, Slate, Forest, Burgundy, Ocean]}
+  yash:     {art: 0.5, photo: 0.5, palettes: [Black, Slate, Navy, Terracotta, Ocean, Forest]}
+  shalini:  {art: 1.0, palettes: [Off-white, Sand, Sage, Lavender, Butter, Burgundy]}
+  sarthak:  {art: 0.7, photo: 0.3, palettes: [Black, Off-white, Slate, Navy, Forest, Burgundy]}
+  shalini2: {art: 1.0, palettes: [Off-white, Sand, Sage, Lavender, Butter, Terracotta]}
 
+
+# Final CTA slide (added after every story carousel's content) + a caption CTA line.
+# Two backgrounds are A/B tested, alternating within each creator's day; the variant is stored with the look
+# ("cta A" / "cta B" in the dashboard's Design tab) so their performance can be compared.
+#   A  design/cta/folder.jpg — the home-screen "Quit P*rn" folder screenshot with the RezenIt icon (title censored)
+#   B  a designed dark background with the RezenIt icon drawn in vector (inspired by A)
+# Copy names only verified features (config/brand.yaml). No price claims.
+cta:
+  enabled: true
+  variants: [A, B]
+  headlines:
+    blocker: "Block the easy tap."
+    cooldown: "Make the next urge wait 30 minutes."
+    accountability: "Don't do this alone."
+    combined_streak: "Build a streak with someone who's in it too."
+    panic_button: "Keep a panic button for the hard moment."
+    ai_coach: "Talk it through at 2am, privately."
+    journal: "Spot your patterns, privately."
+    audio_program: "One guided step at a time."
+    daily_guides: "Know your next step every day."
+    community: "You're not the only one fighting this."
+    discreet: "Recovery that stays private."
+    default: "Break the loop."
+  subline: "RezenIt: blocker, 30-minute cooldown and an accountability partner, in one app."
+  store_line: "On the App Store and Google Play"
+  link_line: "Link in bio"
+  caption_lines:
+    - "Want backup for the hard nights? RezenIt is on the App Store and Google Play. Link in bio."
+    - "RezenIt blocks the easy tap and makes an urge wait 30 minutes. App Store and Google Play, link in bio."
+    - "Get matched with an accountability partner on RezenIt. Link in bio (App Store and Google Play)."
+    - "A blocker, a panic button and a partner in one app: RezenIt. Link in bio."
+    - "If this hit home, RezenIt can help you act on it. App Store and Google Play, link in bio."
 palettes:
   Black:      {bg: "#000000", text: "#FFFFFF"}
   Off-white:  {bg: "#F5F1E8", text: "#141414"}
@@ -98,6 +132,124 @@ art:   # id = met:<Met objectID>  (https://www.metmuseum.org/art/collection/sear
 # Gym photos (mode 'photo'): Wikimedia Commons, public domain / CC0 / CC BY only (no share-alike, no NC/ND).
 # Checked by eye: equipment, hands, chalk, stairs — no recognisable faces, no big logos. CC BY photos are credited
 # in the caption automatically (never on the slide). Bundled in design/photos/ by tools/bundle_art.py.
+  # 2026-12-09: 116 more Met CC0 landscapes, seas, skies, streets and interiors (checked by eye, 4:5 crops)
+  - {file: "met:437975", name: "Sunset after a Storm on the Coast of Sicily — Andreas Achenbach (1853)", moods: [storm, sea, sunset]}
+  - {file: "met:436971", name: "The Flood Gate — Emile van Marcke ()", moods: [struggle]}
+  - {file: "met:788905", name: "Schloss Milkel in Moonlight — Carl Gustav Carus (ca. 1833–35)", moods: [night, hope]}
+  - {file: "met:441769", name: "Virgil's Tomb by Moonlight, with Silius Italicus Declaiming — Joseph Wright (Wright of Derby) (1779)", moods: [night, hope]}
+  - {file: "met:435907", name: "Sunrise — Claude Lorrain (Claude Gellée) (possibly 1646–47)", moods: [dawn]}
+  - {file: "met:436833", name: "Red Sunset — Arkhyp Kuindzhi (Arkhip Ivanovich Kuindzhi) (1905–8)", moods: [sunset]}
+  - {file: "met:437191", name: "Landscape at Sunset — Aert van der Neer (1650s)", moods: [sunset]}
+  - {file: "met:438816", name: "The Forest in Winter at Sunset — Théodore Rousseau (ca. 1846–67)", moods: [sunset, solitude, growth]}
+  - {file: "met:782303", name: "Imaginary View with a Tomb by the Lagoon — Canaletto (Giovanni Antonio Canal) (early 1740s)", moods: [calm]}
+  - {file: "met:435964", name: "Landscape with Figures (Les Bohémiens) — Camille Corot (1872)", moods: [calm]}
+  - {file: "met:436455", name: "Evening: Landscape with an Aqueduct — Théodore Géricault (1818)", moods: [night, sunset]}
+  - {file: "met:436012", name: "The Fishing Boat — Gustave Courbet (1865)", moods: [sea]}
+  - {file: "met:436061", name: "Landscape with the Flight into Egypt — Aelbert Cuyp (ca. 1650)", moods: [hope]}
+  - {file: "met:436086", name: "The Seine: Morning — Charles-François Daubigny (1874)", moods: [dawn]}
+  - {file: "met:436817", name: "A Mountainous Landscape with a Waterfall — Kerstiaen de Keuninck (ca. 1600)", moods: [mountain, struggle]}
+  - {file: "met:439346", name: "At the Edge of the Forest — August Heinrich (ca. 1820)", moods: [growth]}
+  - {file: "met:438640", name: "Mountainous Landscape at Vicovaro — Simon Denis (ca. 1786–97)", moods: [mountain]}
+  - {file: "met:441755", name: "Landscape Study with Clouds — Emile Loubon (ca. 1829–31)", moods: [calm]}
+  - {file: "met:438641", name: "Mountainous Landscape at Tivoli — Simon Denis (ca. 1786–97)", moods: [mountain]}
+  - {file: "met:436229", name: "Imaginary Landscape — Gaspard Dughet ()", moods: [calm]}
+  - {file: "met:436441", name: "Wooded Upland Landscape — Thomas Gainsborough (probably 1783)", moods: [growth]}
+  - {file: "met:437078", name: "Waterfall at Mont-Dore — Achille-Etna Michallon (1818)", moods: [mountain, struggle]}
+  - {file: "met:438374", name: "A Beach with Fishing Boats — Jan van Goyen (probably 1653)", moods: [sea]}
+  - {file: "met:435751", name: "Village by a River — Eugène Boudin (probably 1867)", moods: [calm, city]}
+  - {file: "met:437941", name: "Lake Nemi and Genzano from the Terrace of the Capuchin Monastery — Richard Wilson (ca. 1756–57)", moods: [calm, reflection]}
+  - {file: "met:436081", name: "Landscape on a River — Charles-François Daubigny (1863)", moods: [calm]}
+  - {file: "met:436832", name: "Wide River Landscape — Philips Koninck (ca. 1648–49)", moods: [calm]}
+  - {file: "met:437519", name: "A River Landscape — Théodore Rousseau (ca. 1845–50)", moods: [calm]}
+  - {file: "met:436020", name: "River and Rocks — Gustave Courbet (1873–77)", moods: [climb, calm]}
+  - {file: "met:436083", name: "A River Landscape with Storks — Charles-François Daubigny (1864)", moods: [calm]}
+  - {file: "met:438380", name: "Fishing Boats on a River — Salomon van Ruysdael (early 1660s)", moods: [sea, calm]}
+  - {file: "met:437518", name: "A River in a Meadow — Théodore Rousseau (ca. 1840)", moods: [calm]}
+  - {file: "met:436559", name: "Castle by a River — Jan van Goyen (1647)", moods: [calm]}
+  - {file: "met:435983", name: "River with a Distant Tower — Camille Corot (1865)", moods: [calm]}
+  - {file: "met:438030", name: "Valley of the River Loire — Jules Dupré ()", moods: [calm, growth]}
+  - {file: "met:436831", name: "An Extensive Wooded Landscape — Philips Koninck (1670s)", moods: [growth]}
+  - {file: "met:437643", name: "The Building of Westminster Bridge — Samuel Scott ()", moods: [city]}
+  - {file: "met:437309", name: "Steamboats in the Port of Rouen — Camille Pissarro (1896)", moods: [sea]}
+  - {file: "met:438381", name: "View from the Quai d'Orsay — Johan Barthold Jongkind (1854)", moods: [calm]}
+  - {file: "met:437973", name: "Ponte San Rocco and Waterfalls, Tivoli — François Marius Granet (ca. 1810–20)", moods: [struggle]}
+  - {file: "met:438635", name: "Waterfall at Terni — Camille Corot (1826)", moods: [struggle]}
+  - {file: "met:436025", name: "View of Ornans — Gustave Courbet (probably mid-1850s)", moods: [calm]}
+  - {file: "met:437308", name: "Morning, An Overcast Day, Rouen — Camille Pissarro (1896)", moods: [dawn]}
+  - {file: "met:437590", name: "View of the Town of Alkmaar — Salomon van Ruysdael ()", moods: [city]}
+  - {file: "met:437680", name: "The Bridge at Villeneuve-la-Garenne — Alfred Sisley (1872)", moods: [city]}
+  - {file: "met:437935", name: "An Old Bridge at Hendon, Middlesex — Frederick Waters Watts (ca. 1828)", moods: [city]}
+  - {file: "met:436196", name: "The Forest of Fontainebleau — Narcisse-Virgile Diaz de la Peña (1874)", moods: [growth]}
+  - {file: "met:436010", name: "A Brook in the Forest — Gustave Courbet (ca. 1868–77)", moods: [growth]}
+  - {file: "met:437514", name: "The Edge of the Woods at Monts-Girard, Fontainebleau Forest — Théodore Rousseau (1852–54)", moods: [growth]}
+  - {file: "met:438618", name: "Edge of a Wood — Théodore Caruelle d'Aligny (ca. 1850)", moods: [growth]}
+  - {file: "met:435880", name: "Rocks at Fontainebleau — Paul Cézanne (1890s)", moods: [climb]}
+  - {file: "met:436195", name: "A Vista through Trees: Fontainebleau — Narcisse-Virgile Diaz de la Peña (1873)", moods: [growth]}
+  - {file: "met:436009", name: "A Brook in a Clearing (possibly 'Brook, Valley of Fontcouverte; Study') — Gustave Courbet (probably 1862)", moods: [growth, hope]}
+  - {file: "met:437847", name: "Road in the Woods — Constant Troyon (mid-1840s)", moods: [road, growth]}
+  - {file: "met:436177", name: "George Sand's Garden at Nohant — Eugène Delacroix (ca. 1842–43)", moods: [growth]}
+  - {file: "met:436632", name: "Moonrise — Henri-Joseph Harpignies (1885)", moods: [night]}
+  - {file: "met:436193", name: "The Edge of the Woods — Narcisse-Virgile Diaz de la Peña (1872)", moods: [growth]}
+  - {file: "met:435975", name: "A Lane through the Trees — Camille Corot (ca. 1870–73)", moods: [road, growth]}
+  - {file: "met:437998", name: "Olive Trees — Vincent van Gogh (1889)", moods: [growth]}
+  - {file: "met:441364", name: "Study of Palm Trees — Jean-Léon Gérôme (1855/56)", moods: [growth]}
+  - {file: "met:437515", name: "A Meadow Bordered by Trees — Théodore Rousseau (ca. 1845–60)", moods: [calm, growth]}
+  - {file: "met:437433", name: "The Farm at Les Collettes, Cagnes — Auguste Renoir (1908–14)", moods: [growth]}
+  - {file: "met:436527", name: "The Flowering Orchard — Vincent van Gogh (1888)", moods: [growth]}
+  - {file: "met:436324", name: "A Shaded Avenue — Jean Honoré Fragonard (ca. 1775)", moods: [road]}
+  - {file: "met:437586", name: "A Country Road — Salomon van Ruysdael (1648)", moods: [road]}
+  - {file: "met:437314", name: "The Garden of the Tuileries on a Winter Afternoon — Camille Pissarro (1899)", moods: [solitude, growth]}
+  - {file: "met:436653", name: "Woodland Road — Meyndert Hobbema (ca. 1670)", moods: [road, growth]}
+  - {file: "met:437545", name: "Landscape with a Village in the Distance — Jacob van Ruisdael (1646)", moods: [city]}
+  - {file: "met:439122", name: "Gothic Windows in the Ruins of the Monastery at Oybin — Carl Gustav Carus (ca. 1828)", moods: [solitude, window]}
+  - {file: "met:437313", name: "The Garden of the Tuileries on a Spring Morning — Camille Pissarro (1899)", moods: [dawn, growth]}
+  - {file: "met:437647", name: "Spring in Brittany — Paul Sébillot (1874)", moods: [growth]}
+  - {file: "met:436535", name: "Wheat Field with Cypresses — Vincent van Gogh (1889)", moods: [growth]}
+  - {file: "met:436575", name: "View of Toledo — El Greco (Domenikos Theotokopoulos) (ca. 1599–1600)", moods: [calm]}
+  - {file: "met:435843", name: "Winter Scene — Jan van de Cappelle ()", moods: [solitude]}
+  - {file: "met:437312", name: "The Garden of the Tuileries on a Winter Afternoon — Camille Pissarro (1899)", moods: [solitude, growth]}
+  - {file: "met:438642", name: "Cloud Study (Early Evening) — Simon Denis (ca. 1786–1806)", moods: [night, sunset]}
+  - {file: "met:437760", name: "Landscape with Cattle — Jacob van Strij (probably ca. 1800)", moods: [calm]}
+  - {file: "met:436830", name: "A Panoramic Landscape with a Country Estate — Philips Koninck (ca. 1649)", moods: [calm]}
+  - {file: "met:437587", name: "Marine — Salomon van Ruysdael (1650)", moods: [sea]}
+  - {file: "met:435673", name: "The Outer Harbor of Brest — Henri Joseph van Blarenberghe (1773)", moods: [sea]}
+  - {file: "met:435987", name: "A Village Street: Dardagny — Camille Corot (1852, 1857, or 1863)", moods: [city]}
+  - {file: "met:437427", name: "The Bay of Naples — Auguste Renoir (1881)", moods: [sea]}
+  - {file: "met:437876", name: "Entrance to a Dutch Port — Willem van de Velde II (ca. 1665)", moods: [sea]}
+  - {file: "met:436596", name: "Venice from the Bacino di San Marco — Francesco Guardi (ca. 1765–75)", moods: [city]}
+  - {file: "met:436319", name: "The Cascade — Jean Honoré Fragonard (ca. 1775)", moods: [struggle]}
+  - {file: "met:436652", name: "Entrance to a Village — Meyndert Hobbema (ca. 1665)", moods: [city]}
+  - {file: "met:436601", name: "Venice: The Rialto — Francesco Guardi ()", moods: [city]}
+  - {file: "met:438117", name: "The Island of San Michele, Venice — Francesco Guardi (1770s)", moods: [city]}
+  - {file: "met:436600", name: "Venice: The Dogana and Santa Maria della Salute — Francesco Guardi ()", moods: [city]}
+  - {file: "met:437436", name: "A Road in Louveciennes — Auguste Renoir (ca. 1870)", moods: [road]}
+  - {file: "met:437685", name: "The Road from Versailles to Louveciennes — Alfred Sisley (probably 1879)", moods: [road]}
+  - {file: "met:436555", name: "Sandy Road with a Farmhouse — Jan van Goyen (1627)", moods: [road, growth]}
+  - {file: "met:437547", name: "Grainfields — Jacob van Ruisdael (mid- or late 1660s)", moods: [rain, growth]}
+  - {file: "met:435968", name: "The Environs of Paris — Camille Corot (1860s)", moods: [city]}
+  - {file: "met:435862", name: "The Route Nationale at Samer — Jean-Charles Cazin ()", moods: [road]}
+  - {file: "met:437299", name: "Jalais Hill, Pontoise — Camille Pissarro (1867)", moods: [mountain]}
+  - {file: "met:438465", name: "Landscape with Travelers on a Woodland Path — Jan Brueghel the Elder (ca. 1607)", moods: [road, growth]}
+  - {file: "met:437682", name: "View of Marly-le-Roi from Coeur-Volant — Alfred Sisley (1876)", moods: [calm]}
+  - {file: "met:436648", name: "The Huis ten Bosch at The Hague and Its Formal Garden (View from the East) — Jan van der Heyden (ca. 1668–70)", moods: [growth]}
+  - {file: "met:436192", name: "Autumn: The Woodland Pond — Narcisse-Virgile Diaz de la Peña (1867)", moods: [calm, growth, reflection]}
+  - {file: "met:437041", name: "Gathering Wood — Anton Mauve ()", moods: [growth]}
+  - {file: "met:435857", name: "Landscape with a Cave — Théodore Caruelle d'Aligny ()", moods: [calm]}
+  - {file: "met:436090", name: "Landscape with a Sunlit Stream — Charles-François Daubigny (ca. 1877)", moods: [calm]}
+  - {file: "met:436647", name: "The Huis ten Bosch at The Hague and Its Formal Garden (View from the South) — Jan van der Heyden (ca. 1668–70)", moods: [growth]}
+  - {file: "met:440726", name: "The Artist's Sitting Room in Ritterstrasse — Adolph Menzel (1851)", moods: [room]}
+  - {file: "met:436599", name: "The Grand Canal above the Rialto — Francesco Guardi (late 1760s)", moods: [city]}
+  - {file: "met:437460", name: "A Canal in Venice — Martín Rico y Ortega (1879)", moods: [city]}
+  - {file: "met:437079", name: "Landscape with a Plowed Field and a Village — Georges Michel (probably after 1827)", moods: [city, growth]}
+  - {file: "met:438738", name: "Haystacks, Morning, Eragny — Camille Pissarro (1899)", moods: [dawn]}
+  - {file: "met:438510", name: "The Outskirts of a Village — Edmond-François Aman-Jean (ca. 1880)", moods: [city]}
+  - {file: "met:438849", name: "Landscape — Carl Rottmann (ca. 1835–45)", moods: [calm]}
+  - {file: "met:437683", name: "Sahurs Meadows in Morning Sun — Alfred Sisley (1894)", moods: [dawn, calm]}
+  - {file: "met:437516", name: "An Old Chapel in a Valley — Théodore Rousseau (ca. 1835)", moods: [growth]}
+  - {file: "met:438670", name: "View of the Colosseum and the Arch of Constantine from the Palatine — Charles Rémond (ca. 1822–24)", moods: [calm]}
+  - {file: "met:437323", name: "A Brazilian Landscape — Frans Post (1650)", moods: [calm]}
+  - {file: "met:436974", name: "Canal Side — Jacob Maris ()", moods: [city]}
+
 photos:   # id = commons:<file name>  (https://commons.wikimedia.org/wiki/File:<file name>)
   - {file: "commons:A close-up view of a set of heavy dumbbells.jpg", license: "CC BY 2.0", credit: "Shixart1985", moods: ["gym", "discipline"]}
   - {file: "commons:Attractive man lifting dumbbell weight for exercise in fitness gym.jpg", license: "CC BY 2.0", credit: "Nenad Stojkovic", moods: ["gym", "discipline"]}
@@ -142,3 +294,37 @@ photos:   # id = commons:<file name>  (https://commons.wikimedia.org/wiki/File:<
   - {file: "commons:Sabers Compete in Alpha Warrior Event (4568302).jpg", license: "Public domain", credit: "Airman 1st Class Valerie Seelye", moods: ["gym", "discipline"]}
   - {file: "commons:USMC-120121-M-XR064-101.jpg", license: "Public domain", credit: "Unknown", moods: ["gym", "discipline"]}
   - {file: "commons:Watch me lift (5047992).jpg", license: "Public domain", credit: "Airman 1st Class Jovante Johnson", moods: ["gym", "discipline"]}
+  # 2026-12-09: 34 more (no faces; PD / CC0 / CC BY, licences re-checked by tools/bundle_art.py)
+  - {file: "commons:Gym-dynamic-premium.png", license: "CC0", credit: "Vijay Verma", moods: ["gym", "discipline"]}
+  - {file: "commons:A variety of colorful weight plates.jpg", license: "CC BY 2.0", credit: "Shixart1985", moods: ["gym", "discipline"]}
+  - {file: "commons:Gym-dynamic-color.png", license: "CC0", credit: "Vijay Verma", moods: ["gym", "discipline"]}
+  - {file: "commons:8kg kettlebell.jpg", license: "CC BY 2.5", credit: "Marie-Lan Nguyen", moods: ["gym", "discipline"]}
+  - {file: "commons:Adult gym interior with cardio equipment on first floor of Medway Park Sports Centre, Gillingham, Kent, England.jpg", license: "CC0", credit: "Sunolafjagtenben-hur", moods: ["gym", "discipline"]}
+  - {file: "commons:Interior of new modern gym with equipment.jpg", license: "CC BY 2.0", credit: "Shixart1985", moods: ["gym", "discipline"]}
+  - {file: "commons:Karmelietenklooster interior, Ypres (DSCF9471).jpg", license: "CC BY 4.0", credit: "Trougnouf (Benoit Brummer)", moods: ["gym", "discipline"]}
+  - {file: "commons:Weights arranged on a rack show different sizes and shapes.jpg", license: "CC BY 2.0", credit: "Shixart1985", moods: ["gym", "discipline"]}
+  - {file: "commons:Bewegungsparcours Schmetterlingswiesen Berlin 2v7.jpg", license: "CC0", credit: "Singlespeedfahrer", moods: ["discipline", "growth"]}
+  - {file: "commons:Calisthenics in Berlin-Marzahn (Marzahner Promenade) Klimmzugstangen und Barren.jpg", license: "CC0", credit: "Singlespeedfahrer", moods: ["discipline", "growth"]}
+  - {file: "commons:Klimmzugstangen Neues Ufer Berlin 1v2.jpg", license: "CC0", credit: "Singlespeedfahrer", moods: ["discipline", "growth"]}
+  - {file: "commons:Outdoor-Fitness in Berlin-Marzahn (Stangen für Australian Pull Ups) an der Neue Wuhle.jpg", license: "CC0", credit: "Singlespeedfahrer", moods: ["discipline", "growth"]}
+  - {file: "commons:Outdoor Gym Krautstraße 30 Berlin-Friedrichshain.jpg", license: "CC0", credit: "Singlespeedfahrer", moods: ["discipline", "growth"]}
+  - {file: "commons:Pull-up bar.JPG", license: "CC BY 4.0", credit: "Santeri Viinamäki", moods: ["climb", "discipline"]}
+  - {file: "commons:Spielplatz Klimmzugstangen Volkspark Friedrichshain 3v5.jpg", license: "CC0", credit: "Singlespeedfahrer", moods: ["discipline", "growth"]}
+  - {file: "commons:Tagil Outdoor gym 20260919 143133.jpg", license: "CC0", credit: "MSDN.WhiteKnight", moods: ["discipline", "growth"]}
+  - {file: "commons:Green Templeton College Gym.jpg", license: "CC BY 4.0", credit: "Oxfordhistorian101", moods: ["gym", "discipline"]}
+  - {file: "commons:Denich Gym renovations unveiled 140508-A-PO157-005.jpg", license: "Public domain", credit: "Staff Sgt. Carmen Steinbach", moods: ["gym", "discipline"]}
+  - {file: "commons:Fitness equipment in a modern gym with various machines and workout space during the morning hours.jpg", license: "CC BY 2.0", credit: "Shixart1985", moods: ["gym", "discipline"]}
+  - {file: "commons:Kilo Company takes Campbell Cup at final event 130427-M-YG378-023.jpg", license: "Public domain", credit: "Cpl. John Robbart III", moods: ["gym", "road"]}
+  - {file: "commons:Sandown outdoor gym treadmill.JPG", license: "CC BY 3.0", credit: "Editor5807", moods: ["discipline", "growth"]}
+  - {file: "commons:Treadmill display in fitness center features functional training program settings and workout statistics for gym users.jpg", license: "CC BY 2.0", credit: "Shixart1985", moods: ["gym", "discipline"]}
+  - {file: "commons:Treadmills at gym.jpg", license: "Public domain", credit: "U.S. Air Force Photo/Staff Sgt Araceli Alarcon", moods: ["gym", "road"]}
+  - {file: "commons:Exercise equipment (rubber ball, light-weight dumbbells, jump rope).jpg", license: "Public domain", credit: "CDC/ Debora Cartagena", moods: ["gym", "discipline"]}
+  - {file: "commons:Bike path and running path in Shanghai, China.jpg", license: "CC BY 4.0", credit: "Felix Běhavý", moods: ["climb", "road", "discipline"]}
+  - {file: "commons:Peak to Peak Charter School soccer field and running track, Lafayette, Colorado, USA - 2025.jpg", license: "CC0", credit: "Mikepascoe", moods: ["climb", "road", "discipline"]}
+  - {file: "commons:Creighton Stadium Stands.jpg", license: "Public domain", credit: "Nathaniel L. Dewell", moods: ["climb", "road", "discipline"]}
+  - {file: "commons:Perth Stadium stn stairs.jpg", license: "CC BY 4.0", credit: "Orderinchaos", moods: ["climb", "road", "discipline"]}
+  - {file: "commons:Bench press.webp", license: "CC0", credit: "Wikideas1", moods: ["gym", "discipline"]}
+  - {file: "commons:Decline bench press.webp", license: "CC0", credit: "Wikideas1", moods: ["gym", "discipline"]}
+  - {file: "commons:U S service members compete with Polish in Bench Press Competition (5414475).jpg", license: "Public domain", credit: "U.S. Army photo by Sgt. Thomas Mort", moods: ["gym", "struggle"]}
+  - {file: "commons:Medicine Ball (8012504430).jpg", license: "CC BY 2.0", credit: "Ian Brown from San Franciso, United States", moods: ["gym", "discipline"]}
+  - {file: "commons:Ten Pound Medicine Ball on Grass.jpg", license: "Public domain", credit: "Staff Sgt. Armando R. Limon, 174th Infantry Brigade", moods: ["gym", "discipline"]}
