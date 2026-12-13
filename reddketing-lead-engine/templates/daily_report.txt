@@ -8,13 +8,15 @@ NEW LEADS AT A GLANCE
    Competitors: {{ r["Top Competitors"] or "Not publicly available" }}
    Reddit: {{ r["Reddit Presence"] or "Not checked" }}
    {{ r | subreddits_short }}{% if c.person %} | {{ c.person }}{% endif %}{% if c.email %} | {{ c.email }}{% endif %}
-
+{% if r["Outreach Message"] %}   Message: {{ r["Outreach Message"] }}
+{% endif %}
 {% endfor %}
 {% for r in d.funded_rows %}
 Funded: {{ r["Company Name"] }} ({{ r["Official Domain"] or r["Website"] }}) - {{ r["Amount Raised (USD)"] | money }} {{ r["Funding Round"] }}, {{ r["Announcement Date"] }}
    Competitors: {{ r["Top Competitors"] or "Not publicly available" }}
    Reddit: {{ r["Reddit Presence"] or "Not checked" }}
-{% endfor %}
+{% if r["Outreach Message"] %}   Message: {{ r["Outreach Message"] }}
+{% endif %}{% endfor %}
 
 PEOPLE LOOKING FOR REDDIT MARKETING HELP ({{ d.promo_rows | length }})
 {% for r in d.promo_rows %}

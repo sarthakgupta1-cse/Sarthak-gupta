@@ -4,6 +4,7 @@
   python -m reddketing.main run --dry-run      # in-memory sheets, report written to out/, no email
   python -m reddketing.main doctor             # check configuration and credentials (no paid calls)
   python -m reddketing.main init-sheet         # create tabs + headers in the spreadsheet
+  python -m reddketing.main migrate-sheet      # remove dropped columns, fill outreach messages
   python -m reddketing.main test-email         # send a short delivery test (contains no leads)
   python -m reddketing.main budget             # month-to-date API spend
 """
@@ -109,6 +110,15 @@ def cmd_doctor(args, settings) -> int:
     return 0 if ok else 1
 
 
+def cmd_migrate_sheet(args, settings) -> int:
+    from .database.google_sheets import GoogleSheets
+    from .database.migrate import migrate
+    from .pipeline import now_ist
+    result = migrate(GoogleSheets(), _arctic(settings), settings, now_ist().date())
+    print(f"migration done: {result}")
+    return 0
+
+
 def cmd_init_sheet(args, settings) -> int:
     from .database.google_sheets import GoogleSheets
     gs = GoogleSheets()
@@ -156,12 +166,13 @@ def cli(argv: list[str] | None = None) -> int:
     d = sub.add_parser("doctor")
     d.add_argument("--offline", action="store_true", help="skip the live Google Sheets check")
     sub.add_parser("init-sheet")
+    sub.add_parser("migrate-sheet")
     sub.add_parser("test-email")
     sub.add_parser("budget")
     args = parser.parse_args(argv)
     setup_logging(args.log_level)
     settings = load_settings()
-    handler = {"run": cmd_run, "doctor": cmd_doctor, "init-sheet": cmd_init_sheet,
+    handler = {"run": cmd_run, "doctor": cmd_doctor, "init-sheet": cmd_init_sheet, "migrate-sheet": cmd_migrate_sheet,
                "test-email": cmd_test_email, "budget": cmd_budget}[args.command]
     return handler(args, settings)
 

@@ -11,6 +11,7 @@ from ..research.funding_research import funding_amount, funding_date, funding_ro
 from ..research.pricing_research import format_pricing
 from ..research.revenue_estimator import usd
 from ..research.traffic_research import traffic_summary
+from ..research.outreach import first_name, outreach_message
 from ..research.reddit_signals import presence_text
 from ..utils.normalize import core_name, normalize_name
 from . import schema
@@ -122,7 +123,22 @@ def common_fields(p: CompanyProfile, run_date: str) -> dict:
         "Reddit Presence": presence_text(p.reddit_presence),
         "Reddit Mention Links": p.reddit_presence.get("links") or NA,
         "Lead Status": "New",
+        "Outreach Message": outreach_text(p),
     }
+
+
+def outreach_text(p: CompanyProfile) -> str:
+    contacts = [c.name for c in p.contacts if "founder" in c.title.lower()] + [c.name for c in p.contacts]
+    pres = p.reddit_presence or {}
+    return outreach_message(p.extraction.company_name, first_name(", ".join(contacts)), p.outreach,
+                            absent_from_reddit=pres.get("status") == "no mentions found")
+
+
+# Fields kept out of the visible tabs (schema.REMOVED_COLUMNS) but needed by the email.
+def details_row(row: dict, tab: str) -> dict:
+    import json
+    keep = {k: v for k, v in row.items() if k in schema.REMOVED_COLUMNS}
+    return {"Record ID": row["Record ID"], "Tab": tab, "Details (JSON)": json.dumps(keep, default=str)}
 
 
 def competitors_text(p: CompanyProfile) -> str:

@@ -130,7 +130,9 @@ reddit_signals:
   retries: 2
   presence_lookback_days: 365
   subreddits_per_lead: 3       # keyword-search the brand in this many of its relevant subreddits
-  max_minutes: 15              # time cap for all Reddit checks in one run; later leads are marked "not checked"
+  max_minutes: 20              # time cap for all Reddit checks in one run; later leads are marked "not checked"
+  outreach_subreddits: 3       # outreach message: pick the biggest of this many relevant subreddits
+  outreach_competitors: 3      # ...and look for this many competitors being mentioned there
   max_mentions: 30             # labelled for sentiment per lead (one LLM call)
   request_lookback_hours: 36   # posts scanned for "help me promote on Reddit"
   max_request_candidates: 40

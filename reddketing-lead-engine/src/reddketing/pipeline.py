@@ -23,7 +23,7 @@ from zoneinfo import ZoneInfo
 
 from .database import schema
 from .database.duplicate_detection import DuplicateIndex, DuplicateMatch, KnownCompany, reconsider_date
-from .database.records import daily_row, funded_row, master_row, rejected_row
+from .database.records import daily_row, details_row, funded_row, master_row, rejected_row
 from .database.run_state import LockHeld, RunState, RunStateStore
 from .discovery.candidate_filter import filter_candidates, prioritise
 from .discovery.funding_discovery import collect_funding_items
@@ -351,6 +351,8 @@ def add_reddit_signals(svc: Services, out: ResearchOutcome, run_date: date) -> N
         coverage = {}
     out.promo_note = coverage_note(coverage)
     arctic.set_deadline(deadline)
+    from .research.outreach import gather_facts
+    members_cache: dict = {}
     for p in out.revenue + out.funded:
         if time.monotonic() > deadline:
             p.reddit_presence = {"status": "not checked (time limit)", "mentions": 0,
@@ -361,6 +363,10 @@ def add_reddit_signals(svc: Services, out: ResearchOutcome, run_date: date) -> N
         except Exception as exc:  # noqa: BLE001
             logger.warning("reddit presence failed for %s: %s", p.extraction.company_name, exc)
             p.reddit_presence = {"status": "not checked (error)", "mentions": 0}
+        try:  # facts for the outreach message: biggest subreddit, its size, a competitor seen there
+            p.outreach = gather_facts(p, arctic, svc.settings, run_date, members_cache)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("outreach facts failed for %s: %s", p.extraction.company_name, exc)
     out.errors += arctic.errors[:5]
 
 
@@ -396,9 +402,15 @@ def write_phase(sheets, out: ResearchOutcome, run_date: str) -> dict:
         sheets.append_rows(tab, fresh)
         return len(fresh)
 
+    daily_rows = [daily_row(p, run_date) for p in out.revenue]
+    funded_rows = [funded_row(p, run_date) for p in out.funded]
+    # Scores and revenue details live in a hidden tab (the owner removed them from the visible
+    # ones); written first so the email can always find them.
+    append_new(schema.LEAD_DETAILS, [details_row(r, schema.DAILY) for r in daily_rows]
+               + [details_row(r, schema.FUNDED) for r in funded_rows])
     counts = {
-        "daily": append_new(schema.DAILY, [daily_row(p, run_date) for p in out.revenue]),
-        "funded": append_new(schema.FUNDED, [funded_row(p, run_date) for p in out.funded]),
+        "daily": append_new(schema.DAILY, daily_rows),
+        "funded": append_new(schema.FUNDED, funded_rows),
         "rejected": append_new(schema.REJECTED, out.rejected),
         "master": len(new_master),
     }
@@ -433,8 +445,20 @@ def build_report_from_sheets(sheets, run_date: str, *, extra_notes: dict | None 
             blocked.append(row.get("Company Name", ""))
         return False
 
-    rev = [r for r in sheets.read_records(schema.DAILY) if r.get("Discovery Date") == run_date and eligible(r)]
-    fund = [r for r in sheets.read_records(schema.FUNDED) if r.get("Discovery Date") == run_date and eligible(r)]
+    details = {}
+    for d in sheets.read_records(schema.LEAD_DETAILS):
+        try:
+            details[d.get("Record ID")] = json.loads(d.get("Details (JSON)") or "{}")
+        except ValueError:
+            pass
+
+    def with_details(row):
+        return {**details.get(row.get("Record ID"), {}), **row}
+
+    rev = [with_details(r) for r in sheets.read_records(schema.DAILY)
+           if r.get("Discovery Date") == run_date and eligible(r)]
+    fund = [with_details(r) for r in sheets.read_records(schema.FUNDED)
+            if r.get("Discovery Date") == run_date and eligible(r)]
     key = lambda r: float(r.get("Total Opportunity Score") or 0)  # noqa: E731
     rev.sort(key=key, reverse=True)
     fund.sort(key=key, reverse=True)

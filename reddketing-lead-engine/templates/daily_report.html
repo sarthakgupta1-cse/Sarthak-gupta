@@ -93,6 +93,7 @@
     <b>What it sells:</b> {{ r["Product Description"] }}<br>
     <b>Top competitors:</b> {{ r["Top Competitors"] or "Not publicly available" }}<br>
     <b>Reddit presence:</b> {{ r["Reddit Presence"] or "Not checked" }}{% for u in (r["Reddit Mention Links"] | lines)[:3] %}{% if u.startswith("http") %} · <a href="{{ u }}" style="color:#2563eb;">mention {{ loop.index }}</a>{% endif %}{% endfor %}<br>
+    {% if r["Outreach Message"] %}<div style="background:#fff7ed;border-left:3px solid #ff4500;padding:6px 10px;margin:6px 0;"><b>Outreach message (copy for Reddit / X / LinkedIn):</b><br>{{ r["Outreach Message"] }}</div>{% endif %}
     <b>Estimated monthly revenue:</b> {{ r | mrr_range }} <span style="color:#71717a;">(confidence: <b>{{ r["Revenue Confidence"] }}</b>)</span><br>
     <b>How it was estimated:</b> {{ r["Revenue Calculation"] }}<br>
     {% if r["Revenue Assumptions"] and r["Revenue Assumptions"] != "None" %}<b>Assumptions:</b> {{ r["Revenue Assumptions"] | lines | join("; ") }}<br>{% endif %}
@@ -133,6 +134,7 @@
     <b>Product:</b> {{ r["Product Description"] }}<br>
     <b>Top competitors:</b> {{ r["Top Competitors"] or "Not publicly available" }}<br>
     <b>Reddit presence:</b> {{ r["Reddit Presence"] or "Not checked" }}{% for u in (r["Reddit Mention Links"] | lines)[:3] %}{% if u.startswith("http") %} · <a href="{{ u }}" style="color:#2563eb;">mention {{ loop.index }}</a>{% endif %}{% endfor %}<br>
+    {% if r["Outreach Message"] %}<div style="background:#fff7ed;border-left:3px solid #ff4500;padding:6px 10px;margin:6px 0;"><b>Outreach message (copy for Reddit / X / LinkedIn):</b><br>{{ r["Outreach Message"] }}</div>{% endif %}
     <b>Funding:</b> {{ r["Amount Raised (USD)"] | money }} · {{ r["Funding Round"] }} · announced {{ r["Announcement Date"] }}<br>
     <b>Investors:</b> {{ r["Lead Investors"] }}<br>
     <b>Founders:</b> {{ r["Founders"] }}<br>

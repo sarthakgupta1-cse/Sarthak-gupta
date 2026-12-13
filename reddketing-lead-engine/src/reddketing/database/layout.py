@@ -18,7 +18,7 @@ WIDE = {
     "Customer Evidence", "Reddketing Opportunity Explanation", "Score Reasons", "Primary Sources", "Sources",
     "Research Notes", "Reason for Rejection", "Evidence", "Errors", "Notes", "Revenue Notes",
     "Reddit Marketing Opportunity", "Relevant Audience", "Last Error", "Duplicate Reason",
-    "Reddit Presence", "Reddit Mention Links", "Post Title", "What They Want",
+    "Reddit Presence", "Reddit Mention Links", "Post Title", "What They Want", "Outreach Message",
 }
 MEDIUM = {
     "Company Name", "Newly Discovered Company", "Matched Existing Company", "Official Domain", "Website",
