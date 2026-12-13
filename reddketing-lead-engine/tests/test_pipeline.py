@@ -12,6 +12,13 @@ from conftest import FakeSender, build_world, make_companies
 D1 = date(2026, 11, 20)
 
 
+
+def full_rows(sheets, tab):
+    """Visible row plus its hidden details (scores, revenue range), as the email sees it."""
+    import json
+    details = {d["Record ID"]: json.loads(d["Details (JSON)"]) for d in sheets.read_records(schema.LEAD_DETAILS)}
+    return [{**details.get(r["Record ID"], {}), **r} for r in sheets.read_records(tab)]
+
 def test_1_fifteen_companies_researched_and_reported(settings, tmp_path):
     companies = make_companies(20)
     svc, llm, sender = build_world(settings, tmp_path, companies)
@@ -79,9 +86,9 @@ def test_7_funded_companies_kept_separate(settings, tmp_path):
     # Old funding does not make a company "recently funded"; it fills the revenue list as an assumed lead.
     assert daily == {companies[2]["name"], companies[3]["name"]}
     assert not funded & daily
-    stale = next(r for r in svc.sheets.read_records(schema.DAILY) if r["Company Name"] == companies[2]["name"])
+    stale = next(r for r in full_rows(svc.sheets, schema.DAILY) if r["Company Name"] == companies[2]["name"])
     assert stale["Revenue Confidence"] == "Assumed" and "Assumed at least $50,000" in stale["Revenue Calculation"]
-    row = next(r for r in svc.sheets.read_records(schema.FUNDED))
+    row = next(r for r in full_rows(svc.sheets, schema.FUNDED))
     assert row["Revenue Confidence"] == "Insufficient"
     assert "Funding does not imply revenue" in sender.sent[0]["html"]
 
@@ -227,7 +234,7 @@ def test_revenue_list_filled_to_target_with_assumed_companies(settings, tmp_path
         c.update(no_signals=True)  # no public revenue evidence
     svc, _, sender = build_world(settings, tmp_path, companies)
     res = run_pipeline(svc, run_date=D1)
-    rows = svc.sheets.read_records(schema.DAILY)
+    rows = full_rows(svc.sheets, schema.DAILY)
     assert res.status == "success" and len(rows) == 6
     assumed = [r for r in rows if r["Revenue Confidence"] == "Assumed"]
     assert len(assumed) == 4 and all(r["Estimated MRR Minimum"] in ("50000", 50000, "50000.0") for r in assumed)
@@ -244,7 +251,7 @@ def test_too_large_owned_and_below_floor_companies_are_not_leads(settings, tmp_p
          "as_of": "", "claim_type": "company_reported", "source_id": "S1"}])
     svc, _, sender = build_world(settings, tmp_path, companies)
     run_pipeline(svc, run_date=D1)
-    daily = {r["Company Name"]: r for r in svc.sheets.read_records(schema.DAILY)}
+    daily = {r["Company Name"]: r for r in full_rows(svc.sheets, schema.DAILY)}
     rejected = {r["Company Name"]: r["Reason for Rejection"] for r in svc.sheets.read_records(schema.REJECTED)}
     assert rejected[companies[0]["name"]].startswith("Too large: 150,000")
     assert rejected[companies[1]["name"]] == "Owned by Microsoft"

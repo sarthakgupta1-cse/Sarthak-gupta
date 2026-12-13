@@ -32,6 +32,10 @@ on:
         description: "Keep today's leads and add a fresh set (re-emails the day's full list)"
         type: boolean
         default: false
+      migrate_sheet:
+        description: "Only update the sheet layout (remove dropped columns, fill outreach messages); no lead run"
+        type: boolean
+        default: false
 
 # Single writer: never run two copies at once; a second trigger waits instead of cancelling.
 concurrency:
@@ -94,8 +98,13 @@ jobs:
       - name: Configuration check
         run: python -m reddketing.main doctor ${{ inputs.dry_run && '--offline' || '' }} || ${{ inputs.dry_run && 'true' || 'false' }}
 
+      - name: Update sheet layout
+        if: inputs.migrate_sheet
+        run: python -m reddketing.main migrate-sheet
+
       - name: Run pipeline
         id: run1
+        if: ${{ !inputs.migrate_sheet }}
         continue-on-error: true
         run: >
           python -m reddketing.main run

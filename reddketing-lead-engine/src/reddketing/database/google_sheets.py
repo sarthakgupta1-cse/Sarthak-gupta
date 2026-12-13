@@ -11,7 +11,7 @@ import time
 from typing import Any, Protocol
 
 from ..config import env
-from .schema import COLUMNS, TAB_ORDER
+from .schema import COLUMNS, HIDDEN_TABS, REMOVED_COLUMNS, TAB_ORDER
 
 logger = logging.getLogger(__name__)
 MAX_CELL = 45_000  # Google Sheets hard limit is 50,000 characters per cell
@@ -61,7 +61,15 @@ class MemorySheets:
     def ensure_schema(self) -> None:
         self._check("ensure_schema")
         for tab in TAB_ORDER:
-            self.tabs.setdefault(tab, [list(COLUMNS[tab])])
+            rows = self.tabs.setdefault(tab, [list(COLUMNS[tab])])
+            if tab not in HIDDEN_TABS:  # same column clean-up as the Google backend
+                keep = [i for i, h in enumerate(rows[0]) if h not in REMOVED_COLUMNS]
+                rows[:] = [[r[i] if i < len(r) else "" for i in keep] for r in rows]
+            for col in COLUMNS[tab]:
+                if col not in rows[0]:
+                    rows[0].append(col)
+                    for r in rows[1:]:
+                        r.append("")
 
     def read_records(self, tab: str) -> list[dict[str, str]]:
         self._check("read")
@@ -77,6 +85,16 @@ class MemorySheets:
         for row in rows:
             self.tabs[tab].append([_cell(row.get(h)) for h in header])
         return len(rows)
+
+    def write_column(self, tab: str, key_col: str, column: str, values: dict[str, Any]) -> int:
+        header = self.tabs[tab][0]
+        k, c = header.index(key_col), header.index(column)
+        n = 0
+        for r in self.tabs[tab][1:]:
+            if r[k] in values:
+                r[c] = _cell(values[r[k]])
+                n += 1
+        return n
 
     def update_where(self, tab: str, key_col: str, key_value: str, updates: dict[str, Any]) -> bool:
         self._check("update")
@@ -151,7 +169,7 @@ class GoogleSheets:
                 self._retry(lambda: ws.freeze(rows=1))
             else:
                 ws = existing[tab]
-                header = self._retry(lambda: ws.row_values(1))
+                header = self._remove_dropped_columns(ws, self._retry(lambda: ws.row_values(1)))
                 if header != cols[: len(header)] or len(header) < len(cols):
                     if not header:
                         self._retry(lambda: ws.update(range_name="A1", values=[cols], value_input_option="RAW"))
@@ -164,6 +182,11 @@ class GoogleSheets:
                                 self._retry(lambda: ws.add_cols(len(new_header) - ws.col_count))
                             self._retry(lambda: ws.update(range_name="A1", values=[new_header], value_input_option="RAW"))
             self._ws_cache[tab] = ws
+            if tab in HIDDEN_TABS and not getattr(ws, "isSheetHidden", False):
+                try:
+                    self._retry(ws.hide)
+                except Exception as exc:  # noqa: BLE001 — cosmetic
+                    logger.warning("could not hide %s: %s", tab, exc)
         self.apply_layout()
         # Remove the default empty "Sheet1" if it exists and is empty.
         if "Sheet1" in existing and len(existing) >= 1:
@@ -172,6 +195,30 @@ class GoogleSheets:
                     self._retry(lambda: self.sh.del_worksheet(existing["Sheet1"]))
             except SheetsError:
                 pass
+
+    def add_missing_tabs(self) -> None:
+        existing = {ws.title for ws in self._retry(self.sh.worksheets)}
+        for tab in TAB_ORDER:
+            if tab not in existing:
+                cols = COLUMNS[tab]
+                ws = self._retry(lambda: self.sh.add_worksheet(title=tab, rows=1000, cols=len(cols)))
+                self._retry(lambda: ws.update(range_name="A1", values=[cols], value_input_option="RAW"))
+                self._retry(lambda: ws.freeze(rows=1))
+                self._ws_cache[tab] = ws
+
+    def _remove_dropped_columns(self, ws, header: list[str]) -> list[str]:
+        """Deletes columns the owner removed (schema.REMOVED_COLUMNS) from a visible tab, data included."""
+        if ws.title in HIDDEN_TABS:
+            return header
+        drop = sorted((i for i, h in enumerate(header) if h in REMOVED_COLUMNS), reverse=True)
+        if not drop:
+            return header
+        reqs = [{"deleteDimension": {"range": {"sheetId": ws.id, "dimension": "COLUMNS",
+                                               "startIndex": i, "endIndex": i + 1}}} for i in drop]
+        self._retry(lambda: self.sh.batch_update({"requests": reqs}))
+        logger.info("removed %d columns from %s", len(drop), ws.title)
+        self._header_cache.pop(ws.title, None)
+        return [h for h in header if h not in REMOVED_COLUMNS]
 
     def apply_layout(self, tabs: list[str] | None = None) -> None:
         """One line per row, styled frozen header, frozen name column, set widths (see layout.py).
@@ -212,6 +259,20 @@ class GoogleSheets:
                                                       insert_data_option="INSERT_ROWS", table_range="A1"))
         self.apply_layout([tab])  # inserted rows get the one-line height too
         return len(rows)
+
+    def write_column(self, tab: str, key_col: str, column: str, values: dict[str, Any]) -> int:
+        """Fills one column for many rows in a single write (rows matched by key_col)."""
+        ws = self._ws(tab)
+        rows = self._retry(ws.get_all_values)
+        header = rows[0]
+        k, c = header.index(key_col), header.index(column)
+        col = [[_cell(values[r[k]]) if k < len(r) and r[k] in values else (r[c] if c < len(r) else "")]
+               for r in rows[1:]]
+        if not col:
+            return 0
+        a1 = self._gspread.utils.rowcol_to_a1(2, c + 1)
+        self._retry(lambda: ws.update(range_name=a1, values=col, value_input_option="RAW"))
+        return sum(1 for r in rows[1:] if k < len(r) and r[k] in values)
 
     def update_where(self, tab: str, key_col: str, key_value: str, updates: dict[str, Any]) -> bool:
         ws = self._ws(tab)
