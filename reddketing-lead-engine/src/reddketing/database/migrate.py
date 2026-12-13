@@ -61,31 +61,40 @@ def message_for_row(row: dict, arctic, settings, today: date, cache: dict, deadl
                             {"subreddit": sub, "members": members, "competitor": comp}, absent_from_reddit=absent)
 
 
-def migrate(sheets, arctic, settings, today: date, max_minutes: float = 60) -> dict:
+def migrate(sheets, arctic, settings, today: date, max_minutes: float = 110, redo: bool = False) -> dict:
+    """redo=True rewrites every outreach message (funded leads first, then the newest daily leads)."""
     # Read lead rows before the columns go (names live partly in "Founders").
-    before = {tab: sheets.read_records(tab) for tab in (schema.DAILY, schema.FUNDED)}
+    before = {tab: sheets.read_records(tab) for tab in (schema.FUNDED, schema.DAILY)}
     # The details tab must exist before the backup; ensure_schema would create it but also delete
     # the columns, so first only add missing tabs.
     _add_missing_tabs(sheets)
     backed_up = backup_removed_columns(sheets)
     sheets.ensure_schema()  # deletes the removed columns, adds Outreach Message, hides _LeadDetails
+    names = {}  # founder names survive in the hidden details ("Founders" column of the funded tab)
+    for d in sheets.read_records(schema.LEAD_DETAILS):
+        try:
+            names[d.get("Record ID")] = json.loads(d.get("Details (JSON)") or "{}").get("Founders", "")
+        except ValueError:
+            pass
     deadline = time.monotonic() + 60 * max_minutes
     if arctic is not None:
-        arctic.set_deadline(deadline + 300)
+        arctic.set_deadline(None)  # member counts are cached and quick; only competitor checks are capped
     cache: dict = {}
     written = 0
     for tab, rows in before.items():
         current = {r.get("Record ID"): r for r in sheets.read_records(tab)}
         msgs = {}
-        for r in rows:
+        for r in sorted(rows, key=lambda r: r.get("Discovery Date", ""), reverse=True):
             rid = r.get("Record ID")
-            if not rid or (current.get(rid) or {}).get("Outreach Message"):
+            if not rid or rid not in current or (current[rid].get("Outreach Message") and not redo):
                 continue
+            row = {**r, "Founders": r.get("Founders") or names.get(rid, "")}
             try:
-                msgs[rid] = message_for_row(r, arctic, settings, today, cache, deadline)
+                msgs[rid] = message_for_row(row, arctic, settings, today, cache, deadline)
             except Exception as exc:  # noqa: BLE001
                 logger.warning("message failed for %s: %s", r.get("Company Name"), exc)
         written += sheets.write_column(tab, "Record ID", "Outreach Message", msgs)
+        logger.info("outreach messages written for %s: %d", tab, len(msgs))
     return {"backed_up": backed_up, "messages": written}
 
 

@@ -107,3 +107,12 @@ def test_migration_backs_up_drops_columns_and_fills_messages(settings):
     kept = {d["Record ID"]: json.loads(d["Details (JSON)"]) for d in s.read_records(schema.LEAD_DETAILS)}
     assert kept["2026-12-01:a.io"]["Lead Status"] == "Not a fit"
     assert migrate(s, Arctic(), settings, date(2026, 12, 13)) == {"backed_up": 0, "messages": 0}  # idempotent
+
+
+def test_names_are_cleaned_for_the_message():
+    assert o.first_name("Dr. jane Smith") == "Jane"
+    assert o.first_name("Dr.") == ""
+    msg = o.outreach_message("MDDHosting LLC", "", {"subreddit": "webhosting", "members": 50_000})
+    assert "I think MDDHosting should" in msg and "LLC" not in msg
+    assert o.display_company("Flourish Science Inc (Flourish)") == "Flourish Science"
+    assert o.display_company("Science Corporation") == "Science Corporation"

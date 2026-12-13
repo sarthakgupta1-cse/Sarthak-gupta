@@ -33,7 +33,7 @@ on:
         type: boolean
         default: false
       migrate_sheet:
-        description: "Only update the sheet layout (remove dropped columns, fill outreach messages); no lead run"
+        description: "Only update the sheet: remove dropped columns and rewrite all outreach messages (no lead run)"
         type: boolean
         default: false
 
@@ -100,7 +100,7 @@ jobs:
 
       - name: Update sheet layout
         if: inputs.migrate_sheet
-        run: python -m reddketing.main migrate-sheet
+        run: python -m reddketing.main migrate-sheet --redo
 
       - name: Run pipeline
         id: run1

@@ -114,7 +114,7 @@ def cmd_migrate_sheet(args, settings) -> int:
     from .database.google_sheets import GoogleSheets
     from .database.migrate import migrate
     from .pipeline import now_ist
-    result = migrate(GoogleSheets(), _arctic(settings), settings, now_ist().date())
+    result = migrate(GoogleSheets(), _arctic(settings), settings, now_ist().date(), redo=args.redo)
     print(f"migration done: {result}")
     return 0
 
@@ -166,7 +166,8 @@ def cli(argv: list[str] | None = None) -> int:
     d = sub.add_parser("doctor")
     d.add_argument("--offline", action="store_true", help="skip the live Google Sheets check")
     sub.add_parser("init-sheet")
-    sub.add_parser("migrate-sheet")
+    m = sub.add_parser("migrate-sheet")
+    m.add_argument("--redo", action="store_true", help="rewrite every outreach message")
     sub.add_parser("test-email")
     sub.add_parser("budget")
     args = parser.parse_args(argv)

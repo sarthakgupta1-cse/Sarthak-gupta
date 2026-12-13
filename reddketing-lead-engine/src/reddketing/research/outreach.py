@@ -84,12 +84,25 @@ def split_names(text: str) -> list[str]:
     return out
 
 
+HONORIFICS = {"dr", "mr", "mrs", "ms", "miss", "prof", "sir", "dame"}
+LEGAL_SUFFIX = re.compile(r"(,?\s+(inc|llc|ltd|limited|gmbh|pvt|private|co|plc|s\.?a|b\.?v)\.?)+$", re.I)
+
+
 def first_name(names_text: str) -> str:
     for n in split_names(names_text):
         n = n.split(":")[0].split("—")[0].strip()
-        if n and normalize_name(n):
-            return n.split()[0]
+        words = [w for w in n.split() if w.lower().rstrip(".") not in HONORIFICS]
+        if words and normalize_name(words[0]) and words[0][0].isalpha():
+            w = words[0].rstrip(".,")
+            return w[0].upper() + w[1:]
     return ""
+
+
+def display_company(name: str) -> str:
+    """'Flourish Science Inc (Flourish)' -> 'Flourish Science'; 'MDDHosting LLC' -> 'MDDHosting'."""
+    name = re.sub(r"\s*\(.*?\)", "", name or "").strip()
+    name = LEGAL_SUFFIX.sub("", name).strip(" ,")
+    return name.strip(" ,") or name
 
 
 def members_text(n: int | None) -> str:
@@ -104,6 +117,7 @@ def members_text(n: int | None) -> str:
 
 def outreach_message(company: str, person: str, facts: dict, *, absent_from_reddit: bool = False) -> str:
     """One short DM. Only states what the facts support."""
+    company = display_company(company)
     hi = f"Hey {person}," if person else "Hey there,"
     sub = (facts or {}).get("subreddit", "")
     if not sub:
