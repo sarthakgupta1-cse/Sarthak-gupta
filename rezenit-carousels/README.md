@@ -105,6 +105,9 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - In 265 men in German-speaking Europe, problematic p*rn use looked like it may help some men mask depressive symptoms, like other "externalizing" behaviours (Walther, Ehlert & Komlenac, Journal of Behavioral Addictions, Sept 2025). Small, not representative — "a clue, not a diagnosis".
 - In 890 Hungarian adults, frequent p*rn use and problematic p*rn use showed distinct psychological/motivational profiles rather than points on one severity scale ("Motivational pathways diverge between frequent and problematic pornography use", accepted Dec 2025).
 - Fernandez 2023 extra detail: a little under half of the 7-day abstinence group viewed sexual content more than once despite instructions.
+- 68% of ~15,000 people taking Recovery.com's online p*rn addiction self-assessment said they'd tried to cut down or stop and couldn't (self-selected sample — say so).
+- Only 9% of U.S. adults said they had tried to stop using p*rn but couldn't (Barna Group research on p*rn; general-population sample).
+- Young U.S. men were about 3× as likely as others to pay for creator p*rn such as subscription sites (16% vs 5%) and to view AI-generated p*rn (22% vs 7%) (Ipsos Consumer Tracker, "What's going on with young American men").
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -250,6 +253,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 12-12-26 Shalini: 6 motives behind p*rn use (Hungarian 890-adult study) · 5 things to say to a friend whose partner is hooked · 7 festive traditions for evenings · 4 ways to handle surprise memory triggers · "he's a good guy, it's just p*rn" (harsh)
 - 12-12-26 Tanmay: 5 signs p*rn may be masking depression (Walther 2025, 265 men) · waiting to feel motivated (harsh) · 4 kinds of fake productivity · 6 rules for Christmas Day · 4 reasons a sports team helps
 - 12-12-26 Yash: 4 reasons quitting with no plan fails (Fernandez 2023, ~half slipped) · "I watch less than most guys" (harsh) · 6 skills that make you a better boyfriend · 5 Discord/online boundaries · 7 reading habits
+- 13-12-26 Shalini: 6 things if you've tried to stop and couldn't (Recovery.com 68%) · 4 ways to explain p*rn addiction to someone who doesn't get it · 12 daily dares till Christmas · 4 rituals after work · "I'll stop when it gets bad" (harsh)
+- 13-12-26 Tanmay: "I've never actually tried" (Barna 9%, harsh) · 6 takeaways from Dry January · 5 steps after lying to your accountability partner · 4 red flags your circle is too shallow · 5 ways to use your competitive streak
+- 13-12-26 Yash: 5 traps of paid creator subscriptions (Ipsos 16% vs 5%) · "nobody's business" (harsh) · 6 cooking perks · 4 rules for AI chatbots/companion apps · 7 tactics for job hunting
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a

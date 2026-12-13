@@ -1,0 +1,332 @@
+{
+  "date": "13-12-26",
+  "owner": "Yash",
+  "carousels": [
+    {
+      "name": "5 traps of paid creator subscriptions (16% of young men pay)",
+      "seed": 12321,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#7FFFD4",
+        "a2": "#8FA8FF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Ipsos Consumer Tracker",
+          "title": "5 traps of paid creator [[p*rn subscriptions.]]",
+          "sub": "Young men were about 3× as likely to pay for creator p*rn — 16% vs 5%."
+        },
+        {
+          "type": "point",
+          "title": "Of [[young men]]",
+          "body": "Ipsos found young U.S. men were about <b>three times as likely to pay for creator p*rn</b> like subscription sites — <b>16% vs 5%</b> of other adults.",
+          "num": "16%"
+        },
+        {
+          "type": "list",
+          "title": "Traps [[1–3]]",
+          "items": [
+            "<b>Fake intimacy</b> — it feels personal. It's a business.",
+            "<b>Drip pricing</b> — tips, unlocks, \"exclusive\" extras.",
+            "<b>Notifications</b> pull you back on purpose."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Traps [[4–5]]",
+          "items": [
+            "<b>Money and shame</b> stack up together.",
+            "<b>Real relationships</b> start to feel like more effort than p*rn."
+          ],
+          "marks": [
+            "4",
+            "5"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Get [[out]]",
+          "items": [
+            "<b>Cancel every subscription</b> today.",
+            "<b>Remove saved cards.</b>",
+            "<b>Block the sites</b> and apps.",
+            "<b>Spend that money</b> on something real."
+          ],
+          "note": "Send this to a guy who's subscribed ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Spend on real life.\n[[RezenIt helps.]]",
+          "lead": "A p*rn blocker, habit tracking and an AI coach.",
+          "features": [
+            "P*rn blocker",
+            "Habit tracking",
+            "AI coach"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "'Nobody's business': 3 hard facts about secret p*rn use (harsh)",
+      "seed": 12323,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#FFD36B",
+        "a2": "#7FFFD4"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "No excuses",
+          "title": "4 hard facts about [[\"my p*rn use is nobody's business\".]]",
+          "sub": "Private and harmless aren't the same thing."
+        },
+        {
+          "type": "point",
+          "title": "Your partner [[feels]] it",
+          "body": "Secret p*rn use shows up as distance.\n\n<b>Private habits have public effects.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "\"Private\" = [[protected]]",
+          "body": "You're not guarding privacy. You're guarding the p*rn habit.\n\n<b>Ask yourself which.</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Facts [[3–4]]",
+          "items": [
+            "<b>Your time and energy</b> belong to your whole life.",
+            "<b>The people who love you</b> are affected anyway."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Be [[honest]]",
+          "items": [
+            "<b>Ask</b>: who would this affect?",
+            "<b>Tell one person</b> the truth.",
+            "<b>Decide</b> what you want.",
+            "<b>Act</b> on it."
+          ],
+          "note": "Send this to someone who says \"it's private\" ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Live in the open.\n[[RezenIt helps.]]",
+          "lead": "Shared progress, 1-on-1 accountability and a p*rn blocker.",
+          "features": [
+            "Shared progress",
+            "Accountability",
+            "P*rn blocker"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kitchen therapy: 6 cooking perks",
+      "seed": 12325,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#9CFFB8",
+        "a2": "#86C5FF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Kitchen therapy",
+          "title": "6 cooking perks [[for nights you'd usually spend on p*rn.]]",
+          "sub": "Hands busy. Phone down. Something real at the end."
+        },
+        {
+          "type": "list",
+          "title": "Perks [[1–3]]",
+          "items": [
+            "<b>It fills the evening</b> — p*rn's favourite slot.",
+            "<b>Hands busy</b> = no scrolling.",
+            "<b>Real reward</b> — you made something."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Perks [[4–6]]",
+          "items": [
+            "<b>Better food</b>, often better mood and sleep.",
+            "<b>Something to share</b> — invite people over.",
+            "<b>A new skill</b> to replace an old p*rn habit."
+          ],
+          "marks": [
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Start [[simple]]",
+          "body": "Eggs, pasta, a stir-fry.\n\n<b>You don't need talent. You need a plan for 7 PM.</b>"
+        },
+        {
+          "type": "list",
+          "title": "This [[week]]",
+          "items": [
+            "<b>Pick 3 recipes.</b>",
+            "<b>Shop on Sunday.</b>",
+            "<b>Cook at the risky time.</b>",
+            "<b>Cook for someone</b> once."
+          ],
+          "note": "Comment your go-to dish 👇"
+        },
+        {
+          "type": "cta",
+          "title": "Fill your evenings.\n[[RezenIt helps.]]",
+          "lead": "Daily actions, habit tracking and streaks.",
+          "features": [
+            "Daily actions",
+            "Habit tracking",
+            "Streaks"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 rules for AI chatbots without sliding into p*rn",
+      "seed": 12327,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#7FE7FF",
+        "a2": "#B79BFF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "New tech, old trap",
+          "title": "4 rules for AI chatbots [[so they don't slide into p*rn.]]",
+          "sub": "\"Companion\" apps can get explicit fast."
+        },
+        {
+          "type": "point",
+          "title": "[[No]] companion apps",
+          "body": "Apps built as AI girlfriends are built to hook you.\n\n<b>For many people they become p*rn with a voice.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "Use AI for [[tasks]]",
+          "body": "Study, code, plan.\n\n<b>Not for late-night \"company\".</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Rules [[3–4]]",
+          "items": [
+            "<b>No AI chats</b> after your cut-off time.",
+            "<b>Block NSFW AI</b> sites like any p*rn site."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Set [[up]]",
+          "items": [
+            "<b>Delete companion apps.</b>",
+            "<b>Add AI sites</b> to your blocker.",
+            "<b>Set a cut-off time.</b>",
+            "<b>Tell your ally</b> about this side door."
+          ],
+          "note": "Send this to someone who chats with AI late at night ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Tech that helps.\n[[RezenIt helps.]]",
+          "lead": "A p*rn blocker, an AI coach built for recovery and streaks.",
+          "features": [
+            "P*rn blocker",
+            "AI coach",
+            "Streaks"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Between jobs: 7 tactics for unstructured days",
+      "seed": 12329,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#A8FFDF",
+        "a2": "#9B8CFF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Between jobs",
+          "title": "7 tactics for job hunting [[without sliding into p*rn.]]",
+          "sub": "Unstructured days, rejection emails, too much screen time."
+        },
+        {
+          "type": "list",
+          "title": "Tactics [[1–3]]",
+          "items": [
+            "<b>Keep work hours</b> — 9 to 5 on the search.",
+            "<b>Leave the house</b> — library, café.",
+            "<b>Cap applications</b> per day, then stop."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Tactics [[4–5]]",
+          "items": [
+            "<b>Expect rejection</b> — plan what you'll do after one.",
+            "<b>Move daily</b> — job hunting is sitting."
+          ],
+          "marks": [
+            "4",
+            "5"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Tactics [[6–7]]",
+          "items": [
+            "<b>Talk to people</b> — networking beats p*rn isolation.",
+            "<b>Learn a skill</b> — certificates, courses."
+          ],
+          "marks": [
+            "6",
+            "7"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Tomorrow",
+          "items": [
+            "<b>Set your hours.</b>",
+            "<b>Pick your place.</b>",
+            "<b>Plan the evening</b> before it plans itself with p*rn.",
+            "<b>Tell a friend</b> how it's going."
+          ],
+          "note": "Send this to someone looking for work ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Stay on track.\n[[RezenIt helps.]]",
+          "lead": "Daily actions, a panic button and an AI coach.",
+          "features": [
+            "Daily actions",
+            "Panic button",
+            "AI coach"
+          ]
+        }
+      ]
+    }
+  ]
+}
