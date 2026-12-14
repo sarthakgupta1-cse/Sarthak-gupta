@@ -108,6 +108,8 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - 68% of ~15,000 people taking Recovery.com's online p*rn addiction self-assessment said they'd tried to cut down or stop and couldn't (self-selected sample — say so).
 - Only 9% of U.S. adults said they had tried to stop using p*rn but couldn't (Barna Group research on p*rn; general-population sample).
 - Young U.S. men were about 3× as likely as others to pay for creator p*rn such as subscription sites (16% vs 5%) and to view AI-generated p*rn (22% vs 7%) (Ipsos Consumer Tracker, "What's going on with young American men").
+- In a 2-year study of 2,806 census-matched U.S. adults (5 waves, 2022–24), more frequent p*rn use went with more depressive symptoms; the authors say it doesn't prove cause. Moral disapproval predicted less use, not depression (Engelhardt et al., 2026, Psychiatry Research).
+- Way et al. 2026 (Computers in Human Behavior, 1,316 adults): ~67% were "Early Engagers", the group with the highest distress. It concerns age of first exposure, so don't use it on slides (no-minors rule).
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -256,6 +258,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 13-12-26 Shalini: 6 things if you've tried to stop and couldn't (Recovery.com 68%) · 4 ways to explain p*rn addiction to someone who doesn't get it · 12 daily dares till Christmas · 4 rituals after work · "I'll stop when it gets bad" (harsh)
 - 13-12-26 Tanmay: "I've never actually tried" (Barna 9%, harsh) · 6 takeaways from Dry January · 5 steps after lying to your accountability partner · 4 red flags your circle is too shallow · 5 ways to use your competitive streak
 - 13-12-26 Yash: 5 traps of paid creator subscriptions (Ipsos 16% vs 5%) · "nobody's business" (harsh) · 6 cooking perks · 4 rules for AI chatbots/companion apps · 7 tactics for job hunting
+- 14-12-26 Shalini: 4 findings on p*rn and low mood (Engelhardt 2026, 2,806) · 4 moves when he won't admit his p*rn problem · 7 New Year's resolutions · 5 ways new parents can quit · 6 harsh truths about scrolling "just to unwind" (harsh)
+- 14-12-26 Tanmay: 4 signs your worry is worth acting on (LADbible 54%/49%) · 5 hard facts for guys waiting for a new flat (harsh) · 6 ways for long-distance relationships · 7 lessons from chess · 8 settings for a new phone
+- 14-12-26 Yash: 5 ways to rebuild real-life desire (meta-analysis 138,192) · "p*rn is not that deep, bro" (harsh) · 6 signs old passions are coming back · 4 habits at 1 AM alone · 5 tips for night owls
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
