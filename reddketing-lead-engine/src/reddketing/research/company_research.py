@@ -65,6 +65,17 @@ def gather_sources(candidate: Candidate, http: HttpClient, search: SearchProvide
             t, body = html_to_text(res.html, max_chars)
             col.add(res.final_url, "company_page", f"[{kind}] {t}", body)
 
+    # Y Combinator: the directory record (team size, location, hiring) and the company's YC page
+    # (founders and open jobs).
+    if candidate.directory_record:
+        col.add(candidate.yc_url or "https://www.ycombinator.com/companies", "third_party_page",
+                "Y Combinator startup directory", candidate.directory_record[:max_chars], "Y Combinator")
+    if candidate.yc_url:
+        res = http.get_text(candidate.yc_url)
+        if res.ok:
+            t, body = html_to_text(res.html, max_chars)
+            col.add(res.final_url + "#page", "third_party_page", t, body, "Y Combinator")
+
     # Funding hint from discovery (headline-level evidence)
     hint = candidate.funding_hint
     hint_url = hint.get("source_url") or (candidate.discovery_urls[0] if candidate.discovery_urls else "")

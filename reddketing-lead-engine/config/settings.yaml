@@ -30,6 +30,8 @@ targets:
   # When a pass ends with fewer than revenue_qualified_per_day leads, run up to this many extra
   # discovery + research passes (fresh search queries), within the LLM/search caps above.
   max_extra_passes: 3
+  # Owner rule: at least this share of each day's leads are US companies; Indian companies are excluded.
+  min_us_share: 0.65
   max_discovery_candidates: 260
   # Rejected companies may be re-researched after this many days if flagged reconsiderable.
   reconsider_after_days: 90
@@ -168,13 +170,14 @@ qualification:
 
 discovery:
   max_domain_guesses: 60
+  # Y Combinator companies from the free yc-oss copy of ycombinator.com/companies (US, active, software).
+  yc_dataset_url: "https://yc-oss.github.io/api/companies/all.json"
+  yc_candidates_per_pass: 30
   free_feeds:
     - {name: TechCrunch Venture, url: "https://techcrunch.com/category/venture/feed/", kind: funding}
     - {name: TechCrunch Startups, url: "https://techcrunch.com/category/startups/feed/", kind: funding}
     - {name: EU-Startups, url: "https://www.eu-startups.com/feed/", kind: funding}
     - {name: VentureBeat, url: "https://venturebeat.com/feed/", kind: funding}
-    - {name: Tech in Asia, url: "https://www.techinasia.com/feed", kind: funding}
-    - {name: Inc42 Buzz, url: "https://inc42.com/buzz/feed/", kind: funding}
   google_news_funding_queries:
     - '"raises" "seed round" app'
     - '"raises" "Series A" consumer app'

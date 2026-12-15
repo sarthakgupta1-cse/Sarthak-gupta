@@ -39,6 +39,10 @@ class Candidate(BaseModel):
     audience: str = "unknown"
     is_ai: bool = False
     subscription_hint: str = "unknown"  # yes / no / unknown, from the discovery items
+    country_hint: str = ""  # from the discovery items or a directory; "" = unknown
+    yc_batch: str = ""      # e.g. "Winter 2024" for Y Combinator companies
+    yc_url: str = ""        # the company's page in the YC directory (founders, team size, jobs)
+    directory_record: str = ""  # facts from the YC directory record, given to research as a source
 
 
 class ExtractedCandidate(BaseModel):
@@ -58,6 +62,8 @@ class ExtractedCandidate(BaseModel):
     # marketplace, one-time purchase, agency): dropped before research.
     is_ai_product: bool = False
     sells_subscription: Literal["yes", "no", "unknown"] = "unknown"
+    # Country of the company's headquarters if the items show it, e.g. "United States", "India"; else "".
+    country: str = ""
 
 
 class CandidateExtraction(BaseModel):
@@ -75,6 +81,12 @@ SignalType = Literal[
 BusinessModel = Literal["saas_subscription", "mobile_app_subscription", "ecommerce", "marketplace",
                         "freemium_consumer", "usage_based_api", "online_education", "other"]
 AudienceType = Literal["consumer", "prosumer", "developer", "smb_self_serve", "mixed", "enterprise_only"]
+
+
+class OpenRole(BaseModel):
+    title: str
+    high_paying: bool = False  # senior, engineering, product, data/ML, sales AE, manager or leadership role
+    source_id: str
 
 
 class PricePoint(BaseModel):
@@ -184,6 +196,7 @@ class ResearchExtraction(BaseModel):
     people: list[Person] = Field(default_factory=list)
     reddit: RedditAssessment
     hiring_growth_roles: bool = False
+    open_roles: list[OpenRole] = Field(default_factory=list)
     hiring_evidence_source_id: Optional[str] = None
     exclusion: Exclusion
     discrepancies: list[str] = Field(default_factory=list)

@@ -36,6 +36,9 @@ def scale_signals(p: CompanyProfile) -> list[str]:
             found.append(s.signal_type.replace("_", " "))
     if ex.hiring_growth_roles:
         found.append("hiring growth/marketing roles")
+    roles = high_paying_roles(p)
+    if len(roles) >= 2:
+        found.append(f"hiring for {len(roles)} high-paying roles ({', '.join(roles[:3])})")
     if ex.founded_year and ex.founded_year <= 2023:
         found.append(f"operating since {ex.founded_year}")
     return found
@@ -46,6 +49,22 @@ USER_COUNT_TYPES = ("total_users", "paying_customers", "business_customers", "ap
 
 def max_signal(p: CompanyProfile, *types: str) -> float:
     return max((s.numeric_value or 0 for s in p.extraction.signals if s.signal_type in types), default=0)
+
+
+def high_paying_roles(p: CompanyProfile) -> list[str]:
+    """Open senior/specialist roles that cite a real source (titles, de-duplicated)."""
+    ids = {d.id for d in p.sources}
+    seen: dict[str, None] = {}
+    for r in p.extraction.open_roles:
+        if r.high_paying and r.source_id in ids and r.title.strip():
+            seen.setdefault(r.title.strip()[:80], None)
+    return list(seen)
+
+
+def strong_scale(p: CompanyProfile, min_employees: int = 30, min_roles: int = 2) -> bool:
+    """Owner rules: 10,000+ users, 30+ employees, or hiring for several high-paying roles."""
+    return (has_10k_users(p) or max_signal(p, "employees") >= min_employees
+            or len(high_paying_roles(p)) >= min_roles)
 
 
 def has_10k_users(p: CompanyProfile) -> bool:
