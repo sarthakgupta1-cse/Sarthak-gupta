@@ -31,7 +31,7 @@ def extraction(**over) -> ResearchExtraction:
         "reddit": {"understandable_to_redditors": 4, "community_participation": 4, "recommendation_driven": 4,
                    "acquisition_challenge": 3, "active_marketing": 3, "consumer_or_prosumer": 4,
                    "naturally_discussed": 4, "subreddits": [], "explanation": "fit"},
-        "exclusion": {"excluded": False, "reason": "none"},
+        "exclusion": {"excluded": False, "reason": "none"}, "subscription": "recurring_plan",
     }
     base.update(over)
     return ResearchExtraction.model_validate(base)
@@ -517,7 +517,7 @@ def test_agencies_excluded_but_software_for_agencies_is_not(settings):
         ex = SimpleNamespace(exclusion=SimpleNamespace(excluded=reason != "none", reason=reason, explanation=""),
                              product_category=category, industry=industry, one_line_description=desc,
                              audience_type="smb_self_serve", reddit=SimpleNamespace(consumer_or_prosumer=3),
-                             official_website_confirmed=True)
+                             official_website_confirmed=True, subscription="recurring_plan")
         return SimpleNamespace(extraction=ex)
     agency = profile("Game and software development services (agency / outsourced studio)", "Game development",
                      "Digital product development agency")
@@ -553,3 +553,70 @@ def test_too_well_known_flag_excludes(settings):
                          audience_type="developer", reddit=SimpleNamespace(consumer_or_prosumer=3),
                          official_website_confirmed=True)
     assert exclusion_reason(SimpleNamespace(extraction=ex), settings).startswith("Too large / already well known")
+
+
+def test_leads_must_sell_a_monthly_subscription(settings):
+    from reddketing.qualification.reddketing_fit import exclusion_reason
+    ok = _profile(extraction())
+    assert exclusion_reason(ok, settings) == ""
+    for kind, word in (("one_time_purchase", "one-time"), ("physical_goods", "physical"),
+                       ("commission_or_marketplace", "marketplace"), ("free_only", "free"),
+                       ("usage_based_only", "pay-as-you-go")):
+        assert word in exclusion_reason(_profile(extraction(subscription=kind)), settings)
+    # Pricing unknown: a subscription business with listed monthly prices passes; without prices it does not.
+    priced = extraction(subscription="unknown",
+                        pricing=[{"plan_name": "Pro", "price_usd_per_month": 12, "source_id": "S1"}])
+    assert exclusion_reason(_profile(priced), settings) == ""
+    assert "No monthly subscription" in exclusion_reason(_profile(extraction(subscription="unknown")), settings)
+    shop = extraction(subscription="unknown", business_model="ecommerce",
+                      pricing=[{"plan_name": "Box", "price_usd_per_month": 30, "source_id": "S1"}])
+    assert "No monthly subscription" in exclusion_reason(_profile(shop), settings)
+
+
+def test_ai_products_researched_first_and_non_subscription_candidates_dropped():
+    from reddketing.discovery.candidate_filter import prioritise
+    from reddketing.discovery.startup_discovery import extract_candidates
+    from reddketing.models import Candidate, CandidateExtraction
+    from reddketing.providers.news_feeds import FeedItem
+    cands = [Candidate(name="Plain", audience="consumer", discovery_channels=["a", "b"]),
+             Candidate(name="Smart", audience="smb_self_serve", is_ai=True, subscription_hint="yes"),
+             Candidate(name="Maybe", audience="consumer", subscription_hint="yes")]
+    assert [c.name for c in prioritise(cands, 3)] == ["Smart", "Maybe", "Plain"]
+
+    class LLM:
+        def complete_json(self, system, user, model):
+            return CandidateExtraction.model_validate({"candidates": [
+                {"name": "Socks Co", "item_ids": ["I0"], "sells_subscription": "no"},
+                {"name": "Writer AI", "item_ids": ["I1"], "sells_subscription": "yes", "is_ai_product": True}]})
+    items = [FeedItem("Socks Co launches", "https://socks.example", "", "", "search:x", "search"),
+             FeedItem("Writer AI", "https://writerai.example", "", "", "search:x", "search")]
+    out = extract_candidates(LLM(), items, set())
+    assert [c.name for c in out] == ["Writer AI"] and out[0].is_ai and out[0].subscription_hint == "yes"
+
+
+def test_ai_categories_get_the_most_queries(settings):
+    from collections import Counter
+    from reddketing.discovery.search_engine import plan_discovery_queries
+    plan = plan_discovery_queries(settings.categories, date(2026, 12, 16), 30)
+    counts = Counter(k for k, _ in plan)
+    assert counts.most_common(1)[0][0] == "ai_products" and counts["ai_products"] >= 10
+    assert "ecommerce_consumer_brands" not in counts
+
+
+def test_search_switches_provider_when_out_of_credit(settings, tmp_path, monkeypatch):
+    from reddketing.monitoring.budget_tracker import BudgetTracker
+    from reddketing.providers.search_provider import build_search_provider
+
+    def handler(req):
+        if "brave" in str(req.url):
+            return httpx.Response(402, json={})
+        return httpx.Response(200, json={"organic": [{"title": "T", "link": "https://x.example", "snippet": "s"}]})
+    monkeypatch.setenv("BRAVE_SEARCH_API_KEY", "dummy")
+    monkeypatch.setenv("SERPER_API_KEY", "dummy")
+    monkeypatch.setenv("SEARCH_PROVIDER", "brave")
+    budget = BudgetTracker(settings)
+    s = build_search_provider(settings, budget, tmp_path, httpx.Client(transport=httpx.MockTransport(handler)))
+    assert s.name == "brave" and s.fallback.name == "serper"
+    assert [r.url for r in s.search("one")] == ["https://x.example"]
+    assert s.exhausted and [r.url for r in s.search("two")] == ["https://x.example"]
+    assert any("out of credit" in e for e in s.errors)

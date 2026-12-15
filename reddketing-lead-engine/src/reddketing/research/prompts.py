@@ -27,7 +27,11 @@ outsourcing and development-services firms: only companies selling their own pro
 up themselves), enterprise_only (sold through demos/contracts to large organisations, banks,
 governments, hospitals, manufacturers), deep_tech_or_hardware (robotics, chips, space, defence,
 biotech, medical devices, industrial hardware), or unknown. Reddketing wants consumer, prosumer,
-developer and smb_self_serve products. Give the company's official website only if it is visible in the
+developer and smb_self_serve products. Set `is_ai_product` true when AI is the core of what the
+product does (AI apps, agents, copilots, generators, AI developer tools), not just a side feature.
+Set `sells_subscription`: "yes" for software/apps sold on a monthly or annual plan, "no" for physical
+goods, DTC brands, marketplaces, one-time purchases, agencies and free-only products, "unknown" otherwise.
+Reddketing wants subscription software and apps, and prefers AI products. Give the company's official website only if it is visible in the
 items or you are confident of the exact domain; otherwise null. For funding announcements, capture
 round, amount in USD (convert only if the item states the currency amount; else null) and date.
 Return JSON only."""
@@ -66,6 +70,12 @@ Guidance:
   brand already discussed on Reddit: a category leader or household name (e.g. Cursor, Vercel, Linear,
   Supabase, Hostinger, Notion, Canva), a public company, valued at $1B or more, or likely to have
   100,000+ users or $5M+ monthly revenue. Reddketing targets small and mid-sized companies.
+- is_ai_product: true only when AI is the core of the product (AI apps, agents, copilots, generators,
+  AI developer tools), not when AI is a minor feature of an otherwise ordinary product.
+- subscription: how customers pay. "recurring_plan" when the sources show a paid monthly or annual
+  subscription plan (including freemium with a paid monthly tier); "one_time_purchase", "usage_based_only"
+  (pay-as-you-go/credits with no plan), "free_only", "physical_goods", "commission_or_marketplace";
+  "unknown" when the sources do not show pricing.
 - discrepancies: list conflicting numbers between sources instead of picking the attractive one.
 - competitors: the names of the company's 5 biggest direct competitors (products a buyer would
   compare it with). Names only. Your general knowledge may be used here; do not list the company itself.

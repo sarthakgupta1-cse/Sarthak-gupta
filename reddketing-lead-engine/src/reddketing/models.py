@@ -37,6 +37,8 @@ class Candidate(BaseModel):
     funding_hint: dict = Field(default_factory=dict)  # round, amount_usd, date, source_url
     is_funding_lead: bool = False
     audience: str = "unknown"
+    is_ai: bool = False
+    subscription_hint: str = "unknown"  # yes / no / unknown, from the discovery items
 
 
 class ExtractedCandidate(BaseModel):
@@ -52,6 +54,10 @@ class ExtractedCandidate(BaseModel):
     # dropped before research (no Reddit audience); "unknown" is kept.
     audience: Literal["consumer", "prosumer", "developer", "smb_self_serve", "enterprise_only",
                       "deep_tech_or_hardware", "unknown"] = "unknown"
+    # AI products are researched first. "no" = clearly sells no recurring plan (physical goods,
+    # marketplace, one-time purchase, agency): dropped before research.
+    is_ai_product: bool = False
+    sells_subscription: Literal["yes", "no", "unknown"] = "unknown"
 
 
 class CandidateExtraction(BaseModel):
@@ -163,6 +169,11 @@ class ResearchExtraction(BaseModel):
     industry: str
     business_model: BusinessModel
     audience_type: AudienceType
+    # AI-first product (AI is the core of what it sells, not a side feature).
+    is_ai_product: bool = False
+    # How customers pay. Only "recurring_plan" (monthly or annual subscription) qualifies as a lead.
+    subscription: Literal["recurring_plan", "one_time_purchase", "usage_based_only", "free_only",
+                          "physical_goods", "commission_or_marketplace", "unknown"] = "unknown"
     headquarters: Optional[str] = None
     country: Optional[str] = None
     founded_year: Optional[int] = None

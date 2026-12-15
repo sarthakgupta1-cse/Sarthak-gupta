@@ -18,7 +18,7 @@ def plan_discovery_queries(categories_cfg: dict, run_date: date, n_queries: int,
     templates = categories_cfg.get("query_templates", [])
     pool: list[tuple[str, str]] = []
     for key, cat in categories_cfg.get("categories", {}).items():
-        weight = 2 if cat.get("reddit_relevance") == "high" else 1
+        weight = int(cat.get("weight") or (2 if cat.get("reddit_relevance") == "high" else 1))
         for phrase in cat.get("phrases", []):
             pool.extend([(key, phrase)] * weight)
     rng.shuffle(pool)
