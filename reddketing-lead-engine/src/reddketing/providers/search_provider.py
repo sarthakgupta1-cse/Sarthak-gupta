@@ -164,6 +164,10 @@ def build_search_provider(settings, budget, cache_root, client=None) -> SearchPr
     choice = settings.search_provider
     cls = {"brave": BraveSearch, "serper": SerperSearch}.get(choice, NullSearch)
     provider = cls(settings, budget, cache_root, client)
+    other = {BraveSearch: SerperSearch, SerperSearch: BraveSearch}.get(cls)
+    if other and not provider.available and other(settings, budget, cache_root, client).available:
+        logger.warning("Search provider %s has no API key; using %s instead.", choice, other.name)
+        cls, provider = other, other(settings, budget, cache_root, client)
     if not provider.available and cls is not NullSearch:
         logger.warning("Search provider %s selected but its API key is missing; using free sources only.", choice)
         return NullSearch(settings, budget, cache_root, client)
