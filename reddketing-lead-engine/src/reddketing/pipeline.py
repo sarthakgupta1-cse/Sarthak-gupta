@@ -297,7 +297,8 @@ def research_phase(svc: Services, run_date: date, index: DuplicateIndex, query_s
     floor = float(s.get("targets.revenue_threshold_mrr_usd", 50000))
     min_signals = int(s.get("qualification.min_scale_signals_for_assumption", 1))
     ranked = sorted(((scale_signals(p), p) for p in backups),
-                    key=lambda t: (has_10k_users(t[1]), len(t[0]), t[1].scores.total), reverse=True)
+                    key=lambda t: (has_10k_users(t[1]), t[1].extraction.is_ai_product, len(t[0]),
+                                   t[1].scores.total), reverse=True)
     for signals, p in ranked:
         if below_floor_by_own_data(p, floor):
             p.list_type = "rejected"
@@ -320,8 +321,10 @@ def research_phase(svc: Services, run_date: date, index: DuplicateIndex, query_s
                                              reconsider_after=reconsider_date(run_date, 7)))
     # Prefer the $50K-$1M band; $1M-$5M companies rank after it.
     band_max = float(s.get("size_limits.target_max_mrr_usd", 1_000_000))
-    out.revenue.sort(key=lambda p: ((p.revenue.mrr_mid or 0) <= band_max, p.scores.total), reverse=True)
-    out.funded.sort(key=lambda p: p.scores.total, reverse=True)
+    # AI products first within each group (the owner asked to prioritise AI companies).
+    out.revenue.sort(key=lambda p: ((p.revenue.mrr_mid or 0) <= band_max, p.extraction.is_ai_product,
+                                    p.scores.total), reverse=True)
+    out.funded.sort(key=lambda p: (p.extraction.is_ai_product, p.scores.total), reverse=True)
     for overflow in out.revenue[n_rev:] + out.funded[n_fund:]:
         out.rejected.append(rejected_row(overflow, run_date.isoformat(), "Qualified but daily quota reached — deferred",
                                          reconsiderable=True, reconsider_after=reconsider_date(run_date, 1)))

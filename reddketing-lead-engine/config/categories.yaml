@@ -10,25 +10,62 @@ query_templates:
   - 'fastest growing {category} startups {year}'
   - '{category} "paying customers" OR "ARR" OR "MRR"'
   - '{category} "users" "pricing" "per month"'
+  - '{category} subscription "per month" startup'
+  - 'new {category} launched {year} pricing plans'
   - 'top {category} apps downloads {year}'
   - '{category} hiring "growth marketing" OR "head of growth"'
   - '{category} compared review {year}'
 
 categories:
-  software_technology:
+  # AI products come first: the owner asked to prioritise AI companies (about half of all queries).
+  ai_products:
     reddit_relevance: high
+    weight: 4
     phrases:
       - AI writing tool
       - AI image generator
       - AI video generator
+      - AI voice generator
       - AI agent platform
       - AI productivity app
       - AI automation platform
+      - AI meeting notes app
+      - AI coding assistant
+      - AI chatbot builder
+      - AI customer support software
+      - AI sales assistant
+      - AI marketing tool
+      - AI SEO tool
+      - AI presentation maker
+      - AI resume builder
+      - AI study app
+      - AI tutor app
+      - AI language learning app
+      - AI fitness coach app
+      - AI photo editor app
+      - AI headshot generator
+      - AI music generator
+      - AI transcription app
+      - AI research assistant
+      - AI email assistant
+      - AI note-taking app
+      - AI companion app
+      - AI app builder
+      - AI website builder
+      - AI design tool
+      - AI video editing app
+      - AI social media tool
+      - AI finance app
+      - AI health app
+      - LLM developer tool
+      - AI API platform
+  software_technology:
+    reddit_relevance: high
+    phrases:
       - browser extension productivity
       - developer tool
       - no-code app builder
       - website builder
-      - web hosting provider
       - design tool
       - note-taking app
       - password manager
@@ -37,11 +74,13 @@ categories:
       - screen recording software
       - self-serve SaaS for creators
       - API platform for developers
-      - open source developer tool company
+      - SaaS for small businesses
+      - scheduling software
+      - analytics SaaS
   consumer_apps:
     reddit_relevance: high
     phrases:
-      - fitness app
+      - fitness app subscription
       - meditation app
       - mental health app
       - personal budgeting app
@@ -51,38 +90,20 @@ categories:
       - language learning app
       - habit tracker app
       - sleep tracking app
-      - gaming app studio
       - personal development app
       - nutrition tracking app
       - journaling app
-  ecommerce_consumer_brands:
-    reddit_relevance: medium
-    phrases:
-      - DTC skincare brand
-      - DTC beauty brand
-      - men's grooming brand
-      - home fitness equipment brand
-      - consumer electronics brand
-      - DTC clothing brand
-      - home goods DTC brand
-      - pet products brand
-      - subscription box
-      - supplement brand
-      - mechanical keyboard brand
-      - outdoor gear DTC brand
-      - sleep products brand
+      - photo editing app
+      - productivity app subscription
   other_opportunities:
     reddit_relevance: medium
     phrases:
-      - online course platform
+      - online course platform subscription
       - creator economy platform
       - consumer fintech app
-      - travel booking platform
-      - online marketplace for consumers
       - online community platform
-      - freelancer marketplace
-      - digital product marketplace
-      - tutoring platform
+      - membership platform
+      - tutoring app subscription
       - resume builder
 
 # Purely enterprise-procurement categories that are rejected unless the company

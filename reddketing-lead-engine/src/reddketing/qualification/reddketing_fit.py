@@ -37,7 +37,30 @@ def exclusion_reason(profile: CompanyProfile, settings) -> str:
         return "Enterprise-only audience" + (f" ({', '.join(flags)})" if flags else "")
     if not ex.official_website_confirmed:
         return EXCLUSION_LABELS["wrong_website"]
+    if settings.get("qualification.require_subscription", True) and not has_subscription(profile):
+        return SUBSCRIPTION_LABELS.get(ex.subscription, SUBSCRIPTION_LABELS["unknown"])
     return ""
+
+
+SUBSCRIPTION_LABELS = {
+    "one_time_purchase": "No monthly subscription (sold as a one-time purchase)",
+    "usage_based_only": "No monthly subscription (pay-as-you-go only)",
+    "free_only": "No monthly subscription (free product)",
+    "physical_goods": "No monthly subscription (sells physical goods)",
+    "commission_or_marketplace": "No monthly subscription (marketplace or commission model)",
+    "unknown": "No monthly subscription plan found in public sources",
+}
+SUBSCRIPTION_MODELS = ("saas_subscription", "mobile_app_subscription")
+
+
+def has_subscription(profile: CompanyProfile) -> bool:
+    """A paid monthly (or annual) plan: stated by the research, or a subscription business with listed prices."""
+    ex = profile.extraction
+    if ex.subscription == "recurring_plan":
+        return True
+    if ex.subscription != "unknown":
+        return False
+    return ex.business_model in SUBSCRIPTION_MODELS and any((pp.price_usd_per_month or 0) > 0 for pp in ex.pricing)
 
 
 def reddit_suitability(profile: CompanyProfile) -> str:

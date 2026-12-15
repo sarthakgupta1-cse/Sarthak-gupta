@@ -135,10 +135,12 @@ AUDIENCE_RANK = {"consumer": 0, "prosumer": 0, "smb_self_serve": 1, "developer":
 
 
 def prioritise(cands: list[Candidate], limit: int, funded_share: float = 0.25) -> list[Candidate]:
-    """Keep a mix of funding leads and growth/launch leads; prefer Reddit-reachable audiences,
-    then multi-channel candidates."""
+    """Keep a mix of funding leads and growth/launch leads; prefer AI products, then subscription
+    products, then Reddit-reachable audiences, then multi-channel candidates."""
     def rank(c: Candidate):
-        return (AUDIENCE_RANK.get(c.audience, 2), -len(c.discovery_channels), 0 if c.website else 1)
+        sub = {"yes": 0, "unknown": 1}.get(c.subscription_hint, 2)
+        return (0 if c.is_ai else 1, sub, AUDIENCE_RANK.get(c.audience, 2), -len(c.discovery_channels),
+                0 if c.website else 1)
     funded = sorted([c for c in cands if c.is_funding_lead], key=rank)
     other = sorted([c for c in cands if not c.is_funding_lead], key=rank)
     n_f = min(len(funded), max(1, int(limit * funded_share)))

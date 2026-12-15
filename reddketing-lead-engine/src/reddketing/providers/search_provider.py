@@ -42,6 +42,9 @@ class SearchProvider:
         self.count = int(settings.get("search.results_per_query", 10))
         self.client = client or httpx.Client(timeout=20)
         self.errors: list[str] = []
+        # Used for the rest of the run once this provider says it is out of credit (HTTP 402).
+        self.fallback: SearchProvider | None = None
+        self.exhausted = False
 
     @property
     def available(self) -> bool:
@@ -53,6 +56,8 @@ class SearchProvider:
         cached = self.cache.get(key, self.ttl)
         if cached is not None:
             return [SearchResult(**r) for r in cached]
+        if self.exhausted:
+            return self.fallback.search(query, freshness=freshness, news=news) if self.fallback else []
         if not self.available:
             return []
         try:
@@ -74,6 +79,12 @@ class SearchProvider:
                 if "HTTP 4" in last and "HTTP 429" not in last:
                     break  # auth / bad request: do not retry
             backoff_sleep(attempt)
+        if last and "HTTP 402" in last:
+            self.exhausted = True
+            nxt = f"switching to {self.fallback.name} for the rest of the run" if self.fallback \
+                else "no other search provider has a key, so search is off for the rest of the run"
+            self._error(f"{self.name} search is out of credit (HTTP 402); {nxt}")
+            return self.fallback.search(query, freshness=freshness, news=news) if self.fallback else []
         self._error(f"search failed for {query!r}: {last}")
         return []
 
@@ -156,4 +167,11 @@ def build_search_provider(settings, budget, cache_root, client=None) -> SearchPr
     if not provider.available and cls is not NullSearch:
         logger.warning("Search provider %s selected but its API key is missing; using free sources only.", choice)
         return NullSearch(settings, budget, cache_root, client)
+    # The other provider, when its key is set, takes over if this one runs out of credit mid-run.
+    other = {BraveSearch: SerperSearch, SerperSearch: BraveSearch}.get(cls)
+    if other:
+        backup = other(settings, budget, cache_root, client)
+        if backup.available:
+            provider.fallback = backup
+            backup.errors = provider.errors  # one error list for the run log
     return provider

@@ -20,17 +20,17 @@ schedule:
   utc_cron: "30 2 * * *"
 
 targets:
-  revenue_qualified_per_day: 15
+  revenue_qualified_per_day: 20
   funded_per_day: 5
   revenue_threshold_mrr_usd: 50000
   funding_lookback_days: 180
   preferred_min_funding_usd: 1000000
   # Research more candidates than we need so qualification is real.
-  max_candidates_to_research: 60
+  max_candidates_to_research: 90
   # When a pass ends with fewer than revenue_qualified_per_day leads, run up to this many extra
   # discovery + research passes (fresh search queries), within the LLM/search caps above.
-  max_extra_passes: 2
-  max_discovery_candidates: 200
+  max_extra_passes: 3
+  max_discovery_candidates: 260
   # Rejected companies may be re-researched after this many days if flagged reconsiderable.
   reconsider_after_days: 90
 
@@ -63,7 +63,7 @@ llm:
       retry_cap_seconds: 15
       fallback_models: []
   max_output_tokens: 8000
-  max_calls_per_run: 180   # includes ~20 for Reddit-presence labelling
+  max_calls_per_run: 260   # includes ~25 for Reddit-presence labelling
   # Characters of page text passed per source document (keeps tokens and cost bounded).
   max_chars_per_document: 6000
   max_documents_per_company: 9
@@ -71,9 +71,9 @@ llm:
 search:
   provider_env: SEARCH_PROVIDER
   default_provider: brave
-  max_queries_per_run: 70   # first pass ~50; the rest for an extra pass when under 15 leads
-  extra_pass_discovery_queries: 12
-  discovery_queries_per_run: 20
+  max_queries_per_run: 110  # first pass ~70; the rest for extra passes when under the daily target
+  extra_pass_discovery_queries: 16
+  discovery_queries_per_run: 30
   research_queries_per_company: 2
   # Free search credit per calendar month (Brave includes $5). Subtracted from month-to-date spend.
   monthly_free_credit_usd: 5.0
@@ -107,8 +107,8 @@ budget:
   reduce_at_fraction: 0.8
   # At this fraction, paid APIs stop entirely for the rest of the month.
   stop_at_fraction: 1.0
-  reduced_max_candidates: 30
-  reduced_max_queries: 25
+  reduced_max_candidates: 40
+  reduced_max_queries: 35
 
 revenue_assumptions:
   # Used ONLY when a company does not disclose the input. Every use is labelled as an assumption.
@@ -162,6 +162,9 @@ qualification:
   # revenue evidence are assumed to meet the $50K MRR floor, ranked by business-scale signals
   # (paid pricing, funding, customer/user counts, press, hiring, age). Minimum signals required:
   min_scale_signals_for_assumption: 1
+  # Every lead must sell a paid monthly (or annual) subscription plan. One-time purchases, physical
+  # goods, marketplaces, pay-as-you-go-only and free products are rejected.
+  require_subscription: true
 
 discovery:
   max_domain_guesses: 60
@@ -175,12 +178,14 @@ discovery:
   google_news_funding_queries:
     - '"raises" "seed round" app'
     - '"raises" "Series A" consumer app'
-    - '"Series B" startup raises subscription'
-    - '"raised" funding DTC brand'
+    - '"Series A" AI startup raises'
+    - '"raises" AI startup subscription app'
     - '"pre-seed" AI app raises'
     - '"funding round" fintech app consumers'
     - '"raises" developer tool startup'
-    - '"secures" funding skincare OR wellness brand'
+    - '"secures" funding AI SaaS'
+    - '"raises" AI agent startup'
+    - '"seed round" generative AI app'
   hacker_news_min_points: 150
   # Domains that are directories / news / platforms, never a candidate's own site.
   non_company_domains: [techcrunch.com, venturebeat.com, eu-startups.com, techinasia.com, sifted.eu,

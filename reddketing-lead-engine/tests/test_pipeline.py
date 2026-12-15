@@ -19,14 +19,14 @@ def full_rows(sheets, tab):
     details = {d["Record ID"]: json.loads(d["Details (JSON)"]) for d in sheets.read_records(schema.LEAD_DETAILS)}
     return [{**details.get(r["Record ID"], {}), **r} for r in sheets.read_records(tab)]
 
-def test_1_fifteen_companies_researched_and_reported(settings, tmp_path):
-    companies = make_companies(20)
+def test_1_daily_quota_researched_and_reported(settings, tmp_path):
+    companies = make_companies(25)
     svc, llm, sender = build_world(settings, tmp_path, companies)
     res = run_pipeline(svc, run_date=D1)
     assert res.status == "success", res.message
-    assert res.revenue_count == 15                     # quota respected
+    assert res.revenue_count == 20                     # quota respected
     daily = svc.sheets.read_records(schema.DAILY)
-    assert len(daily) == 15
+    assert len(daily) == 20
     # overflow is deferred (recorded, reconsiderable tomorrow), not lost and not emailed
     deferred = [r for r in svc.sheets.read_records(schema.REJECTED) if "quota" in r["Reason for Rejection"]]
     assert len(deferred) == 5 and all(r["Can Be Reconsidered"] == "Yes" for r in deferred)
