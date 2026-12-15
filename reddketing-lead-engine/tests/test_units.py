@@ -620,3 +620,12 @@ def test_search_switches_provider_when_out_of_credit(settings, tmp_path, monkeyp
     assert [r.url for r in s.search("one")] == ["https://x.example"]
     assert s.exhausted and [r.url for r in s.search("two")] == ["https://x.example"]
     assert any("out of credit" in e for e in s.errors)
+
+
+def test_search_uses_the_provider_that_has_a_key(settings, tmp_path, monkeypatch):
+    from reddketing.monitoring.budget_tracker import BudgetTracker
+    from reddketing.providers.search_provider import build_search_provider
+    monkeypatch.setenv("SEARCH_PROVIDER", "brave")
+    monkeypatch.delenv("BRAVE_SEARCH_API_KEY", raising=False)
+    monkeypatch.setenv("SERPER_API_KEY", "dummy")
+    assert build_search_provider(settings, BudgetTracker(settings), tmp_path).name == "serper"

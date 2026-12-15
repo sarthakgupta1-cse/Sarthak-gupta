@@ -14,6 +14,9 @@ on:
     - cron: "41 3 * * *"   # 09:11 IST, backup
     - cron: "13 5 * * *"   # 10:43 IST, backup
     - cron: "47 7 * * *"   # 13:17 IST, last backup
+    # Top-up runs: keep the day's leads, look for 20 more, email only the new ones.
+    - cron: "17 9 * * *"   # 14:47 IST, top-up
+    - cron: "37 14 * * *"  # 20:07 IST, top-up
   workflow_dispatch:
     inputs:
       dry_run:
@@ -70,7 +73,7 @@ jobs:
       ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      SEARCH_PROVIDER: ${{ vars.SEARCH_PROVIDER || 'brave' }}
+      SEARCH_PROVIDER: ${{ vars.SEARCH_PROVIDER || 'serper' }}
       BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
       SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
       PRODUCT_HUNT_TOKEN: ${{ secrets.PRODUCT_HUNT_TOKEN }}
@@ -110,7 +113,7 @@ jobs:
           python -m reddketing.main run
           ${{ inputs.dry_run && '--dry-run' || '' }}
           ${{ inputs.force && '--force' || '' }}
-          ${{ inputs.add_leads && '--add-more' || '' }}
+          ${{ (inputs.add_leads || github.event.schedule == '17 9 * * *' || github.event.schedule == '37 14 * * *') && '--add-more' || '' }}
           ${{ inputs.run_date && format('--date {0}', inputs.run_date) || '' }}
 
       # One automatic retry for transient failures (network, rate limits, Gmail hiccups).
@@ -121,6 +124,7 @@ jobs:
           sleep 600
           python -m reddketing.main run \
             ${{ inputs.dry_run && '--dry-run' || '' }} \
+            ${{ (inputs.add_leads || github.event.schedule == '17 9 * * *' || github.event.schedule == '37 14 * * *') && '--add-more' || '' }} \
             ${{ inputs.run_date && format('--date {0}', inputs.run_date) || '' }}
 
       - name: Upload dry-run report

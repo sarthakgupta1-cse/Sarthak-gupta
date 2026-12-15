@@ -70,7 +70,7 @@ llm:
 
 search:
   provider_env: SEARCH_PROVIDER
-  default_provider: brave
+  default_provider: serper
   max_queries_per_run: 110  # first pass ~70; the rest for extra passes when under the daily target
   extra_pass_discovery_queries: 16
   discovery_queries_per_run: 30
@@ -101,7 +101,7 @@ pricing:
     none: 0.0
 
 budget:
-  monthly_budget_inr: 2000
+  monthly_budget_inr: 4000   # raised 2026-12-15: three runs a day
   inr_per_usd: 88.0
   # Above this fraction of the monthly budget, optional research calls are cut.
   reduce_at_fraction: 0.8
