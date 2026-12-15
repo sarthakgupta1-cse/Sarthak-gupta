@@ -110,6 +110,8 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - Young U.S. men were about 3× as likely as others to pay for creator p*rn such as subscription sites (16% vs 5%) and to view AI-generated p*rn (22% vs 7%) (Ipsos Consumer Tracker, "What's going on with young American men").
 - In a 2-year study of 2,806 census-matched U.S. adults (5 waves, 2022–24), more frequent p*rn use went with more depressive symptoms; the authors say it doesn't prove cause. Moral disapproval predicted less use, not depression (Engelhardt et al., 2026, Psychiatry Research).
 - Way et al. 2026 (Computers in Human Behavior, 1,316 adults): ~67% were "Early Engagers", the group with the highest distress. It concerns age of first exposure, so don't use it on slides (no-minors rule).
+- About 81% of men and 36.6% of women aged 16–59 in Britain said they'd watched p*rn in the past year — the first time the survey asked (Natsal-4, The Lancet, Nov 2026, ~6,700 people, data 2022–24). On slides say "men"/"women" in Britain's national survey; don't quote the 16–24 breakdown (includes under-18s).
+- 26% of surveyed Australian adults reported some experience with AI-generated p*rn; younger adults and men were more likely to have used it; relationship satisfaction didn't predict it (La Trobe University researchers, Archives of Sexual Behavior, Dec 2026; online convenience sample — say so).
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -261,6 +263,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 14-12-26 Shalini: 4 findings on p*rn and low mood (Engelhardt 2026, 2,806) · 4 moves when he won't admit his p*rn problem · 7 New Year's resolutions · 5 ways new parents can quit · 6 harsh truths about scrolling "just to unwind" (harsh)
 - 14-12-26 Tanmay: 4 signs your worry is worth acting on (LADbible 54%/49%) · 5 hard facts for guys waiting for a new flat (harsh) · 6 ways for long-distance relationships · 7 lessons from chess · 8 settings for a new phone
 - 14-12-26 Yash: 5 ways to rebuild real-life desire (meta-analysis 138,192) · "p*rn is not that deep, bro" (harsh) · 6 signs old passions are coming back · 4 habits at 1 AM alone · 5 tips for night owls
+- 15-12-26 Shalini: 5 takeaways from Britain's biggest sex survey (Natsal-4 81% / 36.6%) · 6 moves to like who you see in the mirror · 7 journal prompts for week one · 5 ways to keep p*rn out of a hotel stay · "p*rn doesn't affect my relationship" (harsh)
+- 15-12-26 Tanmay: "most people watch" doesn't make it fine (Barna 61%, harsh) · 6 ways when it's dark by 5 PM · 5 boxing rules for cravings · 6 checks before you install a new app · using p*rn to fall asleep (harsh)
+- 15-12-26 Yash: 4 reasons AI p*rn could hook you faster (La Trobe 2026, 26%) · rewarding a good week with p*rn (harsh) · 6 swaps for your lunch-break scroll · 7 reasons to get outside daily · 5 lessons from a near-miss
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
