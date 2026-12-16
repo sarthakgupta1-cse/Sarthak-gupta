@@ -52,6 +52,8 @@ def extract_candidates(llm, items: list[FeedItem], blocklist: set[str], *, batch
         for c in result.candidates:
             if c.audience in ("enterprise_only", "deep_tech_or_hardware"):
                 continue  # no Reddit-reachable audience: not worth paying to research
+            if "india" in (c.country or "").lower():
+                continue  # the owner does not want Indian companies
             if c.sells_subscription == "no":
                 continue  # no recurring plan (physical goods, marketplace, one-time sale): never a lead
             idx = [int(i[1:]) for i in c.item_ids if i.startswith("I") and i[1:].isdigit() and int(i[1:]) < len(batch)]
@@ -78,7 +80,7 @@ def extract_candidates(llm, items: list[FeedItem], blocklist: set[str], *, batch
                 discovery_channels=sorted({r.source for r in refs}) or ["unknown"],
                 discovery_urls=[r.url for r in refs][:5], discovery_note=c.why_relevant[:300],
                 funding_hint=hint, is_funding_lead=funding or c.is_funding_announcement, audience=c.audience,
-                is_ai=c.is_ai_product, subscription_hint=c.sells_subscription))
+                is_ai=c.is_ai_product, subscription_hint=c.sells_subscription, country_hint=c.country or ""))
     if batches and failed == batches:
         raise DiscoveryFailed(f"every discovery batch failed ({failed}/{batches}); last error: {last_error}")
     return out

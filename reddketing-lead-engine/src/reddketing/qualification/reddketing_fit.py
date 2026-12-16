@@ -22,6 +22,10 @@ def exclusion_reason(profile: CompanyProfile, settings) -> str:
     if ex.exclusion.excluded and ex.exclusion.reason != "none":
         label = EXCLUSION_LABELS.get(ex.exclusion.reason, ex.exclusion.reason)
         return f"{label}: {ex.exclusion.explanation}".strip(": ")
+    from ..discovery.candidate_filter import is_indian
+    if is_indian(getattr(ex, "country", "") or "", getattr(profile, "domain", "") or "",
+                 getattr(ex, "headquarters", "") or ""):
+        return "Indian company (excluded by the owner)"
     text = f"{ex.product_category} {ex.industry} {ex.one_line_description}".lower()
     for word in settings.categories.get("restricted_categories", []):
         if word.lower() in text:

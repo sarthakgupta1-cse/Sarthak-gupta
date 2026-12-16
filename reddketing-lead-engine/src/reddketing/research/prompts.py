@@ -31,7 +31,9 @@ developer and smb_self_serve products. Set `is_ai_product` true when AI is the c
 product does (AI apps, agents, copilots, generators, AI developer tools), not just a side feature.
 Set `sells_subscription`: "yes" for software/apps sold on a monthly or annual plan, "no" for physical
 goods, DTC brands, marketplaces, one-time purchases, agencies and free-only products, "unknown" otherwise.
-Reddketing wants subscription software and apps, and prefers AI products. Give the company's official website only if it is visible in the
+Set `country` to the headquarters country when the items show it (e.g. "United States", "India"), else "".
+Reddketing wants subscription software and apps, prefers AI products and US companies, and does not
+want Indian companies. Give the company's official website only if it is visible in the
 items or you are confident of the exact domain; otherwise null. For funding announcements, capture
 round, amount in USD (convert only if the item states the currency amount; else null) and date.
 Return JSON only."""
@@ -76,6 +78,10 @@ Guidance:
   subscription plan (including freemium with a paid monthly tier); "one_time_purchase", "usage_based_only"
   (pay-as-you-go/credits with no plan), "free_only", "physical_goods", "commission_or_marketplace";
   "unknown" when the sources do not show pricing.
+- country: the headquarters country (full name, e.g. "United States", "India", "United Kingdom").
+- open_roles: open job openings named in the sources (careers page, job board, YC directory), up to 15.
+  high_paying is true for senior, engineering, product, design, data/ML, account executive, manager,
+  director, head-of and VP roles; false for interns, support, operations assistants and other entry roles.
 - discrepancies: list conflicting numbers between sources instead of picking the attractive one.
 - competitors: the names of the company's 5 biggest direct competitors (products a buyer would
   compare it with). Names only. Your general knowledge may be used here; do not list the company itself.

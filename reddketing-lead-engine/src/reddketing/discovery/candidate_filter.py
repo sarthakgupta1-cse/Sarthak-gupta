@@ -13,6 +13,11 @@ from ..utils.normalize import (core_name, domain_label, is_hobby_host, is_non_co
 logger = logging.getLogger(__name__)
 
 
+def is_indian(country: str, domain: str = "", headquarters: str = "") -> bool:
+    d = (domain or "").lower()
+    return ("india" in f"{country} {headquarters}".lower()) or d.endswith(".in")
+
+
 @dataclass
 class FilterResult:
     accepted: list[Candidate] = field(default_factory=list)
@@ -104,6 +109,9 @@ def filter_candidates(cands: list[Candidate], index: DuplicateIndex, search: Sea
     for c in merge_in_batch(cands):
         c.name = " ".join(c.name.split())[:120]
         text = f"{c.name} {c.discovery_note}".lower()
+        if is_indian(c.country_hint, c.domain):
+            out.dropped.append((c, "Indian company (excluded by the owner)"))
+            continue
         hit = next((w for w in restricted if w in text), None)
         if hit:
             out.dropped.append((c, f"restricted category ({hit})"))
@@ -131,6 +139,19 @@ def filter_candidates(cands: list[Candidate], index: DuplicateIndex, search: Sea
     return out
 
 
+US_NAMES = ("united states", "usa", "u.s.", "us", "america")
+
+
+def is_us_country(country: str) -> bool:
+    c = (country or "").strip().lower()
+    return bool(c) and (c in US_NAMES or c.startswith("united states") or c.endswith(", usa"))
+
+
+def country_rank(country: str) -> int:
+    """US companies first (the owner wants 60-70% US), then unknown, then the rest."""
+    return 0 if is_us_country(country) else 1 if not (country or "").strip() else 2
+
+
 AUDIENCE_RANK = {"consumer": 0, "prosumer": 0, "smb_self_serve": 1, "developer": 1, "unknown": 2}
 
 
@@ -139,8 +160,8 @@ def prioritise(cands: list[Candidate], limit: int, funded_share: float = 0.25) -
     products, then Reddit-reachable audiences, then multi-channel candidates."""
     def rank(c: Candidate):
         sub = {"yes": 0, "unknown": 1}.get(c.subscription_hint, 2)
-        return (0 if c.is_ai else 1, sub, AUDIENCE_RANK.get(c.audience, 2), -len(c.discovery_channels),
-                0 if c.website else 1)
+        return (0 if c.is_ai else 1, country_rank(c.country_hint), sub, AUDIENCE_RANK.get(c.audience, 2),
+                -len(c.discovery_channels), 0 if c.website else 1)
     funded = sorted([c for c in cands if c.is_funding_lead], key=rank)
     other = sorted([c for c in cands if not c.is_funding_lead], key=rank)
     n_f = min(len(funded), max(1, int(limit * funded_share)))

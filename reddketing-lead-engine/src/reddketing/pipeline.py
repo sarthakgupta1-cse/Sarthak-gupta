@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import time
 from dataclasses import dataclass, field
@@ -25,7 +26,8 @@ from .database import schema
 from .database.duplicate_detection import DuplicateIndex, DuplicateMatch, KnownCompany, reconsider_date
 from .database.records import daily_row, details_row, funded_row, master_row, rejected_row
 from .database.run_state import LockHeld, RunState, RunStateStore
-from .discovery.candidate_filter import filter_candidates, prioritise
+from .discovery.candidate_filter import filter_candidates, is_us_country, prioritise
+from .discovery.yc_directory import yc_candidates
 from .discovery.funding_discovery import collect_funding_items
 from .discovery.startup_discovery import DiscoveryFailed, collect_launch_items, extract_candidates
 from .models import Candidate, CompanyProfile, Confidence
@@ -33,7 +35,7 @@ from .monitoring.budget_tracker import BudgetExceeded, BudgetTracker
 from .providers.llm_provider import LLMConfigError, LLMError
 from .qualification.opportunity_scoring import score_profile
 from .qualification.reddketing_fit import exclusion_reason
-from .qualification.scale_signals import (assume_floor, below_floor_by_own_data, has_10k_users, scale_signals,
+from .qualification.scale_signals import (assume_floor, below_floor_by_own_data, scale_signals, strong_scale,
                                           size_exclusion)
 from .reporting.report_generator import ReportData, render_daily_report, render_failure_report
 from .research.company_research import research_company
@@ -202,6 +204,13 @@ def research_phase(svc: Services, run_date: date, index: DuplicateIndex, query_s
         # Nothing could be read: report a failure rather than an empty "success".
         raise LLMError("AI model unavailable during discovery: " + discovery_failures[-1])
     cands = cands[: int(s.get("targets.max_discovery_candidates", 150))]
+    # Y Combinator directory: free, US-only, already filtered and ranked (AI, 30+ staff, hiring first).
+    try:
+        cands += yc_candidates(svc.free, s, run_date, lambda n, d: index.match(n, d) is not None,
+                               int(s.get("discovery.yc_candidates_per_pass", 30)), salt=query_salt)
+    except Exception as exc:  # noqa: BLE001 — an optional source must not stop the run
+        logger.warning("YC directory skipped: %s", exc)
+        out.errors.append(f"YC directory skipped: {exc}")
     out.discovered = len(cands)
 
     fr = filter_candidates(cands, index, svc.search, s, max_domain_lookups=8, today=run_date, http=svc.http)
@@ -268,7 +277,8 @@ def research_phase(svc: Services, run_date: date, index: DuplicateIndex, query_s
         score_profile(profile, run_date, lookback)
         too_big = size_exclusion(profile, s)
         reason = exclusion_reason(profile, s) or too_big
-        permanent = any(k in reason.lower() for k in ("restricted", "shut down", "spam", "not an operating"))
+        permanent = any(k in reason.lower() for k in ("restricted", "shut down", "spam", "not an operating",
+                                                       "indian company"))
         if reason:
             profile.list_type, profile.rejection_reason = "rejected", reason
             out.rejected.append(rejected_row(profile, run_date.isoformat(), reason, reconsiderable=not permanent,
@@ -297,8 +307,9 @@ def research_phase(svc: Services, run_date: date, index: DuplicateIndex, query_s
     floor = float(s.get("targets.revenue_threshold_mrr_usd", 50000))
     min_signals = int(s.get("qualification.min_scale_signals_for_assumption", 1))
     ranked = sorted(((scale_signals(p), p) for p in backups),
-                    key=lambda t: (has_10k_users(t[1]), t[1].extraction.is_ai_product, len(t[0]),
+                    key=lambda t: (strong_scale(t[1]), is_us(t[1]), t[1].extraction.is_ai_product, len(t[0]),
                                    t[1].scores.total), reverse=True)
+    max_non_us = n_rev - math.ceil(n_rev * float(s.get("targets.min_us_share", 0.65)))
     for signals, p in ranked:
         if below_floor_by_own_data(p, floor):
             p.list_type = "rejected"
@@ -306,6 +317,13 @@ def research_phase(svc: Services, run_date: date, index: DuplicateIndex, query_s
                                              f"Own data shows below ${floor:,.0f}/month "
                                              f"(up to ${p.revenue.mrr_high:,.0f})", reconsiderable=True,
                                              reconsider_after=reconsider_date(run_date, 90)))
+            continue
+        if len(out.revenue) < n_rev and len(signals) >= min_signals and not is_us(p) \
+                and sum(1 for q in out.revenue if not is_us(q)) >= max_non_us:
+            p.list_type = "rejected"
+            out.rejected.append(rejected_row(p, run_date.isoformat(), "Qualified but today's non-US share is full "
+                                             "(at least 65% of leads are US companies) — deferred",
+                                             reconsiderable=True, reconsider_after=reconsider_date(run_date, 1)))
             continue
         if len(out.revenue) < n_rev and len(signals) >= min_signals:
             assume_floor(p, floor, signals)
@@ -325,12 +343,36 @@ def research_phase(svc: Services, run_date: date, index: DuplicateIndex, query_s
     out.revenue.sort(key=lambda p: ((p.revenue.mrr_mid or 0) <= band_max, p.extraction.is_ai_product,
                                     p.scores.total), reverse=True)
     out.funded.sort(key=lambda p: (p.extraction.is_ai_product, p.scores.total), reverse=True)
+    # At least 65% US companies in each list (owner rule); the rest wait for a later run.
+    share = float(s.get("targets.min_us_share", 0.65))
+    out.revenue, held_rev = us_share(out.revenue, n_rev, share)
+    out.funded, held_fund = us_share(out.funded, n_fund, share)
+    for held in held_rev + held_fund:
+        out.rejected.append(rejected_row(held, run_date.isoformat(), "Qualified but today's non-US share is full "
+                                         "(at least 65% of leads are US companies) — deferred",
+                                         reconsiderable=True, reconsider_after=reconsider_date(run_date, 1)))
     for overflow in out.revenue[n_rev:] + out.funded[n_fund:]:
         out.rejected.append(rejected_row(overflow, run_date.isoformat(), "Qualified but daily quota reached — deferred",
                                          reconsiderable=True, reconsider_after=reconsider_date(run_date, 1)))
     out.revenue, out.funded = out.revenue[:n_rev], out.funded[:n_fund]
     out.errors += svc.search.errors + getattr(svc.free, "errors", [])[:10] + getattr(svc.llm, "errors", [])
     return out
+
+
+def is_us(p: CompanyProfile) -> bool:
+    return is_us_country(p.extraction.country or "") or is_us_country(p.candidate.country_hint)
+
+
+def us_share(profiles: list[CompanyProfile], n: int, share: float) -> tuple[list, list]:
+    """Keep order; allow at most n - ceil(n * share) non-US companies among the first n kept."""
+    max_non_us = n - math.ceil(n * share)
+    kept, held = [], []
+    for p in profiles:
+        if not is_us(p) and sum(1 for q in kept if not is_us(q)) >= max_non_us:
+            held.append(p)
+        else:
+            kept.append(p)
+    return kept, held
 
 
 def add_reddit_signals(svc: Services, out: ResearchOutcome, run_date: date) -> None:

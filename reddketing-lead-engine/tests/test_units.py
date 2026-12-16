@@ -629,3 +629,71 @@ def test_search_uses_the_provider_that_has_a_key(settings, tmp_path, monkeypatch
     monkeypatch.delenv("BRAVE_SEARCH_API_KEY", raising=False)
     monkeypatch.setenv("SERPER_API_KEY", "dummy")
     assert build_search_provider(settings, BudgetTracker(settings), tmp_path).name == "serper"
+
+
+def test_indian_companies_excluded(settings):
+    from reddketing.discovery.candidate_filter import is_indian
+    from reddketing.qualification.reddketing_fit import exclusion_reason
+    assert "Indian company" in exclusion_reason(_profile(extraction(country="India")), settings)
+    assert "Indian company" in exclusion_reason(_profile(extraction(headquarters="Bengaluru, India")), settings)
+    assert exclusion_reason(_profile(extraction(country="United States")), settings) == ""
+    assert is_indian("", "shop.co.in") and not is_indian("United States", "acme.com")
+
+
+def test_at_least_65_percent_us_leads():
+    from types import SimpleNamespace as NS
+    from reddketing.pipeline import us_share
+
+    def p(country):
+        return NS(extraction=NS(country=country), candidate=NS(country_hint=""))
+    profiles = [p("United Kingdom")] * 10 + [p("United States")] * 10 + [p("USA")] * 5
+    kept, held = us_share(profiles, 20, 0.65)
+    non_us = [x for x in kept if x.extraction.country == "United Kingdom"]
+    assert len(non_us) == 7 and len(held) == 3 and len(kept[:20]) == 20
+
+
+def test_30_employees_or_several_high_paying_roles_are_strong_signals():
+    from reddketing.models import SourceDoc
+    from reddketing.qualification.scale_signals import high_paying_roles, scale_signals, strong_scale
+    src1 = SourceDoc(id="S1", url="https://acme.example/careers", title="t", kind="company_page", text="jobs")
+    staff = _profile(extraction(signals=[{"signal_type": "employees", "value_text": "32 employees",
+                                          "numeric_value": 32, "claim_type": "third_party_estimate",
+                                          "source_id": "S1"}]))
+    staff.sources = [src1]
+    assert strong_scale(staff)
+    roles = _profile(extraction(open_roles=[
+        {"title": "Senior Backend Engineer", "high_paying": True, "source_id": "S1"},
+        {"title": "Head of Growth", "high_paying": True, "source_id": "S1"},
+        {"title": "Support Intern", "high_paying": False, "source_id": "S1"},
+        {"title": "Staff ML Engineer", "high_paying": True, "source_id": "S9"}]))  # S9 does not exist
+    roles.sources = [src1]
+    assert high_paying_roles(roles) == ["Senior Backend Engineer", "Head of Growth"]
+    assert strong_scale(roles) and any("2 high-paying roles" in s for s in scale_signals(roles))
+    small = _profile(extraction())
+    small.sources = [src1]
+    assert not strong_scale(small)
+
+
+def test_yc_directory_candidates(settings):
+    from reddketing.discovery.yc_directory import yc_candidates
+
+    def rec(name, **over):
+        base = {"name": name, "website": f"https://{name.lower()}.com", "status": "Active", "nonprofit": False,
+                "top_company": False, "regions": ["United States of America", "America / Canada"],
+                "industry": "B2B", "industries": ["B2B"], "tags": ["SaaS"], "team_size": 12, "isHiring": False,
+                "batch": "Winter 2023", "one_liner": "Tool", "url": f"https://www.ycombinator.com/companies/{name}"}
+        base.update(over)
+        return base
+    data = [rec("Plain"), rec("Robo", tags=["Robotics"]), rec("Indo", regions=["India"]),
+            rec("Dead", status="Inactive"), rec("Known"),
+            rec("Writer", tags=["Generative AI", "SaaS"], team_size=40, isHiring=True)]
+
+    class Free:
+        errors: list = []
+        def _get(self, url):
+            return httpx.Response(200, json=data)
+    out = yc_candidates(Free(), settings, date(2026, 12, 16), lambda n, d: n == "Known", 10)
+    assert [c.name for c in out] == ["Writer", "Plain"]
+    w = out[0]
+    assert w.is_ai and w.country_hint == "United States" and w.yc_batch == "Winter 2023"
+    assert "team size 40 employees" in w.directory_record and w.subscription_hint == "yes"
