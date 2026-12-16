@@ -161,8 +161,10 @@ qualification:
   min_total_score_revenue_list: 45
   min_total_score_funded_list: 45
   # The revenue list is always filled to targets.revenue_qualified_per_day. Companies without public
-  # revenue evidence are assumed to meet the $50K MRR floor, ranked by business-scale signals
-  # (paid pricing, funding, customer/user counts, press, hiring, age). Minimum signals required:
+  # revenue evidence are assumed to meet the $50K MRR floor only with real evidence of scale: 10,000+
+  # users, 30+ employees, 2+ high-paying open roles, $1M+ raised, 1,000+ app ratings or 100K+ monthly
+  # visits. Pricing, press and "partnerships" do not count. Companies whose own pages show they are tiny
+  # (under 10 staff, under 50 reviews, "small team"/"solo founder") are rejected. Minimum evidence items:
   min_scale_signals_for_assumption: 1
   # Every lead must sell a paid monthly (or annual) subscription plan. One-time purchases, physical
   # goods, marketplaces, pay-as-you-go-only and free products are rejected.

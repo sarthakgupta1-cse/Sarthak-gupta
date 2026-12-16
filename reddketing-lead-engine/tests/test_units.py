@@ -697,3 +697,18 @@ def test_yc_directory_candidates(settings):
     w = out[0]
     assert w.is_ai and w.country_hint == "United States" and w.yc_batch == "Winter 2023"
     assert "team size 40 employees" in w.directory_record and w.subscription_hint == "yes"
+
+
+def test_pricing_alone_is_not_evidence_of_50k():
+    from reddketing.qualification.scale_signals import scale_signals, tiny_business
+    priced = _profile(extraction(pricing=[{"plan_name": "Pro", "price_usd_per_month": 15, "source_id": "S1"}],
+                                 signals=[{"signal_type": "partnerships", "value_text": "Powered by Google Gemini",
+                                           "claim_type": "company_reported", "source_id": "S1"}]))
+    priced.sources = []
+    assert scale_signals(priced) == []
+    funded = _profile(extraction(funding={"total_funding_usd": 1_500_000}))
+    funded.sources = []
+    assert scale_signals(funded) == ["raised $1.5M"]
+    small = _profile(extraction(signals=[{"signal_type": "employees", "value_text": "the small team building the update",
+                                          "claim_type": "company_reported", "source_id": "S1"}]))
+    assert tiny_business(small) == '"small team"'

@@ -36,6 +36,7 @@ from .providers.llm_provider import LLMConfigError, LLMError
 from .qualification.opportunity_scoring import score_profile
 from .qualification.reddketing_fit import exclusion_reason
 from .qualification.scale_signals import (assume_floor, below_floor_by_own_data, scale_signals, strong_scale,
+                                          tiny_business,
                                           size_exclusion)
 from .reporting.report_generator import ReportData, render_daily_report, render_failure_report
 from .research.company_research import research_company
@@ -318,6 +319,13 @@ def research_phase(svc: Services, run_date: date, index: DuplicateIndex, query_s
                                              f"(up to ${p.revenue.mrr_high:,.0f})", reconsiderable=True,
                                              reconsider_after=reconsider_date(run_date, 90)))
             continue
+        tiny = tiny_business(p)
+        if tiny and not signals:
+            p.list_type = "rejected"
+            out.rejected.append(rejected_row(p, run_date.isoformat(), f"Own data shows a very small business "
+                                             f"({tiny}) and no evidence of ${floor:,.0f}/month", reconsiderable=True,
+                                             reconsider_after=reconsider_date(run_date, 90)))
+            continue
         if len(out.revenue) < n_rev and len(signals) >= min_signals and not is_us(p) \
                 and sum(1 for q in out.revenue if not is_us(q)) >= max_non_us:
             p.list_type = "rejected"
@@ -333,7 +341,9 @@ def research_phase(svc: Services, run_date: date, index: DuplicateIndex, query_s
                                     f"({len(signals)} business-scale signal(s))")
         else:
             why = (f"Fewer business-scale signals than the companies selected ({len(signals)})"
-                   if len(out.revenue) >= n_rev else "No business-scale signals found in public sources")
+                   if len(out.revenue) >= n_rev and signals else
+                   "No evidence of $50K/month (needs 10K+ users, 30+ staff, 2+ senior openings, $1M+ raised, "
+                   "1K+ app ratings or 100K+ monthly visits)")
             p.list_type = "rejected"
             out.rejected.append(rejected_row(p, run_date.isoformat(), why, reconsiderable=True,
                                              reconsider_after=reconsider_date(run_date, 7)))

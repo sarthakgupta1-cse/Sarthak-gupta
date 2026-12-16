@@ -5,43 +5,57 @@ labelled as such everywhere it is shown; no revenue figure is invented.
 """
 from __future__ import annotations
 
+import re
+
 from ..models import CompanyProfile
 
-USER_SIGNALS = {"paying_customers": 200, "business_customers": 200, "total_users": 10_000,
-                "app_downloads": 50_000, "app_ratings_count": 1_000, "reviews_count": 200,
-                "monthly_traffic": 100_000, "employees": 15}
+# Real evidence of a business big enough to assume $50K MRR. Public pricing, press mentions and vague
+# "partnerships" do not count: nearly every subscription product has them.
+EVIDENCE_FLOORS = {"app_ratings_count": 1_000, "monthly_traffic": 100_000}
+TINY_PHRASES = re.compile(r"\b(solo founder|one-person|one person|indie (developer|maker|hacker)|"
+                          r"small team|side project|husband and wife|two-person|2-person)\b", re.I)
 
 
 def scale_signals(p: CompanyProfile) -> list[str]:
+    """Evidence that lets the engine assume at least $50K MRR (owner rule, 2026-12-16): 10,000+ users,
+    30+ employees, 2+ high-paying open roles, $1M+ raised, 1,000+ app ratings or 100K+ monthly visits."""
     ex = p.extraction
     found: list[str] = []
-    users = max(((s.numeric_value or 0) for s in ex.signals
-                 if s.signal_type in ("total_users", "paying_customers", "business_customers")), default=0)
+    users = max_signal(p, "total_users", "paying_customers", "business_customers")
     if users >= 10_000:
         found.append(f"{users:,.0f} users (10,000+ users is taken as at least $50K MRR)")
-    paid = [pp for pp in ex.pricing if (pp.price_usd_per_month or 0) > 0]
-    if paid:
-        found.append(f"public paid pricing ({len(paid)} paid plan{'s' if len(paid) > 1 else ''})")
-    total_funding = ex.funding.total_funding_usd or ex.funding.latest_amount_usd or 0
-    if total_funding >= 3_000_000:
-        found.append(f"raised ${total_funding / 1e6:,.1f}M")
-    seen: set[str] = set()
-    for s in ex.signals:
-        floor = USER_SIGNALS.get(s.signal_type)
-        if floor and (s.numeric_value or 0) >= floor and s.signal_type not in seen:
-            seen.add(s.signal_type)
-            found.append(f"{s.signal_type.replace('_', ' ')}: {s.value_text[:80]}")
-        elif s.signal_type in ("press_coverage", "advertising_activity", "partnerships") and s.signal_type not in seen:
-            seen.add(s.signal_type)
-            found.append(s.signal_type.replace("_", " "))
-    if ex.hiring_growth_roles:
-        found.append("hiring growth/marketing roles")
+    employees = max_signal(p, "employees")
+    if employees >= 30:
+        found.append(f"{employees:,.0f} employees")
     roles = high_paying_roles(p)
     if len(roles) >= 2:
         found.append(f"hiring for {len(roles)} high-paying roles ({', '.join(roles[:3])})")
-    if ex.founded_year and ex.founded_year <= 2023:
-        found.append(f"operating since {ex.founded_year}")
+    total_funding = ex.funding.total_funding_usd or ex.funding.latest_amount_usd or 0
+    if total_funding >= 1_000_000:
+        found.append(f"raised ${total_funding / 1e6:,.1f}M")
+    for kind, floor in EVIDENCE_FLOORS.items():
+        val = max_signal(p, kind)
+        if val >= floor:
+            found.append(f"{kind.replace('_', ' ')}: {val:,.0f}")
     return found
+
+
+def tiny_business(p: CompanyProfile) -> str:
+    """Why the company's own data says it is very small; empty if nothing says so."""
+    ex = p.extraction
+    employees = [s.numeric_value for s in ex.signals if s.signal_type == "employees" and s.numeric_value]
+    if employees and max(employees) < 10:
+        return f"{max(employees):,.0f} employees"
+    ratings = [s.numeric_value for s in ex.signals
+               if s.signal_type in ("app_ratings_count", "reviews_count") and s.numeric_value is not None]
+    if ratings and max(ratings) < 50:
+        return f"only {max(ratings):,.0f} reviews/ratings"
+    for s in ex.signals:
+        m = TINY_PHRASES.search(s.value_text or "")
+        if m:
+            return f'"{m.group(0)}"'
+    m = TINY_PHRASES.search(ex.research_notes or "")
+    return f'"{m.group(0)}"' if m else ""
 
 
 USER_COUNT_TYPES = ("total_users", "paying_customers", "business_customers", "app_downloads")
