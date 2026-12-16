@@ -89,6 +89,9 @@ class FakeFree:
         self.errors = []
         self.requests_made = 0
 
+    def _get(self, url, **kw):
+        return None  # no YC dataset in tests
+
     def rss(self, url, name, kind, max_age_days):
         return self.funding_items if kind == "funding" and "techcrunch.com/category/venture" in url else []
 

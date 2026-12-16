@@ -229,16 +229,26 @@ def test_research_stops_when_first_companies_all_fail(settings, tmp_path):
 
 
 def test_revenue_list_filled_to_target_with_assumed_companies(settings, tmp_path):
-    companies = make_companies(6)
-    for c in companies[2:]:
-        c.update(no_signals=True)  # no public revenue evidence
+    companies = make_companies(7)
+    staff = {"signal_type": "employees", "value_text": "35 employees", "numeric_value": 35,
+             "as_of": "", "claim_type": "third_party_estimate", "source_id": "S1"}
+    for c in companies[2:5]:
+        c.update(no_signals=True, extra_signals=[staff])  # no revenue evidence, but 35 employees
+    companies[5].update(no_signals=True)  # only public pricing: not enough to assume $50K
+    companies[6].update(no_signals=True, extra_signals=[{   # own page: a tiny indie app
+        "signal_type": "app_ratings_count", "value_text": "4 App Store reviews", "numeric_value": 4,
+        "as_of": "", "claim_type": "company_reported", "source_id": "S1"}])
     svc, _, sender = build_world(settings, tmp_path, companies)
     res = run_pipeline(svc, run_date=D1)
     rows = full_rows(svc.sheets, schema.DAILY)
-    assert res.status == "success" and len(rows) == 6
+    assert res.status == "success" and len(rows) == 5
     assumed = [r for r in rows if r["Revenue Confidence"] == "Assumed"]
-    assert len(assumed) == 4 and all(r["Estimated MRR Minimum"] in ("50000", 50000, "50000.0") for r in assumed)
+    assert len(assumed) == 3 and all(r["Estimated MRR Minimum"] in ("50000", 50000, "50000.0") for r in assumed)
+    assert all("35 employees" in r["Revenue Calculation"] for r in assumed)
     assert "assumed, not verified" in sender.sent[0]["html"]
+    rejected = {r["Company Name"]: r["Reason for Rejection"] for r in svc.sheets.read_records(schema.REJECTED)}
+    assert rejected[companies[5]["name"]].startswith("No evidence of $50K/month")
+    assert rejected[companies[6]["name"]].startswith("Own data shows a very small business (only 4 reviews")
 
 
 def test_too_large_owned_and_below_floor_companies_are_not_leads(settings, tmp_path):
