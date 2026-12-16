@@ -39,6 +39,10 @@ on:
         description: "Only update the sheet: remove dropped columns and rewrite all outreach messages (no lead run)"
         type: boolean
         default: false
+      backfill_discord:
+        description: "Only update the sheet: fill the Discord column for existing leads (no lead run)"
+        type: boolean
+        default: false
 
 # Single writer: never run two copies at once; a second trigger waits instead of cancelling.
 concurrency:
@@ -105,9 +109,13 @@ jobs:
         if: inputs.migrate_sheet
         run: python -m reddketing.main migrate-sheet --redo
 
+      - name: Fill Discord for existing leads
+        if: inputs.backfill_discord
+        run: python -m reddketing.main backfill-discord
+
       - name: Run pipeline
         id: run1
-        if: ${{ !inputs.migrate_sheet }}
+        if: ${{ !inputs.migrate_sheet && !inputs.backfill_discord }}
         continue-on-error: true
         run: >
           python -m reddketing.main run

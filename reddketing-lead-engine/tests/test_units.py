@@ -712,3 +712,52 @@ def test_pricing_alone_is_not_evidence_of_50k():
     small = _profile(extraction(signals=[{"signal_type": "employees", "value_text": "the small team building the update",
                                           "claim_type": "company_reported", "source_id": "S1"}]))
     assert tiny_business(small) == '"small team"'
+
+
+def test_discord_links_found_and_checked():
+    from reddketing.research.discord import describe, find_discord_links
+    html = ('<a href="https://discord.gg/acme">Join</a> <a href="https://discord.com/invite/acme">x</a>'
+            '<a href="https://discordapp.com/invite/Old-1">old</a> <a href="https://discord.com/blog">no</a>')
+    assert find_discord_links(html) == ["https://discord.gg/acme", "https://discord.gg/Old-1"]
+
+    class Free:
+        def _get(self, url):
+            if "/Old-1" in url:
+                return None  # expired invite
+            return httpx.Response(200, json={"guild": {"name": "Acme Community"}, "approximate_member_count": 4321})
+    assert describe(Free(), ["https://discord.gg/Old-1", "https://discord.gg/acme"]) == \
+        "https://discord.gg/acme (Acme Community, ~4,321 members)"
+    assert describe(Free(), ["https://discord.gg/Old-1"]) == ""
+
+
+def test_discord_backfill_fills_existing_rows_once():
+    from types import SimpleNamespace as NS
+    from reddketing.database import schema
+    from reddketing.database.google_sheets import MemorySheets
+    from reddketing.database.migrate import backfill_discord
+    sheets = MemorySheets()
+    sheets.ensure_schema()
+    sheets.append_rows(schema.DAILY, [{"Record ID": "d1", "Company Name": "Acme", "Official Domain": "acme.com",
+                                       "Website": "https://acme.com"},
+                                      {"Record ID": "d2", "Company Name": "Quiet", "Official Domain": "quiet.com",
+                                       "Website": "https://quiet.com"}])
+    sheets.append_rows(schema.MASTER, [{"Company Key": "acme.com", "Company Name": "Acme",
+                                        "Official Domain": "acme.com", "Website": "https://acme.com"}])
+    fetched = []
+
+    class Http:
+        def get_text(self, url):
+            fetched.append(url)
+            html = '<a href="https://discord.gg/acme">Discord</a>' if "acme" in url else "<p>hi</p>"
+            return NS(ok=True, html=html)
+
+    class Free:
+        def _get(self, url):
+            return httpx.Response(200, json={"guild": {"name": "Acme"}, "approximate_member_count": 50})
+    result = backfill_discord(sheets, Http(), Free())
+    daily = {r["Record ID"]: r["Discord"] for r in sheets.read_records(schema.DAILY)}
+    assert daily == {"d1": "https://discord.gg/acme (Acme, ~50 members)", "d2": "Not linked on the website"}
+    assert sheets.read_records(schema.MASTER)[0]["Discord"].startswith("https://discord.gg/acme")
+    assert len(fetched) == 2 and result["with_discord"] == 1
+    backfill_discord(sheets, Http(), Free())
+    assert len(fetched) == 2  # already filled: nothing fetched again

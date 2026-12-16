@@ -21,7 +21,7 @@ REMOVED_COLUMNS = {
 }
 
 CONTACT_COLS = ["Founder Names", "Decision-Maker Names", "Decision-Maker Designations", "LinkedIn URLs",
-                "Public Business Email"]
+                "Public Business Email", "Discord"]
 
 COLUMNS: dict[str, list[str]] = {
     DAILY: [
@@ -39,14 +39,14 @@ COLUMNS: dict[str, list[str]] = {
         "Headquarters", "Country", "List Type", "First Discovered Date", "Last Updated Date", "Emailed Date",
         "Times Seen", "Total Funding",
         "Latest Funding Round", "Latest Funding Date", "Decision-Maker Names", "LinkedIn URLs",
-        "Public Business Email", "Primary Sources", "Notes",
+        "Public Business Email", "Discord", "Primary Sources", "Notes",
     ],
     FUNDED: [
         "Record ID", "Discovery Date", "Company Name", "Normalized Company Name", "Official Domain", "Website",
         "Product Description", "Industry", "Headquarters", "Funding Round", "Amount Raised (USD)",
         "Announcement Date", "Lead Investors", "Total Known Funding (USD)",
         "Reddit Marketing Opportunity", "Relevant Subreddits", "Decision-Maker Names",
-        "Decision-Maker Designations", "LinkedIn URLs", "Public Business Email",
+        "Decision-Maker Designations", "LinkedIn URLs", "Public Business Email", "Discord",
         "Top Competitors", "Reddit Presence", "Reddit Mention Links", "Outreach Message",
     ],
     REJECTED: [

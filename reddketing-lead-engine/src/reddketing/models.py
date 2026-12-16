@@ -297,6 +297,7 @@ class CompanyProfile(BaseModel):
     traffic_note: str = "Not publicly available"
     reddit_presence: dict = Field(default_factory=dict)  # from research/reddit_signals.py
     outreach: dict = Field(default_factory=dict)  # from research/outreach.py: subreddit, members, competitor
+    discord: str = ""  # Discord invite linked from the company's own pages, with server name and members
 
     def source_url(self, source_id: Optional[str]) -> str:
         for s in self.sources:
