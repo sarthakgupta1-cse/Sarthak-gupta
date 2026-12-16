@@ -104,3 +104,36 @@ def _add_missing_tabs(sheets) -> None:
         sheets.add_missing_tabs()
     else:  # MemorySheets
         sheets.tabs.setdefault(schema.LEAD_DETAILS, [list(schema.COLUMNS[schema.LEAD_DETAILS])])
+
+
+DISCORD_TABS = {schema.DAILY: "Record ID", schema.FUNDED: "Record ID", schema.MASTER: "Company Key"}
+
+
+def backfill_discord(sheets, http, free, *, max_minutes: float = 60) -> dict:
+    """Owner request (2026-12-16): fill the Discord column for leads already in the sheet.
+
+    Reads each company's homepage once (shared across tabs) and keeps only invites that Discord
+    confirms. Rows that already have a value are skipped, so it is safe to run again."""
+    from ..research.discord import describe, find_discord_links
+    sheets.ensure_schema()
+    deadline = time.monotonic() + max_minutes * 60
+    found: dict[str, str] = {}
+    written = {}
+    for tab, key_col in DISCORD_TABS.items():
+        values: dict[str, str] = {}
+        for r in sheets.read_records(tab):
+            key, domain = r.get(key_col, ""), (r.get("Official Domain") or "").strip()
+            if not key or not domain or (r.get("Discord") or "").strip():
+                continue
+            if domain not in found:
+                if time.monotonic() > deadline:
+                    break
+                res = http.get_text(r.get("Website") or f"https://{domain}")
+                links = find_discord_links(res.html) if res.ok else []
+                found[domain] = (describe(free, links) if links else "") or "Not linked on the website"
+            values[key] = found[domain]
+        if values:
+            written[tab] = sheets.write_column(tab, key_col, "Discord", values)
+            logger.info("discord written for %s: %s", tab, written[tab])
+    servers = sum(1 for v in found.values() if v.startswith("http"))
+    return {"checked": len(found), "with_discord": servers, "written": written}

@@ -59,6 +59,8 @@ Note: fewer than 15 new leads today (after excluding duplicates, agencies and co
    Decision-makers: {{ r["Decision-Maker Designations"] | lines | join("; ") }}
    LinkedIn: {{ r["LinkedIn URLs"] | lines | join("; ") }}
    Public email: {{ r["Public Business Email"] | lines | join("; ") }}
+{% if r["Discord"] and r["Discord"].startswith("http") %}   Discord: {{ r["Discord"] }}
+{% endif %}
    Sources: {{ (r["Primary Sources"] | lines)[:5] | join(" ") }}
 {% else %}
 No company met the revenue-qualification bar today.

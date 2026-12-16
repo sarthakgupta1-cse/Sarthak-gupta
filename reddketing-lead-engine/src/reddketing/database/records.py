@@ -41,6 +41,7 @@ def _contacts(p: CompanyProfile) -> dict:
         "Decision-Maker Designations": "\n".join(f"{c.name} — {c.title}" for c in p.contacts) or NA,
         "LinkedIn URLs": "\n".join(f"{c.name}: {c.linkedin_url}" for c in p.contacts if c.linkedin_url) or "Not found in public sources",
         "Public Business Email": "\n".join(emails) or "Not publicly verified",
+        "Discord": getattr(p, "discord", "") or "Not linked on the website",
         "Contact Verification Status": "\n".join(statuses) or "No decision-makers identified in public sources",
     }
 
@@ -192,7 +193,7 @@ def master_row(p: CompanyProfile, run_date: str, list_type: str) -> dict:
         "Revenue Confidence": c["Revenue Confidence"], "Total Funding": c["Total Funding"],
         "Latest Funding Round": c["Latest Funding Round"], "Latest Funding Date": c["Latest Funding Date"],
         "Decision-Maker Names": c["Decision-Maker Names"], "LinkedIn URLs": c["LinkedIn URLs"],
-        "Public Business Email": c["Public Business Email"],
+        "Public Business Email": c["Public Business Email"], "Discord": c["Discord"],
         "Total Opportunity Score": c.get("Total Opportunity Score", ""), "Primary Sources": c["Primary Sources"],
         "Lead Status": "New" if list_type != "rejected" else "Rejected", "Notes": "",
     }

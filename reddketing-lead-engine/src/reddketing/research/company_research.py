@@ -15,6 +15,7 @@ from ..utils.normalize import is_non_company_domain, root_domain
 from ..utils.text import digits_variants, extract_links, html_to_text
 from . import prompts
 from .contact_research import validate_people
+from .discord import describe as describe_discord, find_discord_links
 from .funding_research import validate_funding
 from .pricing_research import pick_internal_pages
 from .revenue_estimator import apply_to_profile
@@ -42,8 +43,8 @@ class SourceCollector:
 
 
 def gather_sources(candidate: Candidate, http: HttpClient, search: SearchProvider, free: FreeSources,
-                   settings, *, query_budget: int) -> tuple[list[SourceDoc], list[str], str]:
-    """Returns (sources, all_domains_seen, homepage_error)."""
+                   settings, *, query_budget: int) -> tuple[list[SourceDoc], list[str], str, list[str]]:
+    """Returns (sources, all_domains_seen, homepage_error, discord_links_on_company_pages)."""
     max_chars = int(settings.llm_setting("max_chars_per_document", 6000))
     max_docs = int(settings.llm_setting("max_documents_per_company", 9))
     blocklist = settings.non_company_domains
@@ -51,7 +52,8 @@ def gather_sources(candidate: Candidate, http: HttpClient, search: SearchProvide
     domains = {candidate.domain}
     home = http.get_text(candidate.website or f"https://{candidate.domain}")
     if not home.ok:
-        return [], sorted(domains), home.error or f"HTTP {home.status}"
+        return [], sorted(domains), home.error or f"HTTP {home.status}", []
+    discord = find_discord_links(home.html)
     final_root = root_domain(home.final_url)
     if final_root:
         domains.add(final_root)
@@ -64,6 +66,7 @@ def gather_sources(candidate: Candidate, http: HttpClient, search: SearchProvide
         if res.ok:
             t, body = html_to_text(res.html, max_chars)
             col.add(res.final_url, "company_page", f"[{kind}] {t}", body)
+            discord += [u for u in find_discord_links(res.html) if u not in discord]
 
     # Y Combinator: the directory record (team size, location, hiring) and the company's YC page
     # (founders and open jobs).
@@ -111,7 +114,8 @@ def gather_sources(candidate: Candidate, http: HttpClient, search: SearchProvide
     # Keep company pages + best third-party pages within the document budget; snippets are short.
     pages = [d for d in col.docs if d.kind in ("company_page", "third_party_page")][:max_docs]
     small = [d for d in col.docs if d.kind not in ("company_page", "third_party_page")][:16]
-    return pages + small, sorted(d for d in domains if d and not is_non_company_domain(d, blocklist)), ""
+    return (pages + small, sorted(d for d in domains if d and not is_non_company_domain(d, blocklist)), "",
+            discord)
 
 
 _SCALE = {"thousand": 1e3, "k": 1e3, "million": 1e6, "mn": 1e6, "mm": 1e6, "m": 1e6,
@@ -185,7 +189,8 @@ def validate_extraction(ex: ResearchExtraction, sources: list[SourceDoc], compan
 def research_company(candidate: Candidate, *, http: HttpClient, search: SearchProvider, free: FreeSources,
                      llm, settings, today: date, query_budget: int) -> CompanyProfile | str:
     """Returns a CompanyProfile, or an error string if the company could not be researched."""
-    sources, domains, err = gather_sources(candidate, http, search, free, settings, query_budget=query_budget)
+    sources, domains, err, discord_links = gather_sources(candidate, http, search, free, settings,
+                                                          query_budget=query_budget)
     if err or not sources:
         return f"official website unreachable ({err or 'no content'})"
     context = candidate.discovery_note
@@ -203,5 +208,10 @@ def research_company(candidate: Candidate, *, http: HttpClient, search: SearchPr
         revenue=RevenueEstimate(method="pending"), contacts=contacts, research_date=today,
         validation_notes=notes + contact_notes)
     profile.validation_notes += validate_funding(profile)
+    try:
+        profile.discord = describe_discord(free, discord_links) if discord_links else ""
+    except Exception as exc:  # noqa: BLE001 — optional extra, never fails the research
+        logger.warning("discord lookup failed for %s: %s", candidate.name, exc)
+        profile.discord = discord_links[0] if discord_links else ""
     apply_to_profile(profile, settings)
     return profile
