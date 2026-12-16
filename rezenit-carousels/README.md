@@ -112,6 +112,7 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - Way et al. 2026 (Computers in Human Behavior, 1,316 adults): ~67% were "Early Engagers", the group with the highest distress. It concerns age of first exposure, so don't use it on slides (no-minors rule).
 - About 81% of men and 36.6% of women aged 16–59 in Britain said they'd watched p*rn in the past year — the first time the survey asked (Natsal-4, The Lancet, Nov 2026, ~6,700 people, data 2022–24). On slides say "men"/"women" in Britain's national survey; don't quote the 16–24 breakdown (includes under-18s).
 - 26% of surveyed Australian adults reported some experience with AI-generated p*rn; younger adults and men were more likely to have used it; relationship satisfaction didn't predict it (La Trobe University researchers, Archives of Sexual Behavior, Dec 2026; online convenience sample — say so).
+- In 8,705 Hungarian adults (18–89, mean age 23; online survey, 2018 data), 4.8% met symptom criteria for problematic p*rn use but only 3.1% called themselves addicted; 63.7% of those meeting the criteria didn't see themselves as addicted (Széll et al., Frontiers in Psychiatry, Sept 2026). Self-report, cross-sectional; not a formal diagnosis.
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -266,6 +267,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 15-12-26 Shalini: 5 takeaways from Britain's biggest sex survey (Natsal-4 81% / 36.6%) · 6 moves to like who you see in the mirror · 7 journal prompts for week one · 5 ways to keep p*rn out of a hotel stay · "p*rn doesn't affect my relationship" (harsh)
 - 15-12-26 Tanmay: "most people watch" doesn't make it fine (Barna 61%, harsh) · 6 ways when it's dark by 5 PM · 5 boxing rules for cravings · 6 checks before you install a new app · using p*rn to fall asleep (harsh)
 - 15-12-26 Yash: 4 reasons AI p*rn could hook you faster (La Trobe 2026, 26%) · rewarding a good week with p*rn (harsh) · 6 swaps for your lunch-break scroll · 7 reasons to get outside daily · 5 lessons from a near-miss
+- 16-12-26 Shalini: 4 conversations for women who fear they can't compete with p*rn (Willoughby 1,755) · 6 ways to tell your therapist · 5 rituals for Christmas Eve · 4 moves when a film scene sets off urges · deleting your history ≠ fresh start (harsh)
+- 16-12-26 Tanmay: 6 myths that stop guys getting support (Bőthe 4–10%) · 5 anchors for a blank week off work · calling p*rn "self-care" (harsh) · 5 marathon truths · 6 texts for your accountability partner
+- 16-12-26 Yash: 5 reasons you might not see your own problem (Széll 2026, 63.7%) · the "last time" that never is (harsh) · 7 skills to learn this winter · 5 rules for heartbreak · 6 prompts for a weekly recovery call
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
