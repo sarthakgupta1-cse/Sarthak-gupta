@@ -1,0 +1,335 @@
+{
+  "date": "19-12-26",
+  "owner": "Tanmay",
+  "carousels": [
+    {
+      "name": "4 problems with feeling bad about p*rn but never changing (Barna 18%)",
+      "seed": 12911,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#FF7A59",
+        "a2": "#FFC36B"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Barna, 2016",
+          "title": "4 problems with [[feeling bad about p*rn but never changing.]]",
+          "sub": "Feeling bad isn't the same as changing."
+        },
+        {
+          "type": "point",
+          "title": "Feel [[much guilt]]",
+          "body": "Barna's \"P*rn in the Digital Age\" survey found <b>only about 1 in 5 adults (18%) reported feeling much guilt about p*rn use.</b>",
+          "num": "18%"
+        },
+        {
+          "type": "list",
+          "title": "Problems [[1–2]]",
+          "items": [
+            "<b>Guilt fades</b> — usually by the next night.",
+            "<b>Guilt can fuel</b> the cycle — feel bad, escape again."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Problems [[3–4]]",
+          "items": [
+            "<b>Guilt isn't a plan.</b>",
+            "<b>Guilt hides</b> — and p*rn grows in hiding."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Use it [[instead]]",
+          "items": [
+            "<b>Turn guilt</b> into one action today.",
+            "<b>Write</b> what you want instead of p*rn.",
+            "<b>Confess it</b> to a friend.",
+            "<b>Block</b> the obvious doors."
+          ],
+          "note": "Send this to a mate stuck in the guilt loop ↗"
+        },
+        {
+          "type": "cta",
+          "title": "From guilt to action.\n[[RezenIt helps.]]",
+          "lead": "Daily actions, a p*rn blocker and an AI coach.",
+          "features": [
+            "Daily actions",
+            "P*rn blocker",
+            "AI coach"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 brutal facts about watching p*rn 'just to see what's new'",
+      "seed": 12913,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#FF6B6B",
+        "a2": "#FFB86B"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "No sugarcoating",
+          "title": "4 brutal facts about watching p*rn [[\"just to see what's new.\"]]",
+          "sub": "Curiosity is the oldest trick in the relapse book."
+        },
+        {
+          "type": "point",
+          "title": "It's a [[door]]",
+          "body": "\"Just looking\" opens the session.\n\n<b>Ten minutes becomes an hour.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "Novelty is the [[hook]]",
+          "body": "P*rn sites run on new.\n\n<b>Checking what's new feeds exactly that.</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Facts [[3–4]]",
+          "items": [
+            "<b>Nothing new</b> is worth your streak.",
+            "<b>You know</b> how it ends."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "When curiosity [[hits]]",
+          "items": [
+            "<b>Name it</b> — \"that's the urge talking.\"",
+            "<b>Leave the device.</b>",
+            "<b>Do something new</b> offline.",
+            "<b>Text a mate</b> before you click p*rn."
+          ],
+          "note": "Send this to someone who's \"just curious\" ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Stay curious offline.\n[[RezenIt helps.]]",
+          "lead": "A p*rn blocker, panic button and streaks.",
+          "features": [
+            "P*rn blocker",
+            "Panic button",
+            "Streaks"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 lessons from fixing a car about fixing your p*rn habit",
+      "seed": 12915,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#FFB86B",
+        "a2": "#FF6B8B"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Under the bonnet",
+          "title": "6 lessons from fixing a car [[about fixing your p*rn habit.]]",
+          "sub": "You don't fix an engine by yelling at it."
+        },
+        {
+          "type": "list",
+          "title": "Lessons [[1–3]]",
+          "items": [
+            "<b>Diagnose first</b> — find what's actually broken.",
+            "<b>Fix the cause</b>, not just the noise.",
+            "<b>Use the right tools</b> — blockers, people, routines."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Lessons [[4–6]]",
+          "items": [
+            "<b>Read the manual</b> — learn how p*rn habits work.",
+            "<b>Regular servicing</b> — weekly check-ins.",
+            "<b>Ask a mechanic</b> — get expert help."
+          ],
+          "marks": [
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Breakdowns are [[information]]",
+          "body": "Every p*rn slip tells you which part failed.\n\n<b>Fix that part.</b>"
+        },
+        {
+          "type": "list",
+          "title": "Your [[service plan]]",
+          "items": [
+            "<b>Diagnose</b> your top trigger.",
+            "<b>Fix</b> one thing this week.",
+            "<b>Service</b> every Sunday.",
+            "<b>Call a pro</b> if it keeps breaking."
+          ],
+          "note": "Tag a mate who fixes cars 👇"
+        },
+        {
+          "type": "cta",
+          "title": "Tune it up.\n[[RezenIt helps.]]",
+          "lead": "Habit tracking, an AI coach and accountability.",
+          "features": [
+            "Habit tracking",
+            "AI coach",
+            "Accountability"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7 plans for a solo Saturday that beat p*rn",
+      "seed": 12917,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#7DE3F5",
+        "a2": "#A98BFF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Saturday night",
+          "title": "7 plans for a solo Saturday [[that beat p*rn.]]",
+          "sub": "Everyone's out. You're in. Classic trap."
+        },
+        {
+          "type": "list",
+          "title": "Plans [[1–3]]",
+          "items": [
+            "<b>Cook something proper.</b>",
+            "<b>Call a mate</b> — or a family member.",
+            "<b>Gym or a run</b> early evening."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Plans [[4–5]]",
+          "items": [
+            "<b>A film</b> in the living room, not in bed with p*rn a tap away.",
+            "<b>Learn something</b> for an hour."
+          ],
+          "marks": [
+            "4",
+            "5"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Plans [[6–7]]",
+          "items": [
+            "<b>Phone in another room</b> after 10.",
+            "<b>Sleep early</b> — p*rn loves late Saturday nights."
+          ],
+          "marks": [
+            "6",
+            "7"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Plan [[now]]",
+          "items": [
+            "<b>Pick 3 plans.</b>",
+            "<b>Write the times.</b>",
+            "<b>Tell a mate</b> your plan.",
+            "<b>Sunday-you</b> will thank you."
+          ],
+          "note": "Save this for Saturday 🔖"
+        },
+        {
+          "type": "cta",
+          "title": "Own your weekend.\n[[RezenIt helps.]]",
+          "lead": "A panic button, daily actions and a community.",
+          "features": [
+            "Panic button",
+            "Daily actions",
+            "Community"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 jobs for your phone that aren't p*rn",
+      "seed": 12919,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#9B8CFF",
+        "a2": "#7DE3F5"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Repurpose it",
+          "title": "6 jobs for your phone [[that aren't p*rn.]]",
+          "sub": "Give it a job, or it'll find one."
+        },
+        {
+          "type": "list",
+          "title": "Jobs [[1–3]]",
+          "items": [
+            "<b>Music</b> for workouts.",
+            "<b>Maps</b> for new walks.",
+            "<b>Calls</b> — actual voice calls."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Jobs [[4–6]]",
+          "items": [
+            "<b>Audiobooks</b> for the commute.",
+            "<b>Habit tracker</b> for your p*rn-free days.",
+            "<b>Camera</b> — photograph real life."
+          ],
+          "marks": [
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Idle phone = [[risk]]",
+          "body": "An open-ended phone drifts.\n\n<b>A phone with a job rarely ends on p*rn.</b>"
+        },
+        {
+          "type": "list",
+          "title": "Set it [[up]]",
+          "items": [
+            "<b>Home screen</b> = 6 job apps only.",
+            "<b>Feeds</b> in a folder.",
+            "<b>Grayscale</b> after 9 PM.",
+            "<b>Charge</b> outside the bedroom."
+          ],
+          "note": "Save this and redo your home screen tonight 🔖"
+        },
+        {
+          "type": "cta",
+          "title": "A phone that helps.\n[[RezenIt helps.]]",
+          "lead": "A p*rn blocker, habit tracking and streaks.",
+          "features": [
+            "P*rn blocker",
+            "Habit tracking",
+            "Streaks"
+          ]
+        }
+      ]
+    }
+  ]
+}

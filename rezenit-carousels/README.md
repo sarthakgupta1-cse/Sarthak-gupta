@@ -115,6 +115,8 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - In 8,705 Hungarian adults (18–89, mean age 23; online survey, 2018 data), 4.8% met symptom criteria for problematic p*rn use but only 3.1% called themselves addicted; 63.7% of those meeting the criteria didn't see themselves as addicted (Széll et al., Frontiers in Psychiatry, Sept 2026). Self-report, cross-sectional; not a formal diagnosis.
 - In 309 cohabiting couples (618 adults, Canada/U.S., followed 1 year), how often someone watched p*rn did NOT predict worse sexual well-being a year later; problematic use in women/gender-diverse partners went with lower partner sexual function; after correcting for multiple comparisons no overall links held (Bőthe, Vaillancourt-Morel et al., Archives of Sexual Behavior, 2026). Observational; mostly satisfied, well-educated sample — use as "control matters more than counts", never as "p*rn is fine".
 - A meta-analysis of 51 studies (45,808 people, 2005–2024) found sexual compulsivity and impulsivity were the strongest correlates of problematic p*rn use; neuroticism and anxious attachment were also linked; conscientiousness and self-control went with less use (Akbari et al., Communication Research, 2026). Correlational; no effect sizes in the press summary — don't quote numbers beyond 51 / 45,808.
+- Barna 2024 ("Beyond the P*rn Phenomenon"): 78% of men consume p*rn to some extent; 44% of women view it at least occasionally, ~5 points up on 8 years earlier (as reported by Deseret News, Mar 2026; faith-based publisher — name it).
+- Only about 1 in 5 adults (18%) reported feeling much guilt about p*rn use; 54% said it doesn't really bother them (Barna, "P*rn in the Digital Age", 2016). Note: '54%' is also the LADbible stat — watch the 7-day rule.
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -278,6 +280,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 18-12-26 Shalini: 4 bedroom truths for women whose partner watches p*rn (Capogrosso 1 in 4) · 6 ways to stop checking his phone · 5 signs you're people-pleasing your way into p*rn · 6 things before telling your partner you relapsed · Christmas as a free pass (harsh)
 - 18-12-26 Tanmay: 5 things an Irish study found (ESRI 64%) · "my girlfriend doesn't mind" (harsh) · 5 language-app tricks · 4 fasting rules for cravings in waves · 5 blocker blunders
 - 18-12-26 Yash: 5 personality traits linked to problem use (Akbari 2026, 45,808) · "just a phase" (harsh) · 6 lessons from climbing · 5 things for the last week of the year · 6 tiny victories in month one
+- 19-12-26 Shalini: 4 truths for women quietly fighting p*rn (Barna 2024 44%) · 7 kind replies to your inner critic · 6 gentle ways to restart after a binge · 5 things a good counselor will ask · relying on willpower alone (harsh)
+- 19-12-26 Tanmay: 4 problems with feeling bad but never changing (Barna 2016 18%) · "just to see what's new" (harsh) · 6 lessons from fixing a car · 7 plans for a solo Saturday · 6 jobs for your phone
+- 19-12-26 Yash: 4 reasons men may struggle more (Chew 4.0% vs 1.0%) · "it's free, so what's the harm" (harsh) · 6 lessons from fishing · 5 boundaries with mates who send explicit links · 6 drills to sharpen attention
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
