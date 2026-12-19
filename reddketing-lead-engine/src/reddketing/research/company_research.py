@@ -16,7 +16,7 @@ from ..utils.text import digits_variants, extract_links, html_to_text
 from . import prompts
 from .contact_research import validate_people
 from .discord import describe as describe_discord, find_discord_links
-from .social_links import find_social_links, merge as merge_links
+from .social_links import company_profiles, find_social_links, merge as merge_links
 from .funding_research import validate_funding
 from .pricing_research import pick_internal_pages
 from .revenue_estimator import apply_to_profile
@@ -219,6 +219,8 @@ def research_company(candidate: Candidate, *, http: HttpClient, search: SearchPr
         profile.discord = discord_links[0] if discord_links else ""
     # Every profile linked from the company's pages; only the Discord invite that checked out is kept.
     kept_discord = profile.discord.split(" (")[0] if profile.discord.startswith("http") else ""
-    profile.social_links = [u for u in page_links if "discord" not in u.lower() or u == kept_discord]
+    profile.social_links = company_profiles(
+        [u for u in page_links if "discord" not in u.lower() or u == kept_discord],
+        ex.company_name or candidate.name, profile.domain)
     apply_to_profile(profile, settings)
     return profile

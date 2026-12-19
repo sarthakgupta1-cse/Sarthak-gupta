@@ -166,3 +166,35 @@ def place_columns(header: list[str], needed: list[str]) -> list[tuple[int, str]]
         header.insert(idx, name)
         inserts.append((idx, name))
     return inserts
+
+
+def _handle(url: str) -> str:
+    """The profile's name part, lower-case letters and digits only."""
+    path = url.split("://", 1)[-1].split("/", 1)[-1]
+    return re.sub(r"[^a-z0-9]", "", path.split("/")[-1].lower())
+
+
+def company_profiles(links: list[str], company_name: str, domain: str) -> list[str]:
+    """At most one profile per platform that is the company's own.
+
+    Company pages also link testimonial authors, investors, partners and single videos, so a link
+    is kept only when its handle contains the company's name or domain stem, or when it is the only
+    link for that platform on the page. People's LinkedIn profiles (/in/) are left to contact research."""
+    from ..utils.normalize import core_name
+    stems = {s for s in (core_name(company_name or ""), re.sub(r"[^a-z0-9]", "", (domain or "").split(".")[0].lower()))
+             if len(s) >= 3}
+    by_platform: dict[str, list[str]] = {}
+    for u in links:
+        p = platform_of(u)
+        if p == "other" or (p == "linkedin" and "/in/" in u):
+            continue
+        by_platform.setdefault(p, []).append(u)
+    out = []
+    for p in ORDER:
+        cands = by_platform.get(p, [])
+        named = [u for u in cands if any(s in _handle(u) for s in stems)]
+        if p == "discord":
+            named = named or cands[:1]  # invites are random codes; Discord itself confirmed it
+        pick = named[:1] or (cands if len(cands) == 1 else [])
+        out += pick
+    return out

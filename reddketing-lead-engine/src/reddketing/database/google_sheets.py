@@ -106,6 +106,27 @@ class MemorySheets:
     def ensure_link_columns(self, tab: str, needed: list[str]) -> None:
         self._add_link_columns(tab, needed)
 
+    def write_cells(self, tab: str, key_col: str, updates: dict[str, dict[str, Any]]) -> int:
+        header = self.tabs[tab][0]
+        k, n = header.index(key_col), 0
+        for r in self.tabs[tab][1:]:
+            if r[k] in updates:
+                for col, val in updates[r[k]].items():
+                    r[header.index(col)] = _cell(val)
+                n += 1
+        return n
+
+    def drop_empty_link_columns(self, tab: str) -> list[str]:
+        table = self.tabs[tab]
+        empty = [i for i, h in enumerate(table[0]) if social_links.is_social_column(h)
+                 and not any(i < len(r) and r[i] for r in table[1:])]
+        names = [table[0][i] for i in empty]
+        for i in reversed(empty):
+            for r in table:
+                if i < len(r):
+                    del r[i]
+        return names
+
     def append_rows(self, tab: str, rows: list[dict[str, Any]]) -> int:
         self._check("append")
         self._add_link_columns(tab, [k for row in rows for k in row if social_links.is_social_column(k)])
@@ -264,6 +285,38 @@ class GoogleSheets:
 
     def ensure_link_columns(self, tab: str, needed: list[str]) -> None:
         self._insert_link_columns(self._ws(tab), self._header(tab), needed)
+
+    def write_cells(self, tab: str, key_col: str, updates: dict[str, dict[str, Any]]) -> int:
+        """Many cells in many rows with one read and one write (rows matched by key_col)."""
+        ws = self._ws(tab)
+        rows = self._retry(ws.get_all_values)
+        header = rows[0]
+        k = header.index(key_col)
+        data, n = [], 0
+        for idx, r in enumerate(rows[1:], start=2):
+            if k < len(r) and r[k] in updates:
+                n += 1
+                for col, val in updates[r[k]].items():
+                    data.append({"range": self._gspread.utils.rowcol_to_a1(idx, header.index(col) + 1),
+                                 "values": [[_cell(val)]]})
+        for i in range(0, len(data), 2000):
+            chunk = data[i:i + 2000]
+            self._retry(lambda: ws.batch_update(chunk, value_input_option="RAW"))
+        return n
+
+    def drop_empty_link_columns(self, tab: str) -> list[str]:
+        """Deletes link columns that no row uses any more."""
+        ws = self._ws(tab)
+        rows = self._retry(ws.get_all_values)
+        header = rows[0]
+        empty = [i for i, h in enumerate(header) if social_links.is_social_column(h)
+                 and not any(i < len(r) and r[i] for r in rows[1:])]
+        if empty:
+            reqs = [{"deleteDimension": {"range": {"sheetId": ws.id, "dimension": "COLUMNS", "startIndex": i,
+                                                   "endIndex": i + 1}}} for i in reversed(empty)]
+            self._retry(lambda: self.sh.batch_update({"requests": reqs}))
+            self._header_cache.pop(tab, None)
+        return [header[i] for i in empty]
 
     def _move_links(self, ws, header: list[str]) -> list[str]:
         """Owner request (2026-12-19): copies every URL from the old multi-link columns (LinkedIn URLs,

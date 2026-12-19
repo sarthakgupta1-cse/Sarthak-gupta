@@ -817,6 +817,42 @@ def test_social_backfill_adds_company_profiles_once():
     assert "Discord URL 2" not in sheets.tabs[schema.DAILY][0]
     assert not any(v for k, v in d2.items() if k.endswith("URL") or " URL " in k)
     assert sheets.read_records(schema.MASTER)[0]["LinkedIn URL"] == "https://www.linkedin.com/company/acme"
-    assert len(fetched) == 2 and result["links_added"] == 6
+    assert len(fetched) == 2 and result["with_company_profiles"] == 1
     backfill_socials(sheets, Http(), Free())
     assert sheets.read_records(schema.DAILY)[0]["X URL"] == "https://x.com/acmehq"  # nothing duplicated
+
+
+def test_social_backfill_removes_links_that_are_not_the_company():
+    from types import SimpleNamespace as NS
+    from reddketing.database import schema
+    from reddketing.database.google_sheets import MemorySheets
+    from reddketing.database.migrate import backfill_socials
+    sheets = MemorySheets()
+    sheets.ensure_schema()
+    # an earlier run copied every profile on the homepage, including people quoted in testimonials
+    sheets.append_rows(schema.DAILY, [{"Record ID": "d1", "Company Name": "Acme", "Official Domain": "acme.com",
+                                       "Website": "https://acme.com",
+                                       "LinkedIn URL": "https://www.linkedin.com/in/jane",
+                                       "X URL": "https://x.com/janed", "X URL 2": "https://x.com/fan1",
+                                       "X URL 3": "https://x.com/acmehq", "X URL 4": "https://x.com/fan2",
+                                       "YouTube URL": "https://www.youtube.com/@someclip",
+                                       "YouTube URL 2": "https://www.youtube.com/@acme"}])
+
+    class Http:
+        def get_text(self, url):
+            html = "".join(f'<a href="{u}">x</a>' for u in (
+                "https://x.com/fan1", "https://x.com/acmehq", "https://x.com/fan2",
+                "https://www.youtube.com/@someclip", "https://www.youtube.com/@acme"))
+            return NS(ok=True, html=html)
+
+    class Free:
+        def _get(self, url):
+            return None
+    backfill_socials(sheets, Http(), Free())
+    header = sheets.tabs[schema.DAILY][0]
+    row = sheets.read_records(schema.DAILY)[0]
+    links = {k: v for k, v in row.items() if " URL" in k}
+    # the founder's links found earlier stay; only the company's own X and YouTube are kept from the page
+    assert links == {"LinkedIn URL": "https://www.linkedin.com/in/jane", "X URL": "https://x.com/janed",
+                     "X URL 2": "https://x.com/acmehq", "YouTube URL": "https://www.youtube.com/@acme"}
+    assert "X URL 3" not in header and "YouTube URL 2" not in header  # unused columns removed
