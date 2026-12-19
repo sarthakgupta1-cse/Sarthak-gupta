@@ -38,6 +38,9 @@ WHITE = {"red": 1, "green": 1, "blue": 1}
 
 
 def width_for(column: str) -> int:
+    from ..research.social_links import is_social_column
+    if is_social_column(column):
+        return 220
     if column in WIDE:
         return 280
     if column in MEDIUM:

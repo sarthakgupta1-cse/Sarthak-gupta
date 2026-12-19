@@ -83,6 +83,13 @@ def subreddits_short(row: dict) -> str:
     return ", ".join(part.split(" (")[0].strip() for part in text.split(";") if part.strip())
 
 
+def lead_links(row: dict) -> list[str]:
+    """Links from the per-platform columns, plus any still in the old multi-link columns."""
+    from ..research import social_links
+    return social_links.merge(social_links.from_row(row), str(row.get("LinkedIn URLs") or ""),
+                              str(row.get("X / Twitter URLs") or ""), str(row.get("Discord") or ""))
+
+
 def contact_summary(row: dict) -> dict:
     """First named decision-maker with title and LinkedIn, how many more, and the public email."""
     people = [l for l in lines(row.get("Decision-Maker Designations")) if _present(l)]
@@ -93,6 +100,9 @@ def contact_summary(row: dict) -> dict:
         if ": http" in l and (not name or l.startswith(name)):
             linkedin = l.split(": ", 1)[1].strip()
             break
+    if not linkedin and name:  # newer rows: bare URLs; match the person's first name in the profile slug
+        first_name = name.split()[0].lower()
+        linkedin = next((u for u in lead_links(row) if "linkedin.com/in/" in u and first_name in u.lower()), "")
     email = ""
     for l in lines(row.get("Public Business Email")):
         word = next((w for w in l.replace("(", " ").split() if "@" in w), "")
@@ -141,7 +151,7 @@ def _env() -> Environment:
                       trim_blocks=True, lstrip_blocks=True)
     env.filters.update(money=money, mrr_range=mrr_range, lines=lines, mrr_short=mrr_short,
                        subreddits_short=subreddits_short, contact_summary=contact_summary,
-                       presence_line=presence_line)
+                       presence_line=presence_line, social_links=lead_links)
     return env
 
 

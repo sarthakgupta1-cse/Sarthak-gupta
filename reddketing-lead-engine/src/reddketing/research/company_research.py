@@ -16,6 +16,7 @@ from ..utils.text import digits_variants, extract_links, html_to_text
 from . import prompts
 from .contact_research import validate_people
 from .discord import describe as describe_discord, find_discord_links
+from .social_links import find_social_links, merge as merge_links
 from .funding_research import validate_funding
 from .pricing_research import pick_internal_pages
 from .revenue_estimator import apply_to_profile
@@ -44,7 +45,9 @@ class SourceCollector:
 
 def gather_sources(candidate: Candidate, http: HttpClient, search: SearchProvider, free: FreeSources,
                    settings, *, query_budget: int) -> tuple[list[SourceDoc], list[str], str, list[str]]:
-    """Returns (sources, all_domains_seen, homepage_error, discord_links_on_company_pages)."""
+    """Returns (sources, all_domains_seen, homepage_error, social_links_on_company_pages).
+
+    The links include Discord invites; research_company checks those before keeping them."""
     max_chars = int(settings.llm_setting("max_chars_per_document", 6000))
     max_docs = int(settings.llm_setting("max_documents_per_company", 9))
     blocklist = settings.non_company_domains
@@ -53,7 +56,7 @@ def gather_sources(candidate: Candidate, http: HttpClient, search: SearchProvide
     home = http.get_text(candidate.website or f"https://{candidate.domain}")
     if not home.ok:
         return [], sorted(domains), home.error or f"HTTP {home.status}", []
-    discord = find_discord_links(home.html)
+    discord = merge_links(find_discord_links(home.html), find_social_links(home.html))
     final_root = root_domain(home.final_url)
     if final_root:
         domains.add(final_root)
@@ -66,7 +69,7 @@ def gather_sources(candidate: Candidate, http: HttpClient, search: SearchProvide
         if res.ok:
             t, body = html_to_text(res.html, max_chars)
             col.add(res.final_url, "company_page", f"[{kind}] {t}", body)
-            discord += [u for u in find_discord_links(res.html) if u not in discord]
+            discord = merge_links(discord, find_discord_links(res.html), find_social_links(res.html))
 
     # Y Combinator: the directory record (team size, location, hiring) and the company's YC page
     # (founders and open jobs).
@@ -189,8 +192,9 @@ def validate_extraction(ex: ResearchExtraction, sources: list[SourceDoc], compan
 def research_company(candidate: Candidate, *, http: HttpClient, search: SearchProvider, free: FreeSources,
                      llm, settings, today: date, query_budget: int) -> CompanyProfile | str:
     """Returns a CompanyProfile, or an error string if the company could not be researched."""
-    sources, domains, err, discord_links = gather_sources(candidate, http, search, free, settings,
-                                                          query_budget=query_budget)
+    sources, domains, err, page_links = gather_sources(candidate, http, search, free, settings,
+                                                       query_budget=query_budget)
+    discord_links = [u for u in page_links if "discord" in u.lower()]
     if err or not sources:
         return f"official website unreachable ({err or 'no content'})"
     context = candidate.discovery_note
@@ -213,5 +217,8 @@ def research_company(candidate: Candidate, *, http: HttpClient, search: SearchPr
     except Exception as exc:  # noqa: BLE001 — optional extra, never fails the research
         logger.warning("discord lookup failed for %s: %s", candidate.name, exc)
         profile.discord = discord_links[0] if discord_links else ""
+    # Every profile linked from the company's pages; only the Discord invite that checked out is kept.
+    kept_discord = profile.discord.split(" (")[0] if profile.discord.startswith("http") else ""
+    profile.social_links = [u for u in page_links if "discord" not in u.lower() or u == kept_discord]
     apply_to_profile(profile, settings)
     return profile

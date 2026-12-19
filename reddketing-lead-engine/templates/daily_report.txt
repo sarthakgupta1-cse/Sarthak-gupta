@@ -57,10 +57,9 @@ Note: fewer than 15 new leads today (after excluding duplicates, agencies and co
    Why Reddketing: {{ r["Reddketing Opportunity Explanation"] }}
    Audience: {{ r["Relevant Audience"] }} | Subreddits: {{ r["Relevant Subreddits"] }}
    Decision-makers: {{ r["Decision-Maker Designations"] | lines | join("; ") }}
-   LinkedIn: {{ r["LinkedIn URLs"] | lines | join("; ") }}
-   Public email: {{ r["Public Business Email"] | lines | join("; ") }}
-{% if r["Discord"] and r["Discord"].startswith("http") %}   Discord: {{ r["Discord"] }}
+{% set links = r | social_links %}{% if links %}   Links: {{ links | join(" ") }}
 {% endif %}
+   Public email: {{ r["Public Business Email"] | lines | join("; ") }}
    Sources: {{ (r["Primary Sources"] | lines)[:5] | join(" ") }}
 {% else %}
 No company met the revenue-qualification bar today.

@@ -13,6 +13,7 @@ from ..research.revenue_estimator import usd
 from ..research.traffic_research import traffic_summary
 from ..research.outreach import first_name, outreach_message
 from ..research.reddit_signals import presence_text
+from ..research import social_links
 from ..utils.normalize import core_name, normalize_name
 from . import schema
 
@@ -43,7 +44,15 @@ def _contacts(p: CompanyProfile) -> dict:
         "Public Business Email": "\n".join(emails) or "Not publicly verified",
         "Discord": getattr(p, "discord", "") or "Not linked on the website",
         "Contact Verification Status": "\n".join(statuses) or "No decision-makers identified in public sources",
+        **social_links.to_columns(lead_links(p)),
     }
+
+
+def lead_links(p: CompanyProfile) -> list[str]:
+    """People's LinkedIn first, then the company's own profiles; bare URLs, no duplicates."""
+    discord = [] if (getattr(p, "discord", "") or "").startswith("Not") else [getattr(p, "discord", "")]
+    return social_links.merge([c.linkedin_url for c in p.contacts if c.linkedin_url],
+                              getattr(p, "social_links", []) or [], *discord)
 
 
 def _scores(p: CompanyProfile) -> dict:
@@ -194,6 +203,7 @@ def master_row(p: CompanyProfile, run_date: str, list_type: str) -> dict:
         "Latest Funding Round": c["Latest Funding Round"], "Latest Funding Date": c["Latest Funding Date"],
         "Decision-Maker Names": c["Decision-Maker Names"], "LinkedIn URLs": c["LinkedIn URLs"],
         "Public Business Email": c["Public Business Email"], "Discord": c["Discord"],
+        **{k: v for k, v in c.items() if social_links.is_social_column(k)},
         "Total Opportunity Score": c.get("Total Opportunity Score", ""), "Primary Sources": c["Primary Sources"],
         "Lead Status": "New" if list_type != "rejected" else "Rejected", "Notes": "",
     }
