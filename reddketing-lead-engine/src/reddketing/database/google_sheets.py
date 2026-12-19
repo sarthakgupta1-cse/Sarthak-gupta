@@ -11,7 +11,8 @@ import time
 from typing import Any, Protocol
 
 from ..config import env
-from .schema import COLUMNS, HIDDEN_TABS, REMOVED_COLUMNS, TAB_ORDER
+from ..research import social_links
+from .schema import COLUMNS, HIDDEN_TABS, LINK_SOURCE_COLUMNS, REMOVED_COLUMNS, TAB_ORDER
 
 logger = logging.getLogger(__name__)
 MAX_CELL = 45_000  # Google Sheets hard limit is 50,000 characters per cell
@@ -43,6 +44,16 @@ class SheetsBackend(Protocol):
     def url(self) -> str: ...
 
 
+def moved_links(header: list[str], rows: list[list[Any]]) -> list[dict[str, str]]:
+    """Per data row, the per-platform link columns built from the row's links (old columns included)."""
+    out = []
+    for r in rows:
+        rec = {h: (r[i] if i < len(r) else "") for i, h in enumerate(header)}
+        urls = social_links.merge(social_links.from_row(rec), *(str(rec.get(c) or "") for c in LINK_SOURCE_COLUMNS))
+        out.append(social_links.to_columns(urls))
+    return out
+
+
 class MemorySheets:
     """Same contract as GoogleSheets, stored in memory (optionally failing on demand for tests)."""
 
@@ -62,6 +73,12 @@ class MemorySheets:
         self._check("ensure_schema")
         for tab in TAB_ORDER:
             rows = self.tabs.setdefault(tab, [list(COLUMNS[tab])])
+            if tab not in HIDDEN_TABS and any(c in rows[0] for c in LINK_SOURCE_COLUMNS):
+                moved = moved_links(rows[0], rows[1:])
+                self._add_link_columns(tab, [k for m in moved for k in m])
+                for r, m in zip(rows[1:], moved):
+                    for k, v in m.items():
+                        r[rows[0].index(k)] = v
             if tab not in HIDDEN_TABS:  # same column clean-up as the Google backend
                 keep = [i for i, h in enumerate(rows[0]) if h not in REMOVED_COLUMNS]
                 rows[:] = [[r[i] if i < len(r) else "" for i in keep] for r in rows]
@@ -79,8 +96,19 @@ class MemorySheets:
         header = rows[0]
         return [{h: (r[i] if i < len(r) else "") for i, h in enumerate(header)} for r in rows[1:]]
 
+    def _add_link_columns(self, tab: str, needed: list[str]) -> None:
+        table = self.tabs[tab]
+        for idx, name in social_links.place_columns(table[0], needed):
+            table[0].insert(idx, name)
+            for r in table[1:]:
+                r.insert(idx, "")
+
+    def ensure_link_columns(self, tab: str, needed: list[str]) -> None:
+        self._add_link_columns(tab, needed)
+
     def append_rows(self, tab: str, rows: list[dict[str, Any]]) -> int:
         self._check("append")
+        self._add_link_columns(tab, [k for row in rows for k in row if social_links.is_social_column(k)])
         header = self.tabs[tab][0]
         for row in rows:
             self.tabs[tab].append([_cell(row.get(h)) for h in header])
@@ -169,7 +197,17 @@ class GoogleSheets:
                 self._retry(lambda: ws.freeze(rows=1))
             else:
                 ws = existing[tab]
-                header = self._remove_dropped_columns(ws, self._retry(lambda: ws.row_values(1)))
+                header = self._retry(lambda: ws.row_values(1))
+                keep: set[str] = set()
+                if tab not in HIDDEN_TABS and any(c in header for c in LINK_SOURCE_COLUMNS):
+                    try:
+                        header = self._move_links(ws, header)
+                    except Exception as exc:  # noqa: BLE001 — never lose links: keep the old columns this run
+                        logger.warning("could not move links on %s (old columns kept): %s", tab, exc)
+                        self._header_cache.pop(tab, None)
+                        header = self._retry(lambda: ws.row_values(1))
+                        keep = set(LINK_SOURCE_COLUMNS)
+                header = self._remove_dropped_columns(ws, header, keep=keep)
                 if header != cols[: len(header)] or len(header) < len(cols):
                     if not header:
                         self._retry(lambda: ws.update(range_name="A1", values=[cols], value_input_option="RAW"))
@@ -206,11 +244,52 @@ class GoogleSheets:
                 self._retry(lambda: ws.freeze(rows=1))
                 self._ws_cache[tab] = ws
 
-    def _remove_dropped_columns(self, ws, header: list[str]) -> list[str]:
+    def _insert_link_columns(self, ws, header: list[str], needed: list[str]) -> list[str]:
+        """Adds missing per-platform link columns (empty) and returns the new header."""
+        inserts = social_links.place_columns(header, needed)
+        if not inserts:
+            return header
+        reqs = [{"insertDimension": {"range": {"sheetId": ws.id, "dimension": "COLUMNS", "startIndex": i,
+                                               "endIndex": i + 1}, "inheritFromBefore": i > 0}} for i, _ in inserts]
+        self._retry(lambda: self.sh.batch_update({"requests": reqs}))
+        header = list(header)
+        for i, name in inserts:
+            header.insert(i, name)
+        data = [{"range": self._gspread.utils.rowcol_to_a1(1, i + 1), "values": [[name]]} for i, name in
+                [(header.index(n), n) for _, n in inserts]]
+        self._retry(lambda: ws.batch_update(data, value_input_option="RAW"))
+        self._header_cache[ws.title] = header
+        logger.info("added link columns to %s: %s", ws.title, [n for _, n in inserts])
+        return header
+
+    def ensure_link_columns(self, tab: str, needed: list[str]) -> None:
+        self._insert_link_columns(self._ws(tab), self._header(tab), needed)
+
+    def _move_links(self, ws, header: list[str]) -> list[str]:
+        """Owner request (2026-12-19): copies every URL from the old multi-link columns (LinkedIn URLs,
+        X / Twitter URLs, Discord) into one-link-per-cell platform columns. The old columns are then
+        deleted by _remove_dropped_columns; a failure here leaves them in place."""
+        rows = self._retry(ws.get_all_values)[1:]
+        moved = moved_links(header, rows)
+        header = self._insert_link_columns(ws, header, [k for m in moved for k in m])
+        cols = [h for h in header if social_links.is_social_column(h)]
+        data = []
+        for name in cols:
+            c = header.index(name) + 1
+            values = [[m.get(name, "")] for m in moved]
+            if values:
+                data.append({"range": f"{self._gspread.utils.rowcol_to_a1(2, c)}:"
+                                      f"{self._gspread.utils.rowcol_to_a1(len(values) + 1, c)}", "values": values})
+        if data:
+            self._retry(lambda: ws.batch_update(data, value_input_option="RAW"))
+        logger.info("moved links into %d columns on %s for %d rows", len(cols), ws.title, len(rows))
+        return header
+
+    def _remove_dropped_columns(self, ws, header: list[str], keep: set[str] = frozenset()) -> list[str]:
         """Deletes columns the owner removed (schema.REMOVED_COLUMNS) from a visible tab, data included."""
         if ws.title in HIDDEN_TABS:
             return header
-        drop = sorted((i for i, h in enumerate(header) if h in REMOVED_COLUMNS), reverse=True)
+        drop = sorted((i for i, h in enumerate(header) if h in REMOVED_COLUMNS and h not in keep), reverse=True)
         if not drop:
             return header
         reqs = [{"deleteDimension": {"range": {"sheetId": ws.id, "dimension": "COLUMNS",
@@ -218,7 +297,7 @@ class GoogleSheets:
         self._retry(lambda: self.sh.batch_update({"requests": reqs}))
         logger.info("removed %d columns from %s", len(drop), ws.title)
         self._header_cache.pop(ws.title, None)
-        return [h for h in header if h not in REMOVED_COLUMNS]
+        return [h for h in header if h not in REMOVED_COLUMNS or h in keep]
 
     def apply_layout(self, tabs: list[str] | None = None) -> None:
         """One line per row, styled frozen header, frozen name column, set widths (see layout.py).
@@ -253,7 +332,8 @@ class GoogleSheets:
     def append_rows(self, tab: str, rows: list[dict[str, Any]]) -> int:
         if not rows:
             return 0
-        header = self._header(tab)
+        needed = [k for row in rows for k in row if social_links.is_social_column(k)]
+        header = self._insert_link_columns(self._ws(tab), self._header(tab), needed) if needed else self._header(tab)
         values = [[_cell(row.get(h)) for h in header] for row in rows]
         self._retry(lambda: self._ws(tab).append_rows(values, value_input_option="RAW",
                                                       insert_data_option="INSERT_ROWS", table_range="A1"))

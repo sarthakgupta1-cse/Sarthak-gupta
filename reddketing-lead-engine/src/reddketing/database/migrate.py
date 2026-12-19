@@ -106,34 +106,47 @@ def _add_missing_tabs(sheets) -> None:
         sheets.tabs.setdefault(schema.LEAD_DETAILS, [list(schema.COLUMNS[schema.LEAD_DETAILS])])
 
 
-DISCORD_TABS = {schema.DAILY: "Record ID", schema.FUNDED: "Record ID", schema.MASTER: "Company Key"}
+LINK_TABS = {schema.DAILY: "Record ID", schema.FUNDED: "Record ID", schema.MASTER: "Company Key"}
 
 
-def backfill_discord(sheets, http, free, *, max_minutes: float = 60) -> dict:
-    """Owner request (2026-12-16): fill the Discord column for leads already in the sheet.
+def backfill_socials(sheets, http, free, *, max_minutes: float = 60) -> dict:
+    """Owner request (2026-12-19): add the company's own social profiles (LinkedIn page, X, Discord,
+    YouTube, Instagram, ...) to leads already in the sheet, one link per cell.
 
-    Reads each company's homepage once (shared across tabs) and keeps only invites that Discord
-    confirms. Rows that already have a value are skipped, so it is safe to run again."""
-    from ..research.discord import describe, find_discord_links
-    sheets.ensure_schema()
+    Reads each company's homepage once (shared across tabs); Discord invites are kept only when
+    Discord confirms them. Links already in a row stay where they are; new ones are added after them,
+    so it is safe to run again."""
+    from ..research import social_links
+    from ..research.discord import describe
+    sheets.ensure_schema()  # also moves links out of the old LinkedIn URLs / X / Discord columns
     deadline = time.monotonic() + max_minutes * 60
-    found: dict[str, str] = {}
-    written = {}
-    for tab, key_col in DISCORD_TABS.items():
-        values: dict[str, str] = {}
+    found: dict[str, list[str]] = {}
+    written, added = {}, 0
+    for tab, key_col in LINK_TABS.items():
+        updates: dict[str, dict[str, str]] = {}
         for r in sheets.read_records(tab):
             key, domain = r.get(key_col, ""), (r.get("Official Domain") or "").strip()
-            if not key or not domain or (r.get("Discord") or "").strip():
+            if not key or not domain:
                 continue
             if domain not in found:
                 if time.monotonic() > deadline:
                     break
                 res = http.get_text(r.get("Website") or f"https://{domain}")
-                links = find_discord_links(res.html) if res.ok else []
-                found[domain] = (describe(free, links) if links else "") or "Not linked on the website"
-            values[key] = found[domain]
-        if values:
-            written[tab] = sheets.write_column(tab, key_col, "Discord", values)
-            logger.info("discord written for %s: %s", tab, written[tab])
-    servers = sum(1 for v in found.values() if v.startswith("http"))
-    return {"checked": len(found), "with_discord": servers, "written": written}
+                links = social_links.find_social_links(res.html) if res.ok else []
+                invites = [u for u in links if "discord" in u.lower()]
+                ok = (describe(free, invites).split(" (")[0] if invites else "")
+                found[domain] = [u for u in links if "discord" not in u.lower() or u == ok]
+            have = social_links.from_row(r)
+            merged = social_links.merge(have, found[domain])
+            if len(merged) > len(have):
+                cols = social_links.to_columns(merged)
+                updates[key] = {k: v for k, v in cols.items() if r.get(k) != v}
+                added += len(merged) - len(have)
+        if updates:
+            sheets.ensure_link_columns(tab, [c for u in updates.values() for c in u])
+            for col in sorted({c for u in updates.values() for c in u}, key=social_links.column_key):
+                vals = {k: u[col] for k, u in updates.items() if col in u}
+                written[f"{tab} / {col}"] = sheets.write_column(tab, key_col, col, vals)
+            logger.info("links added on %s for %d rows", tab, len(updates))
+    with_links = sum(1 for v in found.values() if v)
+    return {"companies_checked": len(found), "with_profiles": with_links, "links_added": added, "written": written}

@@ -5,7 +5,7 @@
   python -m reddketing.main doctor             # check configuration and credentials (no paid calls)
   python -m reddketing.main init-sheet         # create tabs + headers in the spreadsheet
   python -m reddketing.main migrate-sheet      # remove dropped columns, fill outreach messages
-  python -m reddketing.main backfill-discord   # fill the Discord column for existing leads
+  python -m reddketing.main backfill-socials   # add company social profiles to existing leads
   python -m reddketing.main test-email         # send a short delivery test (contains no leads)
   python -m reddketing.main budget             # month-to-date API spend
 """
@@ -120,13 +120,13 @@ def cmd_migrate_sheet(args, settings) -> int:
     return 0
 
 
-def cmd_backfill_discord(args, settings) -> int:
+def cmd_backfill_socials(args, settings) -> int:
     from .database.google_sheets import GoogleSheets
-    from .database.migrate import backfill_discord
+    from .database.migrate import backfill_socials
     from .providers.news_feeds import FreeSources
     from .utils.http import HttpClient
-    result = backfill_discord(GoogleSheets(), HttpClient(settings, settings.cache_dir), FreeSources(settings))
-    print(f"discord backfill done: {result}")
+    result = backfill_socials(GoogleSheets(), HttpClient(settings, settings.cache_dir), FreeSources(settings))
+    print(f"social links backfill done: {result}")
     return 0
 
 
@@ -177,7 +177,7 @@ def cli(argv: list[str] | None = None) -> int:
     d = sub.add_parser("doctor")
     d.add_argument("--offline", action="store_true", help="skip the live Google Sheets check")
     sub.add_parser("init-sheet")
-    sub.add_parser("backfill-discord")
+    sub.add_parser("backfill-socials")
     m = sub.add_parser("migrate-sheet")
     m.add_argument("--redo", action="store_true", help="rewrite every outreach message")
     sub.add_parser("test-email")
@@ -186,7 +186,7 @@ def cli(argv: list[str] | None = None) -> int:
     setup_logging(args.log_level)
     settings = load_settings()
     handler = {"run": cmd_run, "doctor": cmd_doctor, "init-sheet": cmd_init_sheet, "migrate-sheet": cmd_migrate_sheet,
-               "backfill-discord": cmd_backfill_discord,
+               "backfill-socials": cmd_backfill_socials,
                "test-email": cmd_test_email, "budget": cmd_budget}[args.command]
     return handler(args, settings)
 

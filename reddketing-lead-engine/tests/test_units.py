@@ -730,15 +730,66 @@ def test_discord_links_found_and_checked():
     assert describe(Free(), ["https://discord.gg/Old-1"]) == ""
 
 
-def test_discord_backfill_fills_existing_rows_once():
+def test_social_links_one_per_cell():
+    from reddketing.research.social_links import find_social_links, merge, place_columns, to_columns
+    html = ('<a href="https://twitter.com/Acme?ref=x">x</a><a href="https://www.linkedin.com/company/acme-inc/">in</a>'
+            '<a href="https://x.com/intent/tweet?text=hi">share</a><a href="https://x.com/fan/status/1">tweet</a>'
+            '<a href="https://www.instagram.com/p/abc/">post</a><a href="https://www.instagram.com/acme.app/">ig</a>'
+            '<a href="https://www.facebook.com/sharer/sharer.php?u=1">share</a><a href="https://www.youtube.com/@acme">yt</a>'
+            '<a href="https://github.com/acme/repo">repo</a><a href="https://github.com/acme">gh</a>')
+    assert find_social_links(html) == ["https://www.linkedin.com/company/acme-inc", "https://x.com/Acme",
+                                       "https://www.youtube.com/@acme", "https://www.instagram.com/acme.app",
+                                       "https://github.com/acme"]
+    urls = merge("Jane Doe: https://www.linkedin.com/in/jane\nBob: https://linkedin.com/in/bob/",
+                 "Jane Doe: https://twitter.com/janed", "https://discord.gg/acme (Acme, ~50 members)",
+                 "Not linked on the website", ["https://x.com/janed"])
+    assert to_columns(urls) == {"LinkedIn URL": "https://www.linkedin.com/in/jane",
+                                "LinkedIn URL 2": "https://www.linkedin.com/in/bob",
+                                "X URL": "https://x.com/janed", "Discord URL": "https://discord.gg/acme"}
+    header = ["Company Name", "LinkedIn URL", "Public Business Email"]
+    assert place_columns(header, ["LinkedIn URL", "LinkedIn URL 2", "X URL"]) == [(2, "LinkedIn URL 2"), (3, "X URL")]
+
+
+def test_old_link_columns_split_one_link_per_cell():
+    from reddketing.database import schema
+    from reddketing.database.google_sheets import MemorySheets
+    sheets = MemorySheets()
+    sheets.ensure_schema()
+    old = schema.COLUMNS[schema.DAILY][:]
+    old.insert(old.index("Public Business Email"), "LinkedIn URLs")
+    old += ["X / Twitter URLs", "Discord"]
+    row = {"Record ID": "d1", "Company Name": "Acme", "Public Business Email": "hi@acme.com",
+           "LinkedIn URLs": "Jane Doe: https://www.linkedin.com/in/jane\nBob Roe: https://www.linkedin.com/in/bob",
+           "X / Twitter URLs": "Jane Doe: https://x.com/janed", "Discord": "https://discord.gg/acme (Acme, ~50 members)"}
+    sheets.tabs[schema.DAILY] = [old, [row.get(h, "") for h in old],
+                                 [{"Record ID": "d2", "Discord": "Not linked on the website"}.get(h, "") for h in old]]
+    sheets.ensure_schema()
+    header = sheets.tabs[schema.DAILY][0]
+    assert "LinkedIn URLs" not in header and "Discord" not in header and "X / Twitter URLs" not in header
+    i = header.index("Public Business Email")
+    assert header[i - 4:i] == ["LinkedIn URL", "LinkedIn URL 2", "X URL", "Discord URL"]
+    d1, d2 = sheets.read_records(schema.DAILY)
+    assert [d1[h] for h in header[i - 4:i + 1]] == ["https://www.linkedin.com/in/jane", "https://www.linkedin.com/in/bob",
+                                                    "https://x.com/janed", "https://discord.gg/acme", "hi@acme.com"]
+    assert all(d2[h] == "" for h in header[i - 4:i])
+    # a later lead with three LinkedIn profiles gets a "LinkedIn URL 3" column next to the others
+    sheets.append_rows(schema.DAILY, [{"Record ID": "d3", "LinkedIn URL": "https://www.linkedin.com/in/a",
+                                       "LinkedIn URL 2": "https://www.linkedin.com/in/b",
+                                       "LinkedIn URL 3": "https://www.linkedin.com/company/c"}])
+    header = sheets.tabs[schema.DAILY][0]
+    assert header[header.index("LinkedIn URL 2") + 1] == "LinkedIn URL 3"
+    assert sheets.read_records(schema.DAILY)[2]["LinkedIn URL 3"] == "https://www.linkedin.com/company/c"
+
+
+def test_social_backfill_adds_company_profiles_once():
     from types import SimpleNamespace as NS
     from reddketing.database import schema
     from reddketing.database.google_sheets import MemorySheets
-    from reddketing.database.migrate import backfill_discord
+    from reddketing.database.migrate import backfill_socials
     sheets = MemorySheets()
     sheets.ensure_schema()
     sheets.append_rows(schema.DAILY, [{"Record ID": "d1", "Company Name": "Acme", "Official Domain": "acme.com",
-                                       "Website": "https://acme.com"},
+                                       "Website": "https://acme.com", "LinkedIn URL": "https://www.linkedin.com/in/jane"},
                                       {"Record ID": "d2", "Company Name": "Quiet", "Official Domain": "quiet.com",
                                        "Website": "https://quiet.com"}])
     sheets.append_rows(schema.MASTER, [{"Company Key": "acme.com", "Company Name": "Acme",
@@ -748,16 +799,24 @@ def test_discord_backfill_fills_existing_rows_once():
     class Http:
         def get_text(self, url):
             fetched.append(url)
-            html = '<a href="https://discord.gg/acme">Discord</a>' if "acme" in url else "<p>hi</p>"
+            html = ('<a href="https://discord.gg/acme">Discord</a><a href="https://discord.gg/dead">old</a>'
+                    '<a href="https://www.linkedin.com/company/acme">in</a><a href="https://x.com/acmehq">x</a>'
+                    if "acme" in url else "<p>hi</p>")
             return NS(ok=True, html=html)
 
     class Free:
         def _get(self, url):
+            if "/dead" in url:
+                return None
             return httpx.Response(200, json={"guild": {"name": "Acme"}, "approximate_member_count": 50})
-    result = backfill_discord(sheets, Http(), Free())
-    daily = {r["Record ID"]: r["Discord"] for r in sheets.read_records(schema.DAILY)}
-    assert daily == {"d1": "https://discord.gg/acme (Acme, ~50 members)", "d2": "Not linked on the website"}
-    assert sheets.read_records(schema.MASTER)[0]["Discord"].startswith("https://discord.gg/acme")
-    assert len(fetched) == 2 and result["with_discord"] == 1
-    backfill_discord(sheets, Http(), Free())
-    assert len(fetched) == 2  # already filled: nothing fetched again
+    result = backfill_socials(sheets, Http(), Free())
+    d1, d2 = sheets.read_records(schema.DAILY)
+    assert (d1["LinkedIn URL"], d1["LinkedIn URL 2"], d1["X URL"], d1["Discord URL"]) == (
+        "https://www.linkedin.com/in/jane", "https://www.linkedin.com/company/acme", "https://x.com/acmehq",
+        "https://discord.gg/acme")
+    assert "Discord URL 2" not in sheets.tabs[schema.DAILY][0]
+    assert not any(v for k, v in d2.items() if k.endswith("URL") or " URL " in k)
+    assert sheets.read_records(schema.MASTER)[0]["LinkedIn URL"] == "https://www.linkedin.com/company/acme"
+    assert len(fetched) == 2 and result["links_added"] == 6
+    backfill_socials(sheets, Http(), Free())
+    assert sheets.read_records(schema.DAILY)[0]["X URL"] == "https://x.com/acmehq"  # nothing duplicated

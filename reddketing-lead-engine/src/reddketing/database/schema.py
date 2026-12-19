@@ -18,10 +18,17 @@ REMOVED_COLUMNS = {
     "Product-Market Fit Score", "Marketing Growth Score", "Funding Score", "Community Potential Score",
     "Total Opportunity Score", "Opportunity Tier", "Score Reasons", "Sources", "Sources Accessed Date",
     "Research Notes", "Lead Status",
+    # 2026-12-19: links now sit one per cell in per-platform columns ("LinkedIn URL", "LinkedIn URL 2",
+    # "X URL", ...; see research/social_links.py). ensure_schema moves these old columns' links there first.
+    "LinkedIn URLs", "X / Twitter URLs", "Discord",
 }
 
-CONTACT_COLS = ["Founder Names", "Decision-Maker Names", "Decision-Maker Designations", "LinkedIn URLs",
-                "Public Business Email", "Discord"]
+# Old multi-link columns whose URLs move into the per-platform columns before they are deleted.
+LINK_SOURCE_COLUMNS = ["LinkedIn URLs", "X / Twitter URLs", "Discord"]
+
+# The per-platform link columns ("LinkedIn URL", "X URL", ...) are added as needed, just before
+# "Public Business Email" (research/social_links.py), so they are not listed here.
+CONTACT_COLS = ["Founder Names", "Decision-Maker Names", "Decision-Maker Designations", "Public Business Email"]
 
 COLUMNS: dict[str, list[str]] = {
     DAILY: [
@@ -38,15 +45,15 @@ COLUMNS: dict[str, list[str]] = {
         "Aliases", "Parent Company", "Website", "Industry", "Product Category", "Product Description",
         "Headquarters", "Country", "List Type", "First Discovered Date", "Last Updated Date", "Emailed Date",
         "Times Seen", "Total Funding",
-        "Latest Funding Round", "Latest Funding Date", "Decision-Maker Names", "LinkedIn URLs",
-        "Public Business Email", "Discord", "Primary Sources", "Notes",
+        "Latest Funding Round", "Latest Funding Date", "Decision-Maker Names",
+        "Public Business Email", "Primary Sources", "Notes",
     ],
     FUNDED: [
         "Record ID", "Discovery Date", "Company Name", "Normalized Company Name", "Official Domain", "Website",
         "Product Description", "Industry", "Headquarters", "Funding Round", "Amount Raised (USD)",
         "Announcement Date", "Lead Investors", "Total Known Funding (USD)",
         "Reddit Marketing Opportunity", "Relevant Subreddits", "Decision-Maker Names",
-        "Decision-Maker Designations", "LinkedIn URLs", "Public Business Email", "Discord",
+        "Decision-Maker Designations", "Public Business Email",
         "Top Competitors", "Reddit Presence", "Reddit Mention Links", "Outreach Message",
     ],
     REJECTED: [

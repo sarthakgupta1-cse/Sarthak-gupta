@@ -106,9 +106,8 @@
     <b>Why Reddketing:</b> {{ r["Reddketing Opportunity Explanation"] }}<br>
     <b>Relevant audience:</b> {{ r["Relevant Audience"] }} · <b>Subreddits:</b> {{ r["Relevant Subreddits"] }}<br>
     <b>Decision-makers:</b> {{ r["Decision-Maker Designations"] | lines | join("; ") }}<br>
-    <b>LinkedIn:</b> {{ r["LinkedIn URLs"] | lines | join("; ") }}<br>
+    {% set links = r | social_links %}{% if links %}<b>Links:</b> {% for u in links %}<a href="{{ u }}" style="color:#2563eb;">{{ u }}</a>{% if not loop.last %} · {% endif %}{% endfor %}<br>{% endif %}
     <b>Public business email:</b> {{ r["Public Business Email"] | lines | join("; ") }}<br>
-    {% if r["Discord"] and r["Discord"].startswith("http") %}<b>Discord:</b> {{ r["Discord"] }}<br>{% endif %}
     <details><summary style="cursor:pointer;color:#52525b;">Score breakdown and sources</summary>
       <div style="white-space:pre-line;color:#3f3f46;margin-top:4px;">{{ r["Score Reasons"] }}</div>
       <div style="white-space:pre-line;color:#3f3f46;margin-top:4px;">{{ r["Primary Sources"] }}</div>
@@ -142,9 +141,8 @@
     <b>Estimated revenue:</b> {{ r | mrr_range }} (confidence: {{ r["Revenue Confidence"] }})<br>
     <b>Reddketing opportunity:</b> {{ r["Reddit Marketing Opportunity"] }}<br>
     <b>Decision-makers:</b> {{ r["Decision-Maker Designations"] | lines | join("; ") }}<br>
-    <b>LinkedIn:</b> {{ r["LinkedIn URLs"] | lines | join("; ") }}<br>
+    {% set links = r | social_links %}{% if links %}<b>Links:</b> {% for u in links %}<a href="{{ u }}" style="color:#2563eb;">{{ u }}</a>{% if not loop.last %} · {% endif %}{% endfor %}<br>{% endif %}
     <b>Public business email:</b> {{ r["Public Business Email"] | lines | join("; ") }}<br>
-    {% if r["Discord"] and r["Discord"].startswith("http") %}<b>Discord:</b> {{ r["Discord"] }}<br>{% endif %}
     <div style="color:#71717a;font-size:12px;margin-top:4px;">Sources: {% for u in (r["Sources"] | lines)[:5] %}{{ u }}{% if not loop.last %} · {% endif %}{% endfor %}</div>
   </td></tr></table>
   {% else %}

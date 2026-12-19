@@ -97,8 +97,14 @@ def test_8_sheets_rows_complete_and_idempotent(settings, tmp_path):
     companies = make_companies(3)
     svc, _, _ = build_world(settings, tmp_path, companies)
     run_pipeline(svc, run_date=D1)
+    from reddketing.research.social_links import is_social_column
     for tab in schema.TAB_ORDER:
-        assert svc.sheets.tabs[tab][0] == schema.COLUMNS[tab]
+        header = svc.sheets.tabs[tab][0]
+        assert [h for h in header if not is_social_column(h)] == schema.COLUMNS[tab]
+        links = [i for i, h in enumerate(header) if is_social_column(h)]
+        if links:  # one link per cell, kept together just before the email column
+            assert links == list(range(links[0], links[-1] + 1))
+            assert header[links[-1] + 1] == "Public Business Email"
     master = svc.sheets.read_records(schema.MASTER)
     assert len(master) == 3 and all(r["Emailed Date"] == "2026-11-20" for r in master)
     assert all(r["First Discovered Date"] == "2026-11-20" for r in master)
