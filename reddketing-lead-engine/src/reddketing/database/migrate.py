@@ -110,43 +110,51 @@ LINK_TABS = {schema.DAILY: "Record ID", schema.FUNDED: "Record ID", schema.MASTE
 
 
 def backfill_socials(sheets, http, free, *, max_minutes: float = 60) -> dict:
-    """Owner request (2026-12-19): add the company's own social profiles (LinkedIn page, X, Discord,
-    YouTube, Instagram, ...) to leads already in the sheet, one link per cell.
+    """Owner request (2026-12-19): each lead's links, one per cell, with the company's own profiles.
 
-    Reads each company's homepage once (shared across tabs); Discord invites are kept only when
-    Discord confirms them. Links already in a row stay where they are; new ones are added after them,
-    so it is safe to run again."""
+    Reads each company's homepage once (shared across tabs). Links that also appear on the homepage
+    are re-chosen: only the company's own profile per platform is kept (company_profiles), so
+    testimonial authors, investors and single videos linked from the page are removed. Every other
+    link in the row (people's LinkedIn and X found earlier) stays. Discord invites must pass
+    Discord's check. Rows are rewritten in one batch per tab, then unused link columns are deleted.
+    Safe to run again."""
     from ..research import social_links
     from ..research.discord import describe
     sheets.ensure_schema()  # also moves links out of the old LinkedIn URLs / X / Discord columns
     deadline = time.monotonic() + max_minutes * 60
-    found: dict[str, list[str]] = {}
-    written, added = {}, 0
+    page: dict[str, list[str]] = {}
+    own: dict[str, list[str]] = {}
+    report = {}
     for tab, key_col in LINK_TABS.items():
         updates: dict[str, dict[str, str]] = {}
-        for r in sheets.read_records(tab):
+        records = sheets.read_records(tab)
+        for r in records:
             key, domain = r.get(key_col, ""), (r.get("Official Domain") or "").strip()
             if not key or not domain:
                 continue
-            if domain not in found:
+            if domain not in page:
                 if time.monotonic() > deadline:
                     break
                 res = http.get_text(r.get("Website") or f"https://{domain}")
                 links = social_links.find_social_links(res.html) if res.ok else []
                 invites = [u for u in links if "discord" in u.lower()]
-                ok = (describe(free, invites).split(" (")[0] if invites else "")
-                found[domain] = [u for u in links if "discord" not in u.lower() or u == ok]
-            have = social_links.from_row(r)
-            merged = social_links.merge(have, found[domain])
-            if len(merged) > len(have):
-                cols = social_links.to_columns(merged)
-                updates[key] = {k: v for k, v in cols.items() if r.get(k) != v}
-                added += len(merged) - len(have)
+                ok = describe(free, invites).split(" (")[0] if invites else ""
+                page[domain] = links
+                own[domain] = social_links.company_profiles(
+                    [u for u in links if "discord" not in u.lower() or u == ok], r.get("Company Name", ""), domain)
+            current = social_links.from_row(r)
+            on_page = {u.lower() for u in page[domain]}
+            kept = [u for u in current if u.lower() not in on_page or u in own[domain]]
+            want = social_links.to_columns(social_links.merge(kept, own[domain]))
+            cols = {c for c in r if social_links.is_social_column(c)} | set(want)
+            change = {c: want.get(c, "") for c in cols if (r.get(c) or "") != want.get(c, "")}
+            if change:
+                updates[key] = change
         if updates:
             sheets.ensure_link_columns(tab, [c for u in updates.values() for c in u])
-            for col in sorted({c for u in updates.values() for c in u}, key=social_links.column_key):
-                vals = {k: u[col] for k, u in updates.items() if col in u}
-                written[f"{tab} / {col}"] = sheets.write_column(tab, key_col, col, vals)
-            logger.info("links added on %s for %d rows", tab, len(updates))
-    with_links = sum(1 for v in found.values() if v)
-    return {"companies_checked": len(found), "with_profiles": with_links, "links_added": added, "written": written}
+            sheets.write_cells(tab, key_col, updates)
+        dropped = sheets.drop_empty_link_columns(tab)
+        report[tab] = {"rows_changed": len(updates), "columns_removed": len(dropped)}
+        logger.info("links refreshed on %s: %s", tab, report[tab])
+    with_links = sum(1 for v in own.values() if v)
+    return {"companies_checked": len(page), "with_company_profiles": with_links, "tabs": report}
