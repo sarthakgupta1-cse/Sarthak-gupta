@@ -117,6 +117,7 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - A meta-analysis of 51 studies (45,808 people, 2005–2024) found sexual compulsivity and impulsivity were the strongest correlates of problematic p*rn use; neuroticism and anxious attachment were also linked; conscientiousness and self-control went with less use (Akbari et al., Communication Research, 2026). Correlational; no effect sizes in the press summary — don't quote numbers beyond 51 / 45,808.
 - Barna 2024 ("Beyond the P*rn Phenomenon"): 78% of men consume p*rn to some extent; 44% of women view it at least occasionally, ~5 points up on 8 years earlier (as reported by Deseret News, Mar 2026; faith-based publisher — name it).
 - Only about 1 in 5 adults (18%) reported feeling much guilt about p*rn use; 54% said it doesn't really bother them (Barna, "P*rn in the Digital Age", 2016). Note: '54%' is also the LADbible stat — watch the 7-day rule.
+- In a small study of 121 adults (mean age 27.3), expressive suppression of emotions, psychological distress, male gender and weekly use predicted problematic p*rn use (38.2% of variance); self-esteem, spirituality and age did not (Fiennes & Pontes, Archives of Sexual Behavior, 2026 brief report — small sample, say so).
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -283,6 +284,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 19-12-26 Shalini: 4 truths for women quietly fighting p*rn (Barna 2024 44%) · 7 kind replies to your inner critic · 6 gentle ways to restart after a binge · 5 things a good counselor will ask · relying on willpower alone (harsh)
 - 19-12-26 Tanmay: 4 problems with feeling bad but never changing (Barna 2016 18%) · "just to see what's new" (harsh) · 6 lessons from fixing a car · 7 plans for a solo Saturday · 6 jobs for your phone
 - 19-12-26 Yash: 4 reasons men may struggle more (Chew 4.0% vs 1.0%) · "it's free, so what's the harm" (harsh) · 6 lessons from fishing · 5 boundaries with mates who send explicit links · 6 drills to sharpen attention
+- 20-12-26 Shalini: 4 signs of real honesty when he says he's quitting (Wheatley ~1 in 3) · 5 ways to keep recovery private at family gatherings · 4 replies when he confesses a slip · 6 Boxing Day traps · "I only watch the soft stuff" (harsh)
+- 20-12-26 Tanmay: 5 habits that make daily p*rn feel normal (IFS 42%) · "too busy to have a problem" (harsh) · 5 lessons from a hangover about binges · 4 ways to handle a craving in the car · 5 ways to stop p*rn stealing your mornings
+- 20-12-26 Yash: 5 signs you're bottling feelings (Fiennes & Pontes 2026, 121 adults) · the guy who "doesn't need help" (harsh) · 6 lessons from skateboarding · 4 rules for house-sitting · 5 skills that matter more than a streak
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
