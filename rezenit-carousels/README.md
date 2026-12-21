@@ -118,6 +118,7 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - Barna 2024 ("Beyond the P*rn Phenomenon"): 78% of men consume p*rn to some extent; 44% of women view it at least occasionally, ~5 points up on 8 years earlier (as reported by Deseret News, Mar 2026; faith-based publisher — name it).
 - Only about 1 in 5 adults (18%) reported feeling much guilt about p*rn use; 54% said it doesn't really bother them (Barna, "P*rn in the Digital Age", 2016). Note: '54%' is also the LADbible stat — watch the 7-day rule.
 - In a small study of 121 adults (mean age 27.3), expressive suppression of emotions, psychological distress, male gender and weekly use predicted problematic p*rn use (38.2% of variance); self-esteem, spirituality and age did not (Fiennes & Pontes, Archives of Sexual Behavior, 2026 brief report — small sample, say so).
+- In 273 Ecuadorian university students who used p*rn at least 3 days a week, perceived loneliness was positively associated with problematic p*rn use and with psychological distress (Morales-Cevallos et al., Frontiers in Psychology, Sept 2026). Cross-sectional, convenience sample — linked, not causal.
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -287,6 +288,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 20-12-26 Shalini: 4 signs of real honesty when he says he's quitting (Wheatley ~1 in 3) · 5 ways to keep recovery private at family gatherings · 4 replies when he confesses a slip · 6 Boxing Day traps · "I only watch the soft stuff" (harsh)
 - 20-12-26 Tanmay: 5 habits that make daily p*rn feel normal (IFS 42%) · "too busy to have a problem" (harsh) · 5 lessons from a hangover about binges · 4 ways to handle a craving in the car · 5 ways to stop p*rn stealing your mornings
 - 20-12-26 Yash: 5 signs you're bottling feelings (Fiennes & Pontes 2026, 121 adults) · the guy who "doesn't need help" (harsh) · 6 lessons from skateboarding · 4 rules for house-sitting · 5 skills that matter more than a streak
+- 21-12-26 Shalini: 5 signs isolation is fuelling the habit (Morales-Cevallos 2026, 273 students) · 6 reminders for the longest night (solstice) · 4 mistakes partners make checking his phone · "I deserve p*rn after this year" (harsh) · 7 small wins worth celebrating
+- 21-12-26 Tanmay: 5 rough feelings after quitting (Dwulit 72.2%) · 6 rules for a long train/flight home · "I only relapse when I've been drinking" (harsh) · 6 things a guitar teaches · 6 ideas when you work over Christmas
+- 21-12-26 Yash: 4 ways p*rn may mask low mood (Walther 265) · the "favourites" folder (harsh) · 6 lessons from cooking the family meal · 5 reasons a cold winter walk kills a craving · 4 conversations with your brother or best mate
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
