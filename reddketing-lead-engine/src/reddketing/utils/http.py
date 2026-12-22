@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 import httpx
 
 from .cache import DiskCache
+from .normalize import ensure_url
 
 logger = logging.getLogger(__name__)
 
@@ -76,7 +77,7 @@ class HttpClient:
                     rp.parse(resp.text.splitlines())
                 else:
                     rp = None  # no robots.txt -> allowed
-            except httpx.HTTPError:
+            except (httpx.HTTPError, ValueError):  # ValueError: a malformed URL once the client holds cookies
                 rp = None
             self._robots[base] = rp
         rp = self._robots[base]
@@ -84,6 +85,9 @@ class HttpClient:
 
     def get_text(self, url: str, *, use_cache: bool = True, quick: bool = False) -> FetchResult:
         """quick=True: one attempt with short timeouts (used for cheap checks such as guessing a domain)."""
+        url = ensure_url(url)  # a bare "example.com" (no https://) used to crash the request
+        if not url or not urlparse(url).netloc:
+            return FetchResult(url, url, 0, "", error="invalid URL")
         if use_cache:
             cached = self.cache.get(url, self.ttl)
             if cached:
@@ -111,6 +115,6 @@ class HttpClient:
                 last_error = str(exc)
                 if attempt < self.max_retries - 1:
                     backoff_sleep(attempt)
-            except httpx.HTTPError as exc:  # invalid URL etc. — not retryable
-                return FetchResult(url, url, 0, "", error=str(exc))
+            except (httpx.HTTPError, ValueError) as exc:  # invalid URL etc. — not retryable
+                return FetchResult(url, url, 0, "", error=str(exc) or exc.__class__.__name__)
         return FetchResult(url, url, 0, "", error=last_error or "failed")

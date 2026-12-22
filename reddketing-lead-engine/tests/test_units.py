@@ -856,3 +856,83 @@ def test_social_backfill_removes_links_that_are_not_the_company():
     assert links == {"LinkedIn URL": "https://www.linkedin.com/in/jane", "X URL": "https://x.com/janed",
                      "X URL 2": "https://x.com/acmehq", "YouTube URL": "https://www.youtube.com/@acme"}
     assert "X URL 3" not in header and "YouTube URL 2" not in header  # unused columns removed
+
+
+# ------------------------------------------------------------------ fewer lost leads: crashes and wrong websites
+def test_bare_website_does_not_crash_once_a_site_has_set_cookies(settings, tmp_path):
+    from reddketing.utils.http import HttpClient
+
+    def handler(request):
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404)
+        return httpx.Response(200, text="<title>Acme</title>Acme habit tracker",
+                              headers={"content-type": "text/html", "set-cookie": "sid=1; Path=/"})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler), follow_redirects=True)
+    client.cookies.set("sid", "1", domain="other.example")  # the state that used to turn a bare URL into a ValueError
+    http = HttpClient(settings, tmp_path, client=client)
+    http.delay = 0
+    res = http.get_text("acme.example")  # no https://
+    assert res.ok and "habit tracker" in res.html
+    assert not http.get_text("://").ok  # nonsense URLs fail quietly instead of crashing research
+
+
+def test_domain_guess_skips_a_same_name_site_about_something_else():
+    from conftest import FakeHttp
+    from reddketing.discovery.candidate_filter import guess_domain
+
+    pages = {"https://plumber.com": "<title>Plumber | Find a local plumber near you</title>Emergency plumbing repairs",
+             "https://plumber.ai": "<title>Plumber</title>Secure every CI/CD pipeline against supply-chain attacks"}
+    c = Candidate(name="Plumber", discovery_note="Developer tool that secures CI/CD pipelines against supply-chain attacks")
+    assert guess_domain(c, FakeHttp(pages), set()) and c.domain == "plumber.ai"
+    # A note too short to judge keeps the old name-only check.
+    c2 = Candidate(name="Plumber", discovery_note="Recommended on r/SaaS")
+    assert guess_domain(c2, FakeHttp(pages), set()) and c2.domain == "plumber.com"
+
+
+def test_wrong_website_uses_the_real_domain_only_when_a_source_shows_it():
+    from reddketing.research.company_research import real_domain_from
+
+    wrong = {"official_website_confirmed": False, "real_official_domain": "getoncourse.ai",
+             "exclusion": {"excluded": True, "reason": "wrong_website"}}
+    sources = [src(1, "https://oncourse.com", "Home warranty plans"),
+               src(2, "https://news.example/a", "Oncourse, the AI study app at getoncourse.ai, launched", kind="third_party_page")]
+    assert real_domain_from(extraction(**wrong), sources, "oncourse.com", set()) == "getoncourse.ai"
+    assert real_domain_from(extraction(**wrong), sources[:1], "oncourse.com", set()) == ""  # model guess, not in sources
+    assert real_domain_from(extraction(real_official_domain="getoncourse.ai"), sources, "oncourse.com", set()) == ""
+    assert real_domain_from(extraction(**wrong), sources, "oncourse.com", {"getoncourse.ai"}) == ""
+
+
+def test_research_retries_once_on_the_real_website(settings):
+    from conftest import FakeHttp
+    from reddketing.research import company_research as cr
+
+    pages = {"https://oncourse.com": "<title>Oncourse Home</title>Home warranty plans. See also getoncourse.ai",
+             "https://getoncourse.ai": "<title>Oncourse</title>AI study app. Pro $12/month"}
+    calls = []
+
+    class LLM:
+        def complete_json(self, system, user, model, cache=True):
+            calls.append(user)
+            if len(calls) > 1:  # the second look, on the real website, confirms it
+                return extraction(company_name="Oncourse")
+            return extraction(company_name="Oncourse", official_website_confirmed=False,
+                              real_official_domain="getoncourse.ai",
+                              exclusion={"excluded": True, "reason": "wrong_website"})
+
+    class NoSearch:
+        def search(self, *a, **k):
+            return []
+
+    class NoFree:
+        def __getattr__(self, name):
+            return lambda *a, **k: []
+
+    c = Candidate(name="Oncourse", domain="oncourse.com", website="https://oncourse.com")
+    profile = cr.research_company(c, http=FakeHttp(pages), search=NoSearch(), free=NoFree(), llm=LLM(),
+                                  settings=settings, today=date(2026, 12, 22), query_budget=0)
+    assert len(calls) == 2  # one retry, never more
+    assert isinstance(profile, CompanyProfile) and profile.domain == "getoncourse.ai"
+    assert profile.extraction.official_website_confirmed
+    assert any("oncourse.com" in n and "getoncourse.ai" in n for n in profile.validation_notes)
+    assert c.domain == "oncourse.com"  # the original candidate is left as it was

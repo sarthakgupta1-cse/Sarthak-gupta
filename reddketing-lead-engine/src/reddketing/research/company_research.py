@@ -11,7 +11,7 @@ from ..models import Candidate, CompanyProfile, ResearchExtraction, RevenueEstim
 from ..providers.news_feeds import FreeSources
 from ..providers.search_provider import SearchProvider
 from ..utils.http import HttpClient
-from ..utils.normalize import is_non_company_domain, root_domain
+from ..utils.normalize import is_hobby_host, is_non_company_domain, root_domain
 from ..utils.text import digits_variants, extract_links, html_to_text
 from . import prompts
 from .contact_research import validate_people
@@ -189,9 +189,27 @@ def validate_extraction(ex: ResearchExtraction, sources: list[SourceDoc], compan
     return notes
 
 
+def real_domain_from(ex: ResearchExtraction, sources: list[SourceDoc], current: str, blocklist: set[str]) -> str:
+    """The company's real domain when research found the website belongs to someone else.
+
+    Only a domain that a source actually shows (in its URL or text) is used, never a model guess."""
+    wrong = not ex.official_website_confirmed or ex.exclusion.reason == "wrong_website"
+    rd = root_domain(ex.real_official_domain or "")
+    if not wrong or not rd or rd == root_domain(current):
+        return ""
+    if is_non_company_domain(rd, blocklist) or is_hobby_host(rd):
+        return ""
+    seen = any(rd == root_domain(s.url) or rd in (s.text or "").lower() or rd in (s.title or "").lower()
+               for s in sources)
+    return rd if seen else ""
+
+
 def research_company(candidate: Candidate, *, http: HttpClient, search: SearchProvider, free: FreeSources,
-                     llm, settings, today: date, query_budget: int) -> CompanyProfile | str:
-    """Returns a CompanyProfile, or an error string if the company could not be researched."""
+                     llm, settings, today: date, query_budget: int, _retried: bool = False) -> CompanyProfile | str:
+    """Returns a CompanyProfile, or an error string if the company could not be researched.
+
+    If the website turns out to belong to a different business and the sources show the real one,
+    the company is researched once more on its real website."""
     sources, domains, err, page_links = gather_sources(candidate, http, search, free, settings,
                                                        query_budget=query_budget)
     discord_links = [u for u in page_links if "discord" in u.lower()]
@@ -203,6 +221,17 @@ def research_company(candidate: Candidate, *, http: HttpClient, search: SearchPr
     ex = llm.complete_json(prompts.research_system(settings),
                            prompts.research_user_prompt(candidate.name, candidate.domain, today.isoformat(), sources, context),
                            ResearchExtraction)
+    real = "" if _retried else real_domain_from(ex, sources, candidate.domain, settings.non_company_domains)
+    if real:
+        logger.info("%s: %s is a different business; researching %s instead", candidate.name, candidate.domain, real)
+        wrong = candidate.domain
+        moved = candidate.model_copy(update={"domain": real, "website": f"https://{real}"})
+        result = research_company(moved, http=http, search=search, free=free, llm=llm, settings=settings,
+                                  today=today, query_budget=query_budget, _retried=True)
+        if isinstance(result, CompanyProfile):
+            result.validation_notes.append(f"First website tried ({wrong}) belonged to a different business; "
+                                           f"researched {real} instead")
+        return result
     notes = validate_extraction(ex, sources, candidate.domain)
     contacts, contact_notes = validate_people(ex.people, sources, candidate.domain)
     website = next((s.url for s in sources if s.kind == "company_page"), candidate.website)
