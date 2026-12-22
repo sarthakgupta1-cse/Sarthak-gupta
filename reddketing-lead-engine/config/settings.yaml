@@ -126,10 +126,16 @@ revenue_assumptions:
 # Companies too large to prospect: people already discuss them on Reddit, and they are hard to reach.
 # Target band is $50K-$1M MRR; anything above max_mrr_usd is excluded, $1M-$5M ranks last.
 # Reddit signals from the Arctic Shift archive (free, read-only, no Reddit login).
+# When Arctic Shift search fails or archived posts are stale, brand presence falls back to a
+# web search index restricted to reddit.com. Failed or empty fallback stays unknown.
 reddit_signals:
   enabled: true
   pause_seconds: 1.5           # between archive calls
   retries: 2
+  fallback_enabled: true
+  fallback_provider: auto      # auto uses Brave/Serper only if that key already exists, else DuckDuckGo Lite
+  search_index_pause_seconds: 2.0
+  stale_after_days: 2          # newest archived post older than this => treat archive as stale
   presence_lookback_days: 365
   subreddits_per_lead: 3       # keyword-search the brand in this many of its relevant subreddits
   max_minutes: 20              # time cap for all Reddit checks in one run; later leads are marked "not checked"

@@ -19,6 +19,7 @@ the GitHub Actions log. `python -m reddketing.main doctor` checks configuration 
 | `Brave HTTP 401/403` | Bad key or plan not active | Check the Brave dashboard subscription |
 | `Brave HTTP 429` | Rate or credit limit | Lower `search.max_queries_per_run` |
 | Feed errors like `eu-startups.com: HTTP 403` in notes | That site blocks automated feed readers on some days | Harmless; other sources continue |
+| Reddit presence `unknown` and Arctic Shift search HTTP 500, or newest archived post older than `stale_after_days` | Archive search is down or stale. The run tries a web search index restricted to reddit.com. DuckDuckGo Lite may return a CAPTCHA; Brave or Serper is used only if that key is already set | Leave the lead unknown. Do not treat the miss as no Reddit presence. Do not bypass reddit.com or DuckDuckGo blocks. Wait for Arctic Shift search to recover, or add an existing Brave/Serper key |
 | Scheduled run started late or not at all | GitHub delays or drops scheduled jobs at busy times | The backup slots (09:11, 10:43, 13:17 IST) catch a missed run; or run it by hand: Actions → Run workflow |
 | Scheduled runs stopped | GitHub disables schedules in repos with no activity for 60 days | Actions tab → re-enable the workflow (any commit also resets the timer) |
 | Email went to spam | First messages from a new OAuth app | Mark as "Not spam" once and add a filter |

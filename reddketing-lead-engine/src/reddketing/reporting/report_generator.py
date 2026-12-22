@@ -59,7 +59,7 @@ def presence_line(row: dict) -> str:
         return ""
     if text.startswith("No Reddit mentions"):
         return "No mentions found (partial search)" if "could not search" in text else "No mentions found"
-    if text.startswith("Not checked"):
+    if text.startswith("Unknown") or text.startswith("Not checked"):
         return text.split(". ")[0].removesuffix(".")[:140]
     return text.split(";")[0].split(". ")[0][:140]
 

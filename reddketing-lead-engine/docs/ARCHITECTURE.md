@@ -96,15 +96,19 @@ scoring arithmetic, validation of the LLM's claims against sources, budget, Shee
    Reddit. Companies between $1M and $5M MRR rank after the target band. The discovery prompt also skips
    household names, public companies and big-tech products before any research is paid for.
    Numbers the model gives in units ("$2B" as 2, "10k users" as 10) are scaled from the signal text.
-8. **Reddit signals (Arctic Shift archive, read-only):** after selection, each lead's Reddit presence
-   is checked: posts linking to its website across all of Reddit, plus posts naming it in up to 3 of
-   its relevant subreddits (the archive only allows keyword search in small and mid-sized
-   subreddits; busy ones are reported as "too busy to search"). One LLM call labels the mentions
-   positive / negative / neutral and flags the company's own promotion. The run also scans the last
-   36 hours of posts in ~20 subreddits (r/forhire, r/SaaS, r/startups, ...) for people who want to
-   hire or get help promoting on Reddit; an LLM keeps only genuine requests. Results go to the
-   "Reddit Presence" column and the "Reddit Promotion Requests" tab, and into the email. Capped at
-   15 minutes per run; nothing is posted and nobody is contacted.
+8. **Reddit signals (Arctic Shift archive, read-only, with a search-index fallback):** after selection,
+   each lead's Reddit presence is checked: posts linking to its website across all of Reddit, plus
+   posts naming it in up to 3 of its relevant subreddits (the archive only allows keyword search in
+   small and mid-sized subreddits; busy ones are reported as "too busy to search"). When Arctic Shift
+   search fails or the newest archived post is stale, brand presence falls back to a web search index
+   restricted to reddit.com. A failed, partial, or empty fallback stays "unknown" and is never counted
+   as no Reddit presence. If the labeller rejects every fallback hit, the result also stays "unknown".
+   One LLM call labels the mentions positive / negative / neutral and flags the
+   company's own promotion. The run also scans the last 36 hours of posts in ~20 subreddits
+   (r/forhire, r/SaaS, r/startups, ...) for people who want to hire or get help promoting on Reddit;
+   an LLM keeps only genuine requests. Results go to the "Reddit Presence" column and the "Reddit
+   Promotion Requests" tab, and into the email. Capped at 15 minutes per run; nothing is posted and
+   nobody is contacted.
 
 ## Lead score (`qualification/opportunity_scoring.py`)
 
