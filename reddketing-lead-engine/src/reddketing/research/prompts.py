@@ -65,7 +65,9 @@ Guidance:
 - exclusion: exclude pure enterprise-only software with no self-serve/developer/prosumer/consumer
   audience, shut-down companies, restricted categories ({restricted}), companies with no real
   product, or businesses relying on spam/fake reviews/manipulated engagement. Also use
-  "wrong_website" if the sources show the website belongs to a different company. Use
+  "wrong_website" if the sources show the website belongs to a different company. In that case, if a
+  source shows the company's real website, put its domain (e.g. "getoncourse.ai") in real_official_domain;
+  otherwise leave it null. Never invent a domain. Use
   "service_business" for agencies, consultancies, outsourcing/development shops and other firms that
   sell services or staff time rather than their own product. Software built FOR agencies is a product.
   Use "too_well_known" when, from the sources or your general knowledge, the company is a widely known

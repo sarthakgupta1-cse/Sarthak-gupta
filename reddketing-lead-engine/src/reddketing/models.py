@@ -176,6 +176,8 @@ class ResearchExtraction(BaseModel):
     aliases: list[str] = Field(default_factory=list)
     parent_company: Optional[str] = None
     official_website_confirmed: bool
+    # When the researched website belongs to a different business: the company's real domain, if a source shows it.
+    real_official_domain: Optional[str] = None
     one_line_description: str
     product_category: str
     industry: str
