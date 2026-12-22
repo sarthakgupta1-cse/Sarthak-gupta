@@ -27,6 +27,7 @@ from .database.duplicate_detection import DuplicateIndex, DuplicateMatch, KnownC
 from .database.records import daily_row, details_row, funded_row, master_row, rejected_row
 from .database.run_state import LockHeld, RunState, RunStateStore
 from .discovery.candidate_filter import filter_candidates, is_us_country, prioritise
+from .discovery.app_store import app_store_candidates
 from .discovery.yc_directory import yc_candidates
 from .discovery.funding_discovery import collect_funding_items
 from .discovery.startup_discovery import DiscoveryFailed, collect_launch_items, extract_candidates
@@ -212,6 +213,13 @@ def research_phase(svc: Services, run_date: date, index: DuplicateIndex, query_s
     except Exception as exc:  # noqa: BLE001 — an optional source must not stop the run
         logger.warning("YC directory skipped: %s", exc)
         out.errors.append(f"YC directory skipped: {exc}")
+    # Apple App Store top-grossing charts: free, with revenue proof (chart rank, 1K+ ratings) built in.
+    try:
+        cands += app_store_candidates(svc.free, s, run_date, lambda n, d: index.match(n, d) is not None,
+                                      int(s.get("discovery.app_store_candidates_per_pass", 20)), salt=query_salt)
+    except Exception as exc:  # noqa: BLE001 — an optional source must not stop the run
+        logger.warning("App Store charts skipped: %s", exc)
+        out.errors.append(f"App Store charts skipped: {exc}")
     out.discovered = len(cands)
 
     fr = filter_candidates(cands, index, svc.search, s, max_domain_lookups=8, today=run_date, http=svc.http)

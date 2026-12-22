@@ -73,7 +73,10 @@ def gather_sources(candidate: Candidate, http: HttpClient, search: SearchProvide
 
     # Y Combinator: the directory record (team size, location, hiring) and the company's YC page
     # (founders and open jobs).
-    if candidate.directory_record:
+    if candidate.directory_record and candidate.directory_name:  # e.g. the app's App Store listing
+        col.add(candidate.directory_url or candidate.website, "third_party_page", f"{candidate.directory_name} listing",
+                candidate.directory_record[:max_chars], candidate.directory_name)
+    elif candidate.directory_record:
         col.add(candidate.yc_url or "https://www.ycombinator.com/companies", "third_party_page",
                 "Y Combinator startup directory", candidate.directory_record[:max_chars], "Y Combinator")
     if candidate.yc_url:
