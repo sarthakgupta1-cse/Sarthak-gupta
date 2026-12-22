@@ -181,6 +181,12 @@ discovery:
   # Y Combinator companies from the free yc-oss copy of ycombinator.com/companies (US, active, software).
   yc_dataset_url: "https://yc-oss.github.io/api/companies/all.json"
   yc_candidates_per_pass: 30
+  # Apps from Apple's US App Store top-grossing charts (free; chart rank + ratings prove revenue).
+  # Only developers with a website and between min and max ratings (bigger apps are too well known).
+  app_store_candidates_per_pass: 20
+  app_store_min_ratings: 1000
+  app_store_max_ratings: 25000
+  app_store_chart_size: 100
   free_feeds:
     - {name: TechCrunch Venture, url: "https://techcrunch.com/category/venture/feed/", kind: funding}
     - {name: TechCrunch Startups, url: "https://techcrunch.com/category/startups/feed/", kind: funding}

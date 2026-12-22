@@ -42,7 +42,9 @@ class Candidate(BaseModel):
     country_hint: str = ""  # from the discovery items or a directory; "" = unknown
     yc_batch: str = ""      # e.g. "Winter 2024" for Y Combinator companies
     yc_url: str = ""        # the company's page in the YC directory (founders, team size, jobs)
-    directory_record: str = ""  # facts from the YC directory record, given to research as a source
+    directory_record: str = ""  # facts from a directory record (YC, App Store), given to research as a source
+    directory_name: str = ""    # who published the record, e.g. "Apple App Store (US)"; "" means Y Combinator
+    directory_url: str = ""
 
 
 class ExtractedCandidate(BaseModel):

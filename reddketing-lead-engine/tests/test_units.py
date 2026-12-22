@@ -936,3 +936,42 @@ def test_research_retries_once_on_the_real_website(settings):
     assert profile.extraction.official_website_confirmed
     assert any("oncourse.com" in n and "getoncourse.ai" in n for n in profile.validation_notes)
     assert c.domain == "oncourse.com"  # the original candidate is left as it was
+
+
+def test_app_store_source_takes_mid_sized_app_makers_with_a_website(settings):
+    from reddketing.discovery.app_store import app_store_candidates, product_name
+
+    def app(i, name, seller, ratings, url):
+        return {"trackId": i, "trackName": name, "sellerName": seller, "userRatingCount": ratings, "sellerUrl": url,
+                "averageUserRating": 4.6, "description": "An AI planner with a monthly Pro plan.",
+                "trackViewUrl": f"https://apps.apple.com/us/app/id{i}", "primaryGenreName": "Productivity"}
+
+    apps = [app(1, "Plannr: AI Day Planner", "Plannr Inc.", 8000, "https://plannr.example"),
+            app(2, "Giant Notes", "Giant Corp", 900_000, "https://giant.example"),       # too well known
+            app(3, "Tiny Tool", "Solo Dev", 40, "https://tiny.example"),                 # too small
+            app(4, "No Site App", "Ghost LLC", 5000, ""),                                 # no website
+            app(5, "Plannr Lite", "Plannr Inc.", 3000, "https://plannr.example"),         # same developer
+            app(6, "Linky", "Linky Co", 5000, "https://linktr.ee/linky"),                 # not a company site
+            app(7, "Known App", "Known Co", 5000, "https://known.example")]               # already in the sheet
+
+    class Resp:
+        def __init__(self, data):
+            self.data = data
+
+        def json(self):
+            return self.data
+
+    class Free:
+        def _get(self, url, params=None):
+            if "lookup" in url:
+                ids = set(params["id"].split(","))
+                return Resp({"results": [a for a in apps if str(a["trackId"]) in ids]})
+            return Resp({"feed": {"entry": [{"id": {"attributes": {"im:id": str(a["trackId"])}}} for a in apps]}})
+
+    settings.raw.setdefault("discovery", {})["app_store_genres"] = {"Productivity": 6007}
+    cands = app_store_candidates(Free(), settings, date(2026, 12, 22), lambda n, d: d == "known.example", 10)
+    assert [(c.name, c.domain) for c in cands] == [("Plannr", "plannr.example")]
+    c = cands[0]
+    assert c.is_ai and c.directory_name == "Apple App Store (US)"
+    assert "#1 on the US top-grossing chart for Productivity" in c.directory_record and "8,000 ratings" in c.directory_record
+    assert product_name("Otter - Transcribe Voice Notes") == "Otter" and product_name("Speak: Learn") == "Speak"
