@@ -10,7 +10,9 @@ from reddketing.research import reddit_signals as rs
 
 
 def arctic_with(handler, settings):
-    settings.raw.setdefault("reddit_signals", {})["pause_seconds"] = 0
+    cfg = settings.raw.setdefault("reddit_signals", {})
+    cfg["pause_seconds"] = 0
+    cfg["search_index_pause_seconds"] = 0
     return rs.ArcticShift(settings, client=httpx.Client(transport=httpx.MockTransport(handler)))
 
 
@@ -120,9 +122,9 @@ def test_failed_link_search_is_not_reported_as_no_mentions(settings):
     settings.raw.setdefault("reddit_signals", {})["retries"] = 0
     p = rs.check_brand_presence(profile(subs=("selfpublish",)), arctic_with(handler, settings), LLM(None), settings,
                                 date(2026, 12, 4))
-    assert p["status"] == "no mentions found (partial search)"
-    assert "could not search the all-Reddit search for links" in p["summary"]
-    assert rs.presence_short(p) == "No Reddit mentions found (partial search)"
+    assert p["status"] == "unknown"
+    assert "not treated as no Reddit presence" in p["summary"]
+    assert rs.presence_short(p) == "Reddit presence unknown"
 
 
 def test_incomplete_request_scan_is_flagged(settings):
@@ -163,6 +165,7 @@ def test_glance_line_keeps_partial_search_warning():
     partial = {"Reddit Presence": "No Reddit mentions in the last 12 months (searched posts in r/a; could not search r/b)."}
     assert presence_line(partial) == "No mentions found (partial search)"
     assert presence_line({"Reddit Presence": "No Reddit mentions in the last 12 months (searched r/a)."}) == "No mentions found"
+    assert presence_line({"Reddit Presence": "Unknown: the web search index found no verified Reddit hits."}).startswith("Unknown")
     assert presence_line({"Reddit Presence": "3 mentions in the last 12 months: 2 positive; where: r/x"}).startswith("3 mentions")
 
 
@@ -207,7 +210,7 @@ def test_time_limit_flag_does_not_leak_into_later_checks(settings):
     assert arctic.deadline_hit
     arctic.set_deadline(_t.monotonic() + 600)          # brand checks get a fresh window
     p = rs.check_brand_presence(profile(subs=("selfpublish",)), arctic, LLM(None), settings, date(2026, 12, 4))
-    assert p["status"] == "not checked (archive busy)"  # a real archive failure, not the time limit
+    assert p["status"] == "unknown"  # a real archive failure, not the time limit
 
 
 def test_retry_skipped_near_deadline_is_not_a_time_limit_skip(settings):
@@ -217,3 +220,126 @@ def test_retry_skipped_near_deadline_is_not_a_time_limit_skip(settings):
     arctic.set_deadline(_t.monotonic() + 2)            # first call runs, the 5 s retry pause would cross it
     assert arctic.recent_posts("forhire", datetime(2026, 12, 1, tzinfo=timezone.utc)) is None
     assert not arctic.deadline_hit
+
+
+DDG_HTML = """
+<html><body>
+<a rel="nofollow" href="https://www.reddit.com/r/selfpublish/comments/sq1/is_squibler_any_good/">Is Squibler any good?</a>
+<a rel="nofollow" href="https://www.reddit.com/r/Jarvis/comments/xx/hey_jarvis_voice/">Hey Jarvis voice assistant</a>
+</body></html>
+"""
+
+
+def test_parse_ddg_lite_unwraps_redirects_and_keeps_reddit_urls():
+    html = '<a href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.reddit.com%2Fr%2FNotion%2Fcomments%2Fabc%2Fhello%2F">Notion thread</a>'
+    hits = rs.parse_ddg_lite(html)
+    assert hits[0]["id"] == "abc" and hits[0]["subreddit"] == "Notion"
+    assert "reddit.com/r/Notion/comments/abc" in hits[0]["url"]
+
+
+def test_short_or_similar_names_are_not_counted_without_the_domain():
+    jarvis = {"title": "Hey Jarvis voice assistant", "selftext": "", "url": "https://www.reddit.com/r/Jarvis/comments/xx/",
+              "subreddit": "Jarvis"}
+    assert not rs.hit_about_brand(jarvis, "Jarvie", "heyjarvie.com")
+    branded = {"title": "Jarvie group chat", "selftext": "try heyjarvie.com", "url": "https://www.reddit.com/r/apps/comments/j1/",
+               "subreddit": "apps"}
+    assert rs.hit_about_brand(branded, "Jarvie", "heyjarvie.com")
+    short = {"title": "Ask Jo anything", "selftext": "", "url": "https://www.reddit.com/r/apps/comments/j2/", "subreddit": "apps"}
+    assert not rs.hit_about_brand(short, "jo", "askjo.ai")
+    domain_hit = {"title": "new app", "selftext": "", "url": "https://www.reddit.com/r/apps/comments/j3/askjo/",
+                  "subreddit": "apps"}
+    # domain must appear in title, snippet, url or subreddit
+    domain_hit["selftext"] = "see askjo.ai"
+    assert rs.hit_about_brand(domain_hit, "jo", "askjo.ai")
+
+
+def test_arctic_500_falls_back_to_search_index_and_counts_verified_hits(settings):
+    def handler(req: httpx.Request):
+        host = req.url.host or ""
+        if "duckduckgo.com" in host:
+            return httpx.Response(200, text=DDG_HTML)
+        return httpx.Response(500, json={"data": None, "error": "Technical difficulties"})
+    llm = LLM(rs.PresenceAnalysis(labels=[
+        rs.MentionLabel(id="sq1", about_this_company=True, sentiment="positive", by_the_company=False)],
+        summary="One organic question in r/selfpublish."))
+    settings.raw.setdefault("reddit_signals", {})["retries"] = 0
+    settings.raw["reddit_signals"]["fallback_provider"] = "duckduckgo"
+    p = rs.check_brand_presence(profile(), arctic_with(handler, settings), llm, settings, date(2026, 12, 22))
+    assert p["status"] == "checked" and p["mentions"] == 1 and p["positive"] == 1
+    assert "reddit.com/r/selfpublish/comments/sq1" in p["links"]
+
+
+def test_failed_fallback_stays_unknown_not_no_mentions(settings):
+    def handler(req: httpx.Request):
+        if "duckduckgo.com" in (req.url.host or ""):
+            return httpx.Response(202, text="Unfortunately, bots use DuckDuckGo too. Please complete the following challenge")
+        return httpx.Response(500, json={"data": None, "error": "Technical difficulties"})
+    settings.raw.setdefault("reddit_signals", {})["retries"] = 0
+    settings.raw["reddit_signals"]["fallback_provider"] = "duckduckgo"
+    p = rs.check_brand_presence(profile(), arctic_with(handler, settings), LLM(None), settings, date(2026, 12, 22))
+    assert p["status"] == "unknown" and p["mentions"] == 0
+    assert "no Reddit presence" in p["summary"]
+    assert rs.presence_short(p) == "Reddit presence unknown"
+
+
+def test_empty_search_index_is_unknown_not_no_presence(settings):
+    def handler(req: httpx.Request):
+        if "duckduckgo.com" in (req.url.host or ""):
+            return httpx.Response(200, text="<html><body>No results</body></html>")
+        return httpx.Response(500, json={"data": None, "error": "Technical difficulties"})
+    settings.raw.setdefault("reddit_signals", {})["retries"] = 0
+    settings.raw["reddit_signals"]["fallback_provider"] = "duckduckgo"
+    p = rs.check_brand_presence(profile(), arctic_with(handler, settings), LLM(None), settings, date(2026, 12, 22))
+    assert p["status"] == "unknown"
+    assert "incomplete index" in p["summary"]
+
+
+def test_stale_archive_uses_fallback_even_when_search_returns_empty(settings):
+    stale_ts = int(datetime(2026, 12, 17, tzinfo=timezone.utc).timestamp())
+    def handler(req: httpx.Request):
+        host = req.url.host or ""
+        q = dict(req.url.params)
+        if "duckduckgo.com" in host:
+            return httpx.Response(200, text=DDG_HTML)
+        if q.get("subreddit") == "AskReddit" and "query" not in q and "url" not in q:
+            return httpx.Response(200, json={"data": [{"id": "n1", "created_utc": stale_ts}]})
+        return httpx.Response(200, json={"data": []})
+    llm = LLM(rs.PresenceAnalysis(labels=[
+        rs.MentionLabel(id="sq1", about_this_company=True, sentiment="neutral", by_the_company=False)],
+        summary="Fallback found a Squibler thread."))
+    settings.raw.setdefault("reddit_signals", {})["retries"] = 0
+    settings.raw["reddit_signals"]["fallback_provider"] = "duckduckgo"
+    p = rs.check_brand_presence(profile(), arctic_with(handler, settings), llm, settings, date(2026, 12, 22))
+    assert p["mentions"] == 1 and "selfpublish" in p["links"]
+
+
+def test_fallback_hits_rejected_by_labeller_stay_unknown(settings):
+    def handler(req: httpx.Request):
+        if "duckduckgo.com" in (req.url.host or ""):
+            return httpx.Response(200, text=DDG_HTML)
+        return httpx.Response(500, json={"data": None, "error": "Technical difficulties"})
+    llm = LLM(rs.PresenceAnalysis(labels=[
+        rs.MentionLabel(id="sq1", about_this_company=False, sentiment="neutral", by_the_company=False)],
+        summary="The hit was about a different product."))
+    settings.raw.setdefault("reddit_signals", {})["retries"] = 0
+    settings.raw["reddit_signals"]["fallback_provider"] = "duckduckgo"
+    p = rs.check_brand_presence(profile(), arctic_with(handler, settings), llm, settings, date(2026, 12, 22))
+    assert p["status"] == "unknown" and p["mentions"] == 0
+    assert "incomplete index" in p["summary"]
+
+
+def test_healthy_fresh_archive_does_not_need_fallback_for_complete_zero(settings):
+    fresh_ts = int(datetime(2026, 12, 21, tzinfo=timezone.utc).timestamp())
+    calls = []
+    def handler(req: httpx.Request):
+        calls.append(str(req.url))
+        q = dict(req.url.params)
+        if q.get("subreddit") == "AskReddit":
+            return httpx.Response(200, json={"data": [{"id": "n1", "created_utc": fresh_ts}]})
+        return httpx.Response(200, json={"data": []})
+    settings.raw.setdefault("reddit_signals", {})["retries"] = 0
+    arctic = arctic_with(handler, settings)
+    p = rs.check_brand_presence(profile(), arctic, LLM(None), settings, date(2026, 12, 22))
+    assert p["status"] == "no mentions found"
+    assert not any("duckduckgo.com" in c for c in calls)
+    assert arctic.health(date(2026, 12, 22))["stale"] is False
