@@ -120,6 +120,7 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - In a small study of 121 adults (mean age 27.3), expressive suppression of emotions, psychological distress, male gender and weekly use predicted problematic p*rn use (38.2% of variance); self-esteem, spirituality and age did not (Fiennes & Pontes, Archives of Sexual Behavior, 2026 brief report — small sample, say so).
 - In 273 Ecuadorian university students who used p*rn at least 3 days a week, perceived loneliness was positively associated with problematic p*rn use and with psychological distress (Morales-Cevallos et al., Frontiers in Psychology, Sept 2026). Cross-sectional, convenience sample — linked, not causal.
 - 2 in 5 (40%) of Britons say they have ever watched p*rn — 60% of men vs 20% of women (Ipsos UK for JOE, online poll of 2,485 adults, 13–18 Feb 2026; porn questions asked of ages 18–75). Same poll: 70% see AI-generated p*rn as a problem.
+- When people who saw their own p*rn use as a problem were asked to focus on willpower, mindfulness, awe or a meaningful life after brief exposure, focusing on a meaningful life showed the strongest drop in the urge to keep watching (Todorovic, Huisman & Ostafin, Sexual Health & Compulsivity, 2023, University of Groningen). No % on slides — say "one study, early evidence".
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -295,6 +296,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 22-12-26 Shalini: 5 things couples should know when only one partner watches (Ipsos 2026 60% vs 20%) · 6 journal prompts for the last 10 days of the year · 4 signs you're carrying his secret alone · comparing your use to someone worse (harsh) · 7 ways to calm your body when shame hits
 - 22-12-26 Tanmay: 5 ways p*rn after midnight may wreck your workday (23.3% med students) · "I'll just cut down" (harsh) · 6 things a couch-to-5K plan teaches · 4 mistakes in the first 48 hours · "I only watch because I'm single" (harsh)
 - 22-12-26 Yash: 5 reasons cutting back feels harder (LADbible 49%) · 6 fidget tools that interrupt cravings · "I'm only hurting myself" (harsh) · 5 lessons from a broken New Year's resolution · 4 reasons urges spike when overtired
+- 23-12-26 Shalini: 4 urge strategies researchers tested (Todorovic 2023, meaningful life) · 5 lines when family asks why you seem off · 5 thoughtful presents for a partner leaving p*rn · staying silent to keep the peace (harsh) · 7 short mantras that interrupt an urge
+- 23-12-26 Tanmay: 4 findings over 2 years on p*rn and depressive symptoms (Engelhardt 2,806) · saving your quit for January (harsh) · 6 lessons from a video game boss fight · 5 moves after Christmas dinner · 4 bathroom phone mistakes
+- 23-12-26 Yash: 6 ways weekly turns into daily (JSR 46%) · "everyone jokes about p*rn" (harsh) · 6 lessons from assembling furniture · 5 myths about "superpowers" after quitting · 4 clues it's time for a teammate
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
