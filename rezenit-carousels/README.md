@@ -121,6 +121,7 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - In 273 Ecuadorian university students who used p*rn at least 3 days a week, perceived loneliness was positively associated with problematic p*rn use and with psychological distress (Morales-Cevallos et al., Frontiers in Psychology, Sept 2026). Cross-sectional, convenience sample — linked, not causal.
 - 2 in 5 (40%) of Britons say they have ever watched p*rn — 60% of men vs 20% of women (Ipsos UK for JOE, online poll of 2,485 adults, 13–18 Feb 2026; porn questions asked of ages 18–75). Same poll: 70% see AI-generated p*rn as a problem.
 - When people who saw their own p*rn use as a problem were asked to focus on willpower, mindfulness, awe or a meaningful life after brief exposure, focusing on a meaningful life showed the strongest drop in the urge to keep watching (Todorovic, Huisman & Ostafin, Sexual Health & Compulsivity, 2023, University of Groningen). No % on slides — say "one study, early evidence".
+- In a survey of 3,607 young adults (18–35) in Spain, watching physically violent p*rn was linked to lower empathy scores in men and more sexual difficulties (e.g. arousal problems with a partner) in both men and women (Sanz-Barbero et al., Behavioral Sciences, 2025; reported by PsyPost Sept 2026). Cross-sectional — linked, not causal. Keep it non-graphic.
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -299,6 +300,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 23-12-26 Shalini: 4 urge strategies researchers tested (Todorovic 2023, meaningful life) · 5 lines when family asks why you seem off · 5 thoughtful presents for a partner leaving p*rn · staying silent to keep the peace (harsh) · 7 short mantras that interrupt an urge
 - 23-12-26 Tanmay: 4 findings over 2 years on p*rn and depressive symptoms (Engelhardt 2,806) · saving your quit for January (harsh) · 6 lessons from a video game boss fight · 5 moves after Christmas dinner · 4 bathroom phone mistakes
 - 23-12-26 Yash: 6 ways weekly turns into daily (JSR 46%) · "everyone jokes about p*rn" (harsh) · 6 lessons from assembling furniture · 5 myths about "superpowers" after quitting · 4 clues it's time for a teammate
+- 24-12-26 Shalini: 4 reasons quitting solo keeps failing (Recovery.com 68%) · 5 ways to protect your peace on Christmas Day · 6 quiet clues your heart is mending · monitoring his streak instead of living (harsh) · 7 gentle affirmations for 25 December
+- 24-12-26 Tanmay: 4 wake-up calls in the Lancet's 81% finding (Natsal) · 4 risky moments on Christmas Day · pausing recovery for the festive season (harsh) · 6 driving test lessons · 5 smart buys with Christmas cash
+- 24-12-26 Yash: 4 ways violent p*rn may affect your real sex life (Sanz-Barbero 3,607) · scheduling one final session on Christmas Eve (harsh) · 6 trail lessons from a summit hike · 7 cosy Christmas Eve activities · 5 steps after a holiday slip
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
