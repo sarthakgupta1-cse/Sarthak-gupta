@@ -122,6 +122,7 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - 2 in 5 (40%) of Britons say they have ever watched p*rn — 60% of men vs 20% of women (Ipsos UK for JOE, online poll of 2,485 adults, 13–18 Feb 2026; porn questions asked of ages 18–75). Same poll: 70% see AI-generated p*rn as a problem.
 - When people who saw their own p*rn use as a problem were asked to focus on willpower, mindfulness, awe or a meaningful life after brief exposure, focusing on a meaningful life showed the strongest drop in the urge to keep watching (Todorovic, Huisman & Ostafin, Sexual Health & Compulsivity, 2023, University of Groningen). No % on slides — say "one study, early evidence".
 - In a survey of 3,607 young adults (18–35) in Spain, watching physically violent p*rn was linked to lower empathy scores in men and more sexual difficulties (e.g. arousal problems with a partner) in both men and women (Sanz-Barbero et al., Behavioral Sciences, 2025; reported by PsyPost Sept 2026). Cross-sectional — linked, not causal. Keep it non-graphic.
+- 10.8% of 296 adults (online Prolific sample) screened positive for probable compulsive sexual behaviour disorder — higher than the 3–6% often reported and the 4.8% in the 42-country International Sex Survey (Grant, Boutouis, Collins & Chamberlain, Frontiers in Psychiatry, May 2025; ISS = Bőthe et al., J Behav Addict 2023). Small, non-representative — say so.
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -303,6 +304,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 24-12-26 Shalini: 4 reasons quitting solo keeps failing (Recovery.com 68%) · 5 ways to protect your peace on Christmas Day · 6 quiet clues your heart is mending · monitoring his streak instead of living (harsh) · 7 gentle affirmations for 25 December
 - 24-12-26 Tanmay: 4 wake-up calls in the Lancet's 81% finding (Natsal) · 4 risky moments on Christmas Day · pausing recovery for the festive season (harsh) · 6 driving test lessons · 5 smart buys with Christmas cash
 - 24-12-26 Yash: 4 ways violent p*rn may affect your real sex life (Sanz-Barbero 3,607) · scheduling one final session on Christmas Eve (harsh) · 6 trail lessons from a summit hike · 7 cosy Christmas Eve activities · 5 steps after a holiday slip
+- 25-12-26 Shalini: 4 reasons he may want help but hasn't asked (Kraus 14% vs 6.4%) · 5 feelings women describe after Christmas · 6 boundaries before the new year · pretending everything's fine for the photos (harsh) · 6 gentle goals for January
+- 25-12-26 Tanmay: 4 truths about p*rn and erections (JMIR 3,419) · "I was good all Christmas, I've earned it" (harsh) · 6 lessons from a Christmas cracker joke · 5 escapes from the couch after Christmas · heartbreak as your excuse (harsh)
+- 25-12-26 Yash: 5 facts about compulsive sexual behaviour (Grant 2025, 10.8%) · bored at my parents' house (harsh) · 6 untangling tips for fairy lights · 6 ways to reset sleep after Christmas · 4 signs recovery is stronger than last Christmas
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
