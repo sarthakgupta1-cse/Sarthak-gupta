@@ -123,6 +123,7 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - When people who saw their own p*rn use as a problem were asked to focus on willpower, mindfulness, awe or a meaningful life after brief exposure, focusing on a meaningful life showed the strongest drop in the urge to keep watching (Todorovic, Huisman & Ostafin, Sexual Health & Compulsivity, 2023, University of Groningen). No % on slides — say "one study, early evidence".
 - In a survey of 3,607 young adults (18–35) in Spain, watching physically violent p*rn was linked to lower empathy scores in men and more sexual difficulties (e.g. arousal problems with a partner) in both men and women (Sanz-Barbero et al., Behavioral Sciences, 2025; reported by PsyPost Sept 2026). Cross-sectional — linked, not causal. Keep it non-graphic.
 - 10.8% of 296 adults (online Prolific sample) screened positive for probable compulsive sexual behaviour disorder — higher than the 3–6% often reported and the 4.8% in the 42-country International Sex Survey (Grant, Boutouis, Collins & Chamberlain, Frontiers in Psychiatry, May 2025; ISS = Bőthe et al., J Behav Addict 2023). Small, non-representative — say so.
+- In a one-year, three-wave study of 4,363 U.S. adults (mean age 50), problematic p*rn use stayed largely stable — most people remained in their initial clinical category — and was robustly linked to anxiety/depression over time (Engelhardt, Geppert, Grubbs et al., Addictive Behaviors, 2025). Self-report; trait-like link, not proof of cause. Use as "it rarely fades on its own".
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -307,6 +308,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 25-12-26 Shalini: 4 reasons he may want help but hasn't asked (Kraus 14% vs 6.4%) · 5 feelings women describe after Christmas · 6 boundaries before the new year · pretending everything's fine for the photos (harsh) · 6 gentle goals for January
 - 25-12-26 Tanmay: 4 truths about p*rn and erections (JMIR 3,419) · "I was good all Christmas, I've earned it" (harsh) · 6 lessons from a Christmas cracker joke · 5 escapes from the couch after Christmas · heartbreak as your excuse (harsh)
 - 25-12-26 Yash: 5 facts about compulsive sexual behaviour (Grant 2025, 10.8%) · bored at my parents' house (harsh) · 6 untangling tips for fairy lights · 6 ways to reset sleep after Christmas · 4 signs recovery is stronger than last Christmas
+- 26-12-26 Shalini: 4 questions for couples whose habits don't match (Willoughby 1,755) · 6 signs his apology is real · excuses to friends for his secret (harsh) · 7 rituals to close a hard year · 5 ways to handle NYE when trust is fragile
+- 26-12-26 Tanmay: 4 lessons from the 11% of men (Grubbs 2019) · 6 blunt warnings for a 2027 quit resolution (harsh) · 5 rules from learning a language · 7 restrictions to switch on tonight · 4 tactics from a football manager
+- 26-12-26 Yash: 4 reasons p*rn problems rarely fade on their own (Addictive Behaviors 2025, 4,363) · family drama as a relapse excuse (harsh) · 6 shopping traps in the Boxing Day sales · 5 signs anxiety and p*rn feed each other · 4 plans for Sunday & Monday 27–28 Dec
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
