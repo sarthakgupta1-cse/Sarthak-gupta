@@ -58,10 +58,6 @@ def oklch(L, C, h):
 # summer gold and coral, autumn plum, back to indigo.
 HUES = [250, 218, 178, 145, 112, 82, 58, 34, 8, -20, -48, -78]
 LIGHT = [.47, .50, .50, .53, .58, .64, .62, .58, .52, .46, .43, .41]
-def season(m):
-    """(lightness, hue) at fractional month m, interpolated."""
-    i = max(0, min(10, int(m))); f = min(1, max(0, m - i))
-    return LIGHT[i] + (LIGHT[i+1]-LIGHT[i])*f, HUES[i] + (HUES[i+1]-HUES[i])*f
 
 
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="48in" height="36in" viewBox="0 0 {W} {H}">',
@@ -71,53 +67,38 @@ rect = lambda x, y, w, h, extra: out.append(
 display, displaym, sans, sansm = Face("bodoni-moda", 400), Face("bodoni-moda", 500), Face("jost", 400), Face("jost", 500)
 
 M = 1.75 * IN                       # clear margin for hems and eyelets
-LABEL = 4.35 * IN
-GX = M + LABEL
-CW = (W - M - GX) / 37
-GY, RH, GAP = 7.45 * IN, 2.08 * IN, .11 * IN
-STEP = RH + GAP
-bottom = GY + 12 * STEP - GAP
+LABEL = 2.9 * IN
+GX, GY = M + LABEL, 7.35 * IN
+CW, RH = (W - M - GX) / 31, (H - M - GY) / 12
+bottom = H - M
 
-# Header: the year, and one line per day rising and falling with the seasons
-base = 5.75 * IN
-yw = display.text(str(YEAR), M - 8, base, 5.55 * IN, INK, track=-.015)
-days = 366 if calendar.isleap(YEAR) else 365
-x0, x1 = M + yw + 1.5 * IN, W - M
-n = 0
+# Header: year on the left, name and quote on the right
+base = 5.85 * IN
+display.text(str(YEAR), M - 8, base, 5.55 * IN, INK, track=-.015)
+right = W - M
+displaym.text("The Year of Sarthak", right, 3.3 * IN, 170, INK, "end")
+sans.text("\u201cArise, awake, and stop not till the goal is reached.\u201d", right, 4.8 * IN, 68, INK, "end")
+sans.text("Swami Vivekananda", right, base, 40, "#5b6070", "end", .02)
+
+# Months: a closed 12 x 31 grid, days 1 to 31 straight across
 for m in range(1, 13):
-    dim = calendar.monthrange(YEAR, m)[1]
-    for d in range(1, dim + 1):
-        L, h = season(m - 1 + (d - .5) / dim - .5)
-        x = x0 + (x1 - x0) * n / (days - 1)
-        ht = (.75 + 3.1 * (.5 - .5 * math.cos(2 * math.pi * (n + 10) / days))) * IN
-        out.append(f'<path d="M{x:.2f} {base:.2f}V{base-ht:.2f}" stroke="{oklch(L, .115, h)}" stroke-width="2.6"/>')
-        n += 1
-
-# Weekday heads, above and below
-for y in (GY - .27 * IN, bottom + .56 * IN):
-    for c in range(37):
-        wk = c % 7
-        (sansm if wk > 4 else sans).text("Mon Tue Wed Thu Fri Sat Sun".split()[wk], GX + (c + .5) * CW, y, 25,
-                  INK if wk > 4 else "#5b6070", "middle", .02)
-
-for m in range(1, 13):
-    y = GY + (m - 1) * STEP
+    y = GY + (m - 1) * RH
     L, h = LIGHT[m-1], HUES[m-1]
-    solid, line = oklch(L, .11, h), oklch(.73, .05, h)
-    sat, sun, num = oklch(.955, .022, h), oklch(.905, .048, h), oklch(min(L, .47), .10, h)
-    rect(M, y, LABEL - .11 * IN, RH, f'fill="{solid}"')
-    displaym.text(calendar.month_name[m], M + .32 * IN, y + RH - .42 * IN, 49, "#fff", track=.005)
-    first, dim = calendar.monthrange(YEAR, m)
-    for d in range(1, dim + 1):
-        c = first + d - 1
-        x, wk = GX + c * CW, c % 7
+    tint, num = oklch(.915, .045, h), oklch(min(L, .45), .10, h)
+    rect(M, y, LABEL, RH, f'fill="{oklch(L, .11, h)}"')
+    displaym.text(calendar.month_abbr[m].upper(), M + LABEL / 2, y + RH / 2 + 23, 64, "#fff", "middle", .04)
+    for d in range(1, calendar.monthrange(YEAR, m)[1] + 1):
+        x, wk = GX + (d - 1) * CW, calendar.weekday(YEAR, m, d)
         if wk > 4:
-            rect(x, y, CW, RH, f'fill="{sun if wk == 6 else sat}"')
-        (sansm if wk > 4 else sans).text(str(d), x + .13 * IN, y + .47 * IN, 34, num if wk > 4 else INK)
-    a, b = GX + first * CW, GX + (first + dim) * CW
-    grid = "".join(f"M{GX + c*CW:.2f} {y:.2f}v{RH:.2f}" for c in range(first + 1, first + dim))
-    out.append(f'<path d="{grid}" stroke="{line}" stroke-width="2"/>')
-    rect(a, y, b - a, RH, f'fill="none" stroke="{line}" stroke-width="2"')
+            rect(x, y, CW, RH, f'fill="{tint}"')
+        face, col = (sansm, num) if wk > 4 else (sans, INK)
+        face.text(str(d), x + .12 * IN, y + .5 * IN, 37, col)
+        face.text(calendar.day_abbr[wk][0], x + CW - .12 * IN, y + .5 * IN, 26, col if wk > 4 else "#5b6070", "end")
+
+grid = "".join(f"M{M:.2f} {GY + r*RH:.2f}H{W - M:.2f}" for r in range(1, 12))
+grid += "".join(f"M{GX + c*CW:.2f} {GY:.2f}V{bottom:.2f}" for c in range(31))
+out.append(f'<path d="{grid}" stroke="{INK}" stroke-width="2.5"/>')
+rect(M, GY, W - 2 * M, bottom - GY, f'fill="none" stroke="{INK}" stroke-width="5"')
 
 out.append("</svg>")
 open(OUT, "w").write("\n".join(out))
