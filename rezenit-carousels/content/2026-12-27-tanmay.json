@@ -1,0 +1,331 @@
+{
+  "date": "27-12-26",
+  "owner": "Tanmay",
+  "carousels": [
+    {
+      "name": "5 facts behind the 3.2% at risk of problematic p*rn use (Bőthe 2024, 42 countries)",
+      "seed": 20011,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#FF7A59",
+        "a2": "#FFC36B"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Addiction, 2024",
+          "title": "5 facts behind the 3.2% at risk [[of problematic p*rn use.]]",
+          "sub": "82,243 people. 42 countries. One clear pattern."
+        },
+        {
+          "type": "point",
+          "title": "At [[risk]]",
+          "body": "<b>3.2% of 82,243 people across 42 countries were at risk of problematic p*rn use</b> on a conservative measure — up to 16.6% on others; men highest (Bőthe et al., Addiction, 2024).",
+          "num": "3.2%"
+        },
+        {
+          "type": "list",
+          "title": "Facts [[1–3]]",
+          "items": [
+            "<b>It's global</b> — not one country's issue.",
+            "<b>Men</b> were at highest risk.",
+            "<b>How you measure</b> changes the number a lot."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Facts [[4–5]]",
+          "items": [
+            "<b>Loss of control</b> over p*rn is the core sign.",
+            "<b>Most at-risk people</b> never seek help."
+          ],
+          "marks": [
+            "4",
+            "5"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Check [[yourself]]",
+          "items": [
+            "<b>Tried</b> to cut down and failed?",
+            "<b>Watching</b> more than planned?",
+            "<b>Hiding</b> it?",
+            "<b>If yes</b>, get support."
+          ],
+          "note": "Send this to a mate who needs a reality check ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Get back control.\n[[RezenIt helps.]]",
+          "lead": "A recovery program, an AI coach and a p*rn blocker.",
+          "features": [
+            "Recovery program",
+            "AI coach",
+            "P*rn blocker"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 brutal reasons a girlfriend won't cure your p*rn habit",
+      "seed": 20013,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#FF6B6B",
+        "a2": "#FFB86B"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "No sugarcoating",
+          "title": "4 brutal reasons a girlfriend [[won't cure your p*rn habit.]]",
+          "sub": "A relationship isn't a rehab plan."
+        },
+        {
+          "type": "point",
+          "title": "She's not your [[cure]]",
+          "body": "Habits come with you into relationships.\n\n<b>P*rn doesn't vanish at \"hello\".</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "It's unfair [[to her]]",
+          "body": "Making her your reason puts your recovery on her.\n\n<b>That's a heavy load.</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Reasons [[3–4]]",
+          "items": [
+            "<b>Many men</b> say the habit followed them in.",
+            "<b>Quitting p*rn now</b> makes you a better partner later."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Start [[solo]]",
+          "items": [
+            "<b>Quit</b> for you, now.",
+            "<b>Build</b> routines while single.",
+            "<b>Get</b> a mate to check in.",
+            "<b>Date</b> once you're steady."
+          ],
+          "note": "Send this to a mate waiting for a girlfriend to fix it ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Quit for you.\n[[RezenIt helps.]]",
+          "lead": "An AI coach, streaks and a p*rn blocker.",
+          "features": [
+            "AI coach",
+            "Streaks",
+            "P*rn blocker"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 lessons from restoring an old car about p*rn recovery",
+      "seed": 20015,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#FFB86B",
+        "a2": "#FF6B8B"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Garage project",
+          "title": "6 lessons from restoring an old car [[about p*rn recovery.]]",
+          "sub": "Rust, patience, and one part at a time."
+        },
+        {
+          "type": "list",
+          "title": "Lessons [[1–3]]",
+          "items": [
+            "<b>Strip it back</b> — see the real damage.",
+            "<b>One part</b> at a time.",
+            "<b>Rust spreads</b> if you ignore it."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Lessons [[4–6]]",
+          "items": [
+            "<b>Use the manual</b> — follow a plan.",
+            "<b>Get a mechanic</b> for the hard bits.",
+            "<b>Test drives</b> show what still needs work after p*rn."
+          ],
+          "marks": [
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Restoration takes [[time]]",
+          "body": "Nobody rebuilds an engine in a weekend.\n\n<b>Rebuilding after p*rn is slow work too.</b>"
+        },
+        {
+          "type": "list",
+          "title": "Your [[build]]",
+          "items": [
+            "<b>Pick</b> one thing to fix.",
+            "<b>Write</b> the plan.",
+            "<b>Ask</b> an expert.",
+            "<b>Check</b> progress weekly."
+          ],
+          "note": "Comment your dream car 👇"
+        },
+        {
+          "type": "cta",
+          "title": "Rebuild yourself.\n[[RezenIt helps.]]",
+          "lead": "A recovery program, an AI coach and daily actions.",
+          "features": [
+            "Recovery program",
+            "AI coach",
+            "Daily actions"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 traps on 31 December that end with p*rn at 3 AM",
+      "seed": 20017,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#7DE3F5",
+        "a2": "#A98BFF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "31 December",
+          "title": "5 traps on 31 December [[that end with p*rn at 3 AM.]]",
+          "sub": "The countdown ends. The danger starts."
+        },
+        {
+          "type": "point",
+          "title": "Drinking [[too much]]",
+          "body": "Alcohol lowers your guard.\n\n<b>P*rn slips in after the party.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "Going home [[alone, wired]]",
+          "body": "3 AM, phone in hand, no plan.\n\n<b>Classic trigger.</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Traps [[3–5]]",
+          "items": [
+            "<b>Scrolling</b> other people's parties.",
+            "<b>No plan</b> for after midnight.",
+            "<b>\"Last one before the resolution\"</b> — the p*rn trap."
+          ],
+          "marks": [
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Plan [[ahead]]",
+          "items": [
+            "<b>Set</b> a drink limit.",
+            "<b>Stay</b> at a mate's.",
+            "<b>Phone</b> on charge away from bed.",
+            "<b>Text</b> your accountability mate at midnight."
+          ],
+          "note": "Save this for 31 December 🔖"
+        },
+        {
+          "type": "cta",
+          "title": "Start 2027 clean.\n[[RezenIt helps.]]",
+          "lead": "A p*rn blocker, streaks and an AI coach.",
+          "features": [
+            "P*rn blocker",
+            "Streaks",
+            "AI coach"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7 reflections for the evening before Monday that stop p*rn",
+      "seed": 20019,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#9B8CFF",
+        "a2": "#7DE3F5"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Before Monday",
+          "title": "7 reflections for the evening before Monday [[that stop p*rn.]]",
+          "sub": "The week ahead looms. The urge shows up early."
+        },
+        {
+          "type": "list",
+          "title": "Reflections [[1–3]]",
+          "items": [
+            "<b>What</b> am I dreading this week?",
+            "<b>Am I</b> tired, bored or lonely?",
+            "<b>Where</b> is my phone right now?"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Reflections [[4–7]]",
+          "items": [
+            "<b>Who</b> can I text?",
+            "<b>What's</b> my plan for tonight?",
+            "<b>What</b> did last Sunday teach me?",
+            "<b>Will</b> p*rn make Monday better? (No.)"
+          ],
+          "marks": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Pausing [[slows you down]]",
+          "body": "Many men say the urge fades when they stop and think.\n\n<b>P*rn needs autopilot.</b>"
+        },
+        {
+          "type": "list",
+          "title": "Every [[Sunday]]",
+          "items": [
+            "<b>Plan</b> Monday.",
+            "<b>Prep</b> clothes and food.",
+            "<b>Early</b> night.",
+            "<b>Phone</b> outside the bedroom by 10."
+          ],
+          "note": "Send this to a mate who hates Sunday nights ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Calm Sundays.\n[[RezenIt helps.]]",
+          "lead": "Guided audio, a p*rn blocker and daily actions.",
+          "features": [
+            "Guided audio",
+            "P*rn blocker",
+            "Daily actions"
+          ]
+        }
+      ]
+    }
+  ]
+}

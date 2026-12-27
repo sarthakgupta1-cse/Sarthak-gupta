@@ -1,0 +1,328 @@
+{
+  "date": "27-12-26",
+  "owner": "Yash",
+  "carousels": [
+    {
+      "name": "4 reasons p*rn is a terrible sex teacher (Rothman 2021, 24.5% of 18–24s)",
+      "seed": 20021,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#7FE7C4",
+        "a2": "#8FD8FF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Archives of Sexual Behavior, 2021",
+          "title": "4 reasons p*rn is a [[terrible sex teacher.]]",
+          "sub": "Lots of young adults learn from it. That's the problem."
+        },
+        {
+          "type": "point",
+          "title": "Of young [[adults]]",
+          "body": "In a nationally representative U.S. survey, <b>24.5% of 18–24-year-olds named p*rn as their most helpful source of information about how to have sex</b> — the most common answer (Rothman et al., 2021).",
+          "num": "24.5%"
+        },
+        {
+          "type": "list",
+          "title": "Reasons [[1–2]]",
+          "items": [
+            "<b>It's performance</b>, not connection.",
+            "<b>Consent</b> and talking are skipped."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Reasons [[3–4]]",
+          "items": [
+            "<b>Bodies</b> and stamina are edited.",
+            "<b>Real partners</b> aren't scripts — p*rn sets false expectations."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Learn it [[better]]",
+          "items": [
+            "<b>Talk</b> openly with your partner.",
+            "<b>Read</b> evidence-based sex ed.",
+            "<b>Ask</b> a doctor your questions.",
+            "<b>Unlearn</b> what p*rn taught."
+          ],
+          "note": "Save this. Send it to a mate who needs it ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Real connection.\n[[RezenIt helps.]]",
+          "lead": "A recovery program, an AI coach and journaling.",
+          "features": [
+            "Recovery program",
+            "AI coach",
+            "Journaling"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 cold truths about keeping a hidden stash of p*rn 'just in case'",
+      "seed": 20023,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#FFD36B",
+        "a2": "#9BE7A0"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Hard truth",
+          "title": "5 cold truths about keeping a hidden stash of p*rn [[\"just in case.\"]]",
+          "sub": "A backup plan for relapse is a plan to relapse."
+        },
+        {
+          "type": "point",
+          "title": "\"Just in case\" [[means planned]]",
+          "body": "You're leaving the door open.\n\n<b>P*rn will walk back through it.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "It's on your [[mind]]",
+          "body": "Knowing it's there pulls at you.\n\n<b>Every bad night.</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Truths [[3–5]]",
+          "items": [
+            "<b>Half-quitting</b> keeps you stuck.",
+            "<b>Deleting it</b> is a clear decision.",
+            "<b>Real backup</b> is a person, not saved p*rn."
+          ],
+          "marks": [
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Clear it [[out]]",
+          "items": [
+            "<b>Delete</b> the folders and bookmarks.",
+            "<b>Empty</b> the trash and cloud.",
+            "<b>Unsubscribe</b> from everything.",
+            "<b>Tell</b> a mate it's done."
+          ],
+          "note": "Send this to a mate with a \"just in case\" folder ↗"
+        },
+        {
+          "type": "cta",
+          "title": "No backup plan.\n[[RezenIt helps.]]",
+          "lead": "A p*rn blocker, streaks and accountability.",
+          "features": [
+            "P*rn blocker",
+            "Streaks",
+            "Accountability"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 snowman building tips that mirror quitting p*rn",
+      "seed": 20025,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#8FD8FF",
+        "a2": "#7FE7C4"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Winter project",
+          "title": "6 snowman building tips [[that mirror quitting p*rn.]]",
+          "sub": "Start small. Keep rolling. It grows."
+        },
+        {
+          "type": "list",
+          "title": "Tips [[1–3]]",
+          "items": [
+            "<b>Start</b> with a tiny snowball.",
+            "<b>Keep rolling</b> — momentum builds.",
+            "<b>Pack it tight</b> — strong foundations."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Tips [[4–6]]",
+          "items": [
+            "<b>Get help</b> lifting the head.",
+            "<b>It melts</b> if you leave it — keep maintaining.",
+            "<b>Build again</b> after a thaw — one slip with p*rn isn't the end."
+          ],
+          "marks": [
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Small rolls [[add up]]",
+          "body": "Tiny daily efforts grow big.\n\n<b>That's how p*rn loses its grip.</b>"
+        },
+        {
+          "type": "list",
+          "title": "Start [[rolling]]",
+          "items": [
+            "<b>One</b> tiny habit today.",
+            "<b>Add</b> a bit tomorrow.",
+            "<b>Ask</b> a mate to help.",
+            "<b>Keep</b> it up through winter."
+          ],
+          "note": "Tag who you'd build a snowman with 👇"
+        },
+        {
+          "type": "cta",
+          "title": "Keep rolling.\n[[RezenIt helps.]]",
+          "lead": "Daily actions, streaks and habit tracking.",
+          "features": [
+            "Daily actions",
+            "Streaks",
+            "Habit tracking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 hobbies to try in January that keep your hands busy and p*rn away",
+      "seed": 20027,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#9BE7A0",
+        "a2": "#FFD36B"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "New year, new skill",
+          "title": "6 hobbies to try in January [[that keep your hands busy and p*rn away.]]",
+          "sub": "Idle hands, idle evenings — that's when it creeps in."
+        },
+        {
+          "type": "list",
+          "title": "Hobbies [[1–3]]",
+          "items": [
+            "<b>Guitar</b> — 15 minutes a night.",
+            "<b>Drawing</b> or sketching.",
+            "<b>Cooking</b> one new recipe a week."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Hobbies [[4–6]]",
+          "items": [
+            "<b>Woodwork</b> or model building.",
+            "<b>Climbing</b> at an indoor wall.",
+            "<b>Puzzles</b> — chess, cubes, crosswords — instead of p*rn at night."
+          ],
+          "marks": [
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Busy hands, [[quieter urges]]",
+          "body": "Many people say hobbies fill the hours p*rn used to take.\n\n<b>And build pride instead of shame.</b>"
+        },
+        {
+          "type": "list",
+          "title": "Start [[this week]]",
+          "items": [
+            "<b>Pick</b> one hobby.",
+            "<b>Buy</b> or borrow the basics.",
+            "<b>Book</b> 3 evenings.",
+            "<b>Share</b> your progress."
+          ],
+          "note": "Comment the hobby you're picking 👇"
+        },
+        {
+          "type": "cta",
+          "title": "Fill the hours.\n[[RezenIt helps.]]",
+          "lead": "Daily actions, habit tracking and streaks.",
+          "features": [
+            "Daily actions",
+            "Habit tracking",
+            "Streaks"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 conversations to have with mates before New Year about quitting p*rn",
+      "seed": 20029,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#7FE7C4",
+        "a2": "#C4B5FF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Before 2027",
+          "title": "4 conversations to have with mates [[before New Year about quitting p*rn.]]",
+          "sub": "Say it now. Get backup for January."
+        },
+        {
+          "type": "point",
+          "title": "\"I'm [[quitting]]\"",
+          "body": "Say it plainly.\n\n<b>Naming p*rn takes its power.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "\"Can you [[check in]]?\"",
+          "body": "Weekly text, nothing heavy.\n\n<b>Accountability works.</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Conversations [[3–4]]",
+          "items": [
+            "<b>\"Here's my danger time\"</b> — so they know when to text.",
+            "<b>\"Are you struggling too?\"</b> — many mates are, with p*rn or something else."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Make it [[easy]]",
+          "items": [
+            "<b>Pick</b> one mate.",
+            "<b>Chat</b> on a walk, not face to face.",
+            "<b>Keep</b> it short.",
+            "<b>Set</b> a check-in day."
+          ],
+          "note": "Send this to the mate you'd tell first ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Backup for 2027.\n[[RezenIt helps.]]",
+          "lead": "Accountability, a community and streaks.",
+          "features": [
+            "Accountability",
+            "Community",
+            "Streaks"
+          ]
+        }
+      ]
+    }
+  ]
+}
