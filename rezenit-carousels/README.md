@@ -126,6 +126,7 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - In a one-year, three-wave study of 4,363 U.S. adults (mean age 50), problematic p*rn use stayed largely stable — most people remained in their initial clinical category — and was robustly linked to anxiety/depression over time (Engelhardt, Geppert, Grubbs et al., Addictive Behaviors, 2025). Self-report; trait-like link, not proof of cause. Use as "it rarely fades on its own".
 - In a nationally representative U.S. survey, 24.5% of 18–24-year-olds named p*rn as their most helpful source of information about how to have sex — the most common answer, ahead of partners, friends and health professionals (Rothman, Beckmeyer, Herbenick et al., Archives of Sexual Behavior, 2021; highlighted by the American Institute for Boys and Men, Dec 2026). Cross-sectional. Use the 18–24 figure only — never the under-18 data.
 - In 367 heterosexual Australian adults, about 41% of men vs 9.2% of women had used AI-generated p*rn (26% overall); younger age and being male predicted use; relationship and sexual satisfaction didn't (Anderson & Moor, La Trobe, Archives of Sexual Behavior, 2026; via PsyPost, 10 Dec 2026). Small volunteer sample, cross-sectional, exploratory — say so.
+- Of Britons who recall making 2026 New Year's resolutions, just 34% say they kept all of them, 40% kept some and 22% broke all; 20% plan resolutions for 2027 (44% of 18–24s) (YouGov, 2,089 GB adults, 14–15 Dec 2026, published 18 Dec 2026). Resolutions in general, not p*rn — say so.
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -319,6 +320,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 28-12-26 Shalini: 4 things couples miss when it becomes a fight (Wheatley 1 in 5 / 37%) · 6 gentle ways to support him in month one · hoping he'll quit because you asked nicely (harsh) · 5 clues it's time for couples counselling · 6 texts to send a friend at night
 - 28-12-26 Tanmay: 4 reasons men use AI p*rn more (Anderson & Moor 2026, 41% vs 9.2%) · back to work drained from late night use (harsh) · 6 Dry January lessons · 5 rules for your first Monday back · 4 types of loneliness
 - 28-12-26 Yash: 4 reasons shame keeps it going (Sheikhi 121,728) · scrolling thumbnails and calling it not p*rn (harsh) · 6 lessons from a long train journey · 7 rules for a phone-off hour each night · 8 things to be proud of from 2026
+- 29-12-26 Shalini: 4 reasons your partner might deny it's out of control (Széll 63.7%) · 5 reactions you never need to say sorry for · saying "it doesn't bother me" when it does (harsh) · 7 friendship habits that help women heal · 6 signs your own sleep is suffering
+- 29-12-26 Tanmay: 4 warnings for young men in the 64% (ESRI) · planning a New Year's Day "reset" (harsh) · 6 things a swim coach would say · 5 rules for a big night in on 31 December · 7 clues you've had enough heading into 2027
+- 29-12-26 Yash: 4 reasons only a third keep their goals (YouGov 34%) · "I'll watch less in 2027" (harsh) · 6 fireworks facts that mirror cravings · 5 ways to use the quiet days before New Year · 8 routines of men who stay off it all year
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
