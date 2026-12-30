@@ -127,6 +127,7 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - In a nationally representative U.S. survey, 24.5% of 18–24-year-olds named p*rn as their most helpful source of information about how to have sex — the most common answer, ahead of partners, friends and health professionals (Rothman, Beckmeyer, Herbenick et al., Archives of Sexual Behavior, 2021; highlighted by the American Institute for Boys and Men, Dec 2026). Cross-sectional. Use the 18–24 figure only — never the under-18 data.
 - In 367 heterosexual Australian adults, about 41% of men vs 9.2% of women had used AI-generated p*rn (26% overall); younger age and being male predicted use; relationship and sexual satisfaction didn't (Anderson & Moor, La Trobe, Archives of Sexual Behavior, 2026; via PsyPost, 10 Dec 2026). Small volunteer sample, cross-sectional, exploratory — say so.
 - Of Britons who recall making 2026 New Year's resolutions, just 34% say they kept all of them, 40% kept some and 22% broke all; 20% plan resolutions for 2027 (44% of 18–24s) (YouGov, 2,089 GB adults, 14–15 Dec 2026, published 18 Dec 2026). Resolutions in general, not p*rn — say so.
+- Of young U.S. men (18–29) who watch p*rn many times a day or more, 43% experience loneliness, 36% feel depressed and 29% are anxious (Institute for Family Studies, "America's Demoralized Men, Part II", Aug 2026; YouGov survey of 2,000 men, fieldwork April 2025). Advocacy-linked group; associations, not causes — say so.
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -323,6 +324,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 29-12-26 Shalini: 4 reasons your partner might deny it's out of control (Széll 63.7%) · 5 reactions you never need to say sorry for · saying "it doesn't bother me" when it does (harsh) · 7 friendship habits that help women heal · 6 signs your own sleep is suffering
 - 29-12-26 Tanmay: 4 warnings for young men in the 64% (ESRI) · planning a New Year's Day "reset" (harsh) · 6 things a swim coach would say · 5 rules for a big night in on 31 December · 7 clues you've had enough heading into 2027
 - 29-12-26 Yash: 4 reasons only a third keep their goals (YouGov 34%) · "I'll watch less in 2027" (harsh) · 6 fireworks facts that mirror cravings · 5 ways to use the quiet days before New Year · 8 routines of men who stay off it all year
+- 30-12-26 Shalini: 5 moods to expect from him while he gives up p*rn (Dwulit 72.2%) · making his recovery your 2027 project (harsh) · 5 signs you've grown stronger this year · 6 ways to face midnight single after betrayal · 4 honest checks before taking him back
+- 30-12-26 Tanmay: 4 warning signs in new data on heavy use (IFS 43% lonely / 36% depressed) · ringing in 2027 alone with p*rn (harsh) · 6 lessons from a darts match · 7 phrases for midnight on 31 December · 5 ways to waste 1 January
+- 30-12-26 Yash: 4 reasons late night screens set you up (Frontiers 59%) · "I'll start fresh after the hangover" (harsh) · 6 countdown clock truths · 8 questions for your 2027 plan · 5 small ways to celebrate NYE
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a

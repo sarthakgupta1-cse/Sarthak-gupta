@@ -1,0 +1,339 @@
+{
+  "date": "30-12-26",
+  "owner": "Yash",
+  "carousels": [
+    {
+      "name": "4 reasons late night screens set you up for p*rn (59% higher insomnia odds)",
+      "seed": 23021,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#7FE7C4",
+        "a2": "#8FD8FF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Frontiers in Psychiatry, 2025",
+          "title": "4 reasons late night screens [[set you up for p*rn.]]",
+          "sub": "Bed + screen + tired brain = trouble."
+        },
+        {
+          "type": "point",
+          "title": "Higher [[odds]]",
+          "body": "In ~40,000 Norwegian students, <b>each extra hour of screen time after going to bed was tied to 59% higher odds of insomnia symptoms</b> (Frontiers in Psychiatry, 2025). Screens in general, not p*rn specifically.",
+          "num": "59%"
+        },
+        {
+          "type": "list",
+          "title": "Reasons [[1–2]]",
+          "items": [
+            "<b>Tired brains</b> have weaker brakes.",
+            "<b>Scrolling</b> drifts toward triggers."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Reasons [[3–4]]",
+          "items": [
+            "<b>Privacy</b> in bed makes p*rn easier.",
+            "<b>Bad sleep</b> raises tomorrow's urges."
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Fix the [[bedroom]]",
+          "items": [
+            "<b>Charger</b> outside the room.",
+            "<b>Alarm clock</b> instead of your phone.",
+            "<b>Book</b> by the bed.",
+            "<b>Lights out</b> with the phone already docked."
+          ],
+          "note": "Save this. Send it to a mate who scrolls in bed ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Sleep, not scroll.\n[[RezenIt helps.]]",
+          "lead": "A p*rn blocker, guided audio and habit tracking.",
+          "features": [
+            "P*rn blocker",
+            "Guided audio",
+            "Habit tracking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 cold truths about 'I'll start fresh after the hangover' with p*rn",
+      "seed": 23023,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#FFD36B",
+        "a2": "#9BE7A0"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Hard truth",
+          "title": "5 cold truths about [[\"I'll start fresh after the hangover.\"]]",
+          "sub": "Many people say hangovers are when p*rn hits hardest."
+        },
+        {
+          "type": "point",
+          "title": "Hangovers [[lower]] defences",
+          "body": "Tired, anxious, bored.\n\n<b>P*rn's favourite mix.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "\"After\" keeps [[moving]]",
+          "body": "Then it's the weekend. Then Monday.\n\n<b>Start before.</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Truths [[3–5]]",
+          "items": [
+            "<b>Plan</b> the hangover day now.",
+            "<b>Drinking less</b> helps too.",
+            "<b>Fresh starts</b> from p*rn happen today, not \"after\"."
+          ],
+          "marks": [
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Hangover [[plan]]",
+          "items": [
+            "<b>Water</b> and food ready.",
+            "<b>Phone</b> left downstairs.",
+            "<b>A walk</b> by noon.",
+            "<b>A mate</b> to text."
+          ],
+          "note": "Send this to a mate planning a big night ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Start before.\n[[RezenIt helps.]]",
+          "lead": "A p*rn blocker, daily actions and streaks.",
+          "features": [
+            "P*rn blocker",
+            "Daily actions",
+            "Streaks"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 countdown clock truths that apply to p*rn recovery",
+      "seed": 23025,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#8FD8FF",
+        "a2": "#7FE7C4"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "10, 9, 8…",
+          "title": "6 countdown clock truths [[that apply to p*rn recovery.]]",
+          "sub": "Every second counts down. Every day counts up."
+        },
+        {
+          "type": "list",
+          "title": "Truths [[1–3]]",
+          "items": [
+            "<b>It doesn't</b> wait for you to be ready.",
+            "<b>Every second</b> counts.",
+            "<b>It keeps going</b> after a mistake."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Truths [[4–6]]",
+          "items": [
+            "<b>Everyone</b> counts together.",
+            "<b>Midnight</b> comes either way.",
+            "<b>A new count</b> starts — your days without p*rn."
+          ],
+          "marks": [
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Start [[counting]]",
+          "body": "Many people say a visible streak keeps them going.\n\n<b>Count days away from p*rn.</b>"
+        },
+        {
+          "type": "list",
+          "title": "Your [[count]]",
+          "items": [
+            "<b>Begin</b> your tally now.",
+            "<b>Mark</b> each day.",
+            "<b>Share</b> milestones.",
+            "<b>Restart</b> fast if you slip."
+          ],
+          "note": "Comment your current day count 👇"
+        },
+        {
+          "type": "cta",
+          "title": "Count up.\n[[RezenIt helps.]]",
+          "lead": "Streaks, habit tracking and a community.",
+          "features": [
+            "Streaks",
+            "Habit tracking",
+            "Community"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "8 questions for your 2027 plan to quit p*rn",
+      "seed": 23027,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#9BE7A0",
+        "a2": "#FFD36B"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Plan it",
+          "title": "8 questions for your 2027 plan [[to quit p*rn.]]",
+          "sub": "Answer them tonight. Thank yourself in March."
+        },
+        {
+          "type": "list",
+          "title": "Questions [[1–4]]",
+          "items": [
+            "<b>Why</b> do I want out?",
+            "<b>When</b> are my danger times?",
+            "<b>Where</b> do I usually slip?",
+            "<b>Who</b> will check in?"
+          ],
+          "marks": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Questions [[5–8]]",
+          "items": [
+            "<b>What</b> will I do instead?",
+            "<b>What</b> will I block?",
+            "<b>How</b> will I track it?",
+            "<b>What</b> happens after a p*rn slip?"
+          ],
+          "marks": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "A plan beats [[a wish]]",
+          "body": "Many people find written plans stick better.\n\n<b>Write your p*rn plan down.</b>"
+        },
+        {
+          "type": "list",
+          "title": "Tonight",
+          "items": [
+            "<b>Answer</b> all 8.",
+            "<b>Save</b> them in your notes.",
+            "<b>Share</b> with a mate.",
+            "<b>Review</b> monthly."
+          ],
+          "note": "Save this and answer it tonight 🔖"
+        },
+        {
+          "type": "cta",
+          "title": "Plan your year.\n[[RezenIt helps.]]",
+          "lead": "A recovery program, daily actions and habit tracking.",
+          "features": [
+            "Recovery program",
+            "Daily actions",
+            "Habit tracking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 small ways to celebrate New Year's Eve that don't end with p*rn",
+      "seed": 23029,
+      "theme": {
+        "bg": "#04241A",
+        "a1": "#7FE7C4",
+        "a2": "#C4B5FF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "31 December",
+          "title": "5 small ways to celebrate New Year's Eve [[that don't end with p*rn.]]",
+          "sub": "It doesn't have to be big. It has to be yours."
+        },
+        {
+          "type": "point",
+          "title": "Cook a [[proper meal]]",
+          "body": "With mates or family.\n\n<b>Full table, full night.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "Watch the [[fireworks]] live",
+          "body": "Get outside at midnight.\n\n<b>Not on a screen with p*rn a tap away.</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Ways [[3–5]]",
+          "items": [
+            "<b>Games night</b> with friends, not p*rn alone.",
+            "<b>Write</b> your 2027 goals at 11 PM.",
+            "<b>Early bed</b> after midnight — no p*rn check."
+          ],
+          "marks": [
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Plan [[it]]",
+          "items": [
+            "<b>Pick</b> one way now.",
+            "<b>Invite</b> someone.",
+            "<b>Phone</b> charges away from bed.",
+            "<b>Wake up</b> proud."
+          ],
+          "note": "Comment your New Year's Eve plan 👇"
+        },
+        {
+          "type": "cta",
+          "title": "A good start.\n[[RezenIt helps.]]",
+          "lead": "Streaks, a community and daily actions.",
+          "features": [
+            "Streaks",
+            "Community",
+            "Daily actions"
+          ]
+        }
+      ]
+    }
+  ]
+}
