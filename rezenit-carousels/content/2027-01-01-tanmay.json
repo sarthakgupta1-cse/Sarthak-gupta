@@ -1,0 +1,326 @@
+{
+  "date": "01-01-27",
+  "owner": "Tanmay",
+  "carousels": [
+    {
+      "name": "3 warnings from a campus survey where 45.5% of college men reported problematic p*rn use",
+      "seed": 25011,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#FF7A59",
+        "a2": "#FFC36B"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Archives of Sexual Behavior, 2026",
+          "title": "3 warnings as 45.5% of college men [[report problematic p*rn use.]]",
+          "sub": "Almost half. Not a rare problem."
+        },
+        {
+          "type": "point",
+          "title": "Of college [[men]]",
+          "body": "In an anonymous survey of 1,126 U.S. college students, <b>45.5% of the 255 men reported clinically significant problematic p*rn use, vs 6.7% of women</b> (Moon et al., 2026). One student sample, self-report.",
+          "num": "45.5%"
+        },
+        {
+          "type": "list",
+          "title": "Warnings [[1–2]]",
+          "items": [
+            "<b>You're</b> far from the only one.",
+            "<b>\"Everyone does it\"</b> doesn't mean it's fine."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Warning [[3]]",
+          "items": [
+            "<b>It showed up</b> alongside drinking problems and low mood — p*rn rarely travels alone."
+          ],
+          "marks": [
+            "3"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Start [[today]]",
+          "items": [
+            "<b>Take</b> an honest self-check.",
+            "<b>Cut</b> drinking nights too.",
+            "<b>Use</b> campus counseling.",
+            "<b>Confide</b> in a flatmate you trust."
+          ],
+          "note": "Send this to a mate at uni ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Not alone.\n[[RezenIt helps.]]",
+          "lead": "A community, an AI coach and a recovery program.",
+          "features": [
+            "Community",
+            "AI coach",
+            "Recovery program"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 blunt facts for the guy who relapsed on p*rn before 2027 was a day old",
+      "seed": 25013,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#FF6B6B",
+        "a2": "#FFB86B"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "No sugarcoating",
+          "title": "5 blunt facts for the guy who relapsed on p*rn [[before 2027 was a day old.]]",
+          "sub": "The year isn't ruined. Your excuse is."
+        },
+        {
+          "type": "point",
+          "title": "Day one [[isn't special]]",
+          "body": "It's just a Friday.\n\n<b>Day two counts the same.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "\"Next year\" is [[365 days away]]",
+          "body": "Waiting is p*rn's favourite trick.\n\n<b>Restart today.</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Facts [[3–5]]",
+          "items": [
+            "<b>Shame</b> fuels the next p*rn binge.",
+            "<b>Hangovers</b> and boredom set it up — plan better.",
+            "<b>One slip</b> is data, not destiny."
+          ],
+          "marks": [
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Right [[now]]",
+          "items": [
+            "<b>Shower</b> and dress.",
+            "<b>Leave</b> the house.",
+            "<b>Write</b> what triggered it.",
+            "<b>Restart</b> your count."
+          ],
+          "note": "Send this to a mate who's already beating himself up ↗"
+        },
+        {
+          "type": "cta",
+          "title": "Restart today.\n[[RezenIt helps.]]",
+          "lead": "Streaks, an AI coach and a p*rn blocker.",
+          "features": [
+            "Streaks",
+            "AI coach",
+            "P*rn blocker"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 lessons from a cold plunge about the first days off p*rn",
+      "seed": 25015,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#7DE3F5",
+        "a2": "#A98BFF"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Ice water",
+          "title": "6 lessons from a cold plunge [[about the first days off p*rn.]]",
+          "sub": "The shock fades. The strength stays."
+        },
+        {
+          "type": "list",
+          "title": "Lessons [[1–3]]",
+          "items": [
+            "<b>The first 30 seconds</b> are the worst.",
+            "<b>Breathe</b> slow, don't panic.",
+            "<b>Your body</b> adapts."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Lessons [[4–6]]",
+          "items": [
+            "<b>Stepping in</b> is the hard part.",
+            "<b>Consistency</b> beats bravery.",
+            "<b>You feel</b> clearer after — like days off p*rn."
+          ],
+          "marks": [
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Discomfort [[passes]]",
+          "body": "Many men say early p*rn urges peak, then fade.\n\n<b>Breathe through the wave.</b>"
+        },
+        {
+          "type": "list",
+          "title": "Urge [[protocol]]",
+          "items": [
+            "<b>Breathe</b> in 4, out 6.",
+            "<b>Splash</b> icy water and reset.",
+            "<b>Move</b> for 5 minutes.",
+            "<b>Wait</b> 15 minutes."
+          ],
+          "note": "Comment if you've tried a cold plunge 👇"
+        },
+        {
+          "type": "cta",
+          "title": "Stay in the cold.\n[[RezenIt helps.]]",
+          "lead": "Guided audio, an AI coach and streaks.",
+          "features": [
+            "Guided audio",
+            "AI coach",
+            "Streaks"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 home screen rules that put distance between your thumb and p*rn",
+      "seed": 25017,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#FFB86B",
+        "a2": "#FF6B8B"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Home screen",
+          "title": "6 home screen rules that put distance [[between your thumb and p*rn.]]",
+          "sub": "Your phone layout is a habit too."
+        },
+        {
+          "type": "list",
+          "title": "Rules [[1–3]]",
+          "items": [
+            "<b>Browser</b> off the first page.",
+            "<b>Social apps</b> in a folder.",
+            "<b>Calm wallpaper</b> with your goal."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Rules [[4–6]]",
+          "items": [
+            "<b>Greyscale</b> after 10 PM.",
+            "<b>Notifications</b> off for feeds.",
+            "<b>Private tabs</b> locked out — an easy p*rn door shut."
+          ],
+          "marks": [
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "type": "point",
+          "title": "Friction [[helps]]",
+          "body": "Many men say an extra few taps gave them time to stop before p*rn.\n\n<b>Make the slip slower.</b>"
+        },
+        {
+          "type": "list",
+          "title": "Do it [[now]]",
+          "items": [
+            "<b>Move</b> 3 apps today.",
+            "<b>Turn on</b> greyscale scheduling.",
+            "<b>Switch off</b> feed alerts.",
+            "<b>Set</b> your goal as wallpaper."
+          ],
+          "note": "Save this and redo your home screen today 🔖"
+        },
+        {
+          "type": "cta",
+          "title": "Slow the slip.\n[[RezenIt helps.]]",
+          "lead": "A p*rn blocker, habit tracking and daily actions.",
+          "features": [
+            "P*rn blocker",
+            "Habit tracking",
+            "Daily actions"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 prompts to find the real why behind leaving p*rn",
+      "seed": 25019,
+      "theme": {
+        "bg": "#050508",
+        "a1": "#9B8CFF",
+        "a2": "#7DE3F5"
+      },
+      "slides": [
+        {
+          "type": "hook",
+          "kicker": "Your why",
+          "title": "4 prompts to find the real why [[behind leaving p*rn.]]",
+          "sub": "A strong why outlasts a strong start."
+        },
+        {
+          "type": "point",
+          "title": "Who do I want [[to become]]?",
+          "body": "Picture you in a year.\n\n<b>Without p*rn running your nights.</b>",
+          "num": "01"
+        },
+        {
+          "type": "point",
+          "title": "What has it [[cost me]]?",
+          "body": "Time, sleep, confidence.\n\n<b>Be honest.</b>",
+          "num": "02"
+        },
+        {
+          "type": "list",
+          "title": "Prompts [[3–4]]",
+          "items": [
+            "<b>Who</b> do I want to show up for?",
+            "<b>What</b> will I do with the hours p*rn took?"
+          ],
+          "marks": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Keep your [[why]]",
+          "items": [
+            "<b>Write</b> it in one line.",
+            "<b>Set</b> it as your wallpaper.",
+            "<b>Read</b> it during urges.",
+            "<b>Update</b> it monthly."
+          ],
+          "note": "Comment your why in one word 👇"
+        },
+        {
+          "type": "cta",
+          "title": "Know your why.\n[[RezenIt helps.]]",
+          "lead": "Journaling, an AI coach and a recovery program.",
+          "features": [
+            "Journaling",
+            "AI coach",
+            "Recovery program"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -129,6 +129,7 @@ you in 1 week / 1 month / 1 year", "Signs your brain is healing", "The 5 stages 
 - Of Britons who recall making 2026 New Year's resolutions, just 34% say they kept all of them, 40% kept some and 22% broke all; 20% plan resolutions for 2027 (44% of 18–24s) (YouGov, 2,089 GB adults, 14–15 Dec 2026, published 18 Dec 2026). Resolutions in general, not p*rn — say so.
 - Of young U.S. men (18–29) who watch p*rn many times a day or more, 43% experience loneliness, 36% feel depressed and 29% are anxious (Institute for Family Studies, "America's Demoralized Men, Part II", Aug 2026; YouGov survey of 2,000 men, fieldwork April 2025). Advocacy-linked group; associations, not causes — say so.
 - In 265 couples, men who watched p*rn to avoid difficult emotions reported poorer sexual function and more sexual distress; men who watched out of sexual curiosity reported better sexual function and less distress (Bőthe, Vaillancourt-Morel & Bergeron, Journal of Sex Research, 2022; cross-sectional, self-report — linked, not proven cause).
+- In an anonymous online survey of 1,126 U.S. college students (77% women), 45.5% of the 255 men (45.49%) vs 6.7% of women reported clinically significant problematic p*rn use; alcohol problems and depression often co-occurred (Moon, Garos, Kraus & Borgogna, Archives of Sexual Behavior, 2026). One student sample, self-report — say so.
 
 ## No repeats (user feedback 17-11-26)
 The user noticed repeated posts. Before committing, run `python3 check_repeats.py content/<today>-*.json` — it must
@@ -331,6 +332,9 @@ Every carousel is about **p*rn addiction** and must say so — nobody should hav
 - 31-12-26 Shalini: 4 reasons his silence about stress keeps a p*rn habit alive (Fiennes & Pontes 121) · 6 habits to drop before midnight · keeping his secret from your own therapist (harsh) · 5 ways to explain it to your best friend · 5 shared screen rules after a breach
 - 31-12-26 Tanmay: 4 reasons flat mood and p*rn use deserve a look (Engelhardt 2,806) · posting 2027 gym goals but hiding p*rn (harsh) · 6 lessons from a fresh notebook · 7 things for the first hour of 2027 · 5 ways quitting could change dating
 - 31-12-26 Yash: 4 signs you watch to escape (Bőthe 265 couples) · blaming 2026 for your habit (harsh) · 6 lessons from planting bulbs in winter · 6 people to thank before midnight · 7 small vows for 2027
+- 01-01-27 Shalini: 4 things about secret p*rn use and closeness (Vaillancourt-Morel 2023) · "one last chance" on New Year's Day (harsh) · 6 gentle healing goals for 2027 · 7 things to say when family asks "how are you two?" · 5 signs he's serious this year
+- 01-01-27 Tanmay: 3 warnings as 45.5% of college men report problematic use (Moon 2026) · relapsed before 2027 was a day old (harsh) · 6 lessons from a cold plunge · 6 home screen rules · 4 prompts to find your real why
+- 01-01-27 Yash: 5 facts on how common p*rn is (JSR 46% weekly) · same resolution as last year (harsh) · 6 things a supermarket checkout line teaches · 7 swaps for the first weekend of 2027 · turn one midnight into a full week
 
 ## Archive: Reddit inspiration (retired 19-11-26 — did not perform; reference only)
 Threads: r/AskMen "What are some signs of an actual p*rn addiction?" (149 comments), r/whatdoIdo "boyfriend has a
